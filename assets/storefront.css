@@ -804,3 +804,4 @@ body[data-page-category="all"] .hero-product-cta{
 }
 .shop-section .product-info .price{display:flex;align-items:center;justify-content:space-between}
 .shop-section .product-photo .card-wish,.shop-section .product-photo .card-quick-view{width:36px;height:36px;min-width:36px;min-height:36px;padding:8px}
+.shop-section .card-wish svg,.shop-section .card-quick-view svg{width:20px;height:20px;display:block;margin:auto}
