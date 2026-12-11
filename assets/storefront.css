@@ -902,3 +902,4 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .checkout-bar-main>div{display:flex;flex-direction:column;width:fit-content;flex:0 0 auto;padding-bottom:0}
 .checkout-bar-main .subtotal-old-row{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:14px}
 .checkout-bar-main .subtotal-old-row small{position:static;font-size:13px;white-space:nowrap}
+.checkout-bar-main .subtotal-old-row{order:2}
