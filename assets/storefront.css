@@ -797,3 +797,8 @@ body[data-page-category="all"] .hero-product-cta{
  .shop-section .product-photo img{padding:22px}
  .shop-section .product-info h3{min-height:2.8em}
 }
+.product-info .price{display:flex;align-items:center;justify-content:space-between}
+.price-stars{margin-left:auto}
+@media(max-width:760px){
+ .shop-section .product-photo img{padding:34px}
+}
