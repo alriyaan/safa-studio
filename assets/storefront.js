@@ -482,7 +482,7 @@
     const href = `${assetBase}product.html?id=${encodeURIComponent(p.id)}`;
     const img = esc(cardImagePath(p));
     drawer.innerHTML = `<div class="quick-view-head"><span id="quickViewTitle">Quick view</span><button type="button" data-close class="quick-view-close" aria-label="Close quick view">×</button></div>
-      <div class="quick-view-scroll"><div class="quick-view-image"><img src="${img}" alt="${esc(p.name)}"><div class="qv-dots" aria-hidden="true"><span class="active"></span><span></span><span></span></div></div>
+      <div class="quick-view-scroll"><div class="quick-view-image"><img src="${img}" alt="${esc(p.name)}"></div>
       <div class="quick-view-thumbnails"><button type="button" aria-label="Show image 1" aria-pressed="true"><img src="${img}" alt=""></button></div>
       <div class="quick-view-details"><h2>${esc(p.name)}</h2><strong>${money(p.price)}</strong>
       <div class="qv-cards">
