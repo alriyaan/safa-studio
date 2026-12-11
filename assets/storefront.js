@@ -724,6 +724,7 @@
     if (!grid) return;
     let direction = 1;
     let pausedUntil = 0;
+    grid.scrollLeft = 0;
     let pointerDown = false;
     let lastTime = null;
     grid.addEventListener('pointerdown', () => { pointerDown = true; }, { passive: true });
@@ -739,8 +740,8 @@
       const dt = Math.min(time - lastTime, 50);
       lastTime = time;
       grid.scrollLeft += direction * 0.025 * dt;
-      if (grid.scrollLeft >= max - 1) { grid.scrollLeft = max; direction = -1; pausedUntil = Date.now() + 1200; }
-      else if (grid.scrollLeft <= 0) { grid.scrollLeft = 0; direction = 1; pausedUntil = Date.now() + 1200; }
+      if (grid.scrollLeft >= max - 1) { grid.scrollLeft = max; direction = -1; pausedUntil = Date.now() + 1500; }
+      else if (grid.scrollLeft <= 0) { grid.scrollLeft = 0; direction = 1; pausedUntil = Date.now() + 1500; }
     }
     requestAnimationFrame(step);
   }
