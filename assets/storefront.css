@@ -875,3 +875,4 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .checkout-bar-main>div>small{order:3}
 .bag-breakdown .breakdown-body p{display:flex;justify-content:space-between;align-items:baseline}
 .bag-breakdown .breakdown-body p strong{max-width:none;white-space:nowrap;text-align:right}
+#fullBagSubtotal{font-size:33px;letter-spacing:.01em}
