@@ -952,3 +952,5 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .checkout-bar-main .checkout-button{margin-top:28px!important}
 .checkout-bar-main .checkout-button{margin-top:23px!important}
 .announce{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+
+.brand{align-items:center!important}.brand small{text-align:center!important}
