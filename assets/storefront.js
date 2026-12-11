@@ -584,6 +584,7 @@
   }
 
   $('#menuToggle')?.addEventListener('click', () => { const nav=$('#mainNav'), b=$('#menuToggle'); const open=!nav.classList.contains('open'); nav.classList.toggle('open',open); b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close navigation':'Open navigation'); });
+  $$('#mainNav a').forEach(link => link.addEventListener('click', () => { $('#mainNav')?.classList.remove('open'); $('#menuToggle')?.setAttribute('aria-expanded', 'false'); }));
   $('#searchToggle')?.addEventListener('click', () => { const panel=$('#searchPanel'); panel.classList.toggle('open'); if(panel.classList.contains('open')) { renderTrendingChips(); $('#searchInput')?.focus(); } });
   $('#searchGo')?.addEventListener('click', runSearch);
   $('#searchInput')?.addEventListener('keydown', e => { if(e.key==='Enter'){e.preventDefault();runSearch();} });
