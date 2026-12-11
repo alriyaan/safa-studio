@@ -370,6 +370,10 @@
   function esc(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function toast(message) { const el = $('#toast'); if (!el) return; el.textContent = message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200); }
   function cartCount() { return Object.values(cart).reduce((n, q) => n + Number(q || 0), 0); }
+  function updateWishlistIcon() {
+    const button = $('#wishlistButton');
+    if (button) button.classList.toggle('has-items', wishlist.length > 0);
+  }
   function updateCart() {
     const count = cartCount();
     const badge = $('#bagCount'); const button = $('#bagButton');
@@ -630,10 +634,10 @@
     const pg=e.target.closest('[data-page-to]'); if(pg){currentPage=Number(pg.dataset.pageTo);renderProducts();$('#shop')?.scrollIntoView({behavior:'smooth'});return;}
     const add=e.target.closest('[data-add]'); if(add){quickAdd(add.dataset.add);return;}
     const view=e.target.closest('[data-view]'); if(view){showProduct(view.dataset.view);return;}
-    const wish=e.target.closest('[data-wish]'); if(wish){const id=wish.dataset.wish;wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save('safa-studio-wishlist-v1',wishlist);renderProducts();toast(wishlist.includes(id)?'Saved to wishlist':'Removed from wishlist');return;}
+    const wish=e.target.closest('[data-wish]'); if(wish){const id=wish.dataset.wish;wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save('safa-studio-wishlist-v1',wishlist);renderProducts();updateWishlistIcon();toast(wishlist.includes(id)?'Saved to wishlist':'Removed from wishlist');return;}
     const qty=e.target.closest('[data-cart-qty]'); if(qty){const key=qty.dataset.cartQty;cart[key]=Math.max(0,(cart[key]||0)+Number(qty.dataset.delta));if(!cart[key])delete cart[key];updateCart();return;}
     const rem=e.target.closest('[data-remove-cart]'); if(rem){delete cart[rem.dataset.removeCart];updateCart();return;}
-    const wrem=e.target.closest('[data-wishlist-remove]'); if(wrem){const id=wrem.dataset.wishlistRemove;wishlist=wishlist.filter(x=>x!==id);save('safa-studio-wishlist-v1',wishlist);renderProducts();if($('#modalTitle')?.textContent==='Wishlist'){$('#modalContent').innerHTML=renderWishlistModal();}toast('Removed from wishlist');return;}
+    const wrem=e.target.closest('[data-wishlist-remove]'); if(wrem){const id=wrem.dataset.wishlistRemove;wishlist=wishlist.filter(x=>x!==id);save('safa-studio-wishlist-v1',wishlist);renderProducts();updateWishlistIcon();if($('#modalTitle')?.textContent==='Wishlist'){$('#modalContent').innerHTML=renderWishlistModal();}toast('Removed from wishlist');return;}
     if(e.target.closest('[data-close]')){closeUI();return;}
     if(e.target===$('#overlay')){closeUI();}
   });
@@ -670,6 +674,6 @@
   initHeroCarousel();
   initFilters();
   for (const key of ['Color','Size']) { const source=$(`#${key.toLowerCase()}Options`), target=$(`#quick${key}Options`); if (target && source) target.innerHTML=source.innerHTML || '<p>No options available.</p>'; }
-  renderProducts(); updateCart();
+  renderProducts(); updateCart(); updateWishlistIcon();
   if(showNew) setTimeout(()=>$('#shop')?.scrollIntoView({behavior:'smooth'}),50);
 })();
