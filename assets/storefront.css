@@ -873,3 +873,5 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 #fullBagSubtotal{order:1;flex-basis:100%;font-size:28px;line-height:1.15;white-space:nowrap}
 #originalSubtotal{order:2}
 .checkout-bar-main>div>small{order:3}
+.bag-breakdown .breakdown-body p{display:flex;justify-content:space-between;align-items:baseline}
+.bag-breakdown .breakdown-body p strong{max-width:none;white-space:nowrap;text-align:right}
