@@ -786,3 +786,7 @@ body[data-page-category="all"] .hero-product-cta{
 @media(max-width:760px){
  .home-category-grid{scroll-behavior:auto}
 }
+@media(max-width:760px){
+ .home-categories{padding-bottom:8px}
+ .home-categories + .shop-section{padding-top:2px}
+}
