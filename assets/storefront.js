@@ -355,7 +355,7 @@
           <button type="button" class="card-wish" data-wish="${esc(p.id)}" aria-label="${saved ? 'Remove' : 'Add'} ${esc(p.name)} ${saved ? 'from' : 'to'} wishlist" aria-pressed="${saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></button>
           <button type="button" class="card-quick-view" data-view="${esc(p.id)}" aria-label="Quick view ${esc(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
-        <div class="product-info"><h3><a href="${href}">${esc(p.name)}</a></h3><span class="price">${money(p.price)}<span class="price-stars" aria-label="Rated 5 out of 5">★★★★★</span></span></div>
+        <div class="product-info"><h3><a href="${href}">${esc(p.name)}</a></h3><span class="price">${money(p.price)}<span class="price-stars" data-stars="${esc(p.id)}" aria-label="No ratings yet">☆☆☆☆☆</span></span></div>
       </article>`;
     }).join('') : `<div class="empty-state"><strong>No pieces found just yet</strong>Try another search or clear the filters.<br><button class="text-link" data-clear>Show all products</button></div>`;
     $$('.view-columns-button').forEach(b => {
@@ -369,9 +369,33 @@
       input.checked = selectedAttributes[input.dataset.attributeFilter]?.has(input.value) || false;
     });
     updateFilterCount();
+    applyRatings();
     const pagination = $('#pagination');
     if (pagination) pagination.innerHTML = pages > 1 ? `<button type="button" data-page-to="${Math.max(1, currentPage - 1)}" ${currentPage === 1 ? 'disabled' : ''}>Previous</button><span>Page ${currentPage} of ${pages}</span><button type="button" data-page-to="${Math.min(pages, currentPage + 1)}" ${currentPage === pages ? 'disabled' : ''}>Next</button>` : '';
   }
+
+  let ratingsMap = null;
+  function applyRatings() {
+    if (!ratingsMap) return;
+    $$('[data-stars]').forEach(el => {
+      const r = ratingsMap[el.dataset.stars];
+      if (!r || !r.count) { el.textContent = '☆☆☆☆☆'; el.classList.remove('has-rating'); el.setAttribute('aria-label', 'No ratings yet'); return; }
+      const filled = Math.max(0, Math.min(5, Math.round(r.average)));
+      el.textContent = '★'.repeat(filled) + '☆'.repeat(5 - filled);
+      el.classList.add('has-rating');
+      el.setAttribute('aria-label', `Rated ${r.average} out of 5 from ${r.count} ${r.count === 1 ? 'rating' : 'ratings'}`);
+    });
+  }
+  fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/wc/store/v1/products?per_page=100')
+    .then(r => r.ok ? r.json() : [])
+    .then(list => {
+      ratingsMap = {};
+      (Array.isArray(list) ? list : []).forEach(item => {
+        if (item.sku) ratingsMap[item.sku] = { average: Number(item.average_rating) || 0, count: Number(item.review_count) || 0 };
+      });
+      applyRatings();
+    })
+    .catch(() => {});
   function esc(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function toast(message) { const el = $('#toast'); if (!el) return; el.textContent = message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200); }
   function cartCount() { return Object.values(cart).reduce((n, q) => n + Number(q || 0), 0); }

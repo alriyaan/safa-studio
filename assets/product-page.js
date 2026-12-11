@@ -42,4 +42,65 @@
  const specs=[['Category',categoryName],...(colors.length?[['Color options',colors.join(', ')]]:[]),...(sizes.length?[['Size options',sizes.join(', ')]]:[]),...Object.entries(product.productDetails||{}).filter(([,v])=>v!==null&&v!=='')];$('#pdpSpecs').innerHTML=specs.map(([k,v])=>`<div class="pdp-spec"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('');
  const related=products.filter(x=>x.category===product.category&&x.id!==product.id).slice(0,6);$('#pdpRelatedGrid').innerHTML=related.map(x=>`<a class="pdp-related-card" href="product.html?id=${encodeURIComponent(x.id)}"><img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy"><div><strong>${esc(x.name)}</strong><b>${money(x.price)}</b></div></a>`).join('');
  if('IntersectionObserver' in window){const sticky=$('#pdpSticky');new IntersectionObserver(entries=>{sticky.hidden=entries[0].isIntersecting||(!matchMedia('(max-width: 760px)').matches&&entries[0].boundingClientRect.top>0)},{threshold:0}).observe($('#pdpBuyRow'))}
+
+ // Real buyer ratings from WooCommerce backend
+ const BACKEND='https://sage-mediumslateblue-lapwing-66.hostingersite.com';
+ function starRow(avg){const f=Math.max(0,Math.min(5,Math.round(avg)));return '★'.repeat(f)+'<span class="pdp-empty-stars">'+'☆'.repeat(5-f)+'</span>'}
+ function renderRating(avg,count){
+   const el=$('#pdpSocialProof'); if(!el) return;
+   el.hidden=false;
+   el.innerHTML=count
+     ? `<div class="pdp-rating-line"><strong>${avg.toFixed(1)}</strong><span class="pdp-stars" aria-label="${avg} out of 5 stars">${starRow(avg)}</span><a href="#productReviews">${count} ${count===1?'Rating':'Ratings'}</a></div>`
+     : `<div class="pdp-rating-line"><span class="pdp-stars" aria-label="No ratings yet">${starRow(0)}</span><a href="#productReviews">No ratings yet — be the first</a></div>`;
+ }
+ async function loadReviews(){
+   try{
+     const list=await (await fetch(BACKEND+'/wp-json/wc/store/v1/products?per_page=100')).json();
+     const item=(Array.isArray(list)?list:[]).find(x=>x.sku===product.id);
+     if(!item){renderRating(0,0);return}
+     renderRating(Number(item.average_rating)||0,Number(item.review_count)||0);
+     const reviews=await (await fetch(BACKEND+'/wp-json/wc/store/v1/products/reviews?product_id='+item.id+'&per_page=20')).json();
+     const box=document.querySelector('.pdp-review-empty');
+     if(box&&Array.isArray(reviews)&&reviews.length){
+       box.outerHTML=reviews.map(r=>`<div class="pdp-review-item"><span class="pdp-stars">${starRow(Number(r.rating)||0)}</span> <strong>${esc(r.reviewer||'Customer')}</strong><p>${esc(String(r.review||'').replace(/<[^>]*>/g,''))}</p></div>`).join('');
+     }
+   }catch(e){renderRating(0,0)}
+ }
+ function buildReviewForm(){
+   const heading=$('#productReviews'); if(!heading||$('#pdpReviewForm'))return;
+   const form=document.createElement('form');
+   form.id='pdpReviewForm'; form.className='pdp-review-form';
+   form.innerHTML=`<strong>Rate this product</strong>
+     <div class="pdp-review-stars" role="radiogroup" aria-label="Your rating">${[1,2,3,4,5].map(n=>`<button type="button" data-rate="${n}" aria-label="${n} star${n>1?'s':''}">☆</button>`).join('')}</div>
+     <label>Your name<input name="name" required autocomplete="name" placeholder="Your name"></label>
+     <label>Email (optional)<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+     <label>Your review<textarea name="review" rows="3" placeholder="How was this product?"></textarea></label>
+     <button type="submit" class="pdp-review-submit">Submit rating</button>
+     <p class="pdp-review-status" aria-live="polite"></p>`;
+   heading.after(form);
+   let chosen=0;
+   form.querySelectorAll('[data-rate]').forEach(b=>b.addEventListener('click',()=>{
+     chosen=Number(b.dataset.rate);
+     form.querySelectorAll('[data-rate]').forEach(x=>{const on=Number(x.dataset.rate)<=chosen;x.classList.toggle('active',on);x.textContent=on?'★':'☆'});
+   }));
+   form.addEventListener('submit',async e=>{
+     e.preventDefault();
+     const status=form.querySelector('.pdp-review-status');
+     if(!chosen){status.textContent='Please tap the stars first.';return}
+     const data=new FormData(form);
+     status.textContent='Submitting…';
+     try{
+       const res=await fetch(BACKEND+'/wp-json/safa/v1/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sku:product.id,name:data.get('name'),email:data.get('email'),rating:chosen,review:data.get('review')})});
+       const out=await res.json().catch(()=>({}));
+       if(!res.ok)throw new Error(out.message||'Failed');
+       status.textContent='Thank you! Your rating is live.';
+       renderRating(Number(out.average_rating)||chosen,Number(out.review_count)||1);
+       form.reset();chosen=0;
+       form.querySelectorAll('[data-rate]').forEach(x=>{x.classList.remove('active');x.textContent='☆'});
+       loadReviews();
+     }catch(err){status.textContent='Rating could not be submitted. Please try again.'}
+   });
+ }
+ buildReviewForm();
+ loadReviews();
 })();
