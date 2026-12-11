@@ -726,3 +726,16 @@ body[data-page-category="all"] .hero-product-cta{
 .home-category-card img{width:58px;height:58px;border-radius:50%;object-fit:cover;margin:0 auto 7px;border:1px solid #d8c3b8}
 .home-category-card span{font-size:11px}
 }
+
+/* FILTER button removed (user order 2026-12-11). Mobile toolbar: line 1 Rating/Price/Color/Size,
+   line 2 Sort under Rating+Price, item count under Color, Clear under Size. */
+.shop-section .filter-control-wrap{display:none}
+@media(max-width:760px){
+ .shop-section .controls{display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;column-gap:5px;row-gap:7px;align-items:center}
+ .shop-section .sort-control-wrap{grid-column:1/3;grid-row:2;margin-left:0}
+ .shop-section .sort-select{width:100%;padding:0 8px;gap:4px}
+ .shop-section .sort-menu{left:0;right:auto}
+ .shop-section .result-count{grid-column:3;grid-row:2;margin-left:6px}
+ .shop-section .toolbar-clear{grid-column:4;grid-row:2;justify-self:start}
+ .shop-section .quick-filter-menu[data-quick-menu="color"],.shop-section .quick-filter-menu[data-quick-menu="size"]{left:auto;right:0}
+}
