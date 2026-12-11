@@ -34,6 +34,7 @@ document.getElementById('trackForm').addEventListener('submit', async function (
     body.textContent = 'Please enter a valid order ID.';
     return;
   }
+  document.querySelector('.result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   title.textContent = 'Checking your order…';
   body.textContent = 'One moment please.';
   try {
