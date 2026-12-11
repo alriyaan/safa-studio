@@ -511,8 +511,49 @@
     const prefix=location.pathname.includes('/categories/')?'../':'';
     location.href=`${prefix}bag.html`;
   }
+  function trendingTerms() {
+    const terms = [];
+    const seen = new Set();
+    const add = term => {
+      const clean = String(term || '').trim();
+      const key = clean.toLowerCase();
+      if (!clean || seen.has(key)) return;
+      const matches = allProducts.some(product => `${product.name} ${categoryName(product.category)}`.toLowerCase().includes(key));
+      if (!matches) return;
+      seen.add(key);
+      terms.push(clean);
+    };
+    const history = load('safa-studio-search-history-v1', {});
+    Object.entries(history)
+      .sort((a, b) => ((b[1].count || 0) - (a[1].count || 0)) || ((b[1].last || 0) - (a[1].last || 0)))
+      .forEach(([term]) => add(term));
+    const stopWords = new Set(['collection', 'set', 'kit', 'pack', 'combo']);
+    const keywords = allProducts.filter(product => product.badge === 'Popular').map(product => {
+      const words = product.name.split(/\s+/).filter(Boolean);
+      let word = words[words.length - 1] || '';
+      if (stopWords.has(word.toLowerCase()) && words.length > 1) word = words[words.length - 2];
+      return word;
+    });
+    const dayIndex = Math.floor(Date.now() / 86400000);
+    for (let i = 0; i < keywords.length && terms.length < 5; i++) {
+      add(keywords[(dayIndex + i) % keywords.length]);
+    }
+    return terms.slice(0, 5);
+  }
+  function renderTrendingChips() {
+    const box = $('#searchChips');
+    if (!box) return;
+    box.innerHTML = trendingTerms().map(term => `<button type="button" class="search-chip" data-search-term="${esc(term)}">${esc(term)}</button>`).join('');
+    box.querySelectorAll('.search-chip').forEach(chip => chip.addEventListener('click', () => { const input = $('#searchInput'); if (input) input.value = chip.dataset.searchTerm; runSearch(); }));
+  }
   function runSearch() {
-    searchTerm=$('#searchInput')?.value.trim()||''; showNew=false; currentPage=1; renderProducts(); $('#shop')?.scrollIntoView({behavior:'smooth'}); $('#searchPanel')?.classList.remove('open');
+    searchTerm=$('#searchInput')?.value.trim()||'';
+    if (searchTerm) {
+      const history = load('safa-studio-search-history-v1', {});
+      history[searchTerm] = { count: (history[searchTerm]?.count || 0) + 1, last: Date.now() };
+      save('safa-studio-search-history-v1', history);
+    }
+    showNew=false; currentPage=1; renderProducts(); $('#shop')?.scrollIntoView({behavior:'smooth'}); $('#searchPanel')?.classList.remove('open');
   }
   function closeQuickMenus() { $$('[data-quick-menu]').forEach(m=>m.hidden=true); $$('[data-quick-toggle]').forEach(b=>b.setAttribute('aria-expanded','false')); }
   function positionQuickMenu() {
@@ -538,13 +579,13 @@
   }
 
   $('#menuToggle')?.addEventListener('click', () => { const nav=$('#mainNav'), b=$('#menuToggle'); const open=!nav.classList.contains('open'); nav.classList.toggle('open',open); b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close navigation':'Open navigation'); });
-  $('#searchToggle')?.addEventListener('click', () => { const panel=$('#searchPanel'); panel.classList.toggle('open'); if(panel.classList.contains('open')) $('#searchInput')?.focus(); });
+  $('#searchToggle')?.addEventListener('click', () => { const panel=$('#searchPanel'); panel.classList.toggle('open'); if(panel.classList.contains('open')) { renderTrendingChips(); $('#searchInput')?.focus(); } });
   $('#searchGo')?.addEventListener('click', runSearch);
   $('#searchInput')?.addEventListener('keydown', e => { if(e.key==='Enter'){e.preventDefault();runSearch();} });
   $('#searchClose')?.addEventListener('click', () => $('#searchPanel')?.classList.remove('open'));
   $('#searchPanel')?.addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#searchPanel')?.classList.remove('open'); });
-  $$('.search-chip').forEach(chip => chip.addEventListener('click', () => { const input = $('#searchInput'); if (input) input.value = chip.dataset.searchTerm; runSearch(); }));
+  renderTrendingChips();
 
   $('#bagButton')?.addEventListener('click', openDrawer);
   $('#wishlistButton')?.addEventListener('click', openWishlist);
