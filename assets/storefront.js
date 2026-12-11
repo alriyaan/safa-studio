@@ -541,6 +541,10 @@
   $('#searchToggle')?.addEventListener('click', () => { const panel=$('#searchPanel'); panel.classList.toggle('open'); if(panel.classList.contains('open')) $('#searchInput')?.focus(); });
   $('#searchGo')?.addEventListener('click', runSearch);
   $('#searchInput')?.addEventListener('keydown', e => { if(e.key==='Enter'){e.preventDefault();runSearch();} });
+  $('#searchClose')?.addEventListener('click', () => $('#searchPanel')?.classList.remove('open'));
+  $('#searchPanel')?.addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#searchPanel')?.classList.remove('open'); });
+  $$('.search-chip').forEach(chip => chip.addEventListener('click', () => { const input = $('#searchInput'); if (input) input.value = chip.dataset.searchTerm; runSearch(); }));
 
   $('#bagButton')?.addEventListener('click', openDrawer);
   $('#wishlistButton')?.addEventListener('click', openWishlist);
