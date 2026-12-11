@@ -803,3 +803,4 @@ body[data-page-category="all"] .hero-product-cta{
  .shop-section .product-photo img{padding:34px}
 }
 .shop-section .product-info .price{display:flex;align-items:center;justify-content:space-between}
+.shop-section .product-photo .card-wish,.shop-section .product-photo .card-quick-view{width:36px;height:36px;padding:8px}
