@@ -912,3 +912,5 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .checkout-bar-main .subtotal-old-row{gap:6px}
 .checkout-bar-main .subtotal-old-row del{font-size:12px}
 .checkout-bar-main .subtotal-old-row small{font-size:11px}
+.checkout-bar-main>div{width:152px;max-width:152px}
+.checkout-bar-main .subtotal-old-row{width:152px}
