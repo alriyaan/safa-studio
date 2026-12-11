@@ -723,14 +723,16 @@
     const grid = $('.home-category-grid');
     if (!grid) return;
     let direction = 1;
+    let position = 0;
     let pausedUntil = 0;
-    grid.scrollLeft = 0;
     let pointerDown = false;
     let lastTime = null;
+    grid.scrollLeft = 0;
     grid.addEventListener('pointerdown', () => { pointerDown = true; }, { passive: true });
-    addEventListener('pointerup', () => { if (pointerDown) { pointerDown = false; pausedUntil = Date.now() + 3000; } }, { passive: true });
-    addEventListener('pointercancel', () => { pointerDown = false; pausedUntil = Date.now() + 3000; }, { passive: true });
-    grid.addEventListener('wheel', () => { pausedUntil = Date.now() + 3000; }, { passive: true });
+    const release = () => { if (pointerDown) { pointerDown = false; position = grid.scrollLeft; pausedUntil = Date.now() + 3000; } };
+    addEventListener('pointerup', release, { passive: true });
+    addEventListener('pointercancel', release, { passive: true });
+    grid.addEventListener('wheel', () => { position = grid.scrollLeft; pausedUntil = Date.now() + 3000; }, { passive: true });
     function step(time) {
       requestAnimationFrame(step);
       if (!mobileLayout.matches || pointerDown || Date.now() < pausedUntil) { lastTime = time; return; }
@@ -739,9 +741,10 @@
       if (lastTime === null) lastTime = time;
       const dt = Math.min(time - lastTime, 50);
       lastTime = time;
-      grid.scrollLeft += direction * 0.025 * dt;
-      if (grid.scrollLeft >= max - 1) { grid.scrollLeft = max; direction = -1; pausedUntil = Date.now() + 1500; }
-      else if (grid.scrollLeft <= 0) { grid.scrollLeft = 0; direction = 1; pausedUntil = Date.now() + 1500; }
+      position += direction * 0.025 * dt;
+      if (position >= max) { position = max; direction = -1; pausedUntil = Date.now() + 1000; }
+      else if (position <= 0) { position = 0; direction = 1; pausedUntil = Date.now() + 1000; }
+      grid.scrollLeft = position;
     }
     requestAnimationFrame(step);
   }

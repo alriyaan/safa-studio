@@ -783,3 +783,6 @@ body[data-page-category="all"] .hero-product-cta{
 @media(max-width:760px){
  .home-category-grid{scroll-snap-type:none}
 }
+@media(max-width:760px){
+ .home-category-grid{scroll-behavior:auto}
+}
