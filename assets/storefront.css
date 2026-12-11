@@ -840,3 +840,10 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .qv-cards .qv-ship,.qv-cards .qv-returns{grid-column:auto}
 @media(max-width:760px){.qv-cards{grid-template-columns:repeat(6,1fr)}.qv-card{grid-column:span 2}.qv-ship,.qv-returns{grid-column:span 3}}
 .quick-view-footer small{display:block;margin-top:10px;color:#78645a;font-size:12px}
+.quick-view-details .qv-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.quick-view-details .qv-card{grid-column:span 2;min-width:0}
+.quick-view-details .qv-ship,.quick-view-details .qv-returns{grid-column:span 3}
+.quick-view-details .qv-card strong{white-space:nowrap}
+.quick-view-footer{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+.quick-view-footer a,.quick-view-footer .quick-view-add{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:99px;text-align:center}
+.quick-view-footer small{grid-column:1/-1;text-align:center;margin-top:2px}
