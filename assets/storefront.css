@@ -759,5 +759,5 @@ body[data-page-category="all"] .hero-product-cta{
 .price-filter-menu .price-range-slider input[type="range"]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9.5px;background:#fff;border:2px solid var(--wine)}
 .price-filter-menu .price-range-slider input[type="range"]::-moz-range-thumb{width:18px;height:18px;background:#fff;border:2px solid var(--wine)}
 @media (max-width:760px){
- .shop-section .quick-filter-menu[data-quick-menu="price"]{position:absolute;top:calc(100% + 10px);left:50%;right:auto;transform:translateX(-50%);width:min(88vw,340px);max-height:70vh}
+ .shop-section .quick-filter-menu[data-quick-menu="price"]{position:absolute;top:calc(100% + 10px);left:0;right:auto;transform:none;width:auto;max-height:70vh}
 }
