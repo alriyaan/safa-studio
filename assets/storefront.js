@@ -278,7 +278,7 @@
     if (title) title.textContent = searchTerm ? `Search results for “${searchTerm}”` : showNew ? 'New arrivals' : singleCategory ? categoryName(singleCategory) : 'Beautiful things, picked for you';
     if (sub) sub.textContent = searchTerm ? 'Explore matching pieces.' : singleCategory ? `Explore ${categoryName(singleCategory)}.` : 'A little detail can change the whole look.';
     const countEl = $('#resultCount');
-    if (countEl) countEl.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+    if (countEl) countEl.textContent = `${String(count).padStart(2,'0')} items`;
     const grid = $('#productGrid');
     if (!grid) return;
     grid.dataset.columns = columns;

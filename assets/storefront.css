@@ -749,3 +749,4 @@ body[data-page-category="all"] .hero-product-cta{
 .quick-view-footer{display:flex;gap:10px}
 .quick-view-footer a{flex:1;white-space:nowrap}
 .quick-view-footer .quick-view-add{flex:1;width:auto;margin-top:0;white-space:nowrap}
+.shop-section .toolbar-clear{font-weight:700;color:#3B0B14}
