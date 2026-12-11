@@ -7,6 +7,11 @@
   const assetBase = location.pathname.includes('/categories/') ? '../' : '';
   const pageParams = new URLSearchParams(location.search);
   let searchTerm = '', showNew = pageCategory === 'all' && pageParams.get('new') === '1';
+  if (pageParams.has('new')) {
+    pageParams.delete('new');
+    const cleanQuery = pageParams.toString();
+    history.replaceState(null, '', location.pathname + (cleanQuery ? '?' + cleanQuery : '') + location.hash);
+  }
   let selectedCategories = new Set(), selectedCampaigns = new Set(), selectedAttributes = {
     size: new Set(), color: new Set(), fabric: new Set()
   }, priceMin = null, priceMax = null, priceFloor = 0, priceCeiling = 0, sortMode = 'featured';
