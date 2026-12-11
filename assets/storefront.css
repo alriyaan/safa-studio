@@ -737,8 +737,8 @@ body[data-page-category="all"] .hero-product-cta{
  .shop-section .sort-select span{min-width:0;overflow:hidden;text-overflow:ellipsis}
  .shop-section .sort-select{width:100%;padding:0 3px;gap:2px}
  .shop-section .sort-menu{left:0;right:auto}
- .shop-section .result-count{grid-column:3;grid-row:2;margin-left:0}
- .shop-section .toolbar-clear{grid-column:4;grid-row:2;justify-self:start;padding:0}
+ .shop-section .result-count{grid-column:3;grid-row:2;margin-left:0;text-align:center}
+ .shop-section .toolbar-clear{grid-column:4;grid-row:2;justify-self:center;padding:0}
  .shop-section .quick-filter-menu[data-quick-menu="color"],.shop-section .quick-filter-menu[data-quick-menu="size"]{left:auto;right:0}
 }
 
