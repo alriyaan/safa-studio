@@ -888,3 +888,9 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 #fullBagSubtotal{grid-column:1/-1;order:1;font-size:24px;line-height:1.15;white-space:nowrap}
 #originalSubtotal{grid-column:1;order:2;font-size:14px}
 .checkout-bar-main>div>small{grid-column:2;order:3;justify-self:end;font-size:13px;white-space:nowrap}
+.checkout-bar-main>div{display:block;width:fit-content;flex:0 0 auto;position:relative;padding-bottom:24px}
+.checkout-bar-main>div>span{display:block}
+#fullBagSubtotal{display:block;font-size:22px;line-height:1.15;white-space:nowrap;margin:2px 0 4px}
+#originalSubtotal{display:block;font-size:14px}
+.checkout-bar-main>div>small{position:absolute;right:0;bottom:0;font-size:13px;white-space:nowrap}
+.checkout-bar-main .checkout-button{min-width:126px;padding:14px 18px}
