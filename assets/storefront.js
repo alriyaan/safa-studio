@@ -719,6 +719,32 @@
   initHeroCarousel();
   initFilters();
   for (const key of ['Color','Size']) { const source=$(`#${key.toLowerCase()}Options`), target=$(`#quick${key}Options`); if (target && source) target.innerHTML=source.innerHTML || '<p>No options available.</p>'; }
+  function initCategoryAutoScroll() {
+    const grid = $('.home-category-grid');
+    if (!grid) return;
+    let direction = 1;
+    let pausedUntil = 0;
+    let pointerDown = false;
+    let lastTime = null;
+    grid.addEventListener('pointerdown', () => { pointerDown = true; }, { passive: true });
+    addEventListener('pointerup', () => { if (pointerDown) { pointerDown = false; pausedUntil = Date.now() + 3000; } }, { passive: true });
+    addEventListener('pointercancel', () => { pointerDown = false; pausedUntil = Date.now() + 3000; }, { passive: true });
+    grid.addEventListener('wheel', () => { pausedUntil = Date.now() + 3000; }, { passive: true });
+    function step(time) {
+      requestAnimationFrame(step);
+      if (!mobileLayout.matches || pointerDown || Date.now() < pausedUntil) { lastTime = time; return; }
+      const max = grid.scrollWidth - grid.clientWidth;
+      if (max <= 0) { lastTime = time; return; }
+      if (lastTime === null) lastTime = time;
+      const dt = Math.min(time - lastTime, 50);
+      lastTime = time;
+      grid.scrollLeft += direction * 0.025 * dt;
+      if (grid.scrollLeft >= max - 1) { grid.scrollLeft = max; direction = -1; pausedUntil = Date.now() + 1200; }
+      else if (grid.scrollLeft <= 0) { grid.scrollLeft = 0; direction = 1; pausedUntil = Date.now() + 1200; }
+    }
+    requestAnimationFrame(step);
+  }
+  initCategoryAutoScroll();
   renderProducts(); updateCart(); updateWishlistIcon();
   if(showNew) setTimeout(()=>$('#shop')?.scrollIntoView({behavior:'smooth'}),50);
 })();
