@@ -921,3 +921,9 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .checkout-bar-main>div{flex:0 0 136px!important;width:136px!important;max-width:136px!important}
 .checkout-bar-main .subtotal-old-row{width:136px!important;flex-wrap:nowrap}
 .checkout-bar-main .subtotal-old-row del,.checkout-bar-main .subtotal-old-row small{white-space:nowrap}
+.checkout-bar-main>div{flex:0 0 150px!important;width:150px!important;max-width:150px!important}
+.checkout-bar-main .subtotal-old-row{width:150px!important;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.checkout-bar-main .subtotal-old-row del{order:1;text-align:right}
+.checkout-bar-main .subtotal-old-row small{order:2;text-align:right;margin-left:0}
+#fullBagSubtotal{text-align:right;align-self:flex-end}
+.checkout-bar-main>div>span:first-child{align-self:flex-start}
