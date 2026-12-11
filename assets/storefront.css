@@ -859,3 +859,5 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .pdp-review-item{border-top:1px solid #eee7e2;padding:14px 0}
 .pdp-review-item .pdp-stars{color:#e8a33d}
 .qv-card svg.qv-icon-filled{fill:currentColor;stroke:none}
+.qv-cod{background:#eef6f0;border-color:#a0c8af;color:#1e6e46}
+.qv-jazz{background:#fdeeF0;border-color:#d6a0aa;color:#3B0B14}
