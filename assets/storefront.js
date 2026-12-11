@@ -125,21 +125,26 @@
       const button = event.target.closest('[data-hero-category]');
       if (button) chooseCategory(Number(button.dataset.heroCategory));
     });
-    let touchStartX = null, touchStartY = null;
+    let touchStartX = null, touchStartY = null, touchLastX = null, touchLastY = null;
     stage.addEventListener('touchstart', event => {
       const t = event.changedTouches[0];
-      touchStartX = t.clientX; touchStartY = t.clientY;
+      touchStartX = touchLastX = t.clientX; touchStartY = touchLastY = t.clientY;
     }, { passive: true });
-    stage.addEventListener('touchend', event => {
-      if (touchStartX === null) return;
+    stage.addEventListener('touchmove', event => {
       const t = event.changedTouches[0];
-      const dx = t.clientX - touchStartX;
-      const dy = t.clientY - touchStartY;
-      touchStartX = null; touchStartY = null;
-      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      touchLastX = t.clientX; touchLastY = t.clientY;
+    }, { passive: true });
+    const finishSwipe = () => {
+      if (touchStartX === null) return;
+      const dx = touchLastX - touchStartX;
+      const dy = touchLastY - touchStartY;
+      touchStartX = null;
+      if (Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(dy)) return;
       showProduct(activeProductIndex + (dx < 0 ? 1 : -1));
       scheduleRotation();
-    }, { passive: true });
+    };
+    stage.addEventListener('touchend', finishSwipe, { passive: true });
+    stage.addEventListener('touchcancel', finishSwipe, { passive: true });
     document.addEventListener('visibilitychange', scheduleRotation);
     showProduct(activeProductIndex);
     scheduleRotation();
