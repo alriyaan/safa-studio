@@ -514,7 +514,7 @@
         <div class="qv-card qv-jazz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><strong>JAZZCASH</strong><span>Easypaisa too</span></div>
         <div class="qv-card qv-bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-6 9 6"/><path d="M4 9v10M9.5 9v10M14.5 9v10M20 9v10"/><path d="M2 19h20M2 22h20"/></svg><strong>BANK</strong><span>Bank transfer</span></div>
         <div class="qv-card qv-ship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8h13v9H1z"/><path d="M14 11h4l3 3v3h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/></svg><strong>FAST SHIP</strong><span>3-5 day delivery</span></div>
-        <div class="qv-card qv-returns"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><strong>RETURNS</strong><span>7-day window</span></div>
+        <div class="qv-card qv-returns"><svg viewBox="0 0 24 24" aria-hidden="true" class="qv-icon-filled"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.78-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.45.83.7 1.78.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg><strong>RETURNS</strong><span>7-day window</span></div>
       </div>
       <p>${esc(p.description || '')}</p></div></div>
       <div class="quick-view-footer"><a href="${href}">View full details</a><button type="button" class="quick-view-add" data-add="${esc(p.id)}">Add to Bag</button><small>Variant selection and add-to-bag on the full product page.</small></div>`;
