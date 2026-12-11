@@ -59,7 +59,7 @@ function render(){
   var st=labels[o.status]||['• '+(o.status||'Placed'),'st-other',1];
   var steps=['Order placed','Processing','Delivered'].map(function(t,j){return '<div class="step'+(j<st[2]?' on':'')+'"><i></i>'+t+'</div>'}).join('');
   return '<div class="card"><div class="row"><div><div class="ord">Order #'+esc(o.number)+'</div><div class="date">'+esc(o.date||'')+(o.method?' · '+esc(o.method):'')+'</div></div><span class="status '+st[1]+'">'+st[0]+'</span></div>'
-  +'<div class="items">'+(Array.isArray(o.items)?o.items.map(function(it){var pid=it.id;if(!pid&&window.SAFA_PRODUCTS){var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name});if(f)pid=f.id}var link=pid?'product.html?id='+encodeURIComponent(pid):'index.html#shop';return '<div class="item"><a href="'+link+'">'+(it.image?'<img src="'+esc(it.image)+'" alt="">':'')+'<div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+esc(it.qty)+'</div></div></a><div class="pr">'+money(it.price*it.qty)+'</div></div>'}).join(''):esc(o.items||''))+'</div>'
+  +'<div class="items">'+(Array.isArray(o.items)?o.items.map(function(it){var pid=it.id;if(!pid&&window.SAFA_PRODUCTS){var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name});if(f)pid=f.id}var link=pid?'product.html?id='+encodeURIComponent(pid):'index.html#shop';return '<div class="item"><a href="'+link+'">'+(it.image?'<img src="'+esc(it.image)+'" alt="">':'')+'<div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+esc(it.qty)+'</div></div></a></div>'}).join(''):esc(o.items||''))+'</div>'
   +'<div class="row"><span style="color:#8a6a5f;font-size:13px">Total</span><span class="total">'+money(o.total)+'</span></div>'
   +'<div class="steps">'+steps+'</div></div>';
  }).join('');
