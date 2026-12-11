@@ -183,11 +183,24 @@
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
   }
+  function positionSortMenu() {
+    const menu = $('#sortMenu');
+    if (!menu || menu.hidden) return;
+    if (!mobileLayout.matches) { menu.style.left = ''; menu.style.width = ''; return; }
+    const wrap = menu.closest('.sort-control-wrap');
+    const toolbar = menu.closest('.shop-toolbar');
+    if (!wrap || !toolbar) return;
+    const wrapRect = wrap.getBoundingClientRect();
+    const toolbarRect = toolbar.getBoundingClientRect();
+    menu.style.left = `${toolbarRect.left - wrapRect.left}px`;
+    menu.style.width = `${toolbarRect.width}px`;
+  }
   function setSortMenu(open) {
     const menu = $('#sortMenu'), toggle = $('#sortToggle');
     if (!menu || !toggle) return;
     menu.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
+    if (open) positionSortMenu();
   }
   function updateFilterCount() {
     const count = selectedCategories.size + selectedCampaigns.size
@@ -626,7 +639,7 @@
   });
   $('#minPriceRange')?.addEventListener('input', event => applyPriceRange(event.currentTarget));
   $('#maxPriceRange')?.addEventListener('input', event => applyPriceRange(event.currentTarget));
-  addEventListener('resize', positionQuickMenu);
+  addEventListener('resize', () => { positionQuickMenu(); positionSortMenu(); });
   $('#quickMinRange')?.addEventListener('input', event => applyQuickPriceRange(event.currentTarget));
   $('#quickMaxRange')?.addEventListener('input', event => applyQuickPriceRange(event.currentTarget));
   $$('input[name="quickPriceUnder"]').forEach(input => input.addEventListener('click', () => {
