@@ -817,3 +817,5 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
  .mobile-menu{order:3}
 }
 @media(max-width:760px){.brand small{margin-top:5px}}
+.shop-section .card-wish[aria-pressed="true"]{color:#d62031}
+.shop-section .card-wish[aria-pressed="true"] svg{fill:#d62031;stroke:#d62031}
