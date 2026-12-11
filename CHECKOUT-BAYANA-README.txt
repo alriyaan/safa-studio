@@ -1,0 +1,10 @@
+CHECKOUT FRONTEND DEMO
+- Desktop: coupon scrolls normally; only the order summary sticks within its section, without an inner scrollbar. Mobile: normal page flow.
+- Bayana: when enabled, the chosen wallet or bank remains active; the other options are disabled and faded. If full COD was selected, JazzCash (or the last selected advance method) is selected instead. Change method with the Bayana advance-method menu or switch Bayana off. Choose 20%–100%; the remainder is due on delivery. Percentages apply to the discounted item subtotal; delivery and any COD fees are unconfirmed and not included. Remainder plus those fees is due on delivery.
+- Demo voucher: SAFADEMO10 gives 10% off the subtotal after the existing demo cart-value discount. It is not a real coupon. All calculations require backend validation before launch.
+- JazzCash, Easypaisa and U Paisa square selectors update the selected wallet and open the corresponding manual-payment preview. JazzCash, Easypaisa, U Paisa and bank screens use placeholders only. Do not pay demo details.
+- Screenshot file selection is a local UI preview: no uploaded proof or customer ID is saved and no order/payment is submitted. Real customer identities, private proof storage, admin verification, coupon management, orders and payment functionality require a backend and security setup.
+- Site cart/address and checkout state are local browser/session preview data, not a real order system. Do not launch to customers before completing these backend features, replacing placeholders, verifying terms and configuring policies/charges.
+
+- Saved address list is stored only in this browser local storage, not tied to an account or synced between devices. Do not use real customer information on a shared device; a secure backend is needed for real use.
+- Many redundant preview labels have been removed, but checkout/payment pages retain necessary warnings: no real order or payment is processed, and screenshot proof is not uploaded or saved. Offers and vouchers remain test-only.

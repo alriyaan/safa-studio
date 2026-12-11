@@ -1,0 +1,7 @@
+Safa Studio — product card and filter update
+- Desktop: six product cards per row; mobile: two per row for readability. The layout selection controls are removed.
+- Filter row is not sticky. Supplier City is removed. Filter, Rating, Price, Color and Size controls are present, with Clear appearing when filters are active.
+- Color, size and price filter the sample catalogue. Rating is unavailable because the catalogue has no ratings.
+- Recommended, sample New Arrival and both price sorts work. Latest, Highest Rated, Top Sellers and Most Popular are shown but disabled because dates, ratings and sales/popularity data are not available in this preview.
+- Product quantities are not invented: low-stock labels need verified inventory data.
+- Existing Safa theme, logo, quick view and checkout preview remain in the ZIP. This is a frontend design preview, not a connected shop.

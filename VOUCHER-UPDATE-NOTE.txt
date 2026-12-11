@@ -1,0 +1,7 @@
+VOUCHER DESIGN AND FRONTEND BEHAVIOR
+- Checkout coupon box and available-offers modal use the approved Safa-themed design.
+- A test coupon SAFADEMO10 gives 10% off the cart subtotal after the existing test cart discount; it can be entered or applied from the offers modal, and removed. Changes recalculate Bayana amounts.
+- When no test coupons exist, the modal shows the no-offers state. Coupon appearance for insufficient minimum spend is supported.
+- Local test offers are configured in assets/vouchers.js. Set window.SAFA_TEST_VOUCHERS to an empty array to view no-offers state. These are frontend-only test offers, not real or secure promotions.
+- Live coupons need an admin/database and authoritative server-side validation of amounts, eligibility, limits and expiry before orders are placed. Orders, payment and proof upload are not connected.
+- Prior saved addresses remain browser-only; other cart, address and Bayana functionality is unchanged.

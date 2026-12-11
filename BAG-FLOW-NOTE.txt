@@ -1,0 +1,1 @@
+The cart drawer Go to checkout button first opens the full shopping bag design. Its Checkout button proceeds to address/payment preview. Product Buy now keeps its existing direct checkout behavior. No real order or payment is processed.

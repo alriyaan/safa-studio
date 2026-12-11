@@ -1,0 +1,7 @@
+Safa Studio — Markaz-inspired design preview
+- Six product cards per row on desktop and two on mobile; layout selection controls are removed.
+- Existing Safa logo, colors, site content and non-sticky filter row retained.
+- Quick view and product details use real catalogue images only.
+- Checkout is a frontend design preview. COD, mobile wallet and bank transfer are visual choices. Preview confirmation does not place or save an order or take payment.
+- Backend, database, admin panel, inventory, shipping, order creation and actual payment/bank verification are not connected.
+- Markaz checkout confirmation and gateway were inspected; the final order-success screen was not inspected. Payment screen is a design-only Safa preview; the final provider screen may differ.

@@ -1,0 +1,5 @@
+Checkout uses reference-inspired payment illustrations plus three wallet logos: JazzCash, easypaisa, UPaisa. Bank uses a generic bank illustration rather than the logo of a specific bank. Preview only: no payment provider is connected and available methods must be confirmed with the gateway or merchant agreement before launch. JazzCash and easypaisa image files sourced from Wikimedia Commons; UPaisa from its own website. Logos are trademarks of their respective owners; confirm authorization for commercial use and current provider branding before launch.
+Sources:
+https://commons.wikimedia.org/wiki/File:JazzCash_logo_(2025).png
+https://commons.wikimedia.org/wiki/File:Easypaisa_Digital_Bank_logo.png
+https://www.upaisa.com/assets/images/upaise-logo.jpg

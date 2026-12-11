@@ -1,0 +1,1 @@
+Preview offer tiers: PKR 500 off at PKR 5,000, or PKR 1,200 total off at PKR 10,000 (not cumulative). Values are calculated from selected bag items and carried through preview checkout. Shipping is separate. Actual offers and payments require backend configuration and verification.

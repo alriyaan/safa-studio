@@ -1,0 +1,5 @@
+SAFA STUDIO — FRONTEND PREVIEW ONLY
+
+Changes: checkout hero centre card for one product; centre + right for two; left + centre + right for three. The centre quantity and selected-items caption appear beneath the centre card. Checkout button changes between PLACE ORDER (COD) and PAY NOW (bank transfer).
+
+IMPORTANT: This remains a static demo, not a deployable live store. The existing checkout intentionally reports that order processing is unavailable. No orders are stored, no admin panel or backend is included, no payment screenshot can be uploaded, and no payment is verified. Contact form, delivery configuration, actual inventory, prices and image rights need review. Do not take real orders using this preview. A hosting-compatible backend, database, admin authentication, private payment-proof storage, bank details and delivery settings still need to be supplied/implemented and tested.

@@ -1,0 +1,5 @@
+SAFA STUDIO — MARKAZ-INSPIRED CARD AND QUICK VIEW
+
+The product cards use a compact 3:4 photo frame. Mobile keeps 1/2 per row; desktop keeps 1/2/3/4. The eye opens a side quick-view panel; View full details goes to the actual product page. Each existing demo product has one image, so one thumbnail is shown. Original store logo, filters, colours, products and original product images are preserved.
+
+This is still a frontend preview. Checkout, payments, tracking and contact form are not connected. Sample catalog, prices and image rights require verification.

@@ -1,0 +1,1 @@
+Markaz-inspired bag drawer and full bag page use Safa Studio branding. Quantity, remove and subtotal use the existing local browser cart. Checkout, orders and payments are previews only; live integrations are still required. Rating counts on product pages are labeled demo unless real data is provided.

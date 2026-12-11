@@ -1,0 +1,164 @@
+/*
+ * Safa Studio — WooCommerce bridge v1 (COD orders only).
+ *
+ * The static storefront is NOT changed by this file. It only connects the
+ * existing checkout to WooCommerce on the temp WordPress site, using the
+ * public WooCommerce Store API — no keys or secrets live in this file.
+ *
+ * How it works:
+ *  1. On the checkout page it loads the WooCommerce catalogue once and
+ *     maps each static product id (WooCommerce stores it as the SKU)
+ *     to its WooCommerce product id.
+ *  2. On a COD order it builds the WooCommerce cart (items + the entered
+ *     voucher, if any), then posts the real checkout. WooCommerce replies
+ *     with the real order number, which is shown on the confirmation
+ *     screen. WooCommerce's own prices and totals apply.
+ *  3. If anything fails, the order is NOT shown as placed — the error
+ *     is shown on the checkout page instead.
+ */
+(function () {
+  var config = window.SAFA_STORE_CONFIG || {};
+  var API = String(config.wooStoreApiBase || '').replace(/\/+$/, '');
+  if (!API) return; // bridge disabled: no backend configured
+
+  var nonce = '';
+  var cartToken = '';
+  var wooBySku = {};
+  var catalogueLoaded = false;
+
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { 'Content-Type': 'application/json' };
+    if (nonce) headers['Nonce'] = nonce;
+    if (cartToken) headers['Cart-Token'] = cartToken;
+    return fetch(API + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (res) {
+      var n = res.headers.get('Nonce');
+      if (n) nonce = n;
+      var t = res.headers.get('Cart-Token');
+      if (t) cartToken = t;
+      return res.json().then(function (data) {
+        if (!res.ok) {
+          var err = new Error((data && data.message) || ('WooCommerce error ' + res.status));
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  // Load the catalogue once (the cart call also gives us the session
+  // nonce + cart token the Store API needs for the checkout POST).
+  var ready = api('/cart').then(function () {
+    return api('/products?per_page=100');
+  }).then(function (list) {
+    (list || []).forEach(function (p) {
+      var sku = String(p.sku || '').trim();
+      if (sku) wooBySku[sku] = p.id;
+      var byName = 'name:' + norm(p.name);
+      if (!wooBySku[byName]) wooBySku[byName] = p.id;
+    });
+    catalogueLoaded = true;
+    return true;
+  }).catch(function () { return false; });
+
+  function wooIdFor(staticId, name) {
+    return wooBySku[staticId] || wooBySku['name:' + norm(name)] || null;
+  }
+
+  function emptyCart() {
+    return api('/cart').then(function (cart) {
+      var items = (cart && cart.items) || [];
+      var chain = Promise.resolve();
+      items.forEach(function (it) {
+        chain = chain.then(function () {
+          return api('/cart/remove-item', { method: 'POST', body: { key: it.key } });
+        });
+      });
+      return chain;
+    }).catch(function () {});
+  }
+
+  function splitName(full) {
+    var parts = String(full || '').trim().split(/\s+/).filter(Boolean);
+    return { first: parts[0] || '', last: parts.slice(1).join(' ') || '' };
+  }
+
+  // Place a real COD order in WooCommerce.
+  // lines: [{id (static product id), name, qty}]
+  // billing: {name, phone, email, address, area, city, note}
+  function placeCodOrder(lines, billing, couponCode) {
+    var items = [];
+    (lines || []).forEach(function (l) {
+      var id = wooIdFor(l.id, l.name);
+      if (id) items.push({ id: id, quantity: Math.max(1, Math.floor(l.qty) || 1) });
+    });
+    if (!items.length) {
+      return Promise.reject(new Error('Koi product WooCommerce catalogue se match nahi hua.'));
+    }
+    var couponNote = '';
+    return ready.then(function () {
+      return emptyCart();
+    }).then(function () {
+      var chain = Promise.resolve();
+      items.forEach(function (it) {
+        chain = chain.then(function () {
+          return api('/cart/add-item', { method: 'POST', body: { id: it.id, quantity: it.quantity } });
+        });
+      });
+      if (couponCode) {
+        chain = chain.then(function () {
+          return api('/cart/apply-coupon', { method: 'POST', body: { code: couponCode } });
+        }).catch(function () {
+          // Voucher failed: keep the order going, but say so plainly.
+          couponNote = 'Note: voucher ' + couponCode + ' apply nahi ho saka.';
+          return null;
+        });
+      }
+      return chain;
+    }).then(function () {
+      var name = splitName(billing.name);
+      var addr = {
+        first_name: name.first,
+        last_name: name.last,
+        address_1: billing.address || '',
+        address_2: billing.area || '',
+        city: billing.city || '',
+        postcode: billing.postcode || '',
+        country: 'PK',
+        phone: billing.phone || ''
+      };
+      if (billing.email) addr.email = billing.email;
+      return api('/checkout', {
+        method: 'POST',
+        body: {
+          billing_address: addr,
+          shipping_address: addr,
+          payment_method: 'cod',
+          payment_data: [],
+          create_account: false,
+          customer_note: billing.note || ''
+        }
+      });
+    }).then(function (order) {
+      return {
+        number: order.order_number || order.order_id || order.id || '',
+        id: order.order_id || order.id || '',
+        couponNote: couponNote,
+        raw: order
+      };
+    });
+  }
+
+  window.SAFA_WOO = {
+    ready: ready,
+    placeCodOrder: placeCodOrder,
+    isCatalogueLoaded: function () { return catalogueLoaded; }
+  };
+})();

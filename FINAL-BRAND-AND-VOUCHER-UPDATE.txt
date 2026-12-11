@@ -1,0 +1,8 @@
+SAFA STUDIO — FINAL FRONTEND UPDATE
+- Header uses the fully visible, flower-free, rose-gold Safa wordmark. Text beneath it is rendered as selectable text. The wordmark is a recreated raster from the approved preview, not a source vector.
+- The round brand mark is set as the browser favicon. Its image was cropped from the brand guide; replace with an original high-resolution icon when available.
+- Main palette: burgundy #3B0B14, rose-gold #D89C7E, off-white #FAF7F4. Green Bayana and savings states remain unchanged.
+- Applied voucher shows code, discount, savings, Change voucher and Remove. The subtotal and Bayana amount recalculate. Offers support an empty state, an applied state and minimum-spend locked offers.
+- A single 10% frontend test voucher, SAFADEMO10, exists in assets/vouchers.js. This is a test coupon, not a live customer promotion.
+- Saved addresses persist only in this browser; a backend is required for account-linked address storage. Real orders, secure payments, proof uploads, coupon validation and admin operations are not connected. Do not use the placeholder payment details to send money.
+- Extract the full ZIP and open index.html from the newly extracted directory. Browser storage can differ between folders or origins. Replace placeholder data, terms and sample imagery before publishing.

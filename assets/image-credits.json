@@ -1,0 +1,589 @@
+{
+  "shoes-01": {
+    "type": "public sample product image",
+    "title": "Black & Brown Slipper",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "shoes-02": {
+    "type": "public sample product image",
+    "title": "Calvin Klein Heel Shoes",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "shoes-03": {
+    "type": "public sample product image",
+    "title": "Golden Shoes Woman",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/golden-shoes-woman/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "shoes-04": {
+    "type": "public sample product image",
+    "title": "Pampi Shoes",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/pampi-shoes/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "shoes-05": {
+    "type": "public sample product image",
+    "title": "Red Shoes",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/red-shoes/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "shoes-06": {
+    "type": "Openverse photo",
+    "title": "Pair of women's shoes of black silk satin with high heel and pointed tongue, 1770s–1780s",
+    "creator": "Victoria and Albert Museum collection",
+    "source_page": "https://collections.vam.ac.uk/item/O74856",
+    "image_url": "https://media.vam.ac.uk/media/thira/collection_images/2006AP/2006AP6593_jpg_l.jpg",
+    "license_note": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "shoes-07": {
+    "type": "Openverse photo",
+    "title": "Pair of dusky pink canvas shoes with cork wedge heels, 1971",
+    "creator": "Victoria and Albert Museum collection",
+    "source_page": "https://collections.vam.ac.uk/item/O83777",
+    "image_url": "https://media.vam.ac.uk/media/thira/collection_images/2006AT/2006AT4989_jpg_l.jpg",
+    "license_note": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "shoes-08": {
+    "type": "Openverse photo",
+    "title": "one polka dot shoe",
+    "creator": "gosheshe",
+    "source_page": "https://www.flickr.com/photos/69661184@N00/3541823308",
+    "image_url": "https://live.staticflickr.com/3580/3541823308_c646b462e1_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "shoes-09": {
+    "type": "Openverse photo",
+    "title": "High-Heeled Shoes",
+    "creator": "R.A",
+    "source_page": "https://www.flickr.com/photos/50528630@N00/2538821165",
+    "image_url": "https://live.staticflickr.com/3119/2538821165_c36c66864d_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "shoes-10": {
+    "type": "Openverse photo",
+    "title": "Stiletto",
+    "creator": "foolishboy",
+    "source_page": "https://www.flickr.com/photos/24355720@N00/252185327",
+    "image_url": "https://live.staticflickr.com/98/252185327_eb737939b6.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "handbags-01": {
+    "type": "public sample product image",
+    "title": "Blue Women's Handbag",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "handbags-02": {
+    "type": "public sample product image",
+    "title": "Heshe Women's Leather Bag",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "handbags-03": {
+    "type": "public sample product image",
+    "title": "Prada Women Bag",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/prada-women-bag/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "handbags-04": {
+    "type": "public sample product image",
+    "title": "White Faux Leather Backpack",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "handbags-05": {
+    "type": "public sample product image",
+    "title": "Women Handbag Black",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "handbags-06": {
+    "type": "Openverse photo",
+    "title": "Handbag Leather",
+    "creator": "Harsh Jadav",
+    "source_page": "https://stocksnap.io/photo/handbag-leather-Z9ESJO45V5",
+    "image_url": "https://cdn.stocksnap.io/img-thumbs/960w/Z9ESJO45V5.jpg",
+    "license_note": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "handbags-07": {
+    "type": "Openverse photo",
+    "title": "Purse Bag",
+    "creator": "Beauty and Fashion",
+    "source_page": "https://stocksnap.io/photo/purse-bag-ZUHVDUIUWN",
+    "image_url": "https://cdn.stocksnap.io/img-thumbs/960w/ZUHVDUIUWN.jpg",
+    "license_note": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "handbags-08": {
+    "type": "Openverse photo",
+    "title": "Women Handbag Isolated Background",
+    "creator": "See source page",
+    "source_page": "https://www.flickr.com/photos/198895458@N04/53097229736",
+    "image_url": "https://live.staticflickr.com/65535/53097229736_15b681bf75_b.jpg",
+    "license_note": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "handbags-09": {
+    "type": "Openverse photo",
+    "title": "Mark Cross handbag circa 1960s",
+    "creator": "Denna Jones",
+    "source_page": "https://www.flickr.com/photos/95267793@N00/3371006146",
+    "image_url": "https://live.staticflickr.com/3433/3371006146_902e5738e8_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "handbags-10": {
+    "type": "Openverse photo",
+    "title": "Purple Leather Purse",
+    "creator": "hayzeleyes",
+    "source_page": "https://www.flickr.com/photos/hayzeleyes/4954905220/",
+    "image_url": "https://live.staticflickr.com/4153/4954905220_d0297227c6_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "jewellery-01": {
+    "type": "public sample product image",
+    "title": "Green Crystal Earring",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "jewellery-02": {
+    "type": "public sample product image",
+    "title": "Green Oval Earring",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-oval-earring/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "jewellery-03": {
+    "type": "public sample product image",
+    "title": "Tropical Earring",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "jewellery-04": {
+    "type": "Openverse photo",
+    "title": "Starlite Jewelry Designs — Fashion Earrings",
+    "creator": "Naomi King",
+    "source_page": "https://www.flickr.com/photos/22141297@N06/3216462713",
+    "image_url": "https://live.staticflickr.com/3508/3216462713_5d90c201a0_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "jewellery-05": {
+    "type": "Openverse photo",
+    "title": "Jewelry arrangement",
+    "creator": "Gnilenkov Aleksey",
+    "source_page": "https://www.flickr.com/photos/gnilenkov/8438539128/",
+    "image_url": "https://live.staticflickr.com/8364/8438539128_f29176f8af_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "jewellery-06": {
+    "type": "Openverse photo",
+    "title": "Vintage Austrian Crystal Earrings",
+    "creator": "Naomi King",
+    "source_page": "https://www.flickr.com/photos/22141297@N06/7444297988",
+    "image_url": "https://live.staticflickr.com/8023/7444297988_2ab26218fd_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "jewellery-07": {
+    "type": "Openverse photo",
+    "title": "Ruby Earrings",
+    "creator": "Naomi King",
+    "source_page": "https://www.flickr.com/photos/22141297@N06/3211321845",
+    "image_url": "https://live.staticflickr.com/3089/3211321845_87e1af4fef.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "jewellery-08": {
+    "type": "Openverse photo",
+    "title": "Starlite Jewelry Designs — Necklace",
+    "creator": "Naomi King",
+    "source_page": "https://www.flickr.com/photos/22141297@N06/3794508140",
+    "image_url": "https://live.staticflickr.com/2672/3794508140_0b91d38e0a_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "jewellery-09": {
+    "type": "Openverse photo",
+    "title": "Vintage costume jewelry brooch",
+    "creator": "See source page",
+    "source_page": "https://www.flickr.com/photos/36436564@N07/15196276771",
+    "image_url": "https://live.staticflickr.com/5587/15196276771_4d3c828924_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "jewellery-10": {
+    "type": "Openverse photo",
+    "title": "Funky bracelet",
+    "creator": "See source page",
+    "source_page": "https://www.flickr.com/photos/66992990@N00/6773480535",
+    "image_url": "https://live.staticflickr.com/7174/6773480535_2d210379a2_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "clothing-01": {
+    "type": "public sample product image",
+    "title": "Black Women's Gown",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "clothing-02": {
+    "type": "public sample product image",
+    "title": "Corset Leather With Skirt",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "clothing-03": {
+    "type": "public sample product image",
+    "title": "Corset With Black Skirt",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "clothing-04": {
+    "type": "public sample product image",
+    "title": "Dress Pea",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "clothing-05": {
+    "type": "public sample product image",
+    "title": "Marni Red & Black Suit",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "clothing-06": {
+    "type": "public sample product image",
+    "title": "Blue Frock",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "clothing-07": {
+    "type": "public sample product image",
+    "title": "Girl Summer Dress",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "clothing-08": {
+    "type": "public sample product image",
+    "title": "Gray Dress",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/tops/gray-dress/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "clothing-09": {
+    "type": "public sample product image",
+    "title": "Short Frock",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/tops/short-frock/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "clothing-10": {
+    "type": "public sample product image",
+    "title": "Tartan Dress",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/tops/tartan-dress/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "beauty-01": {
+    "type": "public sample product image",
+    "title": "Essence Mascara Lash Princess",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "beauty-02": {
+    "type": "public sample product image",
+    "title": "Eyeshadow Palette with Mirror",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "beauty-03": {
+    "type": "public sample product image",
+    "title": "Powder Canister",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "beauty-04": {
+    "type": "public sample product image",
+    "title": "Red Lipstick",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "beauty-05": {
+    "type": "public sample product image",
+    "title": "Red Nail Polish",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "beauty-06": {
+    "type": "public sample product image",
+    "title": "Calvin Klein CK One",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "beauty-07": {
+    "type": "public sample product image",
+    "title": "Chanel Coco Noir Eau De",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "beauty-08": {
+    "type": "public sample product image",
+    "title": "Dior J'adore",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "beauty-09": {
+    "type": "public sample product image",
+    "title": "Dolce Shine Eau de",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "beauty-10": {
+    "type": "public sample product image",
+    "title": "Gucci Bloom Eau de",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "nails-01": {
+    "type": "Openverse photo",
+    "title": "Nail Polish",
+    "creator": "Joe Shlabotnik",
+    "source_page": "https://www.flickr.com/photos/40646519@N00/3046984446",
+    "image_url": "https://live.staticflickr.com/3020/3046984446_072f221522_b.jpg",
+    "license_note": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "nails-02": {
+    "type": "Openverse photo",
+    "title": "Purple Diamond — Sinful Colors",
+    "creator": "Erin Costa",
+    "source_page": "https://www.flickr.com/photos/12286015@N06/6316163130",
+    "image_url": "https://live.staticflickr.com/6229/6316163130_e2e80b9443_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "nails-03": {
+    "type": "Openverse photo",
+    "title": "Cream Pink — Sinful Colors",
+    "creator": "Erin Costa",
+    "source_page": "https://www.flickr.com/photos/12286015@N06/6315653443",
+    "image_url": "https://live.staticflickr.com/6221/6315653443_fcdbe766b6_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "nails-04": {
+    "type": "Openverse photo",
+    "title": "Neptune — Sinful Colors",
+    "creator": "Erin Costa",
+    "source_page": "https://www.flickr.com/photos/12286015@N06/6875604736",
+    "image_url": "https://live.staticflickr.com/7267/6875604736_e3e9f17f46_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "nails-05": {
+    "type": "Openverse photo",
+    "title": "Orly — Cosmic FX",
+    "creator": "Lelê Breveglier",
+    "source_page": "https://www.flickr.com/photos/52215361@N02/5810105924",
+    "image_url": "https://live.staticflickr.com/5268/5810105924_816797bc3e_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "nails-06": {
+    "type": "Openverse photo",
+    "title": "Neon Melon — Sinful Colors Nail Polish",
+    "creator": "Erin Costa",
+    "source_page": "https://www.flickr.com/photos/12286015@N06/6961375612",
+    "image_url": "https://live.staticflickr.com/7204/6961375612_4098f264f1_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "nails-07": {
+    "type": "Openverse photo",
+    "title": "Daredevil — Sinful Colors Nail Polish",
+    "creator": "Erin Costa",
+    "source_page": "https://www.flickr.com/photos/12286015@N06/7107443147",
+    "image_url": "https://live.staticflickr.com/8141/7107443147_157d105308_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "nails-08": {
+    "type": "Openverse photo",
+    "title": "Pink — Sinful Colors Nail Polish",
+    "creator": "Erin Costa",
+    "source_page": "https://www.flickr.com/photos/12286015@N06/7107442511",
+    "image_url": "https://live.staticflickr.com/7125/7107442511_e8180580a3_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "nails-09": {
+    "type": "Openverse photo",
+    "title": "Ruby Ruby — Sinful Colors",
+    "creator": "Erin Costa",
+    "source_page": "https://www.flickr.com/photos/12286015@N06/6316174086",
+    "image_url": "https://live.staticflickr.com/6120/6316174086_b527a90b4f_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "nails-10": {
+    "type": "Openverse photo",
+    "title": "Cinderella — Sinful Colors",
+    "creator": "Erin Costa",
+    "source_page": "https://www.flickr.com/photos/12286015@N06/6875604428",
+    "image_url": "https://live.staticflickr.com/7041/6875604428_7b9dc33ec5_b.jpg",
+    "license_note": "CC BY, see source page for version",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "fashion-01": {
+    "type": "public sample product image",
+    "title": "Black Sun Glasses",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "fashion-02": {
+    "type": "public sample product image",
+    "title": "Classic Sun Glasses",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "fashion-03": {
+    "type": "public sample product image",
+    "title": "Green and Black Glasses",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "fashion-04": {
+    "type": "public sample product image",
+    "title": "Party Glasses",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/party-glasses/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "fashion-05": {
+    "type": "public sample product image",
+    "title": "Sunglasses",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/sunglasses/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "fashion-06": {
+    "type": "public sample product image",
+    "title": "IWC Ingenieur Automatic Steel",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "fashion-07": {
+    "type": "public sample product image",
+    "title": "Rolex Cellini Moonphase",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-cellini-moonphase/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "fashion-08": {
+    "type": "public sample product image",
+    "title": "Rolex Datejust Women",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-datejust-women/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "fashion-09": {
+    "type": "public sample product image",
+    "title": "Watch Gold for Women",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  },
+  "fashion-10": {
+    "type": "public sample product image",
+    "title": "Women's Wrist Watch",
+    "creator": "DummyJSON sample catalog",
+    "source_page": "https://dummyjson.com/products",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/1.webp",
+    "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+  }
+}

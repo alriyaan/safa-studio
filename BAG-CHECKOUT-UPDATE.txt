@@ -1,0 +1,1 @@
+Full bag follows the provided Markaz cart reference with Safa branding. Example discount is a visual demonstration only, not active or subtracted. China cart is disabled until configured. The checkout and orders remain a local preview; real services require integration.

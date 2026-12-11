@@ -1,0 +1,8 @@
+Safa Studio — Markaz-inspired product page
+- Product page redesigned with Safa's original colours, logo and navigation.
+- Includes the image gallery and zoom, wishlist, size and color choices, quantity, Add to bag, Buy now, delivery/returns information, product overview, reviews area and related products.
+- Mobile has a product action bar only; no Home/Categories app navigation bar was added.
+- Sample catalogue currently provides one real image per product. The gallery supports more when genuine images are supplied; unrelated products are never used as alternate product images.
+- Rating 4.3, 8 ratings and Loved by 805+ are explicitly labelled demo values, not actual Safa reviews. Stock, delivery charges and returns remain pending where not supplied.
+- Buy now uses a separate session-only checkout preview for the selected product and does not replace the existing bag.
+- This remains a frontend preview; orders, inventory, real payment processing, reviews and admin are not connected.

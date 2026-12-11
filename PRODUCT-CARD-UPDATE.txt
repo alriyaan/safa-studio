@@ -1,0 +1,7 @@
+SAFA STUDIO — PRODUCT CARD UPDATE
+
+The product list now uses two open card styles, with the wishlist and quick-view icons on the image. The product photo and name open the product details page. Add to bag remains available in quick view and product details.
+
+On desktop, select 1, 2, 3 or 4 products per row. On mobile, select 1 or 2 products per row. Desktop and mobile selections are stored separately. The filter row is no longer sticky. Clear, item count, and 1/2-column selectors sit on the same row; Clear appears only when filters are active. The original product photos are unchanged. Some cards use copies with transparent margins trimmed for display.
+
+This is still a frontend preview. Orders, payments, tracking and the contact form remain unconnected. Sample products, prices and image rights must be reviewed before launch.

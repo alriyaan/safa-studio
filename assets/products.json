@@ -1,0 +1,2854 @@
+[
+  {
+    "id": "shoes-01",
+    "name": "Two-Tone Everyday Slides",
+    "category": "shoes",
+    "price": 4900,
+    "image": "assets/products/shoes-01.webp",
+    "description": "Two-Tone Everyday Slides — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "Popular",
+    "source": {
+      "type": "public sample product image",
+      "title": "Black & Brown Slipper",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Multicolor"
+    ],
+    "size": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "productType": "shoes",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Upper material": null,
+      "Lining material": null,
+      "Outsole material": null,
+      "Heel height (cm)": null,
+      "Closure": null,
+      "Fit": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "shoes-02",
+    "name": "Sculpted Heel Pumps",
+    "category": "shoes",
+    "price": 8900,
+    "image": "assets/products/shoes-02.webp",
+    "description": "Sculpted Heel Pumps — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "public sample product image",
+      "title": "Calvin Klein Heel Shoes",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "size": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "productType": "shoes",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Upper material": null,
+      "Lining material": null,
+      "Outsole material": null,
+      "Heel height (cm)": null,
+      "Closure": null,
+      "Fit": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "shoes-03",
+    "name": "Golden Evening Heels",
+    "category": "shoes",
+    "price": 10500,
+    "image": "assets/products/shoes-03.webp",
+    "description": "Golden Evening Heels — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Golden Shoes Woman",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/golden-shoes-woman/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Gold"
+    ],
+    "size": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "productType": "shoes",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Upper material": null,
+      "Lining material": null,
+      "Outsole material": null,
+      "Heel height (cm)": null,
+      "Closure": null,
+      "Fit": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "shoes-04",
+    "name": "Blush Occasion Sandals",
+    "category": "shoes",
+    "price": 7450,
+    "image": "assets/products/shoes-04.webp",
+    "description": "Blush Occasion Sandals — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Pampi Shoes",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/pampi-shoes/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Pink"
+    ],
+    "size": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "productType": "shoes",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Upper material": null,
+      "Lining material": null,
+      "Outsole material": null,
+      "Heel height (cm)": null,
+      "Closure": null,
+      "Fit": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "shoes-05",
+    "name": "Ruby Pointed Pumps",
+    "category": "shoes",
+    "price": 9800,
+    "image": "assets/products/shoes-05.webp",
+    "description": "Ruby Pointed Pumps — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Red Shoes",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/red-shoes/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Red"
+    ],
+    "size": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "productType": "shoes",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Upper material": null,
+      "Lining material": null,
+      "Outsole material": null,
+      "Heel height (cm)": null,
+      "Closure": null,
+      "Fit": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "shoes-06",
+    "name": "Black Satin Vintage Pumps",
+    "category": "shoes",
+    "price": 11800,
+    "image": "assets/products/shoes-06.webp",
+    "description": "Black Satin Vintage Pumps — a sample ladies shoes listing illustrated with a public museum collection photograph. Confirm actual stock and price before launch.",
+    "badge": "New",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Pair of women's shoes of black silk satin with high heel and pointed tongue, 1770s–1780s",
+      "creator": "Victoria and Albert Museum collection",
+      "source_page": "https://collections.vam.ac.uk/item/O74856",
+      "image_url": "https://media.vam.ac.uk/media/thira/collection_images/2006AP/2006AP6593_jpg_l.jpg",
+      "license_note": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Black"
+    ],
+    "size": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "productType": "shoes",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Upper material": null,
+      "Lining material": null,
+      "Outsole material": null,
+      "Heel height (cm)": null,
+      "Closure": null,
+      "Fit": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "shoes-07",
+    "name": "Dusky Rose Cork-Wedge Heels",
+    "category": "shoes",
+    "price": 12900,
+    "image": "assets/products/shoes-07.webp",
+    "description": "Dusky Rose Cork-Wedge Heels — a sample ladies shoes listing illustrated with a public museum collection photograph. Confirm actual stock and price before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Pair of dusky pink canvas shoes with cork wedge heels, 1971",
+      "creator": "Victoria and Albert Museum collection",
+      "source_page": "https://collections.vam.ac.uk/item/O83777",
+      "image_url": "https://media.vam.ac.uk/media/thira/collection_images/2006AT/2006AT4989_jpg_l.jpg",
+      "license_note": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "cover",
+    "color": [
+      "Rose"
+    ],
+    "size": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "productType": "shoes",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Upper material": null,
+      "Lining material": null,
+      "Outsole material": null,
+      "Heel height (cm)": null,
+      "Closure": null,
+      "Fit": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "shoes-08",
+    "name": "Polka Dot Court Shoes",
+    "category": "shoes",
+    "price": 6900,
+    "image": "assets/products/shoes-08.webp",
+    "description": "Polka Dot Court Shoes — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "one polka dot shoe",
+      "creator": "gosheshe",
+      "source_page": "https://www.flickr.com/photos/69661184@N00/3541823308",
+      "image_url": "https://live.staticflickr.com/3580/3541823308_c646b462e1_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Multicolor"
+    ],
+    "size": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "productType": "shoes",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Upper material": null,
+      "Lining material": null,
+      "Outsole material": null,
+      "Heel height (cm)": null,
+      "Closure": null,
+      "Fit": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "shoes-09",
+    "name": "Classic High-Heel Pair",
+    "category": "shoes",
+    "price": 8200,
+    "image": "assets/products/shoes-09.webp",
+    "description": "Classic High-Heel Pair — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "High-Heeled Shoes",
+      "creator": "R.A",
+      "source_page": "https://www.flickr.com/photos/50528630@N00/2538821165",
+      "image_url": "https://live.staticflickr.com/3119/2538821165_c36c66864d_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Assorted"
+    ],
+    "size": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "productType": "shoes",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Upper material": null,
+      "Lining material": null,
+      "Outsole material": null,
+      "Heel height (cm)": null,
+      "Closure": null,
+      "Fit": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "shoes-10",
+    "name": "Soft Satin Occasion Heels",
+    "category": "shoes",
+    "price": 9250,
+    "image": "assets/products/shoes-10.webp",
+    "description": "Soft Satin Occasion Heels — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Stiletto",
+      "creator": "foolishboy",
+      "source_page": "https://www.flickr.com/photos/24355720@N00/252185327",
+      "image_url": "https://live.staticflickr.com/98/252185327_eb737939b6.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Assorted"
+    ],
+    "size": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "productType": "shoes",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Upper material": null,
+      "Lining material": null,
+      "Outsole material": null,
+      "Heel height (cm)": null,
+      "Closure": null,
+      "Fit": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "handbags-01",
+    "name": "Blue City Handbag",
+    "category": "handbags",
+    "price": 12500,
+    "image": "assets/products/handbags-01.webp",
+    "description": "Blue City Handbag — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "Popular",
+    "source": {
+      "type": "public sample product image",
+      "title": "Blue Women's Handbag",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Blue"
+    ],
+    "productType": "handbags",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Outer material": null,
+      "Lining material": null,
+      "Dimensions (cm)": null,
+      "Strap/drop length (cm)": null,
+      "Closure": null,
+      "Capacity": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "handbags-02",
+    "name": "Soft Leather Shoulder Bag",
+    "category": "handbags",
+    "price": 14800,
+    "image": "assets/products/handbags-02.webp",
+    "description": "Soft Leather Shoulder Bag — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "public sample product image",
+      "title": "Heshe Women's Leather Bag",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "handbags",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Outer material": null,
+      "Lining material": null,
+      "Dimensions (cm)": null,
+      "Strap/drop length (cm)": null,
+      "Closure": null,
+      "Capacity": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "handbags-03",
+    "name": "Structured Rose Tote",
+    "category": "handbags",
+    "price": 18500,
+    "image": "assets/products/handbags-03.webp",
+    "description": "Structured Rose Tote — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Prada Women Bag",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/prada-women-bag/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Rose"
+    ],
+    "productType": "handbags",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Outer material": null,
+      "Lining material": null,
+      "Dimensions (cm)": null,
+      "Strap/drop length (cm)": null,
+      "Closure": null,
+      "Capacity": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "handbags-04",
+    "name": "Ivory Mini Backpack",
+    "category": "handbags",
+    "price": 8900,
+    "image": "assets/products/handbags-04.webp",
+    "description": "Ivory Mini Backpack — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "White Faux Leather Backpack",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Ivory"
+    ],
+    "productType": "handbags",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Outer material": null,
+      "Lining material": null,
+      "Dimensions (cm)": null,
+      "Strap/drop length (cm)": null,
+      "Closure": null,
+      "Capacity": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "handbags-05",
+    "name": "Black Everyday Satchel",
+    "category": "handbags",
+    "price": 10900,
+    "image": "assets/products/handbags-05.webp",
+    "description": "Black Everyday Satchel — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Women Handbag Black",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Black"
+    ],
+    "productType": "handbags",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Outer material": null,
+      "Lining material": null,
+      "Dimensions (cm)": null,
+      "Strap/drop length (cm)": null,
+      "Closure": null,
+      "Capacity": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "handbags-06",
+    "name": "Leather Day Tote",
+    "category": "handbags",
+    "price": 13200,
+    "image": "assets/products/handbags-06.webp",
+    "description": "Leather Day Tote — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Handbag Leather",
+      "creator": "Harsh Jadav",
+      "source_page": "https://stocksnap.io/photo/handbag-leather-Z9ESJO45V5",
+      "image_url": "https://cdn.stocksnap.io/img-thumbs/960w/Z9ESJO45V5.jpg",
+      "license_note": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "handbags",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Outer material": null,
+      "Lining material": null,
+      "Dimensions (cm)": null,
+      "Strap/drop length (cm)": null,
+      "Closure": null,
+      "Capacity": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "handbags-07",
+    "name": "Mini Evening Purse",
+    "category": "handbags",
+    "price": 8400,
+    "image": "assets/products/handbags-07.webp",
+    "description": "Mini Evening Purse — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Purse Bag",
+      "creator": "Beauty and Fashion",
+      "source_page": "https://stocksnap.io/photo/purse-bag-ZUHVDUIUWN",
+      "image_url": "https://cdn.stocksnap.io/img-thumbs/960w/ZUHVDUIUWN.jpg",
+      "license_note": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "handbags",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Outer material": null,
+      "Lining material": null,
+      "Dimensions (cm)": null,
+      "Strap/drop length (cm)": null,
+      "Closure": null,
+      "Capacity": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "handbags-08",
+    "name": "Pink Boutique Handbag",
+    "category": "handbags",
+    "price": 11700,
+    "image": "assets/products/handbags-08.webp",
+    "description": "Pink Boutique Handbag — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Women Handbag Isolated Background",
+      "creator": "See source page",
+      "source_page": "https://www.flickr.com/photos/198895458@N04/53097229736",
+      "image_url": "https://live.staticflickr.com/65535/53097229736_15b681bf75_b.jpg",
+      "license_note": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "fit": "cover",
+    "color": [
+      "Pink"
+    ],
+    "productType": "handbags",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Outer material": null,
+      "Lining material": null,
+      "Dimensions (cm)": null,
+      "Strap/drop length (cm)": null,
+      "Closure": null,
+      "Capacity": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "handbags-09",
+    "name": "Vintage Frame Handbag",
+    "category": "handbags",
+    "price": 16900,
+    "image": "assets/products/handbags-09.webp",
+    "description": "Vintage Frame Handbag — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Mark Cross handbag circa 1960s",
+      "creator": "Denna Jones",
+      "source_page": "https://www.flickr.com/photos/95267793@N00/3371006146",
+      "image_url": "https://live.staticflickr.com/3433/3371006146_902e5738e8_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "handbags",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Outer material": null,
+      "Lining material": null,
+      "Dimensions (cm)": null,
+      "Strap/drop length (cm)": null,
+      "Closure": null,
+      "Capacity": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "handbags-10",
+    "name": "Purple Leather Clutch",
+    "category": "handbags",
+    "price": 9800,
+    "image": "assets/products/handbags-10.webp",
+    "description": "Purple Leather Clutch — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Purple Leather Purse",
+      "creator": "hayzeleyes",
+      "source_page": "https://www.flickr.com/photos/hayzeleyes/4954905220/",
+      "image_url": "https://live.staticflickr.com/4153/4954905220_d0297227c6_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "cover",
+    "color": [
+      "Purple"
+    ],
+    "productType": "handbags",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Outer material": null,
+      "Lining material": null,
+      "Dimensions (cm)": null,
+      "Strap/drop length (cm)": null,
+      "Closure": null,
+      "Capacity": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "jewellery-01",
+    "name": "Green Crystal Drop Earrings",
+    "category": "jewellery",
+    "price": 2450,
+    "image": "assets/products/jewellery-01.webp",
+    "description": "Green Crystal Drop Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "Popular",
+    "source": {
+      "type": "public sample product image",
+      "title": "Green Crystal Earring",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Green"
+    ],
+    "productType": "jewellery",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Base metal/material": null,
+      "Plating/finish": null,
+      "Stone material": null,
+      "Dimensions/length (cm)": null,
+      "Closure": null,
+      "Skin sensitivity notes": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "jewellery-02",
+    "name": "Oval Greenstone Earrings",
+    "category": "jewellery",
+    "price": 1850,
+    "image": "assets/products/jewellery-02.webp",
+    "description": "Oval Greenstone Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "public sample product image",
+      "title": "Green Oval Earring",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-oval-earring/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Green"
+    ],
+    "productType": "jewellery",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Base metal/material": null,
+      "Plating/finish": null,
+      "Stone material": null,
+      "Dimensions/length (cm)": null,
+      "Closure": null,
+      "Skin sensitivity notes": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "jewellery-03",
+    "name": "Tropical Bloom Earrings",
+    "category": "jewellery",
+    "price": 3200,
+    "image": "assets/products/jewellery-03.webp",
+    "description": "Tropical Bloom Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Tropical Earring",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Multicolor"
+    ],
+    "productType": "jewellery",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Base metal/material": null,
+      "Plating/finish": null,
+      "Stone material": null,
+      "Dimensions/length (cm)": null,
+      "Closure": null,
+      "Skin sensitivity notes": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "jewellery-04",
+    "name": "Briolette Fashion Earrings",
+    "category": "jewellery",
+    "price": 3750,
+    "image": "assets/products/jewellery-04.webp",
+    "description": "Briolette Fashion Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Starlite Jewelry Designs — Fashion Earrings",
+      "creator": "Naomi King",
+      "source_page": "https://www.flickr.com/photos/22141297@N06/3216462713",
+      "image_url": "https://live.staticflickr.com/3508/3216462713_5d90c201a0_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "jewellery",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Base metal/material": null,
+      "Plating/finish": null,
+      "Stone material": null,
+      "Dimensions/length (cm)": null,
+      "Closure": null,
+      "Skin sensitivity notes": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "jewellery-05",
+    "name": "Purple Crystal Stud Earrings",
+    "category": "jewellery",
+    "price": 2900,
+    "image": "assets/products/jewellery-05.webp",
+    "description": "Purple crystal stud earrings — a sample artificial jewellery listing. Confirm final stock, materials and price before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Jewelry arrangement",
+      "creator": "Gnilenkov Aleksey",
+      "source_page": "https://www.flickr.com/photos/gnilenkov/8438539128/",
+      "image_url": "https://live.staticflickr.com/8364/8438539128_f29176f8af_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "cover",
+    "color": [
+      "Purple"
+    ],
+    "productType": "jewellery",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Base metal/material": null,
+      "Plating/finish": null,
+      "Stone material": null,
+      "Dimensions/length (cm)": null,
+      "Closure": null,
+      "Skin sensitivity notes": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "jewellery-06",
+    "name": "Crystal Bridal Earrings",
+    "category": "jewellery",
+    "price": 4250,
+    "image": "assets/products/jewellery-06.webp",
+    "description": "Crystal Bridal Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Vintage Austrian Crystal Earrings",
+      "creator": "Naomi King",
+      "source_page": "https://www.flickr.com/photos/22141297@N06/7444297988",
+      "image_url": "https://live.staticflickr.com/8023/7444297988_2ab26218fd_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "jewellery",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Base metal/material": null,
+      "Plating/finish": null,
+      "Stone material": null,
+      "Dimensions/length (cm)": null,
+      "Closure": null,
+      "Skin sensitivity notes": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "jewellery-07",
+    "name": "Ruby Cluster Earrings",
+    "category": "jewellery",
+    "price": 3450,
+    "image": "assets/products/jewellery-07.webp",
+    "description": "Ruby Cluster Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Ruby Earrings",
+      "creator": "Naomi King",
+      "source_page": "https://www.flickr.com/photos/22141297@N06/3211321845",
+      "image_url": "https://live.staticflickr.com/3089/3211321845_87e1af4fef.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "cover",
+    "color": [
+      "Red"
+    ],
+    "productType": "jewellery",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Base metal/material": null,
+      "Plating/finish": null,
+      "Stone material": null,
+      "Dimensions/length (cm)": null,
+      "Closure": null,
+      "Skin sensitivity notes": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "jewellery-08",
+    "name": "Briolette Layered Necklace",
+    "category": "jewellery",
+    "price": 3900,
+    "image": "assets/products/jewellery-08.webp",
+    "description": "Briolette Layered Necklace — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Starlite Jewelry Designs — Necklace",
+      "creator": "Naomi King",
+      "source_page": "https://www.flickr.com/photos/22141297@N06/3794508140",
+      "image_url": "https://live.staticflickr.com/2672/3794508140_0b91d38e0a_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "cover",
+    "color": [
+      "Red"
+    ],
+    "productType": "jewellery",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Base metal/material": null,
+      "Plating/finish": null,
+      "Stone material": null,
+      "Dimensions/length (cm)": null,
+      "Closure": null,
+      "Skin sensitivity notes": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "jewellery-09",
+    "name": "Vintage Cameo Brooch",
+    "category": "jewellery",
+    "price": 2650,
+    "image": "assets/products/jewellery-09.webp",
+    "description": "Vintage Cameo Brooch — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Vintage costume jewelry brooch",
+      "creator": "See source page",
+      "source_page": "https://www.flickr.com/photos/36436564@N07/15196276771",
+      "image_url": "https://live.staticflickr.com/5587/15196276771_4d3c828924_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "jewellery",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Base metal/material": null,
+      "Plating/finish": null,
+      "Stone material": null,
+      "Dimensions/length (cm)": null,
+      "Closure": null,
+      "Skin sensitivity notes": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "jewellery-10",
+    "name": "Rose Tone Bracelet",
+    "category": "jewellery",
+    "price": 2250,
+    "image": "assets/products/jewellery-10.webp",
+    "description": "Rose Tone Bracelet — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Funky bracelet",
+      "creator": "See source page",
+      "source_page": "https://www.flickr.com/photos/66992990@N00/6773480535",
+      "image_url": "https://live.staticflickr.com/7174/6773480535_2d210379a2_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Rose"
+    ],
+    "productType": "jewellery",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Base metal/material": null,
+      "Plating/finish": null,
+      "Stone material": null,
+      "Dimensions/length (cm)": null,
+      "Closure": null,
+      "Skin sensitivity notes": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "clothing-01",
+    "name": "Black Evening Gown",
+    "category": "clothing",
+    "price": 12900,
+    "image": "assets/products/clothing-01.webp",
+    "description": "Black Evening Gown — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "Popular",
+    "source": {
+      "type": "public sample product image",
+      "title": "Black Women's Gown",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Black"
+    ],
+    "size": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "productType": "clothing",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Fabric/material": null,
+      "Fit": null,
+      "Garment measurements (cm)": null,
+      "Length": null,
+      "Sleeve": null,
+      "Lining/closure": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "clothing-02",
+    "name": "Corset & Skirt Set",
+    "category": "clothing",
+    "price": 11900,
+    "image": "assets/products/clothing-02.webp",
+    "description": "Corset & Skirt Set — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "public sample product image",
+      "title": "Corset Leather With Skirt",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "size": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "productType": "clothing",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Fabric/material": null,
+      "Fit": null,
+      "Garment measurements (cm)": null,
+      "Length": null,
+      "Sleeve": null,
+      "Lining/closure": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "clothing-03",
+    "name": "Black Corset Midi Set",
+    "category": "clothing",
+    "price": 10900,
+    "image": "assets/products/clothing-03.webp",
+    "description": "Black Corset Midi Set — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Corset With Black Skirt",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Black"
+    ],
+    "size": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "productType": "clothing",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Fabric/material": null,
+      "Fit": null,
+      "Garment measurements (cm)": null,
+      "Length": null,
+      "Sleeve": null,
+      "Lining/closure": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "clothing-04",
+    "name": "Soft Tailored Dress",
+    "category": "clothing",
+    "price": 9800,
+    "image": "assets/products/clothing-04.webp",
+    "description": "Soft Tailored Dress — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Dress Pea",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Red"
+    ],
+    "size": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "productType": "clothing",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Fabric/material": null,
+      "Fit": null,
+      "Garment measurements (cm)": null,
+      "Length": null,
+      "Sleeve": null,
+      "Lining/closure": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "clothing-05",
+    "name": "Crimson Formal Suit",
+    "category": "clothing",
+    "price": 15800,
+    "image": "assets/products/clothing-05.webp",
+    "description": "Crimson Formal Suit — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Marni Red & Black Suit",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Red"
+    ],
+    "size": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "productType": "clothing",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Fabric/material": null,
+      "Fit": null,
+      "Garment measurements (cm)": null,
+      "Length": null,
+      "Sleeve": null,
+      "Lining/closure": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "clothing-06",
+    "name": "Blue Frock",
+    "category": "clothing",
+    "price": 6500,
+    "image": "assets/products/clothing-06.webp",
+    "description": "Blue Frock — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "public sample product image",
+      "title": "Blue Frock",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Blue"
+    ],
+    "size": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "productType": "clothing",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Fabric/material": null,
+      "Fit": null,
+      "Garment measurements (cm)": null,
+      "Length": null,
+      "Sleeve": null,
+      "Lining/closure": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "clothing-07",
+    "name": "Summer Day Dress",
+    "category": "clothing",
+    "price": 7200,
+    "image": "assets/products/clothing-07.webp",
+    "description": "Summer Day Dress — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Girl Summer Dress",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "size": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "productType": "clothing",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Fabric/material": null,
+      "Fit": null,
+      "Garment measurements (cm)": null,
+      "Length": null,
+      "Sleeve": null,
+      "Lining/closure": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "clothing-08",
+    "name": "Grey Occasion Dress",
+    "category": "clothing",
+    "price": 8900,
+    "image": "assets/products/clothing-08.webp",
+    "description": "Grey Occasion Dress — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Gray Dress",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/tops/gray-dress/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Grey"
+    ],
+    "size": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "productType": "clothing",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Fabric/material": null,
+      "Fit": null,
+      "Garment measurements (cm)": null,
+      "Length": null,
+      "Sleeve": null,
+      "Lining/closure": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "clothing-09",
+    "name": "Short Party Frock",
+    "category": "clothing",
+    "price": 6950,
+    "image": "assets/products/clothing-09.webp",
+    "description": "Short Party Frock — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Short Frock",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/tops/short-frock/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "size": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "productType": "clothing",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Fabric/material": null,
+      "Fit": null,
+      "Garment measurements (cm)": null,
+      "Length": null,
+      "Sleeve": null,
+      "Lining/closure": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "clothing-10",
+    "name": "Tartan Shirt Dress",
+    "category": "clothing",
+    "price": 9400,
+    "image": "assets/products/clothing-10.webp",
+    "description": "Tartan Shirt Dress — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Tartan Dress",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/tops/tartan-dress/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Multicolor"
+    ],
+    "size": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "productType": "clothing",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Fabric/material": null,
+      "Fit": null,
+      "Garment measurements (cm)": null,
+      "Length": null,
+      "Sleeve": null,
+      "Lining/closure": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "beauty-01",
+    "name": "Lash Defining Mascara",
+    "category": "beauty",
+    "price": 1850,
+    "image": "assets/products/beauty-01.webp",
+    "description": "Lash Defining Mascara — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "Popular",
+    "source": {
+      "type": "public sample product image",
+      "title": "Essence Mascara Lash Princess",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "cosmetics",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Net weight/volume": null,
+      "Ingredients": null,
+      "Skin type/compatibility": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "beauty-02",
+    "name": "Rose Mirror Eyeshadow Palette",
+    "category": "beauty",
+    "price": 2850,
+    "image": "assets/products/beauty-02.webp",
+    "description": "Rose Mirror Eyeshadow Palette — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "public sample product image",
+      "title": "Eyeshadow Palette with Mirror",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Rose"
+    ],
+    "productType": "cosmetics",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Net weight/volume": null,
+      "Ingredients": null,
+      "Skin type/compatibility": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "beauty-03",
+    "name": "Soft Finish Face Powder",
+    "category": "beauty",
+    "price": 2100,
+    "image": "assets/products/beauty-03.webp",
+    "description": "Soft Finish Face Powder — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Powder Canister",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "cosmetics",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Net weight/volume": null,
+      "Ingredients": null,
+      "Skin type/compatibility": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "beauty-04",
+    "name": "Velvet Red Lipstick",
+    "category": "beauty",
+    "price": 1450,
+    "image": "assets/products/beauty-04.webp",
+    "description": "Velvet Red Lipstick — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Red Lipstick",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Red"
+    ],
+    "productType": "cosmetics",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Net weight/volume": null,
+      "Ingredients": null,
+      "Skin type/compatibility": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "beauty-05",
+    "name": "Ruby Nail Colour",
+    "category": "beauty",
+    "price": 950,
+    "image": "assets/products/beauty-05.webp",
+    "description": "Ruby Nail Colour — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Red Nail Polish",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Red"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "beauty-06",
+    "name": "Fresh Citrus Eau de Parfum",
+    "category": "beauty",
+    "price": 5400,
+    "image": "assets/products/beauty-06.webp",
+    "description": "Fresh Citrus Eau de Parfum — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "public sample product image",
+      "title": "Calvin Klein CK One",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "fragrance",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Fragrance family": null,
+      "Scent notes": null,
+      "Concentration": null,
+      "Volume (ml)": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "beauty-07",
+    "name": "Noir Evening Fragrance",
+    "category": "beauty",
+    "price": 8900,
+    "image": "assets/products/beauty-07.webp",
+    "description": "Noir Evening Fragrance — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Chanel Coco Noir Eau De",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "fragrance",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Fragrance family": null,
+      "Scent notes": null,
+      "Concentration": null,
+      "Volume (ml)": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "beauty-08",
+    "name": "Floral Gold Perfume",
+    "category": "beauty",
+    "price": 7200,
+    "image": "assets/products/beauty-08.webp",
+    "description": "Floral Gold Perfume — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Dior J'adore",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Multicolor"
+    ],
+    "productType": "fragrance",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Fragrance family": null,
+      "Scent notes": null,
+      "Concentration": null,
+      "Volume (ml)": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "beauty-09",
+    "name": "Dolce Bloom Eau de Toilette",
+    "category": "beauty",
+    "price": 6800,
+    "image": "assets/products/beauty-09.webp",
+    "description": "Dolce Bloom Eau de Toilette — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Dolce Shine Eau de",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "fragrance",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Fragrance family": null,
+      "Scent notes": null,
+      "Concentration": null,
+      "Volume (ml)": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "beauty-10",
+    "name": "Petal Garden Eau de Parfum",
+    "category": "beauty",
+    "price": 7500,
+    "image": "assets/products/beauty-10.webp",
+    "description": "Petal Garden Eau de Parfum — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Gucci Bloom Eau de",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Pink"
+    ],
+    "productType": "fragrance",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Fragrance family": null,
+      "Scent notes": null,
+      "Concentration": null,
+      "Volume (ml)": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "nails-01",
+    "name": "Sea Glass Nail Lacquer Collection",
+    "category": "nails",
+    "price": 1250,
+    "image": "assets/products/nails-01.webp",
+    "description": "A colorful wall of nail lacquer shades, presented as a sample Nails & Accessories listing. Confirm final stock and pricing before launch.",
+    "badge": "Popular",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Nail Polish",
+      "creator": "Joe Shlabotnik",
+      "source_page": "https://www.flickr.com/photos/40646519@N00/3046984446",
+      "image_url": "https://live.staticflickr.com/3020/3046984446_072f221522_b.jpg",
+      "license_note": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Teal"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "nails-02",
+    "name": "Classic Two-Shade Polish Set",
+    "category": "nails",
+    "price": 1750,
+    "image": "assets/products/nails-02.webp",
+    "description": "Classic Two-Shade Polish Set — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Purple Diamond — Sinful Colors",
+      "creator": "Erin Costa",
+      "source_page": "https://www.flickr.com/photos/12286015@N06/6316163130",
+      "image_url": "https://live.staticflickr.com/6229/6316163130_e2e80b9443_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Multicolor"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "nails-03",
+    "name": "Glitter Finish Nail Polish",
+    "category": "nails",
+    "price": 1450,
+    "image": "assets/products/nails-03.webp",
+    "description": "Glitter Finish Nail Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Cream Pink — Sinful Colors",
+      "creator": "Erin Costa",
+      "source_page": "https://www.flickr.com/photos/12286015@N06/6315653443",
+      "image_url": "https://live.staticflickr.com/6221/6315653443_fcdbe766b6_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Multicolor"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "nails-04",
+    "name": "Everyday Colour Duo",
+    "category": "nails",
+    "price": 1650,
+    "image": "assets/products/nails-04.webp",
+    "description": "Everyday Colour Duo — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Neptune — Sinful Colors",
+      "creator": "Erin Costa",
+      "source_page": "https://www.flickr.com/photos/12286015@N06/6875604736",
+      "image_url": "https://live.staticflickr.com/7267/6875604736_e3e9f17f46_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "nails-05",
+    "name": "Cosmic Sparkle Lacquer",
+    "category": "nails",
+    "price": 1850,
+    "image": "assets/products/nails-05.webp",
+    "description": "Cosmic Sparkle Lacquer — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Orly — Cosmic FX",
+      "creator": "Lelê Breveglier",
+      "source_page": "https://www.flickr.com/photos/52215361@N02/5810105924",
+      "image_url": "https://live.staticflickr.com/5268/5810105924_816797bc3e_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Multicolor"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "nails-06",
+    "name": "Neon Melon Polish",
+    "category": "nails",
+    "price": 950,
+    "image": "assets/products/nails-06.webp",
+    "description": "Neon Melon Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Neon Melon — Sinful Colors Nail Polish",
+      "creator": "Erin Costa",
+      "source_page": "https://www.flickr.com/photos/12286015@N06/6961375612",
+      "image_url": "https://live.staticflickr.com/7204/6961375612_4098f264f1_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Neon"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "nails-07",
+    "name": "Daredevil Red Polish",
+    "category": "nails",
+    "price": 950,
+    "image": "assets/products/nails-07.webp",
+    "description": "Daredevil Red Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Daredevil — Sinful Colors Nail Polish",
+      "creator": "Erin Costa",
+      "source_page": "https://www.flickr.com/photos/12286015@N06/7107443147",
+      "image_url": "https://live.staticflickr.com/8141/7107443147_157d105308_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Red"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "nails-08",
+    "name": "Petal Pink Nail Polish",
+    "category": "nails",
+    "price": 900,
+    "image": "assets/products/nails-08.webp",
+    "description": "Petal Pink Nail Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Pink — Sinful Colors Nail Polish",
+      "creator": "Erin Costa",
+      "source_page": "https://www.flickr.com/photos/12286015@N06/7107442511",
+      "image_url": "https://live.staticflickr.com/7125/7107442511_e8180580a3_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Pink"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "nails-09",
+    "name": "Ruby Ruby Nail Polish",
+    "category": "nails",
+    "price": 1050,
+    "image": "assets/products/nails-09.webp",
+    "description": "Ruby Ruby Nail Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Ruby Ruby — Sinful Colors",
+      "creator": "Erin Costa",
+      "source_page": "https://www.flickr.com/photos/12286015@N06/6316174086",
+      "image_url": "https://live.staticflickr.com/6120/6316174086_b527a90b4f_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Red"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "nails-10",
+    "name": "Cinderella Shimmer Polish",
+    "category": "nails",
+    "price": 1150,
+    "image": "assets/products/nails-10.webp",
+    "description": "Cinderella Shimmer Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "Openverse photo",
+      "title": "Cinderella — Sinful Colors",
+      "creator": "Erin Costa",
+      "source_page": "https://www.flickr.com/photos/12286015@N06/6875604428",
+      "image_url": "https://live.staticflickr.com/7041/6875604428_7b9dc33ec5_b.jpg",
+      "license_note": "CC BY, see source page for version",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": "contain",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "nail_product",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Shade": null,
+      "Finish": null,
+      "Volume (ml)": null,
+      "Set contents": null,
+      "Ingredients": null,
+      "Batch/expiry": null,
+      "Warnings/how to use": null
+    }
+  },
+  {
+    "id": "fashion-01",
+    "name": "Classic Black Sunglasses",
+    "category": "fashion",
+    "price": 2900,
+    "image": "assets/products/fashion-01.webp",
+    "description": "Classic Black Sunglasses — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "Popular",
+    "source": {
+      "type": "public sample product image",
+      "title": "Black Sun Glasses",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Black"
+    ],
+    "productType": "sunglasses",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Frame material": null,
+      "Lens material": null,
+      "Lens color": null,
+      "UV protection rating": null,
+      "Dimensions (mm)": null,
+      "Fit/size": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "fashion-02",
+    "name": "Sculpted Tortoise Sunglasses",
+    "category": "fashion",
+    "price": 3200,
+    "image": "assets/products/fashion-02.webp",
+    "description": "Sculpted Tortoise Sunglasses — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "public sample product image",
+      "title": "Classic Sun Glasses",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Tortoise"
+    ],
+    "productType": "sunglasses",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Frame material": null,
+      "Lens material": null,
+      "Lens color": null,
+      "UV protection rating": null,
+      "Dimensions (mm)": null,
+      "Fit/size": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "fashion-03",
+    "name": "Olive Frame Sunglasses",
+    "category": "fashion",
+    "price": 3500,
+    "image": "assets/products/fashion-03.webp",
+    "description": "Olive Frame Sunglasses — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Green and Black Glasses",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Olive"
+    ],
+    "productType": "sunglasses",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Frame material": null,
+      "Lens material": null,
+      "Lens color": null,
+      "UV protection rating": null,
+      "Dimensions (mm)": null,
+      "Fit/size": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "fashion-04",
+    "name": "Party Rose Sunglasses",
+    "category": "fashion",
+    "price": 2400,
+    "image": "assets/products/fashion-04.webp",
+    "description": "Party Rose Sunglasses — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Party Glasses",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/party-glasses/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Rose"
+    ],
+    "productType": "sunglasses",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Frame material": null,
+      "Lens material": null,
+      "Lens color": null,
+      "UV protection rating": null,
+      "Dimensions (mm)": null,
+      "Fit/size": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "fashion-05",
+    "name": "Everyday Square Sunglasses",
+    "category": "fashion",
+    "price": 2750,
+    "image": "assets/products/fashion-05.webp",
+    "description": "Everyday Square Sunglasses — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Sunglasses",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/sunglasses/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "sunglasses",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Frame material": null,
+      "Lens material": null,
+      "Lens color": null,
+      "UV protection rating": null,
+      "Dimensions (mm)": null,
+      "Fit/size": null,
+      "Care instructions": null
+    }
+  },
+  {
+    "id": "fashion-06",
+    "name": "Silver Dial Dress Watch",
+    "category": "fashion",
+    "price": 13800,
+    "image": "assets/products/fashion-06.webp",
+    "description": "Silver Dial Dress Watch — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "New",
+    "source": {
+      "type": "public sample product image",
+      "title": "IWC Ingenieur Automatic Steel",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Silver"
+    ],
+    "productType": "wristwatch",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Movement": null,
+      "Case material": null,
+      "Strap material": null,
+      "Dial color": null,
+      "Case size (mm)": null,
+      "Water resistance": null,
+      "Battery/warranty": null
+    }
+  },
+  {
+    "id": "fashion-07",
+    "name": "Moonphase Bracelet Watch",
+    "category": "fashion",
+    "price": 19500,
+    "image": "assets/products/fashion-07.webp",
+    "description": "Moonphase Bracelet Watch — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Rolex Cellini Moonphase",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-cellini-moonphase/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "wristwatch",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Movement": null,
+      "Case material": null,
+      "Strap material": null,
+      "Dial color": null,
+      "Case size (mm)": null,
+      "Water resistance": null,
+      "Battery/warranty": null
+    }
+  },
+  {
+    "id": "fashion-08",
+    "name": "Classic Date Watch",
+    "category": "fashion",
+    "price": 16700,
+    "image": "assets/products/fashion-08.webp",
+    "description": "Classic Date Watch — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Rolex Datejust Women",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-datejust-women/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "wristwatch",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Movement": null,
+      "Case material": null,
+      "Strap material": null,
+      "Dial color": null,
+      "Case size (mm)": null,
+      "Water resistance": null,
+      "Battery/warranty": null
+    }
+  },
+  {
+    "id": "fashion-09",
+    "name": "Rose Gold Mesh Watch",
+    "category": "fashion",
+    "price": 8900,
+    "image": "assets/products/fashion-09.webp",
+    "description": "Rose Gold Mesh Watch — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Watch Gold for Women",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Rose Gold"
+    ],
+    "productType": "wristwatch",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Movement": null,
+      "Case material": null,
+      "Strap material": null,
+      "Dial color": null,
+      "Case size (mm)": null,
+      "Water resistance": null,
+      "Battery/warranty": null
+    }
+  },
+  {
+    "id": "fashion-10",
+    "name": "Slim Leather Strap Watch",
+    "category": "fashion",
+    "price": 6500,
+    "image": "assets/products/fashion-10.webp",
+    "description": "Slim Leather Strap Watch — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.",
+    "badge": "",
+    "source": {
+      "type": "public sample product image",
+      "title": "Women's Wrist Watch",
+      "creator": "DummyJSON sample catalog",
+      "source_page": "https://dummyjson.com/products",
+      "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/1.webp",
+      "license_note": "The API does not specify a photo license; confirm/replacement with client-owned images before a live commercial launch."
+    },
+    "fit": "cover",
+    "color": [
+      "Assorted"
+    ],
+    "productType": "wristwatch",
+    "reviewStatus": "needs_seller_confirmation",
+    "priceDataStatus": "demo_price_replace_before_launch",
+    "optionDataStatus": "demo_options_verify_before_launch",
+    "imageRightsStatus": "verify_commercial_rights_before_launch",
+    "sku": null,
+    "stockStatus": "needs_confirmation",
+    "stockQuantity": null,
+    "productDetails": {
+      "Brand": null,
+      "Movement": null,
+      "Case material": null,
+      "Strap material": null,
+      "Dial color": null,
+      "Case size (mm)": null,
+      "Water resistance": null,
+      "Battery/warranty": null
+    }
+  }
+]

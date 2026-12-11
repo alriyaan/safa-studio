@@ -1,0 +1,1 @@
+Checkout layout follows the supplied reference while retaining Safa Studio branding. Resell, coupons, courier assignment, delivery fees and live payments are not configured. Wallet, bank and COD are preview choices; no real order is placed.

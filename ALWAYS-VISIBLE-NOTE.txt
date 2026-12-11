@@ -1,0 +1,1 @@
+Checkout payment choices, delivery information, return policy, address summary and courier placeholder are visible immediately, before entering an address. Saving an address is still required to proceed. All order and payment processing is preview only.
