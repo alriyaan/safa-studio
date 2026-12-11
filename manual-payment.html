@@ -37,5 +37,5 @@ ol{color:#5a463c;line-height:1.9;font-size:16px;padding-left:22px}
 </div>
 <p style="margin-top:24px">Cash on delivery orders need no advance payment — just pay when your order arrives.</p>
 </div>
-</body>
+<div class="card"><h2>Upload payment screenshot</h2><p>Payment karne ke baad screenshot yahan select karo, phir WhatsApp button se humein bhej do. Screenshot milte hi hum order process kar denge.</p><label style="display:block;border:1.5px dashed #d5bdb3;border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;background:#fdfbf9"><strong>Choose screenshot to upload</strong><br><span style="font-size:13px;color:#99827a">JPG or PNG</span><input type="file" accept="image/*" id="proofFile" style="display:none"></label><img id="proofPreview" style="display:none;max-width:100%;border-radius:14px;margin-top:16px"><p id="proofName" style="font-size:14px"></p></div><script>document.getElementById('proofFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;document.getElementById('proofName').textContent=f.name;var img=document.getElementById('proofPreview');img.src=URL.createObjectURL(f);img.style.display='block';});</script></body>
 </html>
