@@ -125,6 +125,21 @@
       const button = event.target.closest('[data-hero-category]');
       if (button) chooseCategory(Number(button.dataset.heroCategory));
     });
+    let touchStartX = null, touchStartY = null;
+    stage.addEventListener('touchstart', event => {
+      const t = event.changedTouches[0];
+      touchStartX = t.clientX; touchStartY = t.clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', event => {
+      if (touchStartX === null) return;
+      const t = event.changedTouches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      touchStartX = null; touchStartY = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      showProduct(activeProductIndex + (dx < 0 ? 1 : -1));
+      scheduleRotation();
+    }, { passive: true });
     document.addEventListener('visibilitychange', scheduleRotation);
     showProduct(activeProductIndex);
     scheduleRotation();
