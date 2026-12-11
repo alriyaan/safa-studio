@@ -156,9 +156,38 @@
     });
   }
 
+  // Place a real manual-payment order (JazzCash / Easypaisa / bank) in
+  // WooCommerce via the Safa snippet endpoint. The order is created
+  // on-hold (payment pending screenshot) and its real order number is
+  // returned so the payment page can show it as the payment reference.
+  function placeManualOrder(lines, billing, couponCode, method, partial) {
+    var url = API.replace(/\/wc\/store\/v1$/, '') + '/safa/v1/manual-order';
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items: (lines || []).map(function (l) {
+          return { sku: l.id, qty: Math.max(1, Math.floor(l.qty) || 1) };
+        }),
+        billing: billing || {},
+        coupon: couponCode || '',
+        method: method || 'jazzcash',
+        partial: partial || null
+      })
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || !data || !data.number) {
+          throw new Error((data && data.message) || ('Order error ' + res.status));
+        }
+        return data;
+      });
+    });
+  }
+
   window.SAFA_WOO = {
     ready: ready,
     placeCodOrder: placeCodOrder,
+    placeManualOrder: placeManualOrder,
     isCatalogueLoaded: function () { return catalogueLoaded; }
   };
 })();
