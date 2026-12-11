@@ -742,3 +742,8 @@ body[data-page-category="all"] .hero-product-cta{
 
 /* Quick view Add to Bag button (user order 2026-12-11), same pill style as View full details. */
 .quick-view-footer .quick-view-add{width:100%;min-height:48px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:30px;background:var(--wine);color:white;font:600 14px var(--sans);cursor:pointer}
+
+/* Quick view footer: View full details + Add to Bag half-half in one row (user order 2026-12-11). */
+.quick-view-footer{display:flex;gap:10px}
+.quick-view-footer a{flex:1;white-space:nowrap}
+.quick-view-footer .quick-view-add{flex:1;width:auto;margin-top:0;white-space:nowrap}
