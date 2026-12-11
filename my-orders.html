@@ -6,7 +6,7 @@
 <title>My Orders — Safa Studio</title>
 <link rel="icon" href="assets/safa-favicon.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#FAF7F4;color:#3B0B14}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#FAF7F4;color:#3B0B14}
 header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #eadfd9;background:#fff;min-height:72px}
 .safa-brand{display:flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none}
 .safa-brand img{width:94px;height:51px;object-fit:contain;margin:0}
@@ -21,7 +21,7 @@ h1{font-size:24px;margin:4px 0 6px}
 .date{color:#9a857c;font-size:12px}
 .status{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
 .st-pending{background:#fff3cd;color:#8a6d00}.st-processing{background:#dbeafe;color:#1d4ed8}.st-completed{background:#dcfce7;color:#15803d}.st-cancelled{background:#fee2e2;color:#b91c1c}.st-other{background:#f3e8e2;color:#79554e}
-.items{margin:12px 0}.item{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #f3e8e2}.item:first-child{border-top:0}.item img{width:56px;height:68px;object-fit:cover;border-radius:12px;background:#f1e7df;flex:none}.item a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;flex:1;min-width:0}.item .nm{font-weight:600;font-size:14px;line-height:1.35}.item .qt{color:#9a857c;font-size:12px;margin-top:2px}.item .pr{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.items{margin:12px 0}.item{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #f3e8e2}.item:first-child{border-top:0}.item img{width:56px;height:68px;object-fit:cover;border-radius:12px;background:#f1e7df;flex:none}.item a{outline:none;display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;flex:1;min-width:0}.item .nm{font-weight:600;font-size:14px;line-height:1.35}.item .qt{color:#9a857c;font-size:12px;margin-top:2px}.item .pr{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
 .total{font-weight:800}
 .steps{display:flex;gap:6px;margin:14px 0 4px}
 .step{flex:1;text-align:center;font-size:11px;color:#b09a8f}
@@ -44,6 +44,7 @@ h1{font-size:24px;margin:4px 0 6px}
 <div id="list"></div>
 <p class="note">Order kisi aur phone par kiya tha?<br><a href="track-order.html">Order number + phone se track karo →</a></p>
 </main>
+<script src="assets/products.js?v=2"></script>
 <script>
 (function(){
 var list=document.getElementById('list');
@@ -58,7 +59,7 @@ function render(){
   var st=labels[o.status]||['• '+(o.status||'Placed'),'st-other',1];
   var steps=['Order placed','Processing','Delivered'].map(function(t,j){return '<div class="step'+(j<st[2]?' on':'')+'"><i></i>'+t+'</div>'}).join('');
   return '<div class="card"><div class="row"><div><div class="ord">Order #'+esc(o.number)+'</div><div class="date">'+esc(o.date||'')+(o.method?' · '+esc(o.method):'')+'</div></div><span class="status '+st[1]+'">'+st[0]+'</span></div>'
-  +'<div class="items">'+(Array.isArray(o.items)?o.items.map(function(it){var link=it.id?'product.html?id='+encodeURIComponent(it.id):'#';return '<div class="item"><a href="'+link+'">'+(it.image?'<img src="'+esc(it.image)+'" alt="">':'')+'<div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+esc(it.qty)+'</div></div></a><div class="pr">'+money(it.price*it.qty)+'</div></div>'}).join(''):esc(o.items||''))+'</div>'
+  +'<div class="items">'+(Array.isArray(o.items)?o.items.map(function(it){var pid=it.id;if(!pid&&window.SAFA_PRODUCTS){var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name});if(f)pid=f.id}var link=pid?'product.html?id='+encodeURIComponent(pid):'index.html#shop';return '<div class="item"><a href="'+link+'">'+(it.image?'<img src="'+esc(it.image)+'" alt="">':'')+'<div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+esc(it.qty)+'</div></div></a><div class="pr">'+money(it.price*it.qty)+'</div></div>'}).join(''):esc(o.items||''))+'</div>'
   +'<div class="row"><span style="color:#8a6a5f;font-size:13px">Total</span><span class="total">'+money(o.total)+'</span></div>'
   +'<div class="steps">'+steps+'</div></div>';
  }).join('');
