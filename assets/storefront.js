@@ -276,7 +276,7 @@
     const sub = $('#shopSub');
     const singleCategory = pageCategory === 'all' && selectedCategories.size === 1 ? [...selectedCategories][0] : null;
     if (title) title.textContent = searchTerm ? `Search results for “${searchTerm}”` : showNew ? 'New arrivals' : singleCategory ? categoryName(singleCategory) : 'Beautiful things, picked for you';
-    if (sub) sub.textContent = searchTerm ? 'Explore matching pieces from the Safa edit.' : singleCategory ? `Explore ${categoryName(singleCategory)} from the Safa edit.` : 'A little detail can change the whole look.';
+    if (sub) sub.textContent = searchTerm ? 'Explore matching pieces.' : singleCategory ? `Explore ${categoryName(singleCategory)}.` : 'A little detail can change the whole look.';
     const countEl = $('#resultCount');
     if (countEl) countEl.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
     const grid = $('#productGrid');
@@ -327,7 +327,7 @@
       const choices = [p.size?.length && `Size: ${variant.size ? esc(variant.size) : 'Not selected'}`, p.color?.length && `Color: ${variant.color ? esc(variant.color) : 'Not selected'}`].filter(Boolean).join(' · ');
       const decrease = q === 1 ? `<button type="button" data-remove-cart="${esc(key)}" aria-label="Remove ${esc(p.name)} from bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v6m4-6v6"/></svg></button>` : `<button type="button" data-cart-qty="${esc(key)}" data-delta="-1" aria-label="Decrease quantity">−</button>`;
       return `<article class="cart-line"><img src="${imagePath(p)}" alt=""><div class="cart-line-main"><h3><a href="${assetBase}product.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>${choices ? `<small class="cart-variant">${choices}</small>` : ''}${(p.size?.length && !variant.size) || (p.color?.length && !variant.color) ? '<small class="cart-variant">Unselected options: seller may choose or contact you.</small>' : ''}<div class="cart-row-bottom"><strong>${money(p.price)}</strong><div class="qty">${decrease}<span>${q}</span><button type="button" data-cart-qty="${esc(key)}" data-delta="1" aria-label="Increase quantity">+</button></div></div></div></article>`;
-    }).join('') : '<div class="empty-state"><strong>Your bag is waiting</strong>Add something lovely from the Safa edit.</div>';
+    }).join('') : '<div class="empty-state"><strong>Your bag is waiting</strong>Add something lovely.</div>';
     const list = $('#cartList'); if (list) list.innerHTML = html;
     const fullList = $('#fullBagList');
     if (fullList) {
