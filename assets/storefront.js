@@ -499,12 +499,12 @@
   }
   function closeQuickMenus() { $$('[data-quick-menu]').forEach(m=>m.hidden=true); $$('[data-quick-toggle]').forEach(b=>b.setAttribute('aria-expanded','false')); }
   function positionQuickMenu() {
-    for (const name of ['price', 'color', 'size']) {
+    for (const name of ['rating', 'price', 'color', 'size']) {
       const menu = $(`[data-quick-menu="${name}"]`);
       if (!menu || menu.hidden) continue;
       if (!mobileLayout.matches) { menu.style.left = ''; menu.style.width = ''; continue; }
       const wrap = menu.closest('.quick-filter-wrap');
-      const controls = menu.closest('.controls');
+      const controls = menu.closest('.shop-toolbar') || menu.closest('.controls');
       if (!wrap || !controls) continue;
       const wrapRect = wrap.getBoundingClientRect();
       const controlsRect = controls.getBoundingClientRect();
@@ -580,7 +580,7 @@
   }
   document.addEventListener('click', e => {
     const quickToggle=e.target.closest('[data-quick-toggle]');
-    if (quickToggle) { const menu=$(`[data-quick-menu="${quickToggle.dataset.quickToggle}"]`), wasOpen=!menu.hidden; closeQuickMenus(); setFilterPanel(false); setSortMenu(false); menu.hidden=wasOpen; quickToggle.setAttribute('aria-expanded', String(!wasOpen)); if (!wasOpen && ['price','color','size'].includes(quickToggle.dataset.quickToggle)) positionQuickMenu(); return; }
+    if (quickToggle) { const menu=$(`[data-quick-menu="${quickToggle.dataset.quickToggle}"]`), wasOpen=!menu.hidden; closeQuickMenus(); setFilterPanel(false); setSortMenu(false); menu.hidden=wasOpen; quickToggle.setAttribute('aria-expanded', String(!wasOpen)); if (!wasOpen && ['rating','price','color','size'].includes(quickToggle.dataset.quickToggle)) positionQuickMenu(); return; }
     if(e.target.closest('.quick-price-apply')) { const min=$('#quickPriceMin').value.trim(), max=$('#quickPriceMax').value.trim(); const lo=min===''?priceFloor:Number(min), hi=max===''?priceCeiling:Number(max); const error=$('.quick-price-error'); if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo<priceFloor||hi>priceCeiling||lo>hi){error.hidden=false;return;} error.hidden=true; priceMin=lo>priceFloor?lo:null;priceMax=hi<priceCeiling?hi:null;$('#minPriceRange').value=String(lo);$('#maxPriceRange').value=String(hi);updatePriceRangeDisplay(lo,hi);currentPage=1;renderProducts();closeQuickMenus();return; }
     if(!e.target.closest('.quick-filter-wrap')) closeQuickMenus();
     const sortChoice = e.target.closest('[data-sort]'); if (sortChoice) { setSort(sortChoice.dataset.sort); return; }
