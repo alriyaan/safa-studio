@@ -876,3 +876,10 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .bag-breakdown .breakdown-body p{display:flex;justify-content:space-between;align-items:baseline}
 .bag-breakdown .breakdown-body p strong{max-width:none;white-space:nowrap;text-align:right}
 #fullBagSubtotal{font-size:33px;letter-spacing:.01em}
+.checkout-bar-main{gap:14px}
+.checkout-bar-main>div{flex:1;min-width:0}
+#fullBagSubtotal{font-size:30px;letter-spacing:0;line-height:1.1}
+.checkout-bar-main .checkout-button{flex:0 0 auto;min-width:132px;padding:16px 20px;border-radius:999px}
+.checkout-bar-main>div>span{font-size:11px;letter-spacing:.08em;margin-bottom:2px}
+#originalSubtotal{font-size:14px;color:#a08a7d}
+.checkout-bar-main small{font-size:13px}
