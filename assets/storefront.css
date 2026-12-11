@@ -894,3 +894,8 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 #originalSubtotal{display:block;font-size:14px}
 .checkout-bar-main>div>small{position:absolute;right:0;bottom:0;font-size:13px;white-space:nowrap}
 .checkout-bar-main .checkout-button{min-width:126px;padding:14px 18px}
+.checkout-bar-main>div{display:flex;flex-direction:column;width:fit-content;flex:0 0 auto;position:relative;padding-bottom:24px}
+.checkout-bar-main>div>span{order:0}
+#fullBagSubtotal{order:1}
+#originalSubtotal{order:2}
+.checkout-bar-main>div>small{order:3}
