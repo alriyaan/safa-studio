@@ -418,7 +418,7 @@
       <div class="quick-view-scroll"><div class="quick-view-image"><img src="${img}" alt="${esc(p.name)}"></div>
       <div class="quick-view-thumbnails"><button type="button" aria-label="Show image 1" aria-pressed="true"><img src="${img}" alt=""></button></div>
       <div class="quick-view-details"><h2>${esc(p.name)}</h2><strong>${money(p.price)}</strong><p>${esc(p.description || '')}</p></div></div>
-      <div class="quick-view-footer"><a href="${href}">View full details <span aria-hidden="true">→</span></a><small>Select options and add to bag on the product page.</small></div>`;
+      <div class="quick-view-footer"><a href="${href}">View full details <span aria-hidden="true">→</span></a><button type="button" class="quick-view-add" data-add="${esc(p.id)}">Add to Bag</button></div>`;
     drawer.hidden = false; drawer.setAttribute('aria-hidden','false');
     $('#overlay')?.classList.add('open'); document.body.style.overflow = 'hidden';
     drawer.querySelector('.quick-view-close')?.focus();
