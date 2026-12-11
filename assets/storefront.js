@@ -144,15 +144,19 @@
     priceFloor = prices.length ? Math.floor(Math.min(...prices)) : 0;
     priceCeiling = prices.length ? Math.ceil(Math.max(...prices)) : 0;
     const minRange = $('#minPriceRange'), maxRange = $('#maxPriceRange');
+    const quickMinRange = $('#quickMinRange'), quickMaxRange = $('#quickMaxRange');
     if (minRange && maxRange) {
-      [minRange, maxRange].forEach(input => {
+      [minRange, maxRange, quickMinRange, quickMaxRange].filter(Boolean).forEach(input => {
         input.min = String(priceFloor);
         input.max = String(priceCeiling);
         input.step = '100';
       });
       minRange.value = String(priceFloor);
       maxRange.value = String(priceCeiling);
+      if (quickMinRange) quickMinRange.value = String(priceFloor);
+      if (quickMaxRange) quickMaxRange.value = String(priceCeiling);
       updatePriceRangeDisplay(priceFloor, priceCeiling);
+      updateQuickPriceDisplay(priceFloor, priceCeiling);
     }
     for (const key of ['size', 'color', 'fabric']) {
       const group = $(`[data-attribute-group="${key}"]`);
@@ -203,6 +207,7 @@
     if ($('#minPriceRange')) $('#minPriceRange').value = String(priceFloor);
     if ($('#maxPriceRange')) $('#maxPriceRange').value = String(priceCeiling);
     updatePriceRangeDisplay(priceFloor, priceCeiling);
+    syncPriceControls();
     $$('[data-category-filter],[data-campaign-filter],[data-attribute-filter]').forEach(input => { input.checked = false; });
     currentPage = 1; updateFilterCount(); renderProducts(); setFilterPanel(false); setSortMenu(false);
   }
@@ -217,6 +222,46 @@
       track.style.setProperty('--range-start', `${start}%`);
       track.style.setProperty('--range-end', `${end}%`);
     }
+  }
+  function updateQuickPriceDisplay(low, high) {
+    const minOutput = $('#quickMinOutput'), maxOutput = $('#quickMaxOutput');
+    if (minOutput) minOutput.textContent = `PKR ${Number(low).toLocaleString('en-PK')}`;
+    if (maxOutput) maxOutput.textContent = `PKR ${Number(high).toLocaleString('en-PK')}`;
+    const track = $('#quickPriceTrack');
+    if (track && priceCeiling > priceFloor) {
+      const start = Math.max(0, Math.min(100, ((low - priceFloor) / (priceCeiling - priceFloor)) * 100));
+      const end = Math.max(0, Math.min(100, ((high - priceFloor) / (priceCeiling - priceFloor)) * 100));
+      track.style.setProperty('--range-start', `${start}%`);
+      track.style.setProperty('--range-end', `${end}%`);
+    }
+  }
+  function syncPriceControls() {
+    const low = priceMin ?? priceFloor, high = priceMax ?? priceCeiling;
+    if ($('#minPriceRange')) $('#minPriceRange').value = String(low);
+    if ($('#maxPriceRange')) $('#maxPriceRange').value = String(high);
+    if ($('#quickMinRange')) $('#quickMinRange').value = String(low);
+    if ($('#quickMaxRange')) $('#quickMaxRange').value = String(high);
+    updatePriceRangeDisplay(low, high);
+    updateQuickPriceDisplay(low, high);
+    $$('input[name="quickPriceUnder"]').forEach(input => { input.checked = priceMin === null && priceMax === Number(input.value); input.dataset.wasChecked = input.checked ? '1' : ''; });
+  }
+  function applyQuickPriceRange(changed) {
+    const minRange = $('#quickMinRange'), maxRange = $('#quickMaxRange');
+    if (!minRange || !maxRange) return;
+    let low = Number(minRange.value), high = Number(maxRange.value);
+    const step = Number(minRange.step) || 1;
+    if (low > high - step) {
+      if (changed === minRange) low = high - step;
+      else high = low + step;
+    }
+    low = Math.max(priceFloor, low);
+    high = Math.min(priceCeiling, high);
+    priceMin = low > priceFloor ? low : null;
+    priceMax = high < priceCeiling ? high : null;
+    syncPriceControls();
+    currentPage = 1;
+    updateFilterCount();
+    renderProducts();
   }
   function applyPriceRange(changed) {
     const minRange = $('#minPriceRange'), maxRange = $('#maxPriceRange');
@@ -567,6 +612,19 @@
   });
   $('#minPriceRange')?.addEventListener('input', event => applyPriceRange(event.currentTarget));
   $('#maxPriceRange')?.addEventListener('input', event => applyPriceRange(event.currentTarget));
+  $('#quickMinRange')?.addEventListener('input', event => applyQuickPriceRange(event.currentTarget));
+  $('#quickMaxRange')?.addEventListener('input', event => applyQuickPriceRange(event.currentTarget));
+  $$('input[name="quickPriceUnder"]').forEach(input => input.addEventListener('click', () => {
+    if (priceMin === null && priceMax === Number(input.value) && input.dataset.wasChecked === '1') {
+      priceMin = null; priceMax = null;
+    } else {
+      priceMin = null; priceMax = Number(input.value);
+    }
+    syncPriceControls();
+    currentPage = 1;
+    updateFilterCount();
+    renderProducts();
+  }));
   document.addEventListener('submit', e => { if (e.target.id !== 'checkoutForm') return; e.preventDefault(); cart={}; updateCart(); const homeHref=location.pathname.includes('/categories/')?'../index.html':'index.html'; showModal('Demo order complete', `<div class="success"><div class="check">✓</div><h3>Order preview saved</h3><p>No payment was taken and no real order was placed.</p><a class="primary-button" style="display:grid;place-items:center;text-decoration:none" href="${homeHref}">Continue shopping</a></div>`); });
   document.addEventListener('keydown', event => {
     const drawer = $('#quickViewDrawer');

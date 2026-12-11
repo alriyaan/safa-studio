@@ -750,3 +750,14 @@ body[data-page-category="all"] .hero-product-cta{
 .quick-view-footer a{flex:1;white-space:nowrap}
 .quick-view-footer .quick-view-add{flex:1;width:auto;margin-top:0;white-space:nowrap}
 .shop-section .toolbar-clear{font-weight:700;color:#3B0B14}
+.price-under-options{display:grid;gap:2px}
+.price-under-option{display:flex;align-items:center;gap:12px;padding:9px 2px;font-size:14px;color:#2d2326;cursor:pointer}
+.price-under-option input{width:18px;height:18px;margin:0;accent-color:var(--wine);cursor:pointer}
+.price-range-box{margin-top:10px;padding-top:14px;border-top:1px solid #e6d9d1}
+.price-range-box>strong{display:block;margin-bottom:6px;font-size:14px;color:var(--wine)}
+.price-range-labels{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#2d2326}
+.price-filter-menu .price-range-slider input[type="range"]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9.5px;background:#fff;border:2px solid var(--wine)}
+.price-filter-menu .price-range-slider input[type="range"]::-moz-range-thumb{width:18px;height:18px;background:#fff;border:2px solid var(--wine)}
+@media (max-width:760px){
+ .shop-section .quick-filter-menu[data-quick-menu="price"]{position:absolute;top:calc(100% + 10px);left:50%;right:auto;transform:translateX(-50%);width:min(88vw,340px);max-height:70vh}
+}
