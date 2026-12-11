@@ -950,3 +950,8 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .checkout-bar-main{align-items:stretch;margin-top:20px}
 .checkout-bar-main>div{position:relative;display:flex;flex-direction:column;justify-content:space-between}
 .checkout-bar-main>div>span:first-child{position:absolute;top:-20px;left:0}
+.checkout-bar-main{align-items:stretch!important;margin-top:26px!important}
+.checkout-bar-main>div{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+.checkout-bar-main>div>span:first-child{position:absolute!important;top:-24px!important;left:0!important;margin:0!important}
+#fullBagSubtotal{display:block!important;line-height:1!important;margin:0!important}
+.checkout-bar-main .subtotal-old-row{display:flex!important;flex-direction:row!important;justify-content:space-between!important;line-height:1!important;margin:0!important}
