@@ -3,12 +3,12 @@ const css=document.createElement('style');css.textContent=`
 .safa-mtop{display:none}
 @media(max-width:760px){
 body>header,.masthead{display:none!important}
-.safa-mtop{display:flex;align-items:center;gap:2px;height:72px;padding:0 10px;background:#FAF7F4;border-bottom:1px solid #dcc0b2;position:sticky;top:0;z-index:60}
+.safa-mtop{display:flex;align-items:center;gap:2px;height:72px;padding:0 12px;background:#FAF7F4;border-bottom:1px solid #dcc0b2;position:sticky;top:0;z-index:60}
 .safa-mtop .brand{display:flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none;margin-right:auto}
 .safa-mtop .brand img{width:94px;height:51px;object-fit:contain;display:block}
 .safa-mtop .brand small{font-size:6.6px;letter-spacing:.14em;color:#8a5647;margin-top:5px;white-space:nowrap;text-align:center}
 .safa-mtop .ic{height:42px;min-width:38px;border:0;background:transparent;color:#3B0B14;display:inline-flex;align-items:center;justify-content:center;position:relative;border-radius:50%;cursor:pointer;padding:0;text-decoration:none}
-.safa-mtop .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.safa-mtop .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .safa-mtop .wish-on{color:#d62031}
 .safa-mtop .wish-on svg{fill:#d62031}
 .safa-mtop .cnt{position:absolute;top:2px;right:0;min-width:17px;height:17px;border-radius:50%;background:#3B0B14;color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px;font-family:Arial,sans-serif}
