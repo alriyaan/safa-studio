@@ -100,3 +100,6 @@
 .bayana-popup-actions .button-primary:hover{background:linear-gradient(180deg,#eccb7c,#d4ae55)}
 .bayana-popup-support-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:54px;border:1.5px solid #c9a24b;border-radius:30px;color:#f0d9a8;background:transparent;font:700 15px Arial,sans-serif;text-decoration:none;padding:0 12px}
 @media(max-width:420px){.bayana-popup-inner{padding:22px 17px 24px}.bayana-popup-inner h2{font-size:26px}.bayana-popup-amount strong{font-size:29px}.bayana-popup-actions{gap:9px}.bayana-popup-actions .button-primary,.bayana-popup-support-btn{font-size:13.5px;padding:0 8px}}
+/* Sticky checkout steps: stays under the sticky masthead while scrolling */
+.steps{position:sticky;top:92px;z-index:15;box-shadow:0 6px 18px rgba(59,11,20,.10)}
+@media(max-width:760px){.steps{top:80px}}
