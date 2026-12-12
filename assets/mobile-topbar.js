@@ -12,16 +12,16 @@ body>header,.masthead{display:none!important}
 .safa-mtop .wish-on{color:#d62031}
 .safa-mtop .wish-on svg{fill:#d62031}
 .safa-mtop .cnt{position:absolute;top:2px;right:0;min-width:17px;height:17px;border-radius:50%;background:#3B0B14;color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px;font-family:Arial,sans-serif}
-.safa-mnav{position:absolute;right:8px;top:76px;width:220px;background:#fff;border:1px solid #eadfd9;border-radius:16px;box-shadow:0 16px 40px rgba(59,11,20,.16);overflow:hidden;z-index:61}
+.safa-mnav{position:absolute;left:8px;top:76px;width:220px;background:#fff;border:1px solid #eadfd9;border-radius:16px;box-shadow:0 16px 40px rgba(59,11,20,.16);overflow:hidden;z-index:61}
 .safa-mnav a{display:block;padding:13px 16px;color:#3B0B14;text-decoration:none;font-weight:600;font-family:Arial,sans-serif;font-size:15px;border-bottom:1px solid #f3e8e2}
 }`;document.head.appendChild(css);
 let cart=0,wish=0;try{const c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'[]');cart=(Array.isArray(c)?c:[]).reduce((s,x)=>s+(Number(x.q||x.qty||1)||1),0)}catch{}try{const w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');wish=Array.isArray(w)?w.length:0}catch{}
 const bar=document.createElement('div');bar.className='safa-mtop';
-bar.innerHTML=`<a class="brand" href="${P}index.html" aria-label="Safa Studio home"><img src="${P}assets/safa-rose-wordmark.png" alt="Safa"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
+bar.innerHTML=`<button class="ic" id="safaMMenuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="${P}index.html" aria-label="Safa Studio home"><img src="${P}assets/safa-rose-wordmark.png" alt="Safa"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
 <a class="ic" href="${P}index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a>
 <a class="ic${wish?' wish-on':''}" href="${P}index.html" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
 <a class="ic" href="${P}bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="cnt">${cart}</span></a>
-<button class="ic" id="safaMMenuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <nav class="safa-mnav" id="safaMNav" hidden>
 <a href="${P}index.html#shop">Shop all</a><a href="${P}index.html?new=1#shop">New arrivals</a><a href="${P}index.html#categories">Categories</a><a href="${P}my-orders.html">My Orders</a><a href="${P}track-order.html">Track order</a><a href="${P}returns.html">Returns &amp; exchanges</a>
 </nav>`;
