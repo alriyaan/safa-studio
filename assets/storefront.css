@@ -957,3 +957,7 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 
 .price-stars{visibility:hidden}
 .price-stars.has-rating{visibility:visible}
+
+#fullBagSubtotal{font-size:13px!important}
+.checkout-bar-main .subtotal-old-row small{font-size:13px!important}
+.checkout-bar-main .subtotal-old-row del{font-size:13px!important}
