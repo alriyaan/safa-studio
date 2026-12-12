@@ -6,7 +6,7 @@
 window.SAFA_STORE_CONFIG = Object.freeze({
   currency: 'PKR',
   wooStoreApiBase: 'https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/wc/store/v1',
-  contactFormEndpoint: '',
+  contactFormEndpoint: 'https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/contact',
   accountUrl: '',
   whatsappNumber: '923041527064',
   businessPhone: '',
