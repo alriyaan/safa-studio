@@ -977,3 +977,12 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .story{gap:0}
 .story-art.story-logo{display:none}
 }
+
+/* Service row accordion (user order 2026-12-12): title left, + right, click par detail wahin neeche khule */
+.service-acc{text-align:left}
+.service-acc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.service-acc-head strong{display:block;font:18px var(--serif);color:var(--wine);font-weight:400}
+.service-acc-icon{flex:0 0 auto;font-size:20px;line-height:1;color:#b07a5f}
+.service-acc-body{margin-top:10px}
+.service-acc-body p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.service-acc-link{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--wine);text-decoration:underline;text-underline-offset:3px}
