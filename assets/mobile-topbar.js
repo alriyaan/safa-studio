@@ -15,7 +15,7 @@ body>header,.masthead{display:none!important}
 .safa-mnav{position:absolute;right:8px;top:76px;width:220px;background:#fff;border:1px solid #eadfd9;border-radius:16px;box-shadow:0 16px 40px rgba(59,11,20,.16);overflow:hidden;z-index:61}
 .safa-mnav a{display:block;padding:13px 16px;color:#3B0B14;text-decoration:none;font-weight:600;font-family:Arial,sans-serif;font-size:15px;border-bottom:1px solid #f3e8e2}
 }`;document.head.appendChild(css);
-let cart=0,wish=0;try{const c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'[]');cart=(Array.isArray(c)?c:[]).reduce((s,x)=>s+(Number(x.q||x.qty||1)||1),0)}catch{}try{const w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');wish=Array.isArray(w)?w.length:0}catch{}
+let cart=0,wish=0;try{const c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'[]');cart=Array.isArray(c)?c.reduce((s,x)=>s+(Number(x.q||x.qty||1)||1),0):Object.values(c||{}).reduce((s,q)=>s+(Number(q)||0),0)}catch{}try{const w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');wish=Array.isArray(w)?w.length:0}catch{}
 const bar=document.createElement('div');bar.className='safa-mtop';
 bar.innerHTML=`<a class="brand" href="${P}index.html" aria-label="Safa Studio home"><img src="${P}assets/safa-rose-wordmark.png" alt="Safa"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
 <a class="ic" href="${P}index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a>
