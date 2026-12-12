@@ -118,6 +118,12 @@
 .checkout-left{padding-top:129px}
 }
 
-/* Bayana card scroll target: sticky masthead + steps box ke neeche saaf dikhe */
-.bayana{scroll-margin-top:162px}
-@media(max-width:760px){.bayana{scroll-margin-top:150px}}
+/* Bayana card scroll target: card ka upar wala kinara steps bar ke bilkul
+   neeche (user ki dusri image jaisa) — pura card Continue bar se upar dikhe.
+   Desktop steps bottom ~133px, mobile ~125px, 8px gap. */
+.bayana{scroll-margin-top:142px}
+@media(max-width:760px){.bayana{scroll-margin-top:134px}}
+/* Bayana page ke aakhir ke qareeb hai: popup ke baad scroll wahan tak ja sake
+   is liye sirf usi waqt neeche extra jagah (warna page ke end par khaali tail) */
+.reference-checkout.bayana-scroll-room{padding-bottom:240px}
+@media(max-width:760px){.reference-checkout.bayana-scroll-room{padding-bottom:320px}}
