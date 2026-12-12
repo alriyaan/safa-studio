@@ -692,7 +692,7 @@
     const details = [];
     if (storeConfig.whatsappNumber) {
       const digits = String(storeConfig.whatsappNumber).replace(/\D/g, '');
-      if (digits) details.push(`<a href="https://wa.me/${digits}" target="_blank" rel="noreferrer">WhatsApp Safa Studio</a>`);
+      if (digits) details.push(`<a href="https://wa.me/${digits}" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none"><svg viewBox="0 0 32 32" width="22" height="22" fill="#fff"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3Zm6 15.7c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>WhatsApp 0304 1527064</a>`);
     }
     if (storeConfig.businessPhone) details.push(`<a href="tel:${esc(storeConfig.businessPhone)}">${esc(storeConfig.businessPhone)}</a>`);
     if (storeConfig.businessEmail) details.push(`<a href="mailto:${esc(storeConfig.businessEmail)}">${esc(storeConfig.businessEmail)}</a>`);
