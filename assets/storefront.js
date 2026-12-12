@@ -696,7 +696,7 @@
     }
     if (storeConfig.businessPhone) details.push(`<a href="tel:${esc(storeConfig.businessPhone)}">${esc(storeConfig.businessPhone)}</a>`);
     if (storeConfig.businessEmail) details.push(`<a href="mailto:${esc(storeConfig.businessEmail)}">${esc(storeConfig.businessEmail)}</a>`);
-    contactDetails.innerHTML = details.length ? details.join(' · ') : 'Business phone, WhatsApp and email details are pending setup.';
+    contactDetails.innerHTML = details.length ? details.join(' · ') : '';
   }
   document.addEventListener('click', e => {
     const quickToggle=e.target.closest('[data-quick-toggle]');
