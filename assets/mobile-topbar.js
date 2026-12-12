@@ -1,8 +1,8 @@
-(()=>{if(document.querySelector('.masthead'))return;
+(()=>{const P=location.pathname.includes('/categories/')?'../':'';
 const css=document.createElement('style');css.textContent=`
 .safa-mtop{display:none}
 @media(max-width:760px){
-body>header{display:none!important}
+body>header,.masthead{display:none!important}
 .safa-mtop{display:flex;align-items:center;gap:2px;height:72px;padding:0 10px;background:#FAF7F4;border-bottom:1px solid #dcc0b2;position:sticky;top:0;z-index:60}
 .safa-mtop .brand{display:flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none;margin-right:auto}
 .safa-mtop .brand img{width:94px;height:51px;object-fit:contain;display:block}
@@ -17,15 +17,15 @@ body>header{display:none!important}
 }`;document.head.appendChild(css);
 let cart=0,wish=0;try{const c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'[]');cart=(Array.isArray(c)?c:[]).reduce((s,x)=>s+(Number(x.q||x.qty||1)||1),0)}catch{}try{const w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');wish=Array.isArray(w)?w.length:0}catch{}
 const bar=document.createElement('div');bar.className='safa-mtop';
-bar.innerHTML=`<a class="brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
-<a class="ic" href="index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a>
-<a class="ic${wish?' wish-on':''}" href="index.html" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
-<a class="ic" href="bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="cnt">${cart}</span></a>
+bar.innerHTML=`<a class="brand" href="${P}index.html" aria-label="Safa Studio home"><img src="${P}assets/safa-rose-wordmark.png" alt="Safa"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
+<a class="ic" href="${P}index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a>
+<a class="ic${wish?' wish-on':''}" href="${P}index.html" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
+<a class="ic" href="${P}bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="cnt">${cart}</span></a>
 <button class="ic" id="safaMMenuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <nav class="safa-mnav" id="safaMNav" hidden>
-<a href="index.html#shop">Shop all</a><a href="index.html?new=1#shop">New arrivals</a><a href="index.html#categories">Categories</a><a href="my-orders.html">My Orders</a><a href="track-order.html">Track order</a><a href="returns.html">Returns &amp; exchanges</a>
+<a href="${P}index.html#shop">Shop all</a><a href="${P}index.html?new=1#shop">New arrivals</a><a href="${P}index.html#categories">Categories</a><a href="${P}my-orders.html">My Orders</a><a href="${P}track-order.html">Track order</a><a href="${P}returns.html">Returns &amp; exchanges</a>
 </nav>`;
-document.body.insertBefore(bar,document.body.firstChild);
+const ann=document.querySelector('.announce');if(ann&&ann.parentElement===document.body)ann.after(bar);else document.body.insertBefore(bar,document.body.firstChild);
 const rb=document.querySelector('.wrap .safa-brand');if(rb&&window.innerWidth<=760){const row=rb.parentElement;if(row)row.style.display='none'}
 bar.querySelector('#safaMMenuBtn').addEventListener('click',e=>{e.stopPropagation();const n=bar.querySelector('#safaMNav');n.hidden=!n.hidden});
 document.addEventListener('click',()=>{const n=bar.querySelector('#safaMNav');if(n)n.hidden=true});
