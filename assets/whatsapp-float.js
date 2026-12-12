@@ -1,6 +1,6 @@
 (()=>{if(document.querySelector('.safa-wa-float'))return;
 const css=document.createElement('style');css.textContent=`
-.safa-wa-float{position:fixed;right:16px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.28);z-index:90;text-decoration:none}
+.safa-wa-float{position:fixed;right:14px;bottom:92px;width:50px;height:50px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.28);z-index:90;text-decoration:none}
 .safa-wa-float svg{width:32px;height:32px;fill:#fff}
 .safa-wa-float:active{transform:scale(.96)}
 `;document.head.appendChild(css);
