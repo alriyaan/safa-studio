@@ -30,3 +30,4 @@ const rb=document.querySelector('.wrap .safa-brand');if(rb&&window.innerWidth<=7
 bar.querySelector('#safaMMenuBtn').addEventListener('click',e=>{e.stopPropagation();const n=bar.querySelector('#safaMNav');n.hidden=!n.hidden});
 document.addEventListener('click',()=>{const n=bar.querySelector('#safaMNav');if(n)n.hidden=true});
 })();
+(function(){try{var o=JSON.parse(localStorage.getItem('safa-my-orders-v1')||'[]');if(!o||!o.length){document.querySelectorAll('a[href*="my-orders.html"]').forEach(function(a){a.style.display='none'})}}catch(e){}})();
