@@ -651,7 +651,11 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#searchPanel')?.classList.remove('open'); });
   renderTrendingChips();
 
-  $('#bagButton')?.addEventListener('click', openDrawer);
+  $('#bagButton')?.addEventListener('click', () => {
+    // Mobile par cart popup extra step tha: seedha bag page kholo. Desktop par popup rehne do.
+    if (mobileLayout.matches) { location.href = (location.pathname.includes('/categories/') ? '../' : '') + 'bag.html'; return; }
+    openDrawer();
+  });
   $('#wishlistButton')?.addEventListener('click', openWishlist);
   $('#accountNavButton')?.addEventListener('click', openAccount);
   $('#checkoutButton')?.addEventListener('click', checkout);
