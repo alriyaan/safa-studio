@@ -964,3 +964,10 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 
 #fullBagSubtotal{font-size:19px!important}
 .checkout-bar-main .subtotal-old-row small{font-size:13px!important}
+
+/* Story right side: header Safa wordmark, no border (user pick 2026-12-12) */
+.story-art.story-logo{background:transparent;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible;padding:10px 0}
+.story-art.story-logo:before{content:none}
+.story-logo img{display:block;width:min(300px,68%);height:auto}
+.story-logo small{margin-top:16px;font-size:12px;letter-spacing:.32em;text-indent:.32em;color:#6f5a52;text-align:center;white-space:nowrap}
+@media (max-width:700px){.story-logo img{width:min(250px,64%)}.story-logo small{margin-top:12px;font-size:10.5px;letter-spacing:.26em;text-indent:.26em}}
