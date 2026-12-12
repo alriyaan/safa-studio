@@ -25,7 +25,10 @@
   let perPage = 24, columns = mobileLayout.matches ? 2 : 6, currentPage = 1, toastTimer;
   let cart = normalizeCart(load('safa-studio-cart-v3', {})), wishlist = load('safa-studio-wishlist-v1', []);
   const storeConfig = window.SAFA_STORE_CONFIG || {};
-  let selectedBagKeys = new Set(Object.keys(cart));
+  const savedBagSelection = load('safa-bag-selection-v1', null);
+  let selectedBagKeys = Array.isArray(savedBagSelection)
+    ? new Set(savedBagSelection.filter(key => Number(cart[key]) > 0))
+    : new Set(Object.keys(cart));
 
   function load(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } }
   function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
@@ -475,6 +478,7 @@
     if ($('#subtotal')) $('#subtotal').textContent = money(subtotal);
     const drawerCheckout = $('#checkoutButton'); if (drawerCheckout) { drawerCheckout.disabled = !rows.length; drawerCheckout.style.opacity = rows.length ? '1' : '.55'; }
     save('safa-studio-cart-v3', cart);
+    save('safa-bag-selection-v1', [...selectedBagKeys].filter(key => Number(cart[key]) > 0));
   }
   function openDrawer() {
     const overlay = $('#overlay'), drawer = $('#cartDrawer'); if (!overlay || !drawer) return;
