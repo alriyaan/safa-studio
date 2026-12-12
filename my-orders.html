@@ -66,7 +66,7 @@ function render(){
 render();
 orders.forEach(function(o){
  if(!o.number||!o.phone)return;
- fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order='+encodeURIComponent(o.number)+'&phone='+encodeURIComponent(o.phone))
+ fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id='+encodeURIComponent(o.number)+'&phone='+encodeURIComponent(o.phone))
  .then(function(r){return r.ok?r.json():null}).then(function(j){
    if(j&&j.status&&j.status!==o.status){o.status=j.status;if(j.total)o.total=j.total;
      try{localStorage.setItem('safa-my-orders-v1',JSON.stringify(orders))}catch(e){}
