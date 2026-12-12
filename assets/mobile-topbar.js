@@ -1,0 +1,32 @@
+(()=>{if(document.querySelector('.masthead'))return;
+const css=document.createElement('style');css.textContent=`
+.safa-mtop{display:none}
+@media(max-width:760px){
+body>header{display:none!important}
+.safa-mtop{display:flex;align-items:center;gap:2px;height:72px;padding:0 10px;background:#FAF7F4;border-bottom:1px solid #dcc0b2;position:sticky;top:0;z-index:60}
+.safa-mtop .brand{display:flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none;margin-right:auto}
+.safa-mtop .brand img{width:94px;height:51px;object-fit:contain;display:block}
+.safa-mtop .brand small{font-size:6.6px;letter-spacing:.14em;color:#8a5647;margin-top:5px;white-space:nowrap;text-align:center}
+.safa-mtop .ic{height:42px;min-width:38px;border:0;background:transparent;color:#3B0B14;display:inline-flex;align-items:center;justify-content:center;position:relative;border-radius:50%;cursor:pointer;padding:0;text-decoration:none}
+.safa-mtop .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.safa-mtop .wish-on{color:#d62031}
+.safa-mtop .wish-on svg{fill:#d62031}
+.safa-mtop .cnt{position:absolute;top:2px;right:0;min-width:17px;height:17px;border-radius:50%;background:#3B0B14;color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px;font-family:Arial,sans-serif}
+.safa-mnav{position:absolute;right:8px;top:76px;width:220px;background:#fff;border:1px solid #eadfd9;border-radius:16px;box-shadow:0 16px 40px rgba(59,11,20,.16);overflow:hidden;z-index:61}
+.safa-mnav a{display:block;padding:13px 16px;color:#3B0B14;text-decoration:none;font-weight:600;font-family:Arial,sans-serif;font-size:15px;border-bottom:1px solid #f3e8e2}
+}`;document.head.appendChild(css);
+let cart=0,wish=0;try{const c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'[]');cart=(Array.isArray(c)?c:[]).reduce((s,x)=>s+(Number(x.q||x.qty||1)||1),0)}catch{}try{const w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');wish=Array.isArray(w)?w.length:0}catch{}
+const bar=document.createElement('div');bar.className='safa-mtop';
+bar.innerHTML=`<a class="brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
+<a class="ic" href="index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a>
+<a class="ic${wish?' wish-on':''}" href="index.html" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
+<a class="ic" href="bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="cnt">${cart}</span></a>
+<button class="ic" id="safaMMenuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="safa-mnav" id="safaMNav" hidden>
+<a href="index.html#shop">Shop all</a><a href="index.html?new=1#shop">New arrivals</a><a href="index.html#categories">Categories</a><a href="my-orders.html">My Orders</a><a href="track-order.html">Track order</a><a href="returns.html">Returns &amp; exchanges</a>
+</nav>`;
+document.body.insertBefore(bar,document.body.firstChild);
+const rb=document.querySelector('.wrap .safa-brand');if(rb&&window.innerWidth<=760){const row=rb.parentElement;if(row)row.style.display='none'}
+bar.querySelector('#safaMMenuBtn').addEventListener('click',e=>{e.stopPropagation();const n=bar.querySelector('#safaMNav');n.hidden=!n.hidden});
+document.addEventListener('click',()=>{const n=bar.querySelector('#safaMNav');if(n)n.hidden=true});
+})();
