@@ -987,4 +987,4 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .service-acc-body p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
 .service-acc-link{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--wine);text-decoration:underline;text-underline-offset:3px}
 
-.bag-back-pill{display:inline-flex;align-items:center;padding:7px 14px;margin:0 0 12px;border:1px solid #e3d5cd;border-radius:999px;background:#fff;color:var(--wine,#3B0B14);font-size:13px;font-weight:600;text-decoration:none}
+.bag-back-pill{display:inline-flex;align-items:center;gap:2px;padding:8px 16px 8px 12px;margin:0 0 14px;border:1px solid rgba(216,156,126,.65);border-radius:999px;background:linear-gradient(180deg,#fffdfb,#faf3ee);color:#3B0B14;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 1px 3px rgba(59,11,20,.06)}.bag-back-pill:active{background:#f3e7de}
