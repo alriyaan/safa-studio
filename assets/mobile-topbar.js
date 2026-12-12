@@ -1,4 +1,4 @@
-(()=>{const P=location.pathname.includes('/categories/')?'../':'';
+(()=>{if(document.querySelector('.masthead'))return;const P=location.pathname.includes('/categories/')?'../':'';
 const css=document.createElement('style');css.textContent=`
 .safa-mtop{display:none}
 @media(max-width:760px){
