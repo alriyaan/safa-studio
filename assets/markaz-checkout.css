@@ -117,3 +117,7 @@
 .checkout-layout{margin-top:-129px}
 .checkout-left{padding-top:129px}
 }
+
+/* Bayana card scroll target: sticky masthead + steps box ke neeche saaf dikhe */
+.bayana{scroll-margin-top:162px}
+@media(max-width:760px){.bayana{scroll-margin-top:150px}}
