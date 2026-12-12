@@ -478,7 +478,9 @@
     if ($('#subtotal')) $('#subtotal').textContent = money(subtotal);
     const drawerCheckout = $('#checkoutButton'); if (drawerCheckout) { drawerCheckout.disabled = !rows.length; drawerCheckout.style.opacity = rows.length ? '1' : '.55'; }
     save('safa-studio-cart-v3', cart);
-    save('safa-bag-selection-v1', [...selectedBagKeys].filter(key => Number(cart[key]) > 0));
+    // Selection yahan save NAHI hoti: render har page/tab par chalta hai, aur purana
+    // khula tab apni purani all-select halat se saved selection overwrite kar deta tha.
+    // Selection sirf asal change par save hoti hai (checkbox/select-all/add/remove).
   }
   function openDrawer() {
     const overlay = $('#overlay'), drawer = $('#cartDrawer'); if (!overlay || !drawer) return;
@@ -562,7 +564,7 @@
       return false;
     }
     const identity = cartIdentity(id, size, color);
-    cart[identity]=(cart[identity]||0)+Math.max(1,Number(quantity)||1); selectedBagKeys.add(identity);
+    reloadSavedSelection(); cart[identity]=(cart[identity]||0)+Math.max(1,Number(quantity)||1); selectedBagKeys.add(identity); saveBagSelection();
     updateCart(); toast('Added to your bag'); return true;
   }
   window.SAFA_ADD_TO_CART = addToCart;
@@ -661,19 +663,26 @@
   });
   $('.bag-breakdown')?.addEventListener('toggle', event => { const toggle = $('#breakdownToggle'); if (toggle) toggle.textContent = event.currentTarget.open ? 'Hide' : 'View breakdown'; });
   function saveBagSelection() { save('safa-bag-selection-v1', [...selectedBagKeys].filter(key => Number(cart[key]) > 0)); }
+  function reloadSavedSelection() {
+    cart = normalizeCart(load('safa-studio-cart-v3', {}));
+    const savedSelection = load('safa-bag-selection-v1', null);
+    selectedBagKeys = Array.isArray(savedSelection)
+      ? new Set(savedSelection.filter(key => Number(cart[key]) > 0))
+      : new Set(Object.keys(cart));
+  }
   document.addEventListener('change', event => {
     if (event.target.id === 'selectAllBag' || event.target.id === 'selectStoreBag') { selectedBagKeys = event.target.checked ? new Set(Object.keys(cart)) : new Set(); saveBagSelection(); updateCart(); }
     else if (event.target.matches('[data-bag-select]')) { event.target.checked ? selectedBagKeys.add(event.target.dataset.bagSelect) : selectedBagKeys.delete(event.target.dataset.bagSelect); saveBagSelection(); updateCart(); }
   });
   // Back (bfcache) par page purani memory ke saath wapas aata hai jahan sab select thay;
   // saved selection storage se dobara parh kar lagao, warna purani halat saved selection ko overwrite kar deti hai.
-  window.addEventListener('pageshow', () => {
-    cart = normalizeCart(load('safa-studio-cart-v3', {}));
-    const savedSelection = load('safa-bag-selection-v1', null);
-    selectedBagKeys = Array.isArray(savedSelection)
-      ? new Set(savedSelection.filter(key => Number(cart[key]) > 0))
-      : new Set(Object.keys(cart));
-    updateCart();
+  window.addEventListener('pageshow', () => { reloadSavedSelection(); updateCart(); });
+  // Dusra tab selection badle to is tab ki purani halat peeche na rahe.
+  window.addEventListener('storage', event => {
+    if (event.key === 'safa-bag-selection-v1' || event.key === 'safa-studio-cart-v3') { reloadSavedSelection(); updateCart(); }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { reloadSavedSelection(); updateCart(); }
   });
   const contactForm = $('#contactForm');
   contactForm?.addEventListener('submit', async event => {
@@ -753,8 +762,8 @@
     const add=e.target.closest('[data-add]'); if(add){quickAdd(add.dataset.add);return;}
     const view=e.target.closest('[data-view]'); if(view){showProduct(view.dataset.view);return;}
     const wish=e.target.closest('[data-wish]'); if(wish){const id=wish.dataset.wish;wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save('safa-studio-wishlist-v1',wishlist);renderProducts();updateWishlistIcon();toast(wishlist.includes(id)?'Saved to wishlist':'Removed from wishlist');return;}
-    const qty=e.target.closest('[data-cart-qty]'); if(qty){const key=qty.dataset.cartQty;cart[key]=Math.max(0,(cart[key]||0)+Number(qty.dataset.delta));if(!cart[key])delete cart[key];updateCart();return;}
-    const rem=e.target.closest('[data-remove-cart]'); if(rem){delete cart[rem.dataset.removeCart];updateCart();return;}
+    const qty=e.target.closest('[data-cart-qty]'); if(qty){const key=qty.dataset.cartQty;reloadSavedSelection();cart[key]=Math.max(0,(cart[key]||0)+Number(qty.dataset.delta));if(!cart[key])delete cart[key];saveBagSelection();updateCart();return;}
+    const rem=e.target.closest('[data-remove-cart]'); if(rem){reloadSavedSelection();delete cart[rem.dataset.removeCart];selectedBagKeys.delete(rem.dataset.removeCart);saveBagSelection();updateCart();return;}
     const wrem=e.target.closest('[data-wishlist-remove]'); if(wrem){const id=wrem.dataset.wishlistRemove;wishlist=wishlist.filter(x=>x!==id);save('safa-studio-wishlist-v1',wishlist);renderProducts();updateWishlistIcon();if($('#modalTitle')?.textContent==='Wishlist'){$('#modalContent').innerHTML=renderWishlistModal();}toast('Removed from wishlist');return;}
     if(e.target.closest('[data-close]')){closeUI();return;}
     if(e.target===$('#overlay')){closeUI();}
