@@ -80,4 +80,23 @@
 .reference-checkout{padding-bottom:84px}@media(max-width:760px){.reference-checkout{padding-bottom:98px}}
 
 /* Bayana advance popup (orders over PKR 10,000) */
-.bayana-popup-inner{position:relative;padding:28px 24px 22px;text-align:center;background:#fff}.bayana-popup-inner h2{font:600 19px Arial,sans-serif;color:#3B0B14;margin:0 28px 12px}.bayana-popup-inner p{font-size:13px;line-height:1.6;color:#6e554e;margin:0 0 10px}.bayana-popup-support{color:#98635d!important}.bayana-popup-x{position:absolute;top:8px;right:12px;border:0;background:none;color:#806a62;font-size:25px;cursor:pointer;min-width:36px;min-height:36px}.bayana-popup-actions{display:flex;gap:10px;margin-top:18px}.bayana-popup-actions .button-primary{flex:1;cursor:pointer}.bayana-popup-support-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #D89C7E;border-radius:28px;color:#7b3842;background:#fff9f6;font:600 13px Arial,sans-serif;text-decoration:none;padding:0 14px}@media(max-width:760px){.bayana-popup-actions{flex-direction:column-reverse}.bayana-popup-actions .button-primary,.bayana-popup-support-btn{width:100%}}
+#bayanaPopup{width:min(430px,calc(100% - 28px));border:2px solid #c9a24b;border-radius:22px;background:linear-gradient(165deg,#5c1024 0%,#470d1e 55%,#3B0B14 100%);color:#fdf3e3;box-shadow:0 24px 70px #1c050bcc}
+#bayanaPopup::backdrop{background:#16040acc}
+.bayana-popup-inner{position:relative;margin:7px;border:1px solid #c9a24bbf;border-radius:16px;padding:26px 26px 30px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#ffffff14,transparent 60%)}
+.bayana-popup-ornament{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 44px 14px;color:#c9a24b}
+.bayana-popup-ornament span{flex:0 1 74px;height:1px;background:linear-gradient(90deg,transparent,#c9a24b)}
+.bayana-popup-ornament span:last-child{background:linear-gradient(90deg,#c9a24b,transparent)}
+.bayana-popup-ornament i{font-style:normal;font-size:11px;line-height:1}
+.bayana-popup-inner h2{font:700 30px/1.25 Georgia,'Times New Roman',serif;color:#f0d9a8;margin:0 10px 16px}
+.bayana-popup-inner p{font-size:15px;line-height:1.55;color:#fdf3e3;margin:0 0 14px}
+.bayana-popup-amount{background:#fdf6e9;border-radius:18px;padding:16px 14px 18px;margin:18px 2px 16px;box-shadow:0 10px 26px #1c050b59}
+.bayana-popup-amount small{display:block;font:700 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5c1024;margin-bottom:6px}
+.bayana-popup-amount strong{display:block;font:700 34px/1.15 Georgia,'Times New Roman',serif;color:#470d1e}
+.bayana-popup-remaining{font-weight:700;color:#fff!important;margin-bottom:12px!important}
+.bayana-popup-support{color:#e8c9bd!important;font-size:14px!important;margin-bottom:0!important}
+.bayana-popup-x{position:absolute;top:6px;right:10px;border:0;background:none;color:#fdf3e3;font-size:26px;cursor:pointer;min-width:38px;min-height:38px;line-height:1}
+.bayana-popup-actions{display:flex;gap:12px;margin-top:22px}
+.bayana-popup-actions .button-primary{flex:1;min-height:54px;cursor:pointer;background:linear-gradient(180deg,#e3c06a,#c9a24b);color:#3B0B14;font:700 15px Arial,sans-serif;border-radius:30px;box-shadow:0 8px 20px #1c050b66}
+.bayana-popup-actions .button-primary:hover{background:linear-gradient(180deg,#eccb7c,#d4ae55)}
+.bayana-popup-support-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:54px;border:1.5px solid #c9a24b;border-radius:30px;color:#f0d9a8;background:transparent;font:700 15px Arial,sans-serif;text-decoration:none;padding:0 12px}
+@media(max-width:420px){.bayana-popup-inner{padding:22px 17px 24px}.bayana-popup-inner h2{font-size:26px}.bayana-popup-amount strong{font-size:29px}.bayana-popup-actions{gap:9px}.bayana-popup-actions .button-primary,.bayana-popup-support-btn{font-size:13.5px;padding:0 8px}}
