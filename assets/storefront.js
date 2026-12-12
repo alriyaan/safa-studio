@@ -468,6 +468,7 @@
       const discountAmount = $('#discountAmount'); if (discountAmount) discountAmount.textContent = `− ${money(promo.discount)}`;
       const original = $('#originalSubtotal'); if (original) { original.hidden = !promo.discount; original.textContent = money(selectedSubtotal); }
       const amount = $('#fullBagSubtotal'); if (amount) amount.textContent = money(promo.total);
+      const delLabel = document.querySelector('.subtotal-old-row small'); if (delLabel) { const free = promo.total >= 2499; delLabel.textContent = free ? '+ FREE delivery' : '+ delivery'; delLabel.style.color = free ? '#1e7d46' : ''; delLabel.style.fontWeight = free ? '700' : ''; }
       const breakdown = $('#fullBagBreakdown'); if (breakdown) breakdown.textContent = money(promo.total);
       const breakdownRow = $('#breakdownDiscountRow'); if (breakdownRow) breakdownRow.hidden = !promo.discount;
       const breakdownDiscount = $('#breakdownDiscount'); if (breakdownDiscount) breakdownDiscount.textContent = `− ${money(promo.discount)}`;
