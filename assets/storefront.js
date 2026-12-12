@@ -660,9 +660,20 @@
     location.href = 'checkout.html?selected=1';
   });
   $('.bag-breakdown')?.addEventListener('toggle', event => { const toggle = $('#breakdownToggle'); if (toggle) toggle.textContent = event.currentTarget.open ? 'Hide' : 'View breakdown'; });
+  function saveBagSelection() { save('safa-bag-selection-v1', [...selectedBagKeys].filter(key => Number(cart[key]) > 0)); }
   document.addEventListener('change', event => {
-    if (event.target.id === 'selectAllBag' || event.target.id === 'selectStoreBag') { selectedBagKeys = event.target.checked ? new Set(Object.keys(cart)) : new Set(); updateCart(); }
-    else if (event.target.matches('[data-bag-select]')) { event.target.checked ? selectedBagKeys.add(event.target.dataset.bagSelect) : selectedBagKeys.delete(event.target.dataset.bagSelect); updateCart(); }
+    if (event.target.id === 'selectAllBag' || event.target.id === 'selectStoreBag') { selectedBagKeys = event.target.checked ? new Set(Object.keys(cart)) : new Set(); saveBagSelection(); updateCart(); }
+    else if (event.target.matches('[data-bag-select]')) { event.target.checked ? selectedBagKeys.add(event.target.dataset.bagSelect) : selectedBagKeys.delete(event.target.dataset.bagSelect); saveBagSelection(); updateCart(); }
+  });
+  // Back (bfcache) par page purani memory ke saath wapas aata hai jahan sab select thay;
+  // saved selection storage se dobara parh kar lagao, warna purani halat saved selection ko overwrite kar deti hai.
+  window.addEventListener('pageshow', () => {
+    cart = normalizeCart(load('safa-studio-cart-v3', {}));
+    const savedSelection = load('safa-bag-selection-v1', null);
+    selectedBagKeys = Array.isArray(savedSelection)
+      ? new Set(savedSelection.filter(key => Number(cart[key]) > 0))
+      : new Set(Object.keys(cart));
+    updateCart();
   });
   const contactForm = $('#contactForm');
   contactForm?.addEventListener('submit', async event => {
