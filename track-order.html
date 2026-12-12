@@ -17,6 +17,8 @@ document.getElementById('trackForm').addEventListener('submit', async function (
   if (!this.reportValidity()) return;
   var phone = document.getElementById('phone').value.trim();
   var orderId = document.getElementById('orderId').value.replace(/\D+/g, '');
+  var phoneDigits = phone.replace(/\D+/g, '');
+  if (phoneDigits.length <= 6 && orderId.length >= 10) { var t = phoneDigits; phoneDigits = orderId; orderId = t; phone = phoneDigits; }
   var title = document.getElementById('messageTitle');
   var updateBox = document.getElementById('updateBox'); if (updateBox) updateBox.style.display='block';
   var body = document.getElementById('messageBody');
