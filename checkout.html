@@ -19,24 +19,27 @@
 @keyframes safaSpin{to{transform:rotate(360deg)}}
 .coupon-card.safa-coupon-loading #couponInput{opacity:.45}
 .coupon-card.safa-coupon-loading #couponApply{background:#3B0B14!important;color:#fff!important;opacity:1!important;cursor:wait!important}
-.safa-coupon-loading-overlay{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(255,251,247,.96);border-radius:inherit;overflow:hidden;text-align:center;padding:18px}
-.safa-coupon-loading-overlay .safa-big-spinner{width:58px;height:58px;border-radius:50%;border:6px solid #f0ddd2;border-top-color:#3B0B14;border-right-color:#D89C7E;animation:safaSpin .7s linear infinite}
-.safa-coupon-loading-overlay strong{color:#3B0B14;font-size:19px;line-height:1.25}
-.safa-coupon-loading-overlay span{color:#8a5a3b;font-weight:700;font-size:13px;letter-spacing:.04em}
-.safa-coupon-progress{width:min(260px,80%);height:8px;border-radius:99px;background:#f0ddd2;overflow:hidden}
-.safa-coupon-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3B0B14,#D89C7E,#c9a227);animation:safaCouponProgress 1.8s ease forwards}
+.safa-coupon-popup{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(59,11,20,.58);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:20px;box-sizing:border-box}
+.safa-coupon-popup-card{position:relative;width:min(430px,92vw);background:#fffbf7;border-radius:26px;box-shadow:0 24px 70px rgba(30,5,12,.45);overflow:hidden;text-align:center;padding:38px 28px 34px;box-sizing:border-box;animation:safaPopupIn .28s ease both}
+@keyframes safaPopupIn{0%{transform:scale(.9) translateY(14px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+.safa-coupon-popup .safa-big-spinner{width:76px;height:76px;margin:0 auto;border-radius:50%;border:8px solid #f0ddd2;border-top-color:#3B0B14;border-right-color:#D89C7E;animation:safaSpin .7s linear infinite}
+.safa-coupon-popup strong{display:block;color:#3B0B14;font-size:23px;line-height:1.25;margin-top:20px}
+.safa-coupon-popup .safa-popup-code{display:block;color:#8a5a3b;font-weight:800;font-size:14px;letter-spacing:.08em;margin-top:8px}
+.safa-coupon-popup .safa-popup-sub{display:block;color:#1e7d46;font-weight:800;font-size:16px;margin-top:10px}
+.safa-coupon-popup .safa-popup-error{display:block;color:#b3261e;font-weight:700;font-size:15px;margin-top:10px;line-height:1.45}
+.safa-coupon-progress{width:min(280px,82%);height:9px;margin:22px auto 0;border-radius:99px;background:#f0ddd2;overflow:hidden}
+.safa-coupon-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3B0B14,#D89C7E,#c9a227);animation:safaCouponProgress 1.85s ease forwards}
 @keyframes safaCouponProgress{0%{width:4%}55%{width:68%}100%{width:96%}}
-.safa-loading-dots i{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#D89C7E;animation:safaDotBounce .8s ease-in-out infinite}
+.safa-loading-dots{margin-top:18px}
+.safa-loading-dots i{display:inline-block;width:10px;height:10px;margin:0 4px;border-radius:50%;background:#D89C7E;animation:safaDotBounce .8s ease-in-out infinite}
 .safa-loading-dots i:nth-child(2){animation-delay:.15s;background:#3B0B14}
 .safa-loading-dots i:nth-child(3){animation-delay:.3s;background:#c9a227}
-@keyframes safaDotBounce{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-7px);opacity:1}}
-.safa-coupon-celebration{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,251,247,.94);border-radius:inherit;overflow:hidden;pointer-events:none;text-align:center;padding:16px}
-.safa-coupon-celebration .safa-tick{width:54px;height:54px;border-radius:50%;background:#17a65a;color:#fff;font-size:30px;line-height:54px;font-weight:800;animation:safaTickPop .45s ease both}
+@keyframes safaDotBounce{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-8px);opacity:1}}
+.safa-coupon-popup .safa-tick{width:76px;height:76px;margin:0 auto;border-radius:50%;background:#17a65a;color:#fff;font-size:42px;line-height:76px;font-weight:800;animation:safaTickPop .45s ease both}
+.safa-coupon-popup .safa-cross{width:76px;height:76px;margin:0 auto;border-radius:50%;background:#b3261e;color:#fff;font-size:40px;line-height:76px;font-weight:800;animation:safaTickPop .45s ease both}
 @keyframes safaTickPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
-.safa-coupon-celebration strong{color:#3B0B14;font-size:18px}
-.safa-coupon-celebration span{color:#1e7d46;font-weight:700;font-size:14px}
-.safa-confetti{position:absolute;top:-12px;width:8px;height:13px;border-radius:2px;animation:safaConfettiFall 1.9s ease-in both}
-@keyframes safaConfettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(340px) rotate(560deg);opacity:0}}
+.safa-confetti{position:absolute;top:-14px;width:9px;height:15px;border-radius:2px;animation:safaConfettiFall 2.1s ease-in both;pointer-events:none}
+@keyframes safaConfettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(420px) rotate(560deg);opacity:0}}}
 </style>
 <script>
 (function(){
@@ -45,44 +48,61 @@ input=document.getElementById('couponInput'),card=document.querySelector('.coupo
 applied=document.getElementById('couponApplied');
 if(!form||!btn||!input||!card)return;
 var busy=false,ready=false;
-function celebrate(){
-  var old=card.querySelector('.safa-coupon-celebration');if(old)old.remove();
-  var saved=(document.getElementById('appliedDiscount')||{}).textContent||'';
-  saved=saved.replace(/[\u2212-]/g,'').trim();
-  var ov=document.createElement('div');ov.className='safa-coupon-celebration';
-  var colors=['#3B0B14','#D89C7E','#c9a227','#17a65a','#e8b4a0'];
-  for(var i=0;i<42;i++){var c=document.createElement('i');c.className='safa-confetti';
-    c.style.left=(Math.random()*98)+'%';c.style.background=colors[i%colors.length];
-    c.style.animationDelay=(Math.random()*0.45)+'s';
-    if(i%3===0)c.style.borderRadius='50%';ov.appendChild(c);}
-  var tick=document.createElement('div');tick.className='safa-tick';tick.textContent='\u2713';ov.appendChild(tick);
-  var t=document.createElement('strong');t.textContent='Coupon applied!';ov.appendChild(t);
-  if(saved){var sp=document.createElement('span');sp.textContent='You saved '+saved;ov.appendChild(sp);}
-  card.appendChild(ov);
-  setTimeout(function(){if(ov.parentNode)ov.remove();},2300);
+var popup=null,popupCard=null;
+function openPopup(){
+  closePopup();
+  popup=document.createElement('div');popup.className='safa-coupon-popup';
+  popup.setAttribute('role','status');popup.setAttribute('aria-live','polite');
+  popupCard=document.createElement('div');popupCard.className='safa-coupon-popup-card';
+  popup.appendChild(popupCard);document.body.appendChild(popup);
+  document.body.style.overflow='hidden';
+}
+function closePopup(){
+  var old=document.querySelector('.safa-coupon-popup');if(old)old.remove();
+  popup=null;popupCard=null;document.body.style.overflow='';
 }
 function showLoading(){
-  var old=card.querySelector('.safa-coupon-loading-overlay');if(old)old.remove();
-  var ov=document.createElement('div');ov.className='safa-coupon-loading-overlay';
-  ov.setAttribute('role','status');ov.setAttribute('aria-live','polite');
-  var sp=document.createElement('div');sp.className='safa-big-spinner';ov.appendChild(sp);
-  var t=document.createElement('strong');t.textContent='Coupon lag raha hai...';ov.appendChild(t);
+  openPopup();
+  var sp=document.createElement('div');sp.className='safa-big-spinner';popupCard.appendChild(sp);
+  var t=document.createElement('strong');t.textContent='Coupon lag raha hai...';popupCard.appendChild(t);
   var code=(input.value||'').trim().toUpperCase();
-  if(code){var cs=document.createElement('span');cs.textContent=code;ov.appendChild(cs);}
+  if(code){var cs=document.createElement('span');cs.className='safa-popup-code';cs.textContent=code;popupCard.appendChild(cs);}
   var bar=document.createElement('div');bar.className='safa-coupon-progress';
-  bar.appendChild(document.createElement('i'));ov.appendChild(bar);
+  bar.appendChild(document.createElement('i'));popupCard.appendChild(bar);
   var dots=document.createElement('div');dots.className='safa-loading-dots';
-  dots.innerHTML='<i></i><i></i><i></i>';ov.appendChild(dots);
-  card.appendChild(ov);
+  dots.innerHTML='<i></i><i></i><i></i>';popupCard.appendChild(dots);
 }
-function hideLoading(){
-  var ov=card.querySelector('.safa-coupon-loading-overlay');if(ov)ov.remove();
+function showCelebration(){
+  if(!popupCard)openPopup();
+  popupCard.innerHTML='';
+  var colors=['#3B0B14','#D89C7E','#c9a227','#17a65a','#e8b4a0'];
+  for(var i=0;i<52;i++){var c=document.createElement('i');c.className='safa-confetti';
+    c.style.left=(Math.random()*97)+'%';c.style.background=colors[i%colors.length];
+    c.style.animationDelay=(Math.random()*0.45)+'s';
+    if(i%3===0)c.style.borderRadius='50%';popupCard.appendChild(c);}
+  var tick=document.createElement('div');tick.className='safa-tick';tick.textContent='\u2713';popupCard.appendChild(tick);
+  var t=document.createElement('strong');t.textContent='Coupon applied!';popupCard.appendChild(t);
+  var saved=(document.getElementById('appliedDiscount')||{}).textContent||'';
+  saved=saved.replace(/[\u2212-]/g,'').trim();
+  if(saved){var sp=document.createElement('span');sp.className='safa-popup-sub';sp.textContent='You saved '+saved;popupCard.appendChild(sp);}
+  setTimeout(closePopup,2400);
+}
+function showError(){
+  if(!popupCard)openPopup();
+  popupCard.innerHTML='';
+  var cross=document.createElement('div');cross.className='safa-cross';cross.textContent='\u00d7';popupCard.appendChild(cross);
+  var t=document.createElement('strong');t.textContent='Coupon nahi laga';popupCard.appendChild(t);
+  var msg=(document.getElementById('couponMessage')||{}).textContent||'';
+  var sp=document.createElement('span');sp.className='safa-popup-error';
+  sp.textContent=msg.trim()||'Ye code durust nahi hai, dobara check karke lagayen.';
+  popupCard.appendChild(sp);
+  setTimeout(closePopup,2000);
 }
 function finish(){
-  busy=false;card.classList.remove('safa-coupon-loading');hideLoading();
+  busy=false;card.classList.remove('safa-coupon-loading');
   input.disabled=false;
   var ok=applied&&!applied.hidden;
-  if(ok)celebrate();
+  if(ok)showCelebration();else showError();
 }
 function run(submitFn){
   if(busy)return;busy=true;
