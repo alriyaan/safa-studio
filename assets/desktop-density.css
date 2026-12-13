@@ -375,3 +375,25 @@ html,body{margin:0!important}
 .track-page .footer{padding:4px 0!important}
 .track-page .content.wrap{padding-bottom:2px!important}
 }
+@media(min-width:761px){
+.contact-card{padding:9px 20px!important}
+.footer{padding:8px 0 5px!important}
+.manual-page .card{padding:10px 14px!important}
+.track-page .card.form,.track-page .card.result{padding:9px 16px!important}
+}
+@media(min-width:761px){
+.contact-page{padding-top:4px!important}
+.breadcrumb{padding:4px 0!important}
+.track-page .hero.wrap{padding-top:4px!important}
+}
+@media(min-width:761px){
+.contact-card textarea{min-height:42px!important}
+.footer-top{padding-bottom:2px!important}
+.track-page .footer{padding:3px 0!important}
+}
+@media(min-width:761px){.copyright{margin-top:4px!important;padding-top:4px!important}.contact-page{padding-bottom:4px!important}}
+@media(min-width:761px){.footer{padding-bottom:3px!important}}
+@media(min-width:761px){
+.track-page .hero-badge{top:34px!important;right:9%!important;width:76px!important;height:76px!important;font-size:12px!important}
+.track-page .hero>div:first-child{margin:0 0 4px!important}
+}
