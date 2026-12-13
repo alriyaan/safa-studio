@@ -66,3 +66,29 @@
 @media(min-width:761px){
   .checkout-container{width:min(1220px,calc(100% - 48px))!important}
 }
+
+/* Bayana no-jump (2026-12-13): Bayana khulne par panel band wali
+   payment height (426px) ke andar hi fit ho, taake address/coupon
+   box na khinchen na hilen. Sirf khuli halat compact hai, band
+   halat aur mobile bilkul waisay hi. */
+@media(min-width:761px){
+  #paymentCard.bayana-open .bayana-head{padding:6px 14px!important}
+  #paymentCard.bayana-open .bayana-body{padding:8px 14px!important;min-height:0!important}
+  #paymentCard.bayana-open .bayana-advance{margin-bottom:6px!important}
+  #paymentCard.bayana-open .bayana-method-cards{margin-top:6px!important}
+  #paymentCard.bayana-open .bayana-method-card{min-height:44px!important;padding:5px 4px!important}
+  #paymentCard.bayana-open .bayana-method-card.selected{padding:4px 3px!important}
+  #paymentCard.bayana-open .bayana-method-card img{height:18px!important}
+  #paymentCard.bayana-open .bayana-percentage{margin:2px 0 0!important}
+  #paymentCard.bayana-open .bayana-range{margin:3px 0 4px!important}
+  #paymentCard.bayana-open .bayana-body p{margin:2px 0 4px!important}
+  #paymentCard.bayana-open .bayana-amounts{padding:6px 12px!important}
+  #paymentCard.bayana-open .bayana-body .bayana-note:last-of-type{margin-top:3px!important;margin-bottom:0!important}
+}
+/* Chhoti height par band height 398px hai, khula panel usi ke andar. */
+@media(min-width:761px) and (max-height:640px){
+  #paymentCard.bayana-open .bayana-head{padding:5px 14px!important}
+  #paymentCard.bayana-open .bayana-body{padding:6px 14px!important}
+  #paymentCard.bayana-open .bayana-method-card{min-height:40px!important}
+  #paymentCard.bayana-open .bayana-amounts{padding:5px 12px!important}
+}
