@@ -156,3 +156,17 @@
 @media(min-width:761px){
   .checkout-bag-button,#bottomAction{width:158px!important;min-width:158px!important;max-width:158px!important;flex:0 0 158px!important;box-sizing:border-box!important;justify-content:center!important;text-align:center!important}
 }
+
+/* Bank transfer icon (2026-12-13): Bayana mein baqi teenon ke logo
+   thay, Bank ke saath kuch nahi tha, pheeka lagta tha. Ab burgundy /
+   rose-gold bank building icon dono jagah hai: Bayana card baqion
+   jaisa icon upar, label neeche; Payment options mein purane patle
+   icon ki jagah yehi saaf icon, baqi logos ke size ke barabar.
+   Selected state simple hara border hi hai, circle wapas nahi aaya.
+   Sirf desktop, mobile par purana icon aur layout waisa hi. */
+@media(min-width:761px){
+  .bank-illustration svg{display:none!important}
+  .bank-illustration .bank-icon-desktop{display:block!important;width:32px!important;height:32px!important;object-fit:contain}
+  .bayana-method-card.bank{flex-direction:column!important;gap:3px!important;font-size:inherit!important;font-weight:400!important}
+  .bayana-method-card.bank small{font-size:11px!important}
+}
