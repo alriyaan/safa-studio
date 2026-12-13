@@ -341,3 +341,21 @@
   #paymentCard .wallet-choice[data-wallet="upaisa"]>span{width:104px!important}
   #paymentCard .wallet-choice small{font-size:13px!important;font-weight:600;line-height:1.2}
 }
+
+/* Checkout wallet boxes sirf logo, teeno same size (2026-12-14 user order,
+   sirf desktop): JazzCash square aur Easypaisa/U Paisa chaure thay, neeche
+   alag naam bhi tha jabke logo mein hi naam likha hai. Ab teeno box bilkul
+   same 140x68, andar sirf logo center mein bada saaf, neeche wala naam
+   hata diya. Bank/COD naam ke saath waisay hi, Bayana boxes nahi chhere,
+   mobile nahi chhera. */
+@media(min-width:761px){
+  #paymentCard .wallet-choice{height:74px!important;justify-content:center!important;gap:0!important}
+  #paymentCard .wallet-choice>span,
+  #paymentCard .wallet-choice[data-wallet="easypaisa"]>span,
+  #paymentCard .wallet-choice[data-wallet="upaisa"]>span{width:140px!important;height:68px!important;padding:6px 8px!important;box-sizing:border-box!important}
+  #paymentCard .wallet-choice small{display:none!important}
+}
+@media(min-width:761px){
+  #paymentCard .wallet-choice>span{overflow:hidden}
+  #paymentCard .wallet-choice img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important}
+}
