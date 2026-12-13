@@ -155,3 +155,9 @@
 .picker-item:last-child{border-bottom:0}
 .picker-item:hover,.picker-item:focus-visible{background:#faf0ec}
 .picker-empty{padding:16px 14px;font-size:13px;color:#806a62}
+
+.picker-add{font-weight:700;color:#7a1230;background:#fdf3ee}
+.picker-add:hover,.picker-add:focus-visible{background:#f7e3d8}
+.picker-add-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.picker-add{border:1px solid #7a1230;background:#7a1230;color:#fff;border-radius:999px;padding:7px 14px;font:700 13px Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.picker-add:hover,.picker-add:focus-visible{background:#5d0d24}
