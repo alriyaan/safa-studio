@@ -92,3 +92,33 @@
   #paymentCard.bayana-open .bayana-method-card{min-height:40px!important}
   #paymentCard.bayana-open .bayana-amounts{padding:5px 12px!important}
 }
+
+/* Box size doosra hal (2026-12-13): coupon-applied wala bada size
+   (265/494) permanent karne se boxes bahut bade lagay. Ab coupon box
+   apne asal munasib size (185) par fix hai aur applied halat ki
+   extra lines box ke ANDAR compact fit hoti hain: applied block
+   chhota, dohra "Coupon applied" message chhupa (applied block aur
+   celebration wahi batate hain), voucher link ki upar wali jagah
+   kam. Nateeja: page khulte hi address 231, coupon 185, payment
+   426; coupon apply/remove, ghalat code, change voucher aur Bayana
+   kholne/band karne par koi box bada-chhota ya hilta nahi. */
+@media(min-width:761px){
+  .checkout-layout{grid-template-rows:minmax(231px,auto) 185px!important}
+  .coupon-card{height:185px!important;min-height:185px!important;box-sizing:border-box;overflow:hidden}
+  .coupon-title{margin-bottom:8px!important}
+  .applied-voucher{padding:8px 12px!important;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+  .applied-voucher-top{grid-column:1/-1}
+  .applied-voucher-code{margin:3px 0 0!important}
+  .applied-voucher-detail{grid-column:1;margin:1px 0 0!important;font-size:11px!important;line-height:1.35!important}
+  .applied-voucher-actions{grid-column:2;grid-row:2/span 2;margin:0!important;gap:12px!important}
+  .coupon-card:has(#couponApplied:not([hidden])) .coupon-message{display:none!important}
+  .coupon-card:has(#couponApplied:not([hidden])) .voucher-link,
+  .coupon-card:has(.coupon-message:not(:empty)) .voucher-link,
+  .coupon-card:has(#cancelCouponEdit:not([hidden])) .voucher-link{padding-top:5px!important}
+  .coupon-message{margin-top:4px!important}
+  .clear-coupon{padding:2px 0!important}
+}
+@media(min-width:761px) and (max-height:640px){
+  .checkout-layout{grid-template-rows:minmax(215px,auto) 177px!important}
+  .coupon-card{height:177px!important;min-height:177px!important}
+}
