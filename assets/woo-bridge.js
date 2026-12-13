@@ -90,6 +90,47 @@
     return { first: parts[0] || 'Customer', last: parts.slice(1).join(' ') || '' };
   }
 
+
+  // One-time voucher gate: backend se poochho ke ye voucher is pehchan
+  // (phone / email / exact full name / full address, koi ek match) par
+  // pehle use to nahi ho chuka. Endpoint na mile to order nahi rokte.
+  function voucherGate(couponCode, billing) {
+    if (!couponCode) return Promise.resolve();
+    var base = API.replace(/\/wc\/store\/v1$/, '');
+    var b = billing || {};
+    return fetch(base + '/safa/v1/voucher-check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        code: couponCode,
+        phone: String(b.phone || '').replace(/\D/g, '').slice(-10),
+        alternate: String(b.alternate || '').replace(/\D/g, '').slice(-10),
+        email: b.email || '',
+        name: b.name || '',
+        address: b.address || '',
+        area: b.area || '',
+        city: b.city || ''
+      })
+    }).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (d) {
+      if (d && d.used) {
+        throw new Error('Ye voucher pehle use ho chuka hai, dobara use nahi ho sakta. Voucher hata kar order karein.');
+      }
+    }).catch(function (e) {
+      if (e && /pehle use ho chuka/.test(e.message || '')) throw e;
+      return null;
+    });
+  }
+
+  function voucherNote(couponCode, billing) {
+    if (!couponCode) return billing;
+    var b = Object.assign({}, billing || {});
+    var line = 'Voucher ' + couponCode + ' used (one-time).';
+    b.note = b.note ? b.note + ' ' + line : line;
+    return b;
+  }
+
   // Place a real COD order in WooCommerce.
   // lines: [{id (static product id), name, qty}]
   // billing: {name, phone, email, address, area, city, note}
@@ -103,7 +144,10 @@
       return Promise.reject(new Error('Koi product WooCommerce catalogue se match nahi hua.'));
     }
     var couponNote = '';
-    return ready.then(function () {
+    billing = voucherNote(couponCode, billing);
+    return voucherGate(couponCode, billing).then(function () {
+      return ready;
+    }).then(function () {
       return emptyCart();
     }).then(function () {
       var chain = Promise.resolve();
@@ -162,7 +206,9 @@
   // returned so the payment page can show it as the payment reference.
   function placeManualOrder(lines, billing, couponCode, method, partial) {
     var url = API.replace(/\/wc\/store\/v1$/, '') + '/safa/v1/manual-order';
-    return fetch(url, {
+    billing = voucherNote(couponCode, billing);
+    return voucherGate(couponCode, billing).then(function () {
+      return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -180,6 +226,7 @@
           throw new Error((data && data.message) || ('Order error ' + res.status));
         }
         return data;
+      });
       });
     });
   }
