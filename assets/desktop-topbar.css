@@ -163,3 +163,12 @@
      khaali saaf rehta hai. Footer wala link baqi pages par rehta hai. */
   .bottom-bar .safa-returns-bottom,.bag-checkout-bar .safa-returns-bottom{display:none!important}
 }
+
+/* Chhoti desktop window 761-900: nav icons se na takraye, sab apni
+   jagah rahe. Bari screen par set design bilkul waisa hi. */
+@media(min-width:761px) and (max-width:900px){
+  .masthead .nav,body .mp-nav,.safa-topbar .tb-nav{left:104px!important;gap:10px!important}
+  .masthead .nav a,body .mp-nav a,.safa-topbar .tb-nav a{font-size:11px!important;letter-spacing:.04em!important}
+  .masthead .actions,body .mp-actions,.safa-topbar .tb-actions{gap:2px!important}
+  .masthead .icon-button,body .mp-icon,.safa-topbar .tb-icon{width:32px!important;min-width:32px!important;height:32px!important}
+}

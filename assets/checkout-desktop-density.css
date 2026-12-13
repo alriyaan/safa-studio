@@ -410,3 +410,13 @@
 @media(min-width:761px){
   .bottom-bar{height:109px!important;min-height:109px!important;max-height:109px!important;padding:48px 17px 10px!important;box-sizing:border-box!important}
 }
+
+/* Chhoti desktop window 761-1100: wallet logo box column ke andar
+   sikud jayen, overlap/katna band. 1280 standard aur bari screen
+   par 140x68 waisa hi, mobile nahi chhera. */
+@media(min-width:761px) and (max-width:1100px){
+  .checkout-layout>*{min-width:0!important}
+  #paymentCard .wallet-squares{grid-template-columns:repeat(3,minmax(0,1fr))!important;padding-left:12px!important}
+  #paymentCard .wallet-choice{min-width:0!important}
+  #paymentCard .wallet-choice>span,#paymentCard .wallet-choice[data-wallet="easypaisa"]>span,#paymentCard .wallet-choice[data-wallet="upaisa"]>span{width:100%!important;max-width:140px!important}
+}
