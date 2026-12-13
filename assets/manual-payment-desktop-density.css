@@ -175,3 +175,21 @@
   body .proof-link{margin-top:5px!important;padding:4px 10px!important}
   body .steps-description{margin-top:5px!important}
 }
+
+/* Place order / Pay advance button thoda bada + premium (2026-12-13,
+   user order): height ~40px se ~50px, halka burgundy gradient aur
+   soft shadow. Dono column stretch hote hain is liye left box ka
+   neeche kinara aur button ka neeche kinara ek hi line par rehte
+   hain. Sirf desktop, mobile button waisa hi. */
+@media(min-width:761px){
+  body .submit-card .action{padding:15px 18px!important;font-size:15px!important;font-weight:700!important;letter-spacing:.02em!important;border-radius:999px!important;background:linear-gradient(135deg,#521624,#3B0B14 55%,#2a0810)!important;box-shadow:0 10px 24px rgba(59,11,20,.28)!important}
+}
+@media(min-width:761px) and (max-height:640px){
+  /* Chhoti height par button thora kam bada, warna 3 items + bayana
+     par scroll aa jata hai. */
+  body .submit-card .action{padding:13px 18px!important;font-size:14.5px!important}
+  body .wrap{padding-bottom:5px!important}
+  body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .product{padding:4px 9px!important}
+  body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .preview-info{padding:4px 8px!important;margin-top:3px!important}
+  body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) #finalTotal{margin-top:5px!important}
+}
