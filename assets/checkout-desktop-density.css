@@ -269,3 +269,19 @@
   #paymentCard.bayana-open .bayana-amounts strong{font-size:18px}
   #paymentCard.bayana-open .bayana-body .bayana-note{font-size:12.5px}
 }
+
+/* Bayana boxes logo/name balance (2026-12-14 user order, sirf desktop):
+   boxes 129x76 achhe hain lekin naam 11px chhota aur logo chhota tha, box khaali
+   lagta tha. Ab naam 14px, logo box ki width/height ke hisaab se bade:
+   JazzCash square logo 42, Easypaisa chaura logo 112 chaura, U Paisa 34 uncha,
+   Bank building 34. Chaaron balanced, khaali jagah kam. Mobile nahi chhera. */
+@media(min-width:761px){
+  #paymentCard.bayana-open .bayana-method-card{padding:6px 4px!important;gap:5px}
+  #paymentCard.bayana-open .bayana-method-card.selected{padding:5px 3px!important}
+  #paymentCard.bayana-open .bayana-method-card small{font-size:14px!important;font-weight:600;line-height:1.15}
+  #paymentCard.bayana-open .bayana-method-card img{height:38px!important;max-width:94%!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="jazzcash"] img{height:40px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"] img{height:32px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"] img{height:34px!important}
+  #paymentCard.bayana-open .bayana-method-card.bank img{width:34px!important;height:34px!important}
+}
