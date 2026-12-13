@@ -247,3 +247,25 @@
   .wallet-choice{min-width:0!important;width:100%;height:74px;box-sizing:border-box;justify-content:center}
   .wallet-choice>span{width:52px!important;height:52px!important;padding:4px!important;box-sizing:border-box}
 }
+
+/* Bayana center detailing wapas + Bank building upar (2026-12-14 user order, sirf desktop):
+   Bayana khulne par center mein bara khaali gap tha (amounts margin-top:auto se neeche chipka,
+   aur chhote cart par "Orders over PKR 10,000..." wali detail hidden thi). Ab wo detail
+   desktop par hamesha dikhti hai, boxes neeche ki taraf bharay/balanced hain (chaaron barabar
+   76px height), spacing barha kar center bhara hai. Bank card mein poori building icon
+   naam ke upar center 24x24, "Bank transfer" text neeche center, preview wala design.
+   Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+  #paymentCard.bayana-open #bayanaMandatory{display:block!important}
+  #paymentCard.bayana-open .bayana-body{gap:7px}
+  #paymentCard.bayana-open .bayana-method-card{min-height:76px!important;padding:8px 4px!important;justify-content:center}
+  #paymentCard.bayana-open .bayana-method-card.selected{padding:7px 3px!important}
+  #paymentCard.bayana-open .bayana-method-card img{height:28px!important}
+  #paymentCard.bayana-open .bayana-method-card.bank{flex-direction:column!important;align-items:center;justify-content:center;gap:5px}
+  #paymentCard.bayana-open .bayana-method-card.bank img{position:static!important;transform:none!important;width:24px!important;height:24px!important;opacity:1!important}
+  #paymentCard.bayana-open .bayana-method-card.bank small{transform:none!important;text-shadow:none!important;text-align:center}
+  #paymentCard.bayana-open .bayana-percentage strong{font-size:24px}
+  #paymentCard.bayana-open .bayana-amounts{padding:14px 12px!important}
+  #paymentCard.bayana-open .bayana-amounts strong{font-size:18px}
+  #paymentCard.bayana-open .bayana-body .bayana-note{font-size:12.5px}
+}
