@@ -237,3 +237,12 @@
   body .mp-returns-bottom,body .privacy{display:none!important}
   body .layout{padding-bottom:0!important}
 }
+
+/* Summary lines spacing (2026-12-14 user order, sirf desktop):
+   Summary lines chipki hui theen, ab har line ke darmiyan halki si
+   spacing hai, text size waisa hi standard. Baqi sab waisa hi,
+   left upload box bhi waisa hi. Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+  body .summary-lines div{padding:6px 0!important;line-height:1.45!important}
+  body .summary-card:has(.product ~ .product) .summary-lines div{padding:6px 0!important}
+}

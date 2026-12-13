@@ -294,3 +294,14 @@
   #paymentCard.bayana-open .bayana-method-card.bank{gap:3px}
   #paymentCard.bayana-open .bayana-method-card.bank img{width:44px!important;height:44px!important}
 }
+
+/* Bayana chaaron naam ek line par (2026-12-14 user order, sirf desktop):
+   JazzCash/Bank ke naam neeche same line par thay, Easypaisa/U Paisa ke
+   logo chhote unche hone se naam thode upar thay kyunke card content
+   center hota tha. Ab content neeche se chipka hai, chaaron naam ek hi
+   line par hain, logo upar. Box 129x76 aur bank building 44x44 waisa
+   hi. Mobile nahi chhera. */
+@media(min-width:761px){
+  #paymentCard.bayana-open .bayana-method-card{justify-content:flex-end!important;padding-bottom:5px!important}
+  #paymentCard.bayana-open .bayana-method-card.selected{padding-bottom:4px!important}
+}
