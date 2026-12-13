@@ -194,3 +194,17 @@
 @media(min-width:761px){
   .address-saved #addressPhone,.address-saved #addressText,.address-saved #addressNote{font-size:15px!important;line-height:1.45!important}
 }
+
+/* Bank icon correction 2 (2026-12-13): Payment options mein icon
+   peeche watermark nahi, LEFT par saaf sharp hai aur us ke aage
+   "Bank transfer" text hai, baqi logos jaisa. Bayana card mein icon
+   background peeche hi hai lekin blur/halka dhundla nahi, saaf sharp
+   dikhta hai aur text us ke upar saaf parha jata hai. Selected hara
+   border waisa hi, circle nahi, boxes ki height nahi badli.
+   Sirf desktop, mobile waisa hi. */
+@media(min-width:761px){
+  .bank-copy{justify-content:flex-start;gap:10px;min-height:0;padding:0}
+  .bank-copy .bank-icon-desktop{position:static;transform:none;width:34px!important;height:34px!important;opacity:1}
+  #paymentCard.bayana-open .bayana-method-card.bank img,.bayana-method-card.bank img{opacity:.6}
+  .bayana-method-card.bank small{text-shadow:0 0 7px #fff,0 0 7px #fff,0 0 3px #fff}
+}
