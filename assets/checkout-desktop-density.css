@@ -130,3 +130,18 @@
 @media(min-width:761px){
   #bottomAction{min-width:0!important;padding:0 14px!important;white-space:nowrap}
 }
+
+/* Dono button equivalent + Advance Continue ke saath (2026-12-13):
+   Back to bag aur Continue to payment ek hi height (51px) aur ek hi
+   padding (14px dono taraf, border text ke paas), dono ek jaisay.
+   Back ka left kinara payment box ki left line par, Continue ka right
+   kinara right line par. Advance wali line center mein akeli nahi,
+   Continue ke bilkul saath hai, beech mein sirf 12px normal gap.
+   Sirf desktop, mobile waisa hi. */
+@media(min-width:761px){
+  .checkout-bag-button{min-height:51px!important;height:51px!important;padding:0 14px!important}
+  #bottomAction{height:51px!important;min-height:51px!important}
+  .bottom-controls{justify-content:flex-start!important}
+  #bottomMethod{margin-left:auto!important}
+  .bottom-controls:has(#bottomMethod[hidden]) #bottomAction{margin-left:auto!important}
+}
