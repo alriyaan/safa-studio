@@ -48,10 +48,9 @@
  function starRow(avg){const f=Math.max(0,Math.min(5,Math.round(avg)));return '★'.repeat(f)+'<span class="pdp-empty-stars">'+'☆'.repeat(5-f)+'</span>'}
  function renderRating(avg,count){
    const el=$('#pdpSocialProof'); if(!el) return;
+   if(!count){el.hidden=true;el.innerHTML='';return}
    el.hidden=false;
-   el.innerHTML=count
-     ? `<div class="pdp-rating-line"><strong>${avg.toFixed(1)}</strong><span class="pdp-stars" aria-label="${avg} out of 5 stars">${starRow(avg)}</span><a href="#productReviews">${count} ${count===1?'Rating':'Ratings'}</a></div>`
-     : `<div class="pdp-rating-line"><span class="pdp-stars" aria-label="No ratings yet">${starRow(0)}</span><a href="#productReviews">No ratings yet — be the first</a></div>`;
+   el.innerHTML=`<div class="pdp-rating-line"><strong>${avg.toFixed(1)}</strong><span class="pdp-stars" aria-label="${avg} out of 5 stars">${starRow(avg)}</span><a href="#productReviews">${count} ${count===1?'Rating':'Ratings'}</a></div>`;
  }
  async function loadReviews(){
    try{
