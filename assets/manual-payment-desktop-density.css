@@ -4,7 +4,15 @@
    min-width:761px ke andar hain: normal mobile bilkul nahi badalta.
    Gol burgundy logo desktop-logo.css se aata hai, us ka size nahi chhera.
    Parhne wala text standard (14px body) hi hai, sirf boxes/icons/gaps
-   standard website size par hain. */
+   standard website size par hain.
+
+   Alignment (2026-12-13 doosri dafa): dono column BUTTON समेत barabar —
+   left column ka neeche kinara = Place order/Pay advance button ka neeche
+   kinara. "Never share your PIN" wali note line button ke neeche right
+   column mein thi, is liye button left box se upar lagta tha; ab woh note
+   dono columns ke neeche beech mein hai, taake dono taraf ek hi line par
+   khatam hon. Boxes ke andar ki khaali jagah bhi compact ki hai, aur
+   zyada items (3) par summary aur compact ho jati hai taake scroll na aye. */
 
 @media(min-width:761px){
   body header{height:56px!important;min-height:56px!important}
@@ -13,44 +21,59 @@
   body .heading{margin-bottom:10px!important}
   body .heading h1{font-size:20px!important;margin:0 0 3px!important}
   body .stage-row .stage,body .stage-row .back-pill{height:32px!important}
-  body .layout{gap:18px!important}
+  body .layout{gap:18px!important;position:relative!important;padding-bottom:27px!important}
   body .column{gap:10px!important}
-  body .card{padding:14px 16px!important;border-radius:16px!important}
-  body .jazz-mark{width:40px!important;height:40px!important;border-radius:11px!important}
-  body .jazz-mark img{width:32px!important;height:32px!important}
-  body .demo-note{padding:7px 10px!important;margin:8px 0!important}
+  body .card{padding:12px 16px!important;border-radius:16px!important}
+  body .jazz-mark{width:38px!important;height:38px!important;border-radius:11px!important}
+  body .jazz-mark img{width:30px!important;height:30px!important}
+  body .demo-note{padding:5px 10px!important;margin:6px 0!important}
   body .account{padding:2px 12px!important}
-  body .account-row{padding:6px 0!important}
-  body .instruction{margin-top:8px!important;line-height:1.4!important}
-  body .steps-title{margin-bottom:9px!important}
-  body .upload{min-height:64px!important;margin-top:0!important;padding:8px 14px!important;gap:2px!important}
-  body .upload-icon svg{width:26px!important;height:26px!important}
-  body .proof-link{padding:7px 10px!important;margin-top:8px!important}
-  body .steps-description{margin-top:9px!important}
-  body .steps-description .line{margin-top:5px!important}
-  body .product{margin-top:10px!important;padding:9px 11px!important}
-  body .product img{width:48px!important;height:48px!important}
-  body .product small{margin-top:3px!important}
-  body .summary-lines{padding-top:8px!important}
-  body .summary-lines div{padding:4px 0!important}
-  body .preview-info{padding:8px 10px!important;margin-top:7px!important}
-  body #finalTotal{margin-top:8px!important}
-  body #finalTotal>div{padding-top:9px!important}
+  body .account-row{padding:4px 0!important}
+  body .instruction{margin-top:6px!important;line-height:1.38!important}
+  body .steps-title{margin-bottom:7px!important}
+  body .upload{min-height:58px!important;margin-top:0!important;padding:7px 14px!important;gap:2px!important;flex:1 1 auto!important;justify-content:center!important}
+  body .upload-icon svg{width:24px!important;height:24px!important}
+  body .proof-link{padding:5px 10px!important;margin-top:6px!important}
+  body .steps-description{margin-top:7px!important}
+  body .steps-description .line{margin-top:3px!important}
+  body .product{margin-top:8px!important;padding:8px 11px!important}
+  body .product img{width:46px!important;height:46px!important}
+  body .product small{margin-top:2px!important}
+  body .summary-lines{padding-top:6px!important}
+  body .summary-lines div{padding:3px 0!important}
+  body .preview-info{padding:7px 10px!important;margin-top:6px!important}
+  body #finalTotal{margin-top:7px!important}
+  body #finalTotal>div{padding-top:8px!important}
   body #finalTotal b{font-size:18px!important}
-  body .card.submit-card{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+  body .card.submit-card{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;margin-top:auto!important}
   body .submit-card .action{margin:0!important;padding:12px!important;width:100%!important;box-sizing:border-box!important}
-  body .privacy{margin-top:0!important}
-  /* Boxes alignment: dono column barabar height, upar/neeche kinare ek line.
-     Right summary box stretch hota hai aur us ki lines andar barabar
-     phailti hain; left proof box bhi stretch hota hai agar summary lamba ho.
-     Button ki width summary box ke kinaron ke barabar hai. */
+  /* Note line dono columns ke neeche beech mein — button hi right column
+     ki aakhri cheez hai, is liye button aur left box ek line par khatam. */
+  body .privacy{position:absolute!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;text-align:center!important}
+  /* Boxes alignment: dono column barabar height, upar kinare ek line,
+     neeche left box = button. Summary stretch hota hai aur us ki lines
+     andar barabar phailti hain; left proof box stretch ho to upload
+     area barta hai (dropzone), khaali gap nahi banta. */
   body .layout{align-items:stretch!important}
   body .column{display:flex!important;flex-direction:column!important}
   body .summary-card{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
   body .summary-card .summary-lines{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important}
   body .proof-card{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
-  body .proof-card .steps-description{margin-top:auto!important;padding-top:9px!important}
   body .screen-demo{display:none!important}
+  /* Zyada items: summary lambi hoti hai, is liye product rows aur lines
+     aur compact — 3 items par bhi scroll na aye aur alignment barabar rahe. */
+  body .summary-card:has(.product ~ .product){padding:12px 14px!important}
+  body .summary-card:has(.product ~ .product) .product{margin-top:6px!important;padding:6px 10px!important}
+  body .summary-card:has(.product ~ .product) .product img{width:40px!important;height:40px!important}
+  body .summary-card:has(.product ~ .product) .summary-lines div{padding:2px 0!important}
+  body .summary-card:has(.product ~ .product) .preview-info{padding:6px 9px!important}
+  /* Bayana advance: summary mein ek line zyada hoti hai, is liye zyada
+     items ke saath aur thora compact — scroll phir bhi 0. */
+  body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .product{padding:5px 10px!important}
+  body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .product img{width:38px!important;height:38px!important}
+  body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .summary-lines div{padding:1px 0!important}
+  body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .preview-info{padding:5px 9px!important}
+
 }
 
 /* Chhoti height wali laptop window (browser patti ke baad ~600px):
@@ -61,23 +84,33 @@
   body .wrap{padding-top:9px!important;padding-bottom:8px!important}
   body .heading{margin-bottom:8px!important}
   body .heading h1{font-size:19px!important}
+  body .layout{padding-bottom:25px!important}
   body .column{gap:8px!important}
-  body .card{padding:12px 14px!important}
-  body .jazz-mark{width:36px!important;height:36px!important}
-  body .jazz-mark img{width:29px!important;height:29px!important}
-  body .demo-note{margin:6px 0!important;padding:6px 10px!important}
-  body .account-row{padding:5px 0!important}
+  body .card{padding:11px 14px!important}
+  body .jazz-mark{width:34px!important;height:34px!important}
+  body .jazz-mark img{width:27px!important;height:27px!important}
+  body .demo-note{margin:6px 0!important;padding:5px 10px!important}
+  body .account-row{padding:4px 0!important}
   body .instruction{margin-top:6px!important}
   body .steps-title{margin-bottom:7px!important}
-  body .upload{min-height:56px!important;padding:6px 12px!important}
-  body .upload-icon svg{width:22px!important;height:22px!important}
-  body .proof-link{margin-top:7px!important;padding:6px 10px!important}
+  body .upload{min-height:50px!important;padding:6px 12px!important}
+  body .upload-icon svg{width:21px!important;height:21px!important}
+  body .proof-link{margin-top:6px!important;padding:5px 10px!important}
   body .steps-description{margin-top:7px!important}
-  body .steps-description .line{margin-top:4px!important}
-  body .product{margin-top:8px!important;padding:8px 10px!important}
-  body .product img{width:44px!important;height:44px!important}
-  body .summary-lines div{padding:3px 0!important}
-  body .preview-info{padding:7px 10px!important}
+  body .steps-description .line{margin-top:3px!important}
+  body .product{margin-top:7px!important;padding:7px 10px!important}
+  body .product img{width:42px!important;height:42px!important}
+  body .summary-lines div{padding:2px 0!important}
+  body .preview-info{padding:6px 9px!important}
   body #finalTotal>div{padding-top:7px!important}
   body .submit-card .action{padding:11px!important}
+  body .summary-card:has(.product ~ .product){padding:10px 13px!important}
+  body .summary-card:has(.product ~ .product) .product{margin-top:5px!important;padding:5px 9px!important}
+  body .summary-card:has(.product ~ .product) .product img{width:36px!important;height:36px!important}
+  body .summary-card:has(.product ~ .product) .summary-lines div{padding:1px 0!important}
+  body .summary-card:has(.product ~ .product) .preview-info{padding:5px 8px!important;margin-top:5px!important}
+
+  body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .product{padding:4px 9px!important}
+  body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .product img{width:34px!important;height:34px!important}
+  body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .summary-lines div{padding:0!important}
 }
