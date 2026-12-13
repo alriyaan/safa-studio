@@ -131,7 +131,7 @@
 @media(max-width:760px){.checkout-container>.back-pill{width:126px!important;height:34px!important;padding:0 12px!important;font-size:10px!important}}
 
 /* Checkout bottom bar: Bag button Continue to payment ke saath (desktop/desktop-mode; mobile par upar Back to bag pehle se hai) */
-.checkout-bag-button{order:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:46px;padding:0 16px;border:1.5px solid #3B0B14;border-radius:28px;background:#fff;color:#3B0B14;font:600 13px Arial,sans-serif;text-decoration:none;white-space:nowrap}
+.checkout-bag-button{order:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:51px;padding:0 18.5px;border:1.5px solid #3B0B14;border-radius:28px;background:#fff;color:#3B0B14;font:600 13px Arial,sans-serif;text-decoration:none;white-space:nowrap}
 .checkout-bag-button:hover{background:#fbf2ee}
 @media(max-width:760px){.checkout-bag-button{display:none!important}}
 
