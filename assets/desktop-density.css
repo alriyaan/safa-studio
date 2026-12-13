@@ -408,3 +408,16 @@ html,body{margin:0!important}
 .track-page .hero-badge{top:30px!important;width:82px!important;height:82px!important}
 }
 @media(min-width:761px){.track-page .help{margin-top:6px!important;padding-top:6px!important}.track-page .field{margin-top:6px!important}}
+@media(min-width:761px){
+/* homepage balance fix: hero + category proper, daba hua nahi */
+.home-hero{padding:22px 0 18px!important}
+.home-hero-image,.home-hero-image img{max-height:272px!important}
+.home-hero-feature{max-height:292px!important}
+.home-hero-copy h1{font-size:38px!important}
+.home-categories{padding:20px 0 16px!important}
+.home-category-card img{height:86px!important;width:86px!important;border-radius:50%!important;object-fit:cover!important}
+.home-category-card{padding:8px 4px!important;gap:7px!important;font-size:13.5px!important}
+}
+@media(min-width:761px){
+.home-category-card img{height:88px!important;width:88px!important;border-radius:50%!important;object-fit:contain!important;background:#fff!important;padding:7px!important;box-sizing:border-box!important;border:1px solid #d8c3b8!important;margin:0 auto 7px!important}
+}
