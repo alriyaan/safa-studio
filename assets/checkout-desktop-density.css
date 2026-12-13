@@ -92,16 +92,3 @@
   #paymentCard.bayana-open .bayana-method-card{min-height:40px!important}
   #paymentCard.bayana-open .bayana-amounts{padding:5px 12px!important}
 }
-
-/* Coupon applied size permanent (2026-12-13): coupon lagne ke baad
-   boxes jis size par aate hain (coupon 265, payment 493, address
-   219), page khulte hi wahi size ho. Coupon apply/remove aur
-   Bayana kholne/band karne par koi box bada-chhota nahi hoga. */
-@media(min-width:761px){
-  .coupon-card{min-height:265px!important}
-  #paymentCard{min-height:493px!important}
-}
-@media(min-width:761px) and (max-height:640px){
-  .coupon-card{min-height:261px!important}
-  #paymentCard{min-height:483px!important}
-}
