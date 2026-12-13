@@ -15,9 +15,21 @@
 <dialog id="bayanaPopup" aria-labelledby="bayanaPopupTitle"><div class="bayana-popup-inner"><button type="button" id="bayanaPopupClose" class="bayana-popup-x" aria-label="Close">×</button><div class="bayana-popup-ornament" aria-hidden="true"><span></span><i>◆</i><span></span></div><h2 id="bayanaPopupTitle">Advance payment required</h2><p id="bayanaPopupText">Your order is over PKR 10,000, so a minimum 20% advance payment (Bayana) is required to confirm it.</p><div class="bayana-popup-amount"><small>Advance to pay now</small><strong id="bayanaPopupNow"></strong></div><p class="bayana-popup-remaining" id="bayanaPopupLater"></p><p class="bayana-popup-support">If you do not want to pay in advance, please contact our customer support.</p><div class="bayana-popup-actions"><a id="bayanaPopupSupport" class="bayana-popup-support-btn" target="_blank" rel="noopener" href="https://wa.me/923041527064?text=Hello%20Safa%20Studio%2C%20my%20order%20is%20over%20PKR%2010%2C000.%20I%20would%20like%20to%20talk%20about%20the%20advance%20payment.">Contact support</a><button type="button" id="bayanaPopupContinue" class="button-primary">Continue</button></div></div></dialog><section id="checkoutSuccess" class="success-overlay" hidden role="status"><div><div class="success-mark">✓</div><h2>Order confirmation</h2><p>No order has been placed and no payment was taken.</p><a href="index.html#shop" class="button-primary">Continue shopping</a><button id="returnToCheckout" class="text-button" type="button">Back to checkout</button></div></section>
 <script src="assets/store-config.js?v=12"></script><script src="assets/products.js?v=2"></script><script src="assets/promo-preview.js"></script><script src="assets/vouchers.js?v=2"></script><script src="assets/woo-bridge.js?v=3"></script><script src="assets/markaz-checkout.js?v=32"></script><script>(function(){var bayana=document.querySelector('.bayana'),payment=document.getElementById('paymentCard'),order=document.querySelector('.order-card');if(!bayana||!payment||!order)return;var home=bayana.parentNode,next=bayana.nextSibling;function place(){if(window.innerWidth>760){if(bayana.parentNode!==payment)payment.appendChild(bayana)}else if(bayana.parentNode!==home){home.insertBefore(bayana,next)}}place();window.addEventListener('resize',place);var bodyEl=document.getElementById('bayanaBody'),methodSel=document.getElementById('bayanaMethod');function sync(){payment.classList.toggle('bayana-open',!bodyEl.hidden);var m=methodSel.value;document.querySelectorAll('.bayana-method-card').forEach(function(c){var s=c.dataset.method===m;c.classList.toggle('selected',s);c.setAttribute('aria-pressed',String(s))})}new MutationObserver(sync).observe(bodyEl,{attributes:true,attributeFilter:['hidden']});document.querySelectorAll('.bayana-method-card').forEach(function(c){c.addEventListener('click',function(){methodSel.value=c.dataset.method;methodSel.dispatchEvent(new Event('change',{bubbles:true}));sync()})});methodSel.addEventListener('change',sync);document.getElementById('bayanaToggle').addEventListener('change',function(){setTimeout(sync,0)});var popup=document.getElementById('bayanaPopup');if(popup)popup.addEventListener('close',function(){sync();if(window.innerWidth>760){setTimeout(function(){window.scrollTo(0,0)},90);setTimeout(function(){window.scrollTo(0,0)},720)}});sync()})();</script><script>(function(){var cart=0,wish=0;try{var c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}');cart=Array.isArray(c)?c.reduce(function(s,x){return s+(Number(x.q||x.qty||1)||1)},0):Object.values(c||{}).reduce(function(s,q){return s+(Number(q)||0)},0)}catch(e){}try{var w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');wish=Array.isArray(w)?w.length:0}catch(e){}var bc=document.getElementById('bagCount');if(bc)bc.textContent=cart;var bb=document.getElementById('bagButton');if(bb){bb.setAttribute('aria-label','Shopping bag, '+cart+' items');bb.addEventListener('click',function(){location.href='bag.html'})}var wb=document.getElementById('wishlistButton');if(wb){if(wish)wb.classList.add('has-items');wb.addEventListener('click',function(){location.href='index.html'})}var sb=document.getElementById('searchToggle');if(sb)sb.addEventListener('click',function(){location.href='index.html#shop'});var mt=document.getElementById('menuToggle');if(mt)mt.addEventListener('click',function(){var nav=document.getElementById('mainNav');var open=!nav.classList.contains('open');nav.classList.toggle('open',open);mt.setAttribute('aria-expanded',String(open));mt.setAttribute('aria-label',open?'Close navigation':'Open navigation')});var ab=document.getElementById('accountNavButton');if(ab)ab.addEventListener('click',function(){location.href='my-orders.html'})})();</script><script src="assets/mobile-topbar.js?v=11"></script><style>
 .coupon-card{position:relative}
-#couponApply .safa-spinner{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:safaSpin .7s linear infinite}
+#couponApply .safa-spinner{display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:safaSpin .65s linear infinite}
 @keyframes safaSpin{to{transform:rotate(360deg)}}
-.coupon-card.safa-coupon-loading #couponInput{opacity:.55}
+.coupon-card.safa-coupon-loading #couponInput{opacity:.45}
+.coupon-card.safa-coupon-loading #couponApply{background:#3B0B14!important;color:#fff!important;opacity:1!important;cursor:wait!important}
+.safa-coupon-loading-overlay{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(255,251,247,.96);border-radius:inherit;overflow:hidden;text-align:center;padding:18px}
+.safa-coupon-loading-overlay .safa-big-spinner{width:58px;height:58px;border-radius:50%;border:6px solid #f0ddd2;border-top-color:#3B0B14;border-right-color:#D89C7E;animation:safaSpin .7s linear infinite}
+.safa-coupon-loading-overlay strong{color:#3B0B14;font-size:19px;line-height:1.25}
+.safa-coupon-loading-overlay span{color:#8a5a3b;font-weight:700;font-size:13px;letter-spacing:.04em}
+.safa-coupon-progress{width:min(260px,80%);height:8px;border-radius:99px;background:#f0ddd2;overflow:hidden}
+.safa-coupon-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3B0B14,#D89C7E,#c9a227);animation:safaCouponProgress 1.8s ease forwards}
+@keyframes safaCouponProgress{0%{width:4%}55%{width:68%}100%{width:96%}}
+.safa-loading-dots i{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#D89C7E;animation:safaDotBounce .8s ease-in-out infinite}
+.safa-loading-dots i:nth-child(2){animation-delay:.15s;background:#3B0B14}
+.safa-loading-dots i:nth-child(3){animation-delay:.3s;background:#c9a227}
+@keyframes safaDotBounce{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-7px);opacity:1}}
 .safa-coupon-celebration{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,251,247,.94);border-radius:inherit;overflow:hidden;pointer-events:none;text-align:center;padding:16px}
 .safa-coupon-celebration .safa-tick{width:54px;height:54px;border-radius:50%;background:#17a65a;color:#fff;font-size:30px;line-height:54px;font-weight:800;animation:safaTickPop .45s ease both}
 @keyframes safaTickPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
@@ -49,8 +61,25 @@ function celebrate(){
   card.appendChild(ov);
   setTimeout(function(){if(ov.parentNode)ov.remove();},2300);
 }
+function showLoading(){
+  var old=card.querySelector('.safa-coupon-loading-overlay');if(old)old.remove();
+  var ov=document.createElement('div');ov.className='safa-coupon-loading-overlay';
+  ov.setAttribute('role','status');ov.setAttribute('aria-live','polite');
+  var sp=document.createElement('div');sp.className='safa-big-spinner';ov.appendChild(sp);
+  var t=document.createElement('strong');t.textContent='Coupon lag raha hai...';ov.appendChild(t);
+  var code=(input.value||'').trim().toUpperCase();
+  if(code){var cs=document.createElement('span');cs.textContent=code;ov.appendChild(cs);}
+  var bar=document.createElement('div');bar.className='safa-coupon-progress';
+  bar.appendChild(document.createElement('i'));ov.appendChild(bar);
+  var dots=document.createElement('div');dots.className='safa-loading-dots';
+  dots.innerHTML='<i></i><i></i><i></i>';ov.appendChild(dots);
+  card.appendChild(ov);
+}
+function hideLoading(){
+  var ov=card.querySelector('.safa-coupon-loading-overlay');if(ov)ov.remove();
+}
 function finish(){
-  busy=false;card.classList.remove('safa-coupon-loading');
+  busy=false;card.classList.remove('safa-coupon-loading');hideLoading();
   input.disabled=false;
   var ok=applied&&!applied.hidden;
   if(ok)celebrate();
@@ -59,9 +88,10 @@ function run(submitFn){
   if(busy)return;busy=true;
   card.classList.add('safa-coupon-loading');
   btn.disabled=true;input.disabled=true;
-  btn.innerHTML='<span class="safa-spinner"></span>Applying';
+  btn.innerHTML='<span class="safa-spinner"></span>Applying...';
+  showLoading();
   setTimeout(function(){ready=true;submitFn();ready=false;
-    btn.textContent='Apply';finish();},1250);
+    btn.textContent='Apply';finish();},1850);
 }
 form.addEventListener('submit',function(e){
   if(ready)return;
