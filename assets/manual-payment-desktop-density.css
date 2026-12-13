@@ -143,3 +143,12 @@
   body .mp-nav a{font-size:12px!important}
   body .header-inner{gap:12px!important}
 }
+
+/* Top bar align (2026-12-13): content width bhi 1220, taake logo/heading/
+   boxes ka left kinara aur actions/button ka right kinara saare pages
+   jaisa ek hi jagah par ho. Returns link header se hata kar bottom
+   note line mein hai, is liye us ki style yahan hai. */
+@media(min-width:761px){
+  body .wrap{max-width:1220px!important;padding-left:0!important;padding-right:0!important}
+  body .privacy a{color:#79554e!important;text-decoration:underline!important;text-underline-offset:3px!important}
+}

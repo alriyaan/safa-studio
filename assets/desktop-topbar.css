@@ -1,0 +1,142 @@
+/* Saare pages ki top bar ek fixed jagah par — SIRF desktop (761px+).
+   Reference checkout/final-payment wali row hai: header 56px, gol logo
+   48px container ke left kinare par, nav pehla link container se 202px
+   par, search/wishlist/bag 36px container ke right kinare par.
+   Container har page par 1220px (chhoti window par 100% - 48px), is liye
+   page badalne par logo/nav/icons 1px bhi aage peeche nahi hote.
+   Home ki promotion marquee rehne di hai; baqi pages par desktop par
+   announce patti nahi aati, warna un ki header row neeche chali jati.
+   Normal mobile (761px se neeche) is file se bilkul nahi badalta:
+   .safa-topbar mobile par display none hai aur purani mobile topbar
+   waisi hi aati hai. */
+
+.safa-topbar{display:none}
+
+@media(min-width:761px){
+  /* Announce/marquee sirf home par (data-page-category=all aur
+     data-page nahi — bag/product par data-page hai, woh home nahi). */
+  body .announce{display:none!important}
+  body[data-page-category="all"]:not([data-page]) .announce{display:flex!important}
+
+  /* Jin pages par pehle poori header row nahi thi (my-orders, track,
+     returns) wahan .safa-topbar aati hai aur purani legacy row sirf
+     desktop par chhupti hai; mobile par purani hi rehti hai. */
+  .legacy-topbar{display:none!important}
+  .safa-topbar{display:block!important;padding:0!important;margin:0!important;background:#FAF7F4;border-bottom:1px solid #dcc0b2;position:sticky;top:0;z-index:20;font-family:Arial,sans-serif}
+  body header.masthead{height:56px!important;min-height:56px!important;background:#FAF7F4!important;border-bottom:1px solid #dcc0b2!important}
+  body header:not(.masthead):not(.legacy-topbar){height:56px!important;min-height:56px!important}
+
+  .masthead .head-inner,
+  body .header-inner,
+  .safa-topbar .tb-inner{
+    width:min(1220px,calc(100% - 48px))!important;
+    max-width:1220px!important;
+    margin-inline:auto!important;
+    padding:0!important;
+    height:56px!important;
+    position:relative!important;
+    display:grid!important;
+    grid-template-columns:1fr auto 1fr!important;
+    align-items:center!important;
+    gap:24px!important;
+    box-sizing:border-box!important;
+  }
+
+  .masthead .brand,
+  body .header-inner .safa-brand,
+  .safa-topbar .safa-brand{justify-self:start!important;align-self:center!important;margin:0!important;grid-column:1!important;grid-row:1!important;width:48px!important;height:48px!important}
+  .masthead .brand img,
+  body .header-inner .safa-brand img,
+  .safa-topbar .safa-brand img{width:48px!important;height:48px!important}
+  .masthead .mobile-menu,.masthead .icon-button.mobile-menu{display:none!important}
+
+  /* Nav hamesha ek hi jagah se shuru: container left se 202px.
+     Links kam/zyada hon (My Orders order par, final payment par
+     Returns neeche hai) to bhi pehla link aur baqi links ki jagah
+     nahi hilti. */
+  .masthead .nav,
+  body .mp-nav,
+  .safa-topbar .tb-nav{
+    position:absolute!important;
+    left:202px!important;
+    top:50%!important;
+    transform:translateY(-50%)!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:26px!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .masthead .nav a,
+  body .mp-nav a,
+  .safa-topbar .tb-nav a{
+    font-size:13px!important;
+    text-transform:uppercase!important;
+    letter-spacing:.11em!important;
+    color:#3d302d!important;
+    text-decoration:none!important;
+    white-space:nowrap!important;
+    padding:10px 0!important;
+    line-height:normal!important;
+  }
+  .masthead .nav a:hover,
+  body .mp-nav a:hover,
+  .safa-topbar .tb-nav a:hover{color:#8d4c38!important}
+  .masthead .nav .mobile-account-link{display:none!important}
+
+  .masthead .actions,
+  body .mp-actions,
+  .safa-topbar .tb-actions{
+    grid-column:3!important;
+    grid-row:1!important;
+    align-self:center!important;
+    justify-self:end!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:7px!important;
+    margin:0!important;
+  }
+  .masthead .icon-button,
+  body .mp-icon,
+  .safa-topbar .tb-icon{
+    height:36px!important;
+    min-width:36px!important;
+    width:36px!important;
+    padding:0!important;
+    color:#3B0B14!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    position:relative!important;
+    border-radius:50%!important;
+    text-decoration:none!important;
+    background:transparent!important;
+    border:0!important;
+    cursor:pointer!important;
+  }
+  .masthead .icon-button:hover,
+  body .mp-icon:hover,
+  .safa-topbar .tb-icon:hover{background:#f6e9e2!important}
+  .masthead .icon-button svg,
+  body .mp-icon svg,
+  .safa-topbar .tb-icon svg{width:20px!important;height:20px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  .safa-topbar .tb-wish.wish-on{color:#d62031!important}
+  .safa-topbar .tb-wish.wish-on svg{fill:#d62031!important}
+  .safa-topbar .tb-bag-count{position:absolute!important;top:1px!important;right:0!important;min-width:17px!important;height:17px!important;border-radius:50%!important;background:#3B0B14!important;color:#fff!important;font-size:10px!important;display:grid!important;place-items:center!important;padding:0 4px!important}
+}
+
+@media(min-width:761px) and (max-width:1100px){
+  .masthead .nav,
+  body .mp-nav,
+  .safa-topbar .tb-nav{left:150px!important;gap:14px!important}
+  .masthead .nav a,
+  body .mp-nav a,
+  .safa-topbar .tb-nav a{font-size:12px!important}
+}
+
+/* Mobile menu/bottom bilkul pehle jaisa: desktop ke liye jode gaye
+   nav links aur final payment ka bottom Returns link mobile par
+   nahi dikhte. */
+@media(max-width:760px){
+  .tb-extra,.mp-returns-bottom{display:none!important}
+}

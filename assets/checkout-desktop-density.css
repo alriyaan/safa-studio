@@ -60,3 +60,9 @@
   #bottomAction{height:40px!important}
   .bayana-method-card{min-height:50px!important}
 }
+
+/* Top bar align (2026-12-13): checkout content width bhi 1220, taake
+   logo/steps/boxes ka left kinara saare pages jaisa ek hi jagah par ho. */
+@media(min-width:761px){
+  .checkout-container{width:min(1220px,calc(100% - 48px))!important}
+}
