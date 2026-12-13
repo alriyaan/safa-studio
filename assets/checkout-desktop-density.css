@@ -145,3 +145,14 @@
   #bottomMethod{margin-left:auto!important}
   .bottom-controls:has(#bottomMethod[hidden]) #bottomAction{margin-left:auto!important}
 }
+
+/* Back to bag waqai bada, Continue ke bilkul barabar (2026-12-13):
+   pichle change mein Back ki chaudai 112.7 se 103.7 ho gayi thi, is
+   liye bada nazar nahi aaya. Ab dono button ek hi chaudai (158px) aur
+   ek hi height (51px) hain, text center mein. Back ka left kinara
+   payment box ki left line par, Continue ka right kinara right line
+   par, Advance line Continue ke saath 12px gap par waisi hi.
+   Sirf desktop, mobile waisa hi. */
+@media(min-width:761px){
+  .checkout-bag-button,#bottomAction{width:158px!important;min-width:158px!important;max-width:158px!important;flex:0 0 158px!important;box-sizing:border-box!important;justify-content:center!important;text-align:center!important}
+}
