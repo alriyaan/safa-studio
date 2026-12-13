@@ -1,0 +1,11 @@
+/* Home page jaisa footer — Track / My Orders / Returns pages ke liye */
+.safa-home-footer{background:#2D0811;color:#fff7f0;padding:42px 0 18px;margin-top:48px;font-family:Arial,Helvetica,sans-serif}
+.safa-home-footer .wrap{width:min(1220px,calc(100% - 48px));margin-inline:auto}
+.safa-home-footer .footer-top{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:28px;padding-bottom:30px}
+.safa-home-footer .footer-brand{font:25px Georgia,'Times New Roman',serif;letter-spacing:.1em}
+.safa-home-footer p{font-size:13px;color:#e4cdc0;max-width:290px}
+.safa-home-footer h3{font-size:11px;text-transform:uppercase;letter-spacing:.17em;color:#e6bd9a;margin:3px 0 13px}
+.safa-home-footer a{display:block;color:#fff7f0;font-size:13px;margin:8px 0;text-decoration:none;text-align:left}
+.safa-home-footer a:hover{text-decoration:underline}
+.safa-home-footer .copyright{border-top:1px solid rgba(255,255,255,.17);padding-top:15px;color:#d4bcb0;font-size:11px;display:flex;justify-content:space-between;gap:14px}
+@media(max-width:760px){.safa-home-footer .footer-top{grid-template-columns:1fr 1fr;gap:24px 16px}.safa-home-footer .footer-top>div:first-child{grid-column:1/-1}.safa-home-footer .copyright{font-size:10px;flex-direction:column}}
