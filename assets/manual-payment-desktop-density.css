@@ -114,3 +114,32 @@
   body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .product img{width:34px!important;height:34px!important}
   body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .summary-lines div{padding:0!important}
 }
+
+/* Header wali poori row (2026-12-13): checkout/home jaisi row sirf desktop
+   par — gol logo left, nav beech mein, search/wishlist/bag right.
+   Header-inner ki width/padding boxes wali .wrap jaisi (1280 + 24px),
+   is liye logo ka left kinara = left box ka left kinara aur actions ka
+   right kinara = right box ka right kinara. Heading pehle hi boxes se
+   align thi. Row maujooda 56px header ke andar hai, height nahi barti,
+   scroll 0 barqarar. Mobile par nav/actions display none hain aur
+   mobile topbar pehle jaisa hi aata hai. */
+.mp-nav,.mp-actions{display:none}
+@media(min-width:761px){
+  body .header-inner{max-width:1280px!important;margin:auto!important;padding:0 24px!important;display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;gap:24px!important}
+  body .safa-brand{justify-self:start!important}
+  body .mp-nav{display:flex!important;align-items:center!important;gap:26px!important}
+  body .mp-nav a{font-size:13px!important;text-transform:uppercase!important;letter-spacing:.11em!important;color:#3d302d!important;text-decoration:none!important;white-space:nowrap!important;padding:10px 0!important}
+  body .mp-nav a:hover{color:#8d4c38!important}
+  body .mp-actions{display:flex!important;align-items:center!important;gap:7px!important;justify-self:end!important}
+  body .mp-icon{height:36px!important;min-width:36px!important;color:#3B0B14!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;border-radius:50%!important;text-decoration:none!important}
+  body .mp-icon:hover{background:#f6e9e2!important}
+  body .mp-icon svg{width:20px!important;height:20px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  body .mp-wish.wish-on{color:#d62031!important}
+  body .mp-wish.wish-on svg{fill:#d62031!important}
+  body .mp-bag-count{position:absolute!important;top:1px!important;right:0!important;min-width:17px!important;height:17px!important;border-radius:50%!important;background:#3B0B14!important;color:#fff!important;font-size:10px!important;display:grid!important;place-items:center!important;padding:0 4px!important}
+}
+@media(min-width:761px) and (max-width:1100px){
+  body .mp-nav{gap:14px!important}
+  body .mp-nav a{font-size:12px!important}
+  body .header-inner{gap:12px!important}
+}
