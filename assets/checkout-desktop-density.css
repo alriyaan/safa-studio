@@ -208,3 +208,15 @@
   #paymentCard.bayana-open .bayana-method-card.bank img,.bayana-method-card.bank img{opacity:.6}
   .bayana-method-card.bank small{text-shadow:0 0 7px #fff,0 0 7px #fff,0 0 3px #fff}
 }
+
+/* Bayana Bank transfer text neeche (2026-12-13): Bayana card mein
+   "Bank transfer" text baqi teenon cards ke label se ~10px upar tha
+   (card top se 15.75px, baqi 27px; neeche wali line bhi barabar
+   nahi thi, bottom se 15.75px jabke baqi 6px). Ab text 10px neeche
+   hai, label ki neeche wali line baqi cards ke barabar (bottom se
+   ~6px) aa gayi hai. Icon peeche waisa hi, card/box height waisi hi,
+   payment options wala Bank transfer nahi chhera. Sirf desktop,
+   mobile waisa hi. */
+@media(min-width:761px){
+  .bayana-method-card.bank small{transform:translateY(10px)}
+}
