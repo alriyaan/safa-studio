@@ -100,7 +100,10 @@
 .safa-gift-dots i:nth-child(2){animation-delay:.18s}.safa-gift-dots i:nth-child(3){animation-delay:.36s}
 @keyframes safaDotBounce{from{transform:translateY(0);opacity:.55}to{transform:translateY(-8px);opacity:1}}
 .safa-coupon-popup.safa-gift-ok .safa-gift-dots,.safa-coupon-popup.safa-gift-fail .safa-gift-dots{display:none}
-.safa-confetti{position:absolute;top:-18px;z-index:1;animation:safaConfettiFall linear both;pointer-events:none}
+/* Pattiyan card ke UPAR se giren (2026-12-14 user order): pehle z-index:1 tha,
+   card z-index:2 ke peeche girti thi. Ab z-index:3, card ke upar se guzarti dikhti hain.
+   Style/size/rang/timing sab waisa hi, tukde chhote hain is liye text parhna mushkil nahi. */
+.safa-confetti{position:absolute;top:-18px;z-index:3;animation:safaConfettiFall linear both;pointer-events:none}
 @keyframes safaConfettiFall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:1}100%{transform:translate(24px,108vh) rotate(620deg);opacity:0}}
 /* 75% size desktop (2026-12-13 user: 330 wale size ko dono side se chhota karo,
    100% se 75% par kar do): card 330 se 248 chaura, gift/text sab 75%.
