@@ -18,12 +18,12 @@
   body .card{padding:14px 16px!important;border-radius:16px!important}
   body .jazz-mark{width:40px!important;height:40px!important;border-radius:11px!important}
   body .jazz-mark img{width:32px!important;height:32px!important}
-  body .demo-note{padding:7px 10px!important;margin:10px 0!important}
+  body .demo-note{padding:7px 10px!important;margin:8px 0!important}
   body .account{padding:2px 12px!important}
-  body .account-row{padding:7px 0!important}
+  body .account-row{padding:6px 0!important}
   body .instruction{margin-top:8px!important;line-height:1.4!important}
   body .steps-title{margin-bottom:9px!important}
-  body .upload{min-height:80px!important;margin-top:0!important;padding:8px 14px!important;gap:2px!important}
+  body .upload{min-height:64px!important;margin-top:0!important;padding:8px 14px!important;gap:2px!important}
   body .upload-icon svg{width:26px!important;height:26px!important}
   body .proof-link{padding:7px 10px!important;margin-top:8px!important}
   body .steps-description{margin-top:9px!important}
@@ -37,9 +37,19 @@
   body #finalTotal{margin-top:8px!important}
   body #finalTotal>div{padding-top:9px!important}
   body #finalTotal b{font-size:18px!important}
-  body .submit-card{padding:12px!important}
-  body .submit-card .action{margin:0!important;padding:12px!important}
-  body .privacy{margin-top:2px!important}
+  body .card.submit-card{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+  body .submit-card .action{margin:0!important;padding:12px!important;width:100%!important;box-sizing:border-box!important}
+  body .privacy{margin-top:0!important}
+  /* Boxes alignment: dono column barabar height, upar/neeche kinare ek line.
+     Right summary box stretch hota hai aur us ki lines andar barabar
+     phailti hain; left proof box bhi stretch hota hai agar summary lamba ho.
+     Button ki width summary box ke kinaron ke barabar hai. */
+  body .layout{align-items:stretch!important}
+  body .column{display:flex!important;flex-direction:column!important}
+  body .summary-card{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
+  body .summary-card .summary-lines{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important}
+  body .proof-card{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
+  body .proof-card .steps-description{margin-top:auto!important;padding-top:9px!important}
   body .screen-demo{display:none!important}
 }
 
@@ -55,11 +65,11 @@
   body .card{padding:12px 14px!important}
   body .jazz-mark{width:36px!important;height:36px!important}
   body .jazz-mark img{width:29px!important;height:29px!important}
-  body .demo-note{margin:8px 0!important;padding:6px 10px!important}
-  body .account-row{padding:6px 0!important}
+  body .demo-note{margin:6px 0!important;padding:6px 10px!important}
+  body .account-row{padding:5px 0!important}
   body .instruction{margin-top:6px!important}
   body .steps-title{margin-bottom:7px!important}
-  body .upload{min-height:68px!important;padding:6px 12px!important}
+  body .upload{min-height:56px!important;padding:6px 12px!important}
   body .upload-icon svg{width:22px!important;height:22px!important}
   body .proof-link{margin-top:7px!important;padding:6px 10px!important}
   body .steps-description{margin-top:7px!important}
@@ -69,6 +79,5 @@
   body .summary-lines div{padding:3px 0!important}
   body .preview-info{padding:7px 10px!important}
   body #finalTotal>div{padding-top:7px!important}
-  body .submit-card{padding:10px!important}
   body .submit-card .action{padding:11px!important}
 }
