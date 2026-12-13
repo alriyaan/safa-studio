@@ -209,14 +209,15 @@
   .bayana-method-card.bank small{text-shadow:0 0 7px #fff,0 0 7px #fff,0 0 3px #fff}
 }
 
-/* Bayana Bank transfer text neeche (2026-12-13): Bayana popup card
-   mein "Bank transfer" text baqi teenon cards ke label se ~10px upar
-   tha (card top se 15.75px, baqi 27px). Pehle 10px neeche kiya
-   (top se 25.75px, label line barabar), user ne phir kaha text ab
-   bhi upar hai, neeche lao — ab kul 14px neeche hai (top se
-   29.75px, bottom se 1.75px, card 49.5px waisa hi, border se
-   takrata nahi). Icon peeche waisa hi, payment options wala Bank
-   transfer nahi chhera. Sirf desktop, mobile waisa hi. */
+/* Bayana Bank transfer text pillars wali line par (2026-12-13):
+   user ne wazeh kiya text wahan rakho jahan bank imarat ke pillars
+   shuru hote hain. Icon 44px, card 49.5px mein center, icon top
+   card se 2.75px; SVG mein pillar cap y=29/64, yani pillars card
+   ke top se 2.75 + 29/64*44 = 22.7px par shuru hote hain. Text ka
+   top pehle 15.75px tha, ab 7px neeche karke 22.75px hai, bilkul
+   pillars shuru hone wali line par. Card/box height waisi hi,
+   payment options wala Bank transfer nahi chhera. Sirf desktop,
+   mobile waisa hi. */
 @media(min-width:761px){
-  .bayana-method-card.bank small{transform:translateY(14px)}
+  .bayana-method-card.bank small{transform:translateY(7px)}
 }
