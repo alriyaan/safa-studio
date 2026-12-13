@@ -140,3 +140,23 @@
 @media(max-width:760px){
   .tb-extra,.mp-returns-bottom{display:none!important}
 }
+
+/* Returns & exchanges header se neeche (user order 2026-12-13):
+   SIRF desktop par header/nav wala link chhupta hai aur neeche
+   footer/bottom wala link (.safa-returns-bottom) dikhta hai.
+   Mobile par dono bilkul pehle jaisay: header/menu waisa hi,
+   neeche wala naya link mobile par nahi dikhta.
+   Final payment page par neeche wala link hai hi nahi (user ne
+   wahan se gayab karwaya tha), wahan sirf header wala chhupta hai. */
+.safa-returns-bottom,.safa-returns-line{display:none!important}
+@media(min-width:761px){
+  .masthead .nav a[href$="returns.html"],
+  body .mp-nav a[href$="returns.html"],
+  .safa-topbar .tb-nav a[href$="returns.html"]{display:none!important}
+  .safa-returns-bottom{display:inline-block!important}
+  .safa-returns-line{display:block!important;text-align:center;margin:10px 0 14px;font-family:Arial,sans-serif}
+  .safa-returns-line .safa-returns-bottom{font-size:13px;color:#3d302d;text-decoration:none}
+  .safa-returns-line .safa-returns-bottom:hover{color:#8d4c38}
+  .bottom-bar .safa-returns-bottom,.bag-checkout-bar .safa-returns-bottom{font-size:13px;color:#3d302d;text-decoration:none;white-space:nowrap}
+  .bottom-bar .safa-returns-bottom:hover,.bag-checkout-bar .safa-returns-bottom:hover{color:#8d4c38}
+}

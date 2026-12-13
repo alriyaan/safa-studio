@@ -1,7 +1,7 @@
 /* Gol burgundy brand logo — sirf desktop width (PC + mobile browser desktop mode).
    Normal mobile (761px se neeche) purana logo hi rahega. */
 @media(min-width:761px){
-.brand-wordmark,.safa-brand img{content:url("safa-favicon.png")!important;width:48px!important;height:48px!important;object-fit:contain!important;border-radius:50%!important}
+.brand-wordmark,.safa-brand img{content:url("safa-logo-hd.webp")!important;width:48px!important;height:48px!important;object-fit:contain!important;border-radius:50%!important}
 .brand small,.safa-brand small{display:none!important}
 .brand,.safa-brand{align-items:center!important}
 }
