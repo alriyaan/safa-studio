@@ -170,3 +170,18 @@
   .bayana-method-card.bank{flex-direction:column!important;gap:3px!important;font-size:inherit!important;font-weight:400!important}
   .bayana-method-card.bank small{font-size:11px!important}
 }
+
+/* Bank icon text ke peeche (2026-12-13 correction): icon side mein
+   nahi, halka watermark ki tarah text ke peeche hai aur "Bank
+   transfer" text us ke upar saaf parha jata hai. Bayana card aur
+   Payment options dono jagah yehi. Selected hara border waisa hi,
+   boxes ki height nahi badli. Sirf desktop, mobile waisa hi. */
+@media(min-width:761px){
+  .bank-illustration{display:none!important}
+  .bank-copy{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px}
+  .bank-copy .bank-icon-desktop{display:block!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px!important;height:52px!important;object-fit:contain;opacity:.16;pointer-events:none}
+  .bank-copy strong{position:relative;z-index:1}
+  .bayana-method-card.bank{position:relative;overflow:hidden;justify-content:center!important}
+  #paymentCard.bayana-open .bayana-method-card.bank img,.bayana-method-card.bank img{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);height:44px!important;width:44px;object-fit:contain;opacity:.25;pointer-events:none}
+  .bayana-method-card.bank small{position:relative;z-index:1;font-size:12px!important;font-weight:700;color:#3B0B14}
+}
