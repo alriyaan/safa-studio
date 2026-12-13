@@ -388,3 +388,14 @@
   #bottomSubtotal{font-size:19px!important;line-height:21.85px!important}
   .bottom-amount span{font-size:11px!important;line-height:16.5px!important;margin-left:7.05px!important;transform:translateY(3px)!important}
 }
+
+/* Button standard size lock (2026-12-14 user order, sirf desktop):
+   base standard screen 1280x720 hai, button wahan 158x51 hai aur
+   bari screens par bhi bilkul wahi size rahega, phailay ga nahi.
+   Bag aur checkout dono par width/height/padding/border ek jaisay
+   lock hain, scrollbar-gutter stable hai taake ek page par scrollbar
+   ho aur doosre par na ho to button jagah na badle. Mobile nahi chhera. */
+@media(min-width:761px){
+  html{scrollbar-gutter:stable}
+  #bottomAction{width:158px!important;min-width:158px!important;max-width:158px!important;flex:0 0 158px!important;height:51px!important;min-height:51px!important;max-height:51px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;border:1px solid #3B0B14!important;border-radius:999px!important;font-size:14px!important;font-weight:600!important;line-height:1!important}
+}
