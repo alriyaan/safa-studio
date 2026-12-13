@@ -122,3 +122,11 @@
   .checkout-layout{grid-template-rows:minmax(215px,auto) 177px!important}
   .coupon-card{height:177px!important;min-height:177px!important}
 }
+
+/* Continue to payment border text jitna (2026-12-13): 215px min-width
+   hata di, ab button sirf text + dono taraf 14px padding hai, fazool
+   jagah nahi. Right kinara payment box ki right line par hi rehta hai
+   (bottom-controls space-between), arrow nahi hai. Sirf desktop. */
+@media(min-width:761px){
+  #bottomAction{min-width:0!important;padding:0 14px!important;white-space:nowrap}
+}
