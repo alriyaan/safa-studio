@@ -152,3 +152,26 @@
   body .wrap{max-width:1220px!important;padding-left:0!important;padding-right:0!important}
   body .privacy a{color:#79554e!important;text-decoration:underline!important;text-underline-offset:3px!important}
 }
+
+/* OTP line payment box ke andar (2026-12-13): "Never share your PIN or
+   OTP" ab left account-details box ke neeche wale hisse mein hai, chhote
+   saaf letters mein. Neeche wali line mein sirf Returns & exchanges
+   akela center mein rehta hai. Mobile par .otp-inside hidden hai aur
+   purani line waisi hi hai, mobile bilkul nahi badalta. */
+.otp-inside{display:none}
+@media(min-width:761px){
+  body .otp-inside{display:block!important;margin:7px 0 0!important;padding-top:7px!important;border-top:1px solid #eadfd9!important;font-size:12px!important;line-height:1.35!important;color:#79554e!important;text-align:center!important}
+  body .privacy-otp,body .privacy-dot{display:none!important}
+}
+@media(min-width:761px){
+  /* OTP line andar aane se box lamba na ho: andar ki spacing thodi si
+     kam, total height aur scroll pehle jaisa. */
+  body .card{padding-top:10px!important;padding-bottom:10px!important}
+  body .demo-note{margin:4px 0!important;padding:4px 10px!important}
+  body .account-row{padding:3px 0!important}
+  body .instruction{margin-top:5px!important}
+  body .otp-inside{margin-top:5px!important;padding-top:5px!important}
+  body .upload{min-height:46px!important}
+  body .proof-link{margin-top:5px!important;padding:4px 10px!important}
+  body .steps-description{margin-top:5px!important}
+}
