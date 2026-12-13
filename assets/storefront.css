@@ -995,3 +995,9 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 @media(max-width:760px){
  .masthead .head-inner{width:calc(100% - 11px);margin-left:16px;margin-right:-5px}
 }
+/* Desktop: service boxes hamesha khule, plus gayab, minimize nahi (user order 2026-12-13) */
+@media(min-width:761px){
+ .service-acc-icon{display:none}
+ .service-acc-body{display:block!important}
+ .service-acc-head{cursor:default}
+}
