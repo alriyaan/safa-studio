@@ -399,3 +399,14 @@
   html{scrollbar-gutter:stable}
   #bottomAction{width:158px!important;min-width:158px!important;max-width:158px!important;flex:0 0 158px!important;height:51px!important;min-height:51px!important;max-height:51px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;border:1px solid #3B0B14!important;border-radius:999px!important;font-size:14px!important;font-weight:600!important;line-height:1!important}
 }
+
+/* Bottom box bag jaisa size (2026-12-14 user order, sirf desktop):
+   bag ka bottom box 1200x109 tha kyunke us mein upar offer wali line
+   aur track bhi hai, checkout ka box sirf 1200x73 tha. Ab checkout
+   box bhi bilkul 109 uncha hai (720p standard par bhi, bari screen
+   par bhi wahi), upar wali khaali jagah bag ke offer hisse jitni hai
+   is liye button aur pricing bilkul wahi jagah rehte hain. Mobile
+   nahi chhera. */
+@media(min-width:761px){
+  .bottom-bar{height:109px!important;min-height:109px!important;max-height:109px!important;padding:48px 17px 10px!important;box-sizing:border-box!important}
+}
