@@ -157,6 +157,9 @@
   .safa-returns-line{display:block!important;text-align:center;margin:10px 0 14px;font-family:Arial,sans-serif}
   .safa-returns-line .safa-returns-bottom{font-size:13px;color:#3d302d;text-decoration:none}
   .safa-returns-line .safa-returns-bottom:hover{color:#8d4c38}
-  .bottom-bar .safa-returns-bottom,.bag-checkout-bar .safa-returns-bottom{font-size:13px;color:#3d302d;text-decoration:none;white-space:nowrap}
-  .bottom-bar .safa-returns-bottom:hover,.bag-checkout-bar .safa-returns-bottom:hover{color:#8d4c38}
+  /* Bag/checkout ki bottom checkout line ke center mein Returns
+     nahi (user order 2026-12-13, desktop mode screenshot): SUBTOTAL
+     left aur Checkout button right waisay hi rehte hain, beech
+     khaali saaf rehta hai. Footer wala link baqi pages par rehta hai. */
+  .bottom-bar .safa-returns-bottom,.bag-checkout-bar .safa-returns-bottom{display:none!important}
 }
