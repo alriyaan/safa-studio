@@ -193,3 +193,19 @@
   body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) .preview-info{padding:4px 8px!important;margin-top:3px!important}
   body .summary-card:has(.product ~ .product):has(.summary-lines > div:nth-child(7)) #finalTotal{margin-top:5px!important}
 }
+
+/* Heading + logo box ke andar wali line par (2026-12-13, user order):
+   pehle "Pay with JazzCash" heading aur gol logo box ke bahar wale
+   kinare se chipke hue thay (farq 0px), jabke box ke andar ka content
+   kinare se 17px andar hai (1px border + 16px padding) — is liye woh
+   bahar/over feel hote thay. Ab dono 17px andar hain, bilkul box ke
+   andar wale content ki line par. Saath hi .wrap ki width header wale
+   container jaisi hai (1220 ya 100% - 48px), taake chhoti window
+   (side panel khula ho) mein bhi box/heading screen ke kinare se
+   chipke na aur logo/heading/box ek hi line par rahen. Sirf desktop,
+   mobile bilkul nahi badalta. */
+@media(min-width:761px){
+  body .wrap{width:min(1220px,calc(100% - 48px))!important;margin-inline:auto!important}
+  body .heading{padding-left:17px!important}
+  body header .header-inner a.safa-brand{margin-left:17px!important}
+}
