@@ -1,0 +1,62 @@
+/* Checkout page SIRF desktop standard size — aam laptop window mein pura page,
+   scroll na aye. Sirf checkout.html is file ko load karta hai, aur saari
+   rules min-width:761px ke andar hain: normal mobile bilkul nahi badalta.
+   Gol burgundy logo desktop-logo.css se aata hai jo is file ke BAAD load
+   hota hai, is liye logo ka size yahan nahi chhera gaya.
+   Parhne wala text standard (14px body) hi hai, sirf boxes/icons/gaps
+   standard website size par hain. */
+
+@media(min-width:761px){
+  .head-inner{height:56px!important}
+  #mainNav a{font-size:13px!important}
+  .icon-button{height:36px!important;min-width:36px!important}
+  .checkout-container{padding-top:12px!important;padding-bottom:8px!important}
+  .steps{position:static!important;padding:7px 14px!important;margin-bottom:10px!important}
+  .checkout-layout{gap:10px 20px!important}
+  .checkout-card{padding:14px!important;border-radius:16px!important}
+  .coupon-card{padding:16px!important}
+  #paymentCard{min-height:426px!important}
+  #paymentCard .card-top p{margin:2px 0 0!important}
+  #paymentCard .payment-options{margin-top:8px!important}
+  #paymentCard .payment-options>label{min-height:54px!important;padding:7px 12px!important}
+  .payment-illustration,.bank-illustration{flex:0 0 32px!important;width:32px!important}
+  .payment-illustration img{max-height:32px!important}
+  .bank-illustration svg{width:30px!important;height:30px!important}
+  .wallet-squares{padding:7px 12px 9px 42px!important;gap:8px!important}
+  .wallet-choice{min-width:52px!important;gap:3px!important}
+  .wallet-choice>span{width:42px!important;height:42px!important;padding:4px!important}
+  .wallet-choice small{font-size:11px!important}
+  #paymentCard .bayana{margin-top:10px!important}
+  #paymentCard .bayana-head{padding:9px 14px!important}
+  .coupon-title{margin-bottom:10px!important}
+  #couponInput,#couponApply{height:44px!important}
+  .voucher-link{margin-top:8px!important;padding-top:8px!important}
+  .voucher-safety{margin-top:6px!important;font-size:12px!important}
+  .bottom-inner{min-height:52px!important}
+  #bottomAction{height:42px!important}
+  #paymentCard.bayana-open .bayana-head{padding:8px 14px!important}
+  #paymentCard.bayana-open .bayana-body{padding:10px 14px!important}
+  .bayana-method-card{min-height:54px!important}
+  .bayana-method-card img{height:22px!important}
+  #paymentCard.bayana-open .bayana-amounts{padding:8px 12px!important}
+}
+
+/* Chhoti height wali laptop window (browser patti ke baad ~600px):
+   thora aur compact, text wahi standard, taake scroll phir bhi na aye. */
+@media(min-width:761px) and (max-height:640px){
+  .head-inner{height:52px!important}
+  .checkout-container{padding-top:8px!important;padding-bottom:6px!important}
+  .steps{padding:5px 14px!important;margin-bottom:8px!important}
+  .checkout-layout{gap:8px 18px!important}
+  .checkout-card{padding:12px!important}
+  .coupon-card{padding:14px!important}
+  #paymentCard{min-height:398px!important}
+  #paymentCard .payment-options>label{min-height:50px!important;padding:6px 12px!important}
+  .wallet-choice>span{width:38px!important;height:38px!important}
+  #paymentCard .bayana{margin-top:8px!important}
+  #paymentCard .bayana-head{padding:8px 14px!important}
+  #couponInput,#couponApply{height:42px!important}
+  .bottom-inner{min-height:50px!important}
+  #bottomAction{height:40px!important}
+  .bayana-method-card{min-height:50px!important}
+}
