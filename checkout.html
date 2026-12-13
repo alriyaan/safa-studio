@@ -13,10 +13,10 @@
 <dialog id="voucherDialog" aria-labelledby="voucherTitle"><div class="voucher-dialog-inner"><div class="voucher-design-header"><h2 id="voucherTitle">Available offers</h2><button type="button" id="closeVouchers" aria-label="Close">×</button></div><div class="offer-area"><p class="offer-heading">COUPON OFFERS</p><div id="voucherList"></div><p class="voucher-dialog-safety">Tap a coupon to apply it to your order.</p></div></div></dialog>
 <dialog id="addressDialog" aria-labelledby="addressDialogTitle"><div id="savedAddressView" hidden><div class="dialog-header"><h2>Select delivery address</h2><button type="button" id="closeSavedAddress" aria-label="Close">×</button></div><div class="saved-address-body"><div id="savedAddressList"></div><button type="button" id="addNewAddress" class="add-new-address">＋ &nbsp; Add new address</button><p class="address-local-notice">Addresses are stored only in this browser.</p></div></div><form id="addressForm"><div class="dialog-header"><h2 id="addressDialogTitle">Select delivery address</h2><button type="button" id="closeAddress" aria-label="Close">×</button></div><div class="dialog-body"><h3>Add new address</h3><fieldset><legend>CONTACT DETAILS</legend><label>Full name<input id="customerName" name="name" autocomplete="name" placeholder="Enter your full name" required></label><label>Phone number<input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="03XX XXXXXXX" required></label><label>Email <span>Optional</span><input id="customerEmail" name="email" type="email" autocomplete="email" placeholder="Email address"></label><label>Alternate phone <span>Optional</span><input id="customerAlternate" name="alternate" type="tel" autocomplete="tel" placeholder="03XX XXXXXXX"></label></fieldset><fieldset><legend>ADDRESS DETAILS</legend><label>City<input id="customerCity" name="city" autocomplete="address-level2" placeholder="Enter your city" required></label><label>Area / sector<input id="customerArea" name="area" placeholder="Enter your area" required></label><label>Postcode / ZIP<input id="customerPostcode" name="postcode" inputmode="numeric" autocomplete="postal-code" placeholder="e.g. 38000" required></label><label>Full address<textarea id="customerAddress" name="address" autocomplete="street-address" placeholder="House, street and other details" required></textarea></label><label>Delivery note <span>Optional</span><textarea id="deliveryNote" name="note" placeholder="Any helpful instructions"></textarea></label></fieldset><p class="dialog-note">Addresses are stored only in this browser, not on a server.</p></div><div class="dialog-footer"><button type="button" class="dialog-cancel" id="cancelAddress">Cancel</button><button class="button-primary" type="submit">Save address</button></div></form></dialog>
 <dialog id="bayanaPopup" aria-labelledby="bayanaPopupTitle"><div class="bayana-popup-inner"><button type="button" id="bayanaPopupClose" class="bayana-popup-x" aria-label="Close">×</button><div class="bayana-popup-ornament" aria-hidden="true"><span></span><i>◆</i><span></span></div><h2 id="bayanaPopupTitle">Advance payment required</h2><p id="bayanaPopupText">Your order is over PKR 10,000, so a minimum 20% advance payment (Bayana) is required to confirm it.</p><div class="bayana-popup-amount"><small>Advance to pay now</small><strong id="bayanaPopupNow"></strong></div><p class="bayana-popup-remaining" id="bayanaPopupLater"></p><p class="bayana-popup-support">If you do not want to pay in advance, please contact our customer support.</p><div class="bayana-popup-actions"><a id="bayanaPopupSupport" class="bayana-popup-support-btn" target="_blank" rel="noopener" href="https://wa.me/923041527064?text=Hello%20Safa%20Studio%2C%20my%20order%20is%20over%20PKR%2010%2C000.%20I%20would%20like%20to%20talk%20about%20the%20advance%20payment.">Contact support</a><button type="button" id="bayanaPopupContinue" class="button-primary">Continue</button></div></div></dialog><section id="checkoutSuccess" class="success-overlay" hidden role="status"><div><div class="success-mark">✓</div><h2>Order confirmation</h2><p>No order has been placed and no payment was taken.</p><a href="index.html#shop" class="button-primary">Continue shopping</a><button id="returnToCheckout" class="text-button" type="button">Back to checkout</button></div></section>
-<script src="assets/store-config.js?v=12"></script><script src="assets/products.js?v=2"></script><script src="assets/promo-preview.js"></script><script src="assets/vouchers.js?v=2"></script><script src="assets/woo-bridge.js?v=3"></script><script src="assets/markaz-checkout.js?v=39"></script><script>(function(){var bayana=document.querySelector('.bayana'),payment=document.getElementById('paymentCard'),order=document.querySelector('.order-card');if(!bayana||!payment||!order)return;var home=bayana.parentNode,next=bayana.nextSibling;function place(){if(window.innerWidth>760){if(bayana.parentNode!==payment)payment.appendChild(bayana)}else if(bayana.parentNode!==home){home.insertBefore(bayana,next)}}place();window.addEventListener('resize',place);var bodyEl=document.getElementById('bayanaBody'),methodSel=document.getElementById('bayanaMethod');function sync(){payment.classList.toggle('bayana-open',!bodyEl.hidden);var m=methodSel.value;document.querySelectorAll('.bayana-method-card').forEach(function(c){var s=c.dataset.method===m;c.classList.toggle('selected',s);c.setAttribute('aria-pressed',String(s))})}new MutationObserver(sync).observe(bodyEl,{attributes:true,attributeFilter:['hidden']});document.querySelectorAll('.bayana-method-card').forEach(function(c){c.addEventListener('click',function(){methodSel.value=c.dataset.method;methodSel.dispatchEvent(new Event('change',{bubbles:true}));sync()})});methodSel.addEventListener('change',sync);document.getElementById('bayanaToggle').addEventListener('change',function(){setTimeout(sync,0)});var popup=document.getElementById('bayanaPopup');if(popup)popup.addEventListener('close',function(){sync();if(window.innerWidth>760){setTimeout(function(){window.scrollTo(0,0)},90);setTimeout(function(){window.scrollTo(0,0)},720)}});sync()})();</script><script>(function(){var cart=0,wish=0;try{var c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}');cart=Array.isArray(c)?c.reduce(function(s,x){return s+(Number(x.q||x.qty||1)||1)},0):Object.values(c||{}).reduce(function(s,q){return s+(Number(q)||0)},0)}catch(e){}try{var w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');wish=Array.isArray(w)?w.length:0}catch(e){}var bc=document.getElementById('bagCount');if(bc)bc.textContent=cart;var bb=document.getElementById('bagButton');if(bb){bb.setAttribute('aria-label','Shopping bag, '+cart+' items');bb.addEventListener('click',function(){location.href='bag.html'})}var wb=document.getElementById('wishlistButton');if(wb){if(wish)wb.classList.add('has-items');wb.addEventListener('click',function(){location.href='index.html'})}var sb=document.getElementById('searchToggle');if(sb)sb.addEventListener('click',function(){location.href='index.html#shop'});var mt=document.getElementById('menuToggle');if(mt)mt.addEventListener('click',function(){var nav=document.getElementById('mainNav');var open=!nav.classList.contains('open');nav.classList.toggle('open',open);mt.setAttribute('aria-expanded',String(open));mt.setAttribute('aria-label',open?'Close navigation':'Open navigation')});var ab=document.getElementById('accountNavButton');if(ab)ab.addEventListener('click',function(){location.href='my-orders.html'})})();</script><script src="assets/mobile-topbar.js?v=11"></script><style>
-/* Coupon animation Style 11 Chaabi Taala (2026-12-13): sunehri chaabi
-   taale ki taraf jaati hai, success par taala khul kar hara tick +
-   confetti, failed par laal cross + shake. Style 10 Shopping Bag rejected.
+<script src="assets/store-config.js?v=12"></script><script src="assets/products.js?v=2"></script><script src="assets/promo-preview.js"></script><script src="assets/vouchers.js?v=2"></script><script src="assets/woo-bridge.js?v=3"></script><script src="assets/markaz-checkout.js?v=40"></script><script>(function(){var bayana=document.querySelector('.bayana'),payment=document.getElementById('paymentCard'),order=document.querySelector('.order-card');if(!bayana||!payment||!order)return;var home=bayana.parentNode,next=bayana.nextSibling;function place(){if(window.innerWidth>760){if(bayana.parentNode!==payment)payment.appendChild(bayana)}else if(bayana.parentNode!==home){home.insertBefore(bayana,next)}}place();window.addEventListener('resize',place);var bodyEl=document.getElementById('bayanaBody'),methodSel=document.getElementById('bayanaMethod');function sync(){payment.classList.toggle('bayana-open',!bodyEl.hidden);var m=methodSel.value;document.querySelectorAll('.bayana-method-card').forEach(function(c){var s=c.dataset.method===m;c.classList.toggle('selected',s);c.setAttribute('aria-pressed',String(s))})}new MutationObserver(sync).observe(bodyEl,{attributes:true,attributeFilter:['hidden']});document.querySelectorAll('.bayana-method-card').forEach(function(c){c.addEventListener('click',function(){methodSel.value=c.dataset.method;methodSel.dispatchEvent(new Event('change',{bubbles:true}));sync()})});methodSel.addEventListener('change',sync);document.getElementById('bayanaToggle').addEventListener('change',function(){setTimeout(sync,0)});var popup=document.getElementById('bayanaPopup');if(popup)popup.addEventListener('close',function(){sync();if(window.innerWidth>760){setTimeout(function(){window.scrollTo(0,0)},90);setTimeout(function(){window.scrollTo(0,0)},720)}});sync()})();</script><script>(function(){var cart=0,wish=0;try{var c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}');cart=Array.isArray(c)?c.reduce(function(s,x){return s+(Number(x.q||x.qty||1)||1)},0):Object.values(c||{}).reduce(function(s,q){return s+(Number(q)||0)},0)}catch(e){}try{var w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');wish=Array.isArray(w)?w.length:0}catch(e){}var bc=document.getElementById('bagCount');if(bc)bc.textContent=cart;var bb=document.getElementById('bagButton');if(bb){bb.setAttribute('aria-label','Shopping bag, '+cart+' items');bb.addEventListener('click',function(){location.href='bag.html'})}var wb=document.getElementById('wishlistButton');if(wb){if(wish)wb.classList.add('has-items');wb.addEventListener('click',function(){location.href='index.html'})}var sb=document.getElementById('searchToggle');if(sb)sb.addEventListener('click',function(){location.href='index.html#shop'});var mt=document.getElementById('menuToggle');if(mt)mt.addEventListener('click',function(){var nav=document.getElementById('mainNav');var open=!nav.classList.contains('open');nav.classList.toggle('open',open);mt.setAttribute('aria-expanded',String(open));mt.setAttribute('aria-label',open?'Close navigation':'Open navigation')});var ab=document.getElementById('accountNavButton');if(ab)ab.addEventListener('click',function(){location.href='my-orders.html'})})();</script><script src="assets/mobile-topbar.js?v=11"></script><style>
+/* Coupon animation Style 12 Rocket (2026-12-13): rocket tayyar dhuan ke
+   saath, success par rocket urta hai hara tick + confetti, failed par
+   laal cross + shake. Style 11 Chaabi Taala FAVOURITE rollback commit b4c8148,
    FAVOURITE Style 2 Ring rollback commit 675bcf6,
    FAVOURITE Style 4 Sikka rollback commit f0f80bb,
    FAVOURITE Style 5 Gift Box rollback commit 8b0e537,
@@ -28,52 +28,54 @@
 .coupon-card.safa-coupon-loading #couponInput{opacity:.45}
 .coupon-card.safa-coupon-loading #couponApply{background:#3B0B14!important;color:#fff!important;opacity:1!important;cursor:wait!important}
 .safa-coupon-popup{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px;box-sizing:border-box;overflow:hidden;pointer-events:none}
-.safa-lock-card{position:relative;z-index:2;width:min(400px,88vw);background:#fffdf9;border:2px solid #D89C7E;border-radius:26px;box-shadow:0 18px 0 rgba(59,11,20,.16),0 24px 50px rgba(59,11,20,.22);padding:26px 24px 30px;box-sizing:border-box;text-align:center;animation:safaLockCardIn .45s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes safaLockCardIn{0%{transform:scale(.82) translateY(18px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
-.safa-lock-card.safa-lock-shake{animation:safaLockShake .55s ease both}
-@keyframes safaLockShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-13px)}30%{transform:translateX(12px)}45%{transform:translateX(-8px)}60%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
-.safa-lock-brand{font-weight:900;letter-spacing:.16em;font-size:clamp(15px,4vw,20px);color:#D89C7E}
-.safa-lock-stage{position:relative;width:min(290px,72vw);height:212px;margin:10px auto 2px}
-.safa-lock-core{position:absolute;left:50%;top:50%;width:240px;height:205px;transform:translate(-50%,-50%)}
-.safa-lock-shackle{position:absolute;left:50%;top:8px;width:104px;height:88px;margin-left:-66px;border:17px solid #3B0B14;border-bottom:none;border-radius:90px 90px 0 0;box-sizing:border-box;transform-origin:12px 100%;transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
-.safa-coupon-popup.safa-lock-ok .safa-lock-shackle{transform:rotate(-30deg) translate(-6px,-8px)}
-.safa-lock-body{position:absolute;left:50%;bottom:12px;width:148px;height:118px;margin-left:-92px;background:linear-gradient(160deg,#571426,#3B0B14 65%);border-radius:22px;filter:drop-shadow(0 14px 20px rgba(59,11,20,.35));transition:background .4s ease}
-.safa-coupon-popup.safa-lock-ok .safa-lock-body{background:linear-gradient(160deg,#1db954,#128a43 65%)}
-.safa-coupon-popup.safa-lock-fail .safa-lock-body{background:linear-gradient(160deg,#e63a2e,#c81e12 65%)}
-.safa-lock-keyhole{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-34px 0 0 -15px;border-radius:50%;background:#fffdf9}
-.safa-lock-keyhole:after{content:"";position:absolute;left:50%;top:20px;width:16px;height:38px;margin-left:-8px;background:#fffdf9;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
-.safa-lock-key{position:absolute;right:2px;bottom:52px;width:104px;height:44px;z-index:5;animation:safaKeyApproach .85s ease-in-out infinite alternate}
-@keyframes safaKeyApproach{from{transform:translateX(26px) rotate(4deg)}to{transform:translateX(-8px) rotate(-3deg)}}
-.safa-coupon-popup.safa-lock-ok .safa-lock-key{animation:safaKeyTurn .6s ease both}
-@keyframes safaKeyTurn{0%{transform:translateX(-8px) rotate(0)}45%{transform:translateX(-16px) rotate(-22deg)}100%{transform:translateX(-16px) rotate(0)}}
-.safa-coupon-popup.safa-lock-fail .safa-lock-key{animation:none;transform:translateX(14px) rotate(6deg)}
-.safa-lock-key-shaft{position:absolute;left:0;top:50%;width:66px;height:13px;margin-top:-6px;border-radius:7px;background:linear-gradient(180deg,#e5b83c,#c9a227)}
-.safa-lock-key-shaft:before{content:"";position:absolute;left:8px;top:11px;width:11px;height:17px;border-radius:0 0 4px 4px;background:#c9a227}
-.safa-lock-key-shaft:after{content:"";position:absolute;left:27px;top:11px;width:11px;height:13px;border-radius:0 0 4px 4px;background:#c9a227}
-.safa-lock-key-bow{position:absolute;right:0;top:50%;width:42px;height:42px;margin-top:-21px;border:11px solid #c9a227;border-radius:50%;box-sizing:border-box;background:transparent}
-.safa-lock-spark{position:absolute;color:#d9a51f;line-height:1;opacity:.45;animation:safaLockSpark .8s ease-in-out infinite alternate;pointer-events:none;z-index:3}
-@keyframes safaLockSpark{from{opacity:.25;transform:translateY(8px) scale(.75) rotate(-10deg)}to{opacity:1;transform:translateY(-10px) scale(1.2) rotate(12deg)}}
-.safa-lock-burst{position:absolute;left:50%;top:50%;line-height:1;opacity:0;z-index:6;pointer-events:none}
-.safa-coupon-popup.safa-lock-ok .safa-lock-burst{animation:safaLockBurst 1.25s ease-out both}
-@keyframes safaLockBurst{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(160deg);opacity:0}}
-.safa-lock-mark{position:absolute;right:26px;bottom:2px;width:62px;height:62px;border-radius:50%;display:none;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:37px;line-height:1;background:#17a65a;border:5px solid #fffdf9;box-shadow:0 10px 24px rgba(59,11,20,.3);z-index:7}
-.safa-coupon-popup.safa-lock-ok .safa-lock-mark{display:flex;animation:safaMarkPop .45s cubic-bezier(.2,1.8,.4,1) .35s both}
+.safa-rocket-card{position:relative;z-index:2;width:min(400px,88vw);background:#fffdf9;border:2px solid #D89C7E;border-radius:26px;box-shadow:0 18px 0 rgba(59,11,20,.16),0 24px 50px rgba(59,11,20,.22);padding:26px 24px 30px;box-sizing:border-box;text-align:center;animation:safaRocketCardIn .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes safaRocketCardIn{0%{transform:scale(.82) translateY(18px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+.safa-rocket-card.safa-rocket-shake{animation:safaRocketShake .55s ease both}
+@keyframes safaRocketShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-13px)}30%{transform:translateX(12px)}45%{transform:translateX(-8px)}60%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.safa-rocket-brand{font-weight:900;letter-spacing:.16em;font-size:clamp(15px,4vw,20px);color:#D89C7E}
+.safa-rocket-stage{position:relative;width:min(290px,72vw);height:212px;margin:10px auto 2px}
+.safa-rocket-core{position:absolute;left:50%;top:50%;width:170px;height:205px;transform:translate(-50%,-50%);animation:safaRocketReady .5s ease-in-out infinite alternate;transition:transform .8s cubic-bezier(.3,.7,.4,1)}
+@keyframes safaRocketReady{from{transform:translate(-50%,-49%) rotate(-1.2deg)}to{transform:translate(-50%,-51%) rotate(1.2deg)}}
+.safa-coupon-popup.safa-rocket-ok .safa-rocket-core{animation:none;transform:translate(-50%,-76%) scale(.94)}
+.safa-coupon-popup.safa-rocket-fail .safa-rocket-core{animation:none;transform:translate(-50%,-46%) rotate(5deg)}
+.safa-rocket-body{position:absolute;left:50%;top:6px;width:86px;height:138px;margin-left:-43px;background:linear-gradient(160deg,#571426,#3B0B14 65%);clip-path:polygon(50% 0,88% 26%,100% 72%,92% 100%,8% 100%,0 72%,12% 26%);filter:drop-shadow(0 14px 20px rgba(59,11,20,.35));transition:background .4s ease}
+.safa-coupon-popup.safa-rocket-fail .safa-rocket-body{background:linear-gradient(160deg,#e63a2e,#c81e12 65%)}
+.safa-rocket-window{position:absolute;left:50%;top:52px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#fff6ec;border:6px solid #D89C7E;box-sizing:border-box;z-index:3}
+.safa-rocket-window:after{content:"";position:absolute;left:7px;top:5px;width:12px;height:12px;border-radius:50%;background:#f2b8c6}
+.safa-rocket-stripe{position:absolute;left:50%;top:112px;width:72px;height:12px;margin-left:-36px;border-radius:6px;background:#c9a227;z-index:3}
+.safa-rocket-fin{position:absolute;top:104px;width:44px;height:58px;background:linear-gradient(160deg,#e5a583,#D89C7E);z-index:1}
+.safa-rocket-fin.left{left:8px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.safa-rocket-fin.right{right:8px;clip-path:polygon(0 0,100% 100%,0 100%)}
+.safa-rocket-flame{position:absolute;left:50%;top:142px;width:46px;height:52px;margin-left:-23px;background:linear-gradient(180deg,#ffd23c,#f28c13 55%,#e63a2e);clip-path:polygon(8% 0,92% 0,50% 100%);transform-origin:50% 0;animation:safaFlameFlicker .28s ease-in-out infinite alternate;z-index:2}
+@keyframes safaFlameFlicker{from{transform:scaleY(.72) scaleX(.9)}to{transform:scaleY(1.12) scaleX(1.05)}}
+.safa-coupon-popup.safa-rocket-ok .safa-rocket-flame{height:72px}
+.safa-coupon-popup.safa-rocket-fail .safa-rocket-flame{display:none}
+.safa-rocket-smoke{position:absolute;bottom:2px;border-radius:50%;background:rgba(216,199,190,.85);opacity:0;z-index:0;animation:safaSmokePuff 1.15s ease-out infinite}
+@keyframes safaSmokePuff{0%{transform:translate(0,0) scale(.45);opacity:0}25%{opacity:.9}100%{transform:translate(var(--sx),16px) scale(1.5);opacity:0}}
+.safa-coupon-popup.safa-rocket-ok .safa-rocket-smoke{animation-duration:.7s}
+.safa-rocket-spark{position:absolute;color:#d9a51f;line-height:1;opacity:.45;animation:safaRocketSpark .8s ease-in-out infinite alternate;pointer-events:none;z-index:3}
+@keyframes safaRocketSpark{from{opacity:.25;transform:translateY(8px) scale(.75) rotate(-10deg)}to{opacity:1;transform:translateY(-10px) scale(1.2) rotate(12deg)}}
+.safa-rocket-burst{position:absolute;left:50%;top:50%;line-height:1;opacity:0;z-index:6;pointer-events:none}
+.safa-coupon-popup.safa-rocket-ok .safa-rocket-burst{animation:safaRocketBurst 1.25s ease-out both}
+@keyframes safaRocketBurst{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(160deg);opacity:0}}
+.safa-rocket-mark{position:absolute;right:26px;bottom:2px;width:62px;height:62px;border-radius:50%;display:none;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:37px;line-height:1;background:#17a65a;border:5px solid #fffdf9;box-shadow:0 10px 24px rgba(59,11,20,.3);z-index:7}
+.safa-coupon-popup.safa-rocket-ok .safa-rocket-mark{display:flex;animation:safaMarkPop .45s cubic-bezier(.2,1.8,.4,1) .35s both}
 @keyframes safaMarkPop{0%{transform:scale(0)}100%{transform:scale(1)}}
-.safa-lock-cross{position:absolute;left:14%;right:14%;top:14px;height:182px;display:none;z-index:7;pointer-events:none}
-.safa-lock-cross:before,.safa-lock-cross:after{content:"";position:absolute;left:50%;top:50%;width:68%;height:18px;border-radius:9px;background:#d92d20;box-shadow:0 3px 8px rgba(120,10,0,.3)}
-.safa-lock-cross:before{transform:translate(-50%,-50%) rotate(38deg)}
-.safa-lock-cross:after{transform:translate(-50%,-50%) rotate(-38deg)}
-.safa-coupon-popup.safa-lock-fail .safa-lock-cross{display:block;animation:safaMarkPop .4s cubic-bezier(.2,1.6,.4,1) both}
-.safa-lock-caption{margin-top:14px;font-weight:900;font-size:clamp(21px,5.6vw,29px);white-space:nowrap;line-height:1.2;color:#3B0B14;animation:safaCaptionIn .35s ease both}
-.safa-lock-caption.safa-caption-ok{color:#17a65a}
-.safa-lock-caption.safa-caption-fail{color:#d92d20}
-.safa-lock-caption small{display:block;margin-top:8px;font-size:clamp(14px,3.8vw,19px);font-weight:800;color:#3B0B14;white-space:normal}
+.safa-rocket-cross{position:absolute;left:14%;right:14%;top:14px;height:182px;display:none;z-index:7;pointer-events:none}
+.safa-rocket-cross:before,.safa-rocket-cross:after{content:"";position:absolute;left:50%;top:50%;width:68%;height:18px;border-radius:9px;background:#d92d20;box-shadow:0 3px 8px rgba(120,10,0,.3)}
+.safa-rocket-cross:before{transform:translate(-50%,-50%) rotate(38deg)}
+.safa-rocket-cross:after{transform:translate(-50%,-50%) rotate(-38deg)}
+.safa-coupon-popup.safa-rocket-fail .safa-rocket-cross{display:block;animation:safaMarkPop .4s cubic-bezier(.2,1.6,.4,1) both}
+.safa-rocket-caption{margin-top:14px;font-weight:900;font-size:clamp(21px,5.6vw,29px);white-space:nowrap;line-height:1.2;color:#3B0B14;animation:safaCaptionIn .35s ease both}
+.safa-rocket-caption.safa-caption-ok{color:#17a65a}
+.safa-rocket-caption.safa-caption-fail{color:#d92d20}
+.safa-rocket-caption small{display:block;margin-top:8px;font-size:clamp(14px,3.8vw,19px);font-weight:800;color:#3B0B14;white-space:normal}
 @keyframes safaCaptionIn{0%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:1}}
-.safa-lock-dots{display:flex;gap:10px;justify-content:center;margin-top:14px}
-.safa-lock-dots i{width:13px;height:13px;border-radius:50%;background:#D89C7E;animation:safaDotBounce .7s ease-in-out infinite alternate}
-.safa-lock-dots i:nth-child(2){animation-delay:.18s}.safa-lock-dots i:nth-child(3){animation-delay:.36s}
+.safa-rocket-dots{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.safa-rocket-dots i{width:13px;height:13px;border-radius:50%;background:#D89C7E;animation:safaDotBounce .7s ease-in-out infinite alternate}
+.safa-rocket-dots i:nth-child(2){animation-delay:.18s}.safa-rocket-dots i:nth-child(3){animation-delay:.36s}
 @keyframes safaDotBounce{from{transform:translateY(0);opacity:.55}to{transform:translateY(-8px);opacity:1}}
-.safa-coupon-popup.safa-lock-ok .safa-lock-dots,.safa-coupon-popup.safa-lock-fail .safa-lock-dots{display:none}
+.safa-coupon-popup.safa-rocket-ok .safa-rocket-dots,.safa-coupon-popup.safa-rocket-fail .safa-rocket-dots{display:none}
 .safa-confetti{position:absolute;top:-18px;z-index:1;animation:safaConfettiFall linear both;pointer-events:none}
 @keyframes safaConfettiFall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:1}100%{transform:translate(24px,108vh) rotate(620deg);opacity:0}}
 </style>
@@ -98,37 +100,38 @@ function confetti(count){
     c.style.animationDelay=(Math.random()*0.7)+'s';
     popup.appendChild(c);}
 }
-function buildLock(){
+function buildRocket(){
   closePopup();
   popup=document.createElement('div');popup.className='safa-coupon-popup';
   popup.setAttribute('role','status');popup.setAttribute('aria-live','polite');
-  var stars='',sparks='';
+  var stars='',sparks='',smoke='';
   var dirs=[[-130,-85],[-70,-120],[0,-135],[70,-120],[130,-85],[-150,-5],[150,-5],[-105,55],[105,55],[-45,95],[45,95],[0,110]];
   var cols=['#e91e63','#3B0B14','#17a65a','#D89C7E'];
-  for(var i=0;i<dirs.length;i++)stars+='<span class="safa-lock-burst" style="--dx:'+dirs[i][0]+'px;--dy:'+dirs[i][1]+'px;color:'+cols[i%4]+';font-size:'+(24+(i%3)*9)+'px;animation-delay:'+(0.1+i*0.045)+'s">★</span>';
+  for(var i=0;i<dirs.length;i++)stars+='<span class="safa-rocket-burst" style="--dx:'+dirs[i][0]+'px;--dy:'+dirs[i][1]+'px;color:'+cols[i%4]+';font-size:'+(24+(i%3)*9)+'px;animation-delay:'+(0.1+i*0.045)+'s">★</span>';
   var tw=[[4,12,28],[88,8,30],[8,72,28],[90,64,26],[38,0,24]];
-  for(var j=0;j<tw.length;j++)sparks+='<span class="safa-lock-spark" style="left:'+tw[j][0]+'%;top:'+tw[j][1]+'%;font-size:'+tw[j][2]+'px;animation-delay:'+(j*0.14)+'s">★</span>';
-  var box=document.createElement('div');box.className='safa-lock-card';box.id='safaLockCard';
-  box.innerHTML='<div class="safa-lock-brand">SAFA STUDIO</div>'
-    +'<div class="safa-lock-stage">'+sparks+stars
-    +'<div class="safa-lock-core" aria-hidden="true"><div class="safa-lock-shackle"></div><div class="safa-lock-body"><div class="safa-lock-keyhole"></div></div>'
-    +'<div class="safa-lock-key"><div class="safa-lock-key-shaft"></div><div class="safa-lock-key-bow"></div></div></div>'
-    +'<div class="safa-lock-cross" aria-hidden="true"></div>'
-    +'<div class="safa-lock-mark" aria-hidden="true">✓</div></div>'
-    +'<div class="safa-lock-caption" id="safaLockCaption">Coupon lag raha hai...</div>'
-    +'<div class="safa-lock-dots" aria-hidden="true"><i></i><i></i><i></i></div>';
+  for(var j=0;j<tw.length;j++)sparks+='<span class="safa-rocket-spark" style="left:'+tw[j][0]+'%;top:'+tw[j][1]+'%;font-size:'+tw[j][2]+'px;animation-delay:'+(j*0.14)+'s">★</span>';
+  var puffs=[[30,34,-34],[42,44,-16],[52,38,4],[62,46,22],[72,34,38]];
+  for(var k=0;k<puffs.length;k++)smoke+='<span class="safa-rocket-smoke" style="left:'+puffs[k][0]+'%;width:'+puffs[k][1]+'px;height:'+puffs[k][1]+'px;--sx:'+puffs[k][2]+'px;animation-delay:'+(k*0.22)+'s"></span>';
+  var box=document.createElement('div');box.className='safa-rocket-card';box.id='safaRocketCard';
+  box.innerHTML='<div class="safa-rocket-brand">SAFA STUDIO</div>'
+    +'<div class="safa-rocket-stage">'+sparks+stars+smoke
+    +'<div class="safa-rocket-core" aria-hidden="true"><div class="safa-rocket-fin left"></div><div class="safa-rocket-fin right"></div><div class="safa-rocket-body"></div><div class="safa-rocket-window"></div><div class="safa-rocket-stripe"></div><div class="safa-rocket-flame"></div></div>'
+    +'<div class="safa-rocket-cross" aria-hidden="true"></div>'
+    +'<div class="safa-rocket-mark" aria-hidden="true">✓</div></div>'
+    +'<div class="safa-rocket-caption" id="safaRocketCaption">Coupon lag raha hai...</div>'
+    +'<div class="safa-rocket-dots" aria-hidden="true"><i></i><i></i><i></i></div>';
   popup.appendChild(box);
   document.body.appendChild(popup);
   document.body.style.overflow='hidden';
 }
-function finishLock(ok){
-  if(!popup)buildLock();
-  var box=document.getElementById('safaLockCard');
-  var cap=document.getElementById('safaLockCaption');
+function finishRocket(ok){
+  if(!popup)buildRocket();
+  var box=document.getElementById('safaRocketCard');
+  var cap=document.getElementById('safaRocketCaption');
   if(ok){
-    popup.classList.add('safa-lock-ok');
+    popup.classList.add('safa-rocket-ok');
     confetti(90);
-    cap.className='safa-lock-caption safa-caption-ok';
+    cap.className='safa-rocket-caption safa-caption-ok';
     cap.textContent='Coupon applied!';
     var saved=(document.getElementById('appliedDiscount')||{}).textContent||'';
     saved=saved.replace(/[−-]/g,'').trim();
@@ -137,9 +140,9 @@ function finishLock(ok){
     cap.appendChild(small);
     setTimeout(closePopup,3000);
   }else{
-    popup.classList.add('safa-lock-fail');
-    box.classList.add('safa-lock-shake');
-    cap.className='safa-lock-caption safa-caption-fail';
+    popup.classList.add('safa-rocket-fail');
+    box.classList.add('safa-rocket-shake');
+    cap.className='safa-rocket-caption safa-caption-fail';
     cap.textContent='Coupon nahi laga';
     var msg=(document.getElementById('couponMessage')||{}).textContent||'';
     var small2=document.createElement('small');
@@ -151,7 +154,7 @@ function finishLock(ok){
 function finish(){
   busy=false;card.classList.remove('safa-coupon-loading');
   input.disabled=false;
-  finishLock(!!(applied&&!applied.hidden));
+  finishRocket(!!(applied&&!applied.hidden));
 }
 function run(submitFn){
   if(busy)return;busy=true;
@@ -159,7 +162,7 @@ function run(submitFn){
   card.classList.add('safa-coupon-loading');
   btn.disabled=true;input.disabled=true;
   btn.innerHTML='<span class="safa-spinner"></span>Applying...';
-  buildLock();
+  buildRocket();
   setTimeout(function(){ready=true;submitFn();ready=false;
     btn.textContent='Apply';finish();},duration);
 }
