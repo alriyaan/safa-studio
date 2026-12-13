@@ -377,3 +377,14 @@
 @media(min-width:761px){
   .bottom-amount span{transform:translateY(2px)}
 }
+
+/* Checkout text position bag page jaisi (2026-12-14 user order, sirf
+   desktop): SUBTOTAL / PKR / + FREE delivery bilkul bag wali jagah,
+   sirf text badle position na badle. Button pehle hi same hai.
+   Mobile nahi chhera. */
+@media(min-width:761px){
+  .bottom-amount{transform:translateY(8.42px)!important;align-items:flex-start!important}
+  .bottom-amount small{font-size:11px!important;line-height:16.5px!important;transform:translateY(-8px)!important}
+  #bottomSubtotal{font-size:19px!important;line-height:21.85px!important}
+  .bottom-amount span{font-size:11px!important;line-height:16.5px!important;margin-left:7.05px!important;transform:translateY(3px)!important}
+}
