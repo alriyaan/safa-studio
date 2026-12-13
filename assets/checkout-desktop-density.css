@@ -305,3 +305,15 @@
   #paymentCard.bayana-open .bayana-method-card{justify-content:flex-end!important;padding-bottom:5px!important}
   #paymentCard.bayana-open .bayana-method-card.selected{padding-bottom:4px!important}
 }
+
+/* Bayana Easypaisa/U Paisa naam wapas pehle wali jagah (2026-12-14 user
+   order, sirf desktop): chaaron naam ek line par kar diye thay, user ne
+   kaha Easypaisa/U Paisa jahan pehle thay (thode upar, center) waisay hi
+   wapas kar do. Sirf in dono ka content center wapas, JazzCash/Bank
+   neeche waisay hi, boxes 129x76 bank 44x44 waisa hi. Mobile nahi chhera. */
+@media(min-width:761px){
+  #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"],
+  #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"]{justify-content:center!important;padding-bottom:6px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"].selected,
+  #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"].selected{padding-bottom:5px!important}
+}
