@@ -8,7 +8,7 @@
 .footer-brand::before{content:"";width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:url("safa-logo-hd.webp") center/contain no-repeat}
 .footer>.wrap>span:first-child{display:inline-flex;align-items:center;gap:8px}
 .footer>.wrap>span:first-child::before{content:"";width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:url("safa-logo-hd.webp") center/contain no-repeat}
-.footer-top>div:first-child{text-align:center!important}
-.footer-brand{justify-content:center!important}
-.footer-top>div:first-child>p{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+.footer-top>div:first-child{text-align:left!important}
+.footer-brand{justify-content:flex-start!important}
+.footer-top>div:first-child>p{margin-left:68px!important;margin-right:0!important;text-align:left!important}
 }
