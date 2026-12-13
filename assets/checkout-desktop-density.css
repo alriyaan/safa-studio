@@ -185,3 +185,12 @@
   #paymentCard.bayana-open .bayana-method-card.bank img,.bayana-method-card.bank img{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);height:44px!important;width:44px;object-fit:contain;opacity:.25;pointer-events:none}
   .bayana-method-card.bank small{position:relative;z-index:1;font-size:12px!important;font-weight:700;color:#3B0B14}
 }
+
+/* Saved address text bara (2026-12-13): desktop mode mein name wali
+   line 15px thi, number aur address 12px thay, door se chhote lagte
+   thay. Ab number, address aur note bhi bilkul name jitne 15px hain,
+   teeno line ek size, door se saaf parhi jati hain. Sirf desktop,
+   normal mobile waisa hi. */
+@media(min-width:761px){
+  .address-saved #addressPhone,.address-saved #addressText,.address-saved #addressNote{font-size:15px!important;line-height:1.45!important}
+}
