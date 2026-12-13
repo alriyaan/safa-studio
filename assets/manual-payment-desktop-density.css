@@ -221,3 +221,10 @@
   /* Chhoti height par thora compact, warna scroll aa jata hai. */
   body .otp-inside{font-size:12.5px!important;padding:4px 8px!important;margin-top:5px!important}
 }
+
+/* OTP spacing fix (2026-12-13, user order): O aur T ke darmiyan zyada
+   space lag raha tha. Letter/word spacing bilkul normal, kerning off,
+   justify off — OTP teeno letters akathe. Sirf desktop, mobile same. */
+@media(min-width:761px){
+  body .otp-inside{letter-spacing:0!important;word-spacing:normal!important;font-kerning:none!important;text-align:center!important}
+}
