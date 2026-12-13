@@ -246,3 +246,24 @@
   body .summary-lines div{padding:6px 0!important;line-height:1.45!important}
   body .summary-card:has(.product ~ .product) .summary-lines div{padding:6px 0!important}
 }
+
+/* Final summary preview v2 live (2026-12-14 user order, sirf desktop):
+   Single item par summary lines door door phailti theen kyunke lines
+   poori summary height mein space-evenly phaili hui theen. Ab lines
+   normal qareeb gap par hain, khaali jagah lines ke neeche green
+   delivery box se pehle aati hai, is liye left upload box aur Place
+   order button neeche ek hi line par khatam hote hain. Zyada items
+   (4+) par product rows aur compact hain taake 7 items par bhi page
+   ek screen mein rahe aur neeche na jaye. Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+  body .summary-card .summary-lines{flex:0 0 auto!important;justify-content:flex-start!important}
+  body .summary-lines div{padding:4px 0!important}
+  body .summary-card .preview-info{margin-top:auto!important}
+  body .summary-card:has(.product ~ .product ~ .product ~ .product) .product{margin-top:4px!important;padding:4px 9px!important}
+  body .summary-card:has(.product ~ .product ~ .product ~ .product) .product img{width:30px!important;height:30px!important}
+  body .summary-card:has(.product ~ .product ~ .product ~ .product) .product-info strong{font-size:13px!important}
+  body .summary-card:has(.product ~ .product ~ .product ~ .product) .product small{font-size:11px!important;margin-top:0!important}
+  body .summary-card:has(.product ~ .product ~ .product ~ .product) .summary-lines div{padding:3px 0!important}
+  body .summary-card:has(.product ~ .product ~ .product ~ .product) .preview-info{padding:5px 9px!important}
+  body .summary-card:has(.product ~ .product ~ .product ~ .product) #finalTotal{margin-top:5px!important}
+}
