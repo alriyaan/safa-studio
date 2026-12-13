@@ -168,16 +168,28 @@
         return `<label class="filter-option"><input type="checkbox" data-campaign-filter="${esc(badge)}"><span>${esc(label)}</span><small>${allProducts.filter(product => product.badge === badge).length}</small></label>`;
       }).join('');
     }
-    const prices = allProducts.map(product => Number(product.price)).filter(Number.isFinite);
+    // Price range is automatic from actual product prices: home uses the whole
+    // shop, a category page uses only that category's products.
+    const priceScope = pageCategory === 'all' ? allProducts : allProducts.filter(product => product.category === pageCategory);
+    const prices = (priceScope.length ? priceScope : allProducts).map(product => Number(product.price)).filter(Number.isFinite);
     priceFloor = prices.length ? Math.floor(Math.min(...prices)) : 0;
     priceCeiling = prices.length ? Math.ceil(Math.max(...prices)) : 0;
+    // Largest tidy step that still lands exactly on both ends (500-50,000 -> 100,
+    // 950-8,900 -> 50, odd prices -> 1), so min/max are always reachable.
+    const priceStep = [100, 50, 10, 1].find(step => priceFloor % step === 0 && priceCeiling % step === 0) || 1;
+    // Hide "Under PKR ..." presets that cannot match anything in this range.
+    $$('input[name="quickPriceUnder"]').forEach(input => {
+      const value = Number(input.value);
+      const label = input.closest('label');
+      if (label) label.hidden = !(value > priceFloor && value < priceCeiling);
+    });
     const minRange = $('#minPriceRange'), maxRange = $('#maxPriceRange');
     const quickMinRange = $('#quickMinRange'), quickMaxRange = $('#quickMaxRange');
     if (minRange && maxRange) {
       [minRange, maxRange, quickMinRange, quickMaxRange].filter(Boolean).forEach(input => {
         input.min = String(priceFloor);
         input.max = String(priceCeiling);
-        input.step = '100';
+        input.step = String(priceStep);
       });
       minRange.value = String(priceFloor);
       maxRange.value = String(priceCeiling);
