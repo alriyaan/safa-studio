@@ -221,3 +221,16 @@
 @media(min-width:761px){
   .bayana-method-card.bank small{transform:translateY(7px)}
 }
+
+/* Bayana neeche wali line thoda right (2026-12-13): sab se neeche
+   "Calculated on discounted items subtotal" wali line user ko box
+   ke bahar lag rahi thi. Measure mein line amounts box ke bilkul
+   barabar thi (980 aur 1366 dono par left/right farq 0px, body
+   padding 14px ke andar). User ne kaha neeche nahi, sirf 2-3 right
+   kar do, is liye line 3px right hai; right kinara wahi rehta hai
+   (margin-left se chaudai 3px kam), taake right taraf bahar na jaye.
+   Bank text pillars par waisa hi, boxes/buttons waisay hi.
+   Sirf desktop, mobile waisa hi. */
+@media(min-width:761px){
+  #paymentCard.bayana-open .bayana-body .bayana-note:last-of-type{margin-left:3px!important}
+}
