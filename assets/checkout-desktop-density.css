@@ -317,3 +317,27 @@
   #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"].selected,
   #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"].selected{padding-bottom:5px!important}
 }
+
+/* Checkout payment boxes logo/naam thode bade (2026-12-14 user order,
+   sirf desktop): jaise Bayana boxes mein logo/naam bade kiye thay,
+   checkout payment selection par bhi waisa hi. Box size waisa hi
+   (labels 79, wallet choices 164x74, payment box height waisi hi),
+   sirf andar ka content thoda bada: naam 13 se 15, chhoti line 11
+   se 12, main wallet/Bank/COD icon 32-34 se 40, wallet choices ke
+   naam 11 se 13 aur Easypaisa/U Paisa ke chaure logo chaure icon
+   box (104) mein bade saaf, JazzCash square 58. Bayana boxes nahi
+   chhere, mobile nahi chhera. */
+@media(min-width:761px){
+  #paymentCard .payment-options>label strong{font-size:15px!important}
+  #paymentCard .payment-options>label small{font-size:12px!important}
+  #paymentCard .payment-illustration{flex:0 0 40px!important;width:40px!important}
+  #paymentCard .payment-illustration img{max-height:40px!important}
+  #paymentCard .wallet-main-icon{height:44px!important}
+  #paymentCard .payment-illustration .cod-hand-icon{width:40px!important;height:38px!important}
+  #paymentCard .bank-copy .bank-icon-desktop{width:40px!important;height:40px!important}
+  #paymentCard .wallet-choice{gap:4px!important}
+  #paymentCard .wallet-choice>span{width:58px!important;height:54px!important;padding:4px!important;box-sizing:border-box}
+  #paymentCard .wallet-choice[data-wallet="easypaisa"]>span,
+  #paymentCard .wallet-choice[data-wallet="upaisa"]>span{width:104px!important}
+  #paymentCard .wallet-choice small{font-size:13px!important;font-weight:600;line-height:1.2}
+}
