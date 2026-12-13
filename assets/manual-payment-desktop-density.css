@@ -228,3 +228,12 @@
 @media(min-width:761px){
   body .otp-inside{letter-spacing:0!important;word-spacing:normal!important;font-kerning:none!important;text-align:center!important}
 }
+
+/* Returns & exchanges link hataya (2026-12-13, user order): neeche
+   wala link is page se gayab, sirf desktop. Neeche wali khaali line
+   ki jagah bhi khatam taake boxes/button alignment aur scroll waisa
+   hi rahe. Mobile bilkul nahi badalta, returns.html waisa hi hai. */
+@media(min-width:761px){
+  body .mp-returns-bottom,body .privacy{display:none!important}
+  body .layout{padding-bottom:0!important}
+}
