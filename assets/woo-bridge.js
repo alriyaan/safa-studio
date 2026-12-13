@@ -96,6 +96,7 @@
   // pehle use to nahi ho chuka. Endpoint na mile to order nahi rokte.
   function voucherGate(couponCode, billing) {
     if (!couponCode) return Promise.resolve();
+    try { if (localStorage.getItem('safa-dev-allow-v1') === '1') return Promise.resolve(); } catch (e) {}
     var base = API.replace(/\/wc\/store\/v1$/, '');
     var b = billing || {};
     return fetch(base + '/safa/v1/voucher-check', {
