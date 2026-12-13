@@ -285,3 +285,12 @@
   #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"] img{height:34px!important}
   #paymentCard.bayana-open .bayana-method-card.bank img{width:34px!important;height:34px!important}
 }
+
+/* Bayana bank logo aur bada (2026-12-14 user order, sirf desktop):
+   bank building 34 abhi bhi chhoti lagti thi, ab 44x44 upar center,
+   "Bank transfer" naam neeche center waisa hi, box 129x76 waisa hi,
+   baqi teen boxes nahi chhere. Mobile nahi chhera. */
+@media(min-width:761px){
+  #paymentCard.bayana-open .bayana-method-card.bank{gap:3px}
+  #paymentCard.bayana-open .bayana-method-card.bank img{width:44px!important;height:44px!important}
+}
