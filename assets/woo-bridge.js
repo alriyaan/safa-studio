@@ -87,7 +87,7 @@
 
   function splitName(full) {
     var parts = String(full || '').trim().split(/\s+/).filter(Boolean);
-    return { first: parts[0] || '', last: parts.slice(1).join(' ') || '' };
+    return { first: parts[0] || 'Customer', last: parts.slice(1).join(' ') || '' };
   }
 
   // Place a real COD order in WooCommerce.

@@ -136,3 +136,22 @@
 @media(max-width:760px){.checkout-bag-button{display:none!important}}
 
 @media(min-width:761px){.bottom-wrap{width:min(1220px,calc(100% - 48px))}.bottom-controls{width:calc(50% - 10px);justify-content:space-between;gap:12px}.bottom-method{order:2}#bottomAction{order:3}}
+
+/* Markaz-style address form: city/area picker + Save as */
+.picker-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #decfc8;border-radius:14px;padding:11px 12px;font:14px Arial,sans-serif;color:#3d302d;background:#fff;cursor:pointer;text-align:left}
+.picker-btn:disabled{background:#f5efeb;opacity:.55;cursor:not-allowed}
+.picker-placeholder{color:#9a8880}
+.picker-chevron{color:#806a62;font-size:16px;line-height:1}
+.save-as-row{display:flex;gap:10px;margin:0 0 12px}
+.save-as-btn{flex:1;padding:11px;border:1px solid #decfc8;border-radius:14px;background:#fff;font:600 13px Arial,sans-serif;color:#725b53;cursor:pointer}
+.save-as-btn.is-selected{border-color:#3B0B14;background:#faf0ec;color:#3B0B14}
+.dialog-body label.default-address-row{flex-direction:row;align-items:center;gap:9px;margin:0;font-size:13px;color:#3d302d;cursor:pointer}
+.dialog-body label.default-address-row input{width:18px;height:18px;accent-color:#3B0B14;padding:0}
+.default-address-helper{font-size:11px;color:#9a8880;margin:6px 0 0}
+.picker-body{padding:0 22px 18px;display:flex;flex-direction:column;max-height:70dvh}
+#pickerSearch{width:100%;border:1px solid #decfc8;border-radius:14px;padding:11px 12px;font:14px Arial,sans-serif;color:#3d302d;margin:0 0 10px}
+.picker-list{overflow:auto;border:1px solid #eee4df;border-radius:14px}
+.picker-item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #f3ebe6;background:#fff;padding:11px 14px;font:14px Arial,sans-serif;color:#3d302d;cursor:pointer}
+.picker-item:last-child{border-bottom:0}
+.picker-item:hover,.picker-item:focus-visible{background:#faf0ec}
+.picker-empty{padding:16px 14px;font-size:13px;color:#806a62}
