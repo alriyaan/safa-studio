@@ -161,3 +161,5 @@
 .picker-add-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .picker-add{border:1px solid #7a1230;background:#7a1230;color:#fff;border-radius:999px;padding:7px 14px;font:700 13px Arial,sans-serif;cursor:pointer;white-space:nowrap}
 .picker-add:hover,.picker-add:focus-visible{background:#5d0d24}
+.picker-item.is-active{background:#f3ddd3;color:#3B0B14;font-weight:700;box-shadow:inset 3px 0 0 #7a1230}
+.picker-add.is-active{background:#3B0B14;outline:2px solid #d89c7e;outline-offset:2px}
