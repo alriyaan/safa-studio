@@ -58,11 +58,13 @@
  var HINTKEY='safa-swipe-hint-v2';
  function hintSeen(){try{return JSON.parse(sessionStorage.getItem(HINTKEY)||'{}')}catch(e){return{}}}
  function showHint(name,text){
-  /* Demo chal raha ho ya homepage par pehli dafa demo aana ho to
-     chhoti hint nahi dikhti, sirf bara haath dikhta hai. */
+  /* Demo chal raha ho ya homepage par demo aana ho to chhoti
+     hint nahi dikhti, sirf haath dikhta hai. TESTING MODE
+     (user order 2026-12-14): demo har dafa show hota hai,
+     single-time wali setting filhal band hai. */
   try{
    if(sessionStorage.getItem('safa-swipe-demo-stage-v4'))return;
-   if(/(^|\/)(index\.html)?$/.test(location.pathname)&&!localStorage.getItem('safa-swipe-demo-v4'))return;
+   if(/(^|\/)(index\.html)?$/.test(location.pathname))return;
   }catch(e){}
   var seen=hintSeen();if(seen[name])return;seen[name]=true;
   try{sessionStorage.setItem(HINTKEY,JSON.stringify(seen))}catch(e){}
@@ -224,7 +226,9 @@
     par touch khul jata hai. Demo mein asal order kabhi nahi
     banta, sirf pages dikhte hain: demo item/address aarzi lagta
     hai aur khatam par user ka asal cart/address wapis aa jata
-    hai. localStorage nishan, sirf pehli dafa, sirf mobile. */
+    hai. TESTING MODE (user order 2026-12-14): single-time
+    wali setting hata di hai, demo har dafa show hota hai
+    multiple times taake user test kar sakay. Sirf mobile. */
  var DEMOKEY='safa-swipe-demo-v4';
  var STAGEKEY='safa-swipe-demo-stage-v4';
  var BACKUPKEY='safa-swipe-demo-backup-v3';
@@ -246,7 +250,6 @@
    else sessionStorage.removeItem(STAGEKEY);
   }catch(e){}
  }
- function demoDone(){try{return !!localStorage.getItem(DEMOKEY);}catch(e){return true;}}
  function seedDemoData(){
   try{
    var backup={
@@ -291,23 +294,22 @@
   }catch(e){}
  }
  function markDemoDone(){
-  try{localStorage.setItem(DEMOKEY,'1');}catch(e){}
+  /* Testing mode: koi single-time nishan nahi lagta, purana
+     nishan bhi saaf kar do taake demo har reload par aaye. */
+  try{localStorage.removeItem(DEMOKEY);}catch(e){}
   setStage('');restoreDemoData();
  }
  function swipeDemo(){
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){
-   if(!demoDone())markDemoDone();return;
-  }
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var stage=demoStage(),mode='';
   if(isHome&&stage==='arrive')mode='arrive';
   else if(isCheckout&&stage==='co')mode='co';
   else if(isFinal&&stage==='final')mode='final';
   else if(isCheckout&&stage==='back')mode='back';
-  else if(isHome&&!stage&&(!demoDone()||/[?&]swipe-demo=1/.test(location.search)))mode='home';
-  /* Test link: homepage par ?swipe-demo=1 laganay se demo dobara
-     chal jata hai, user apnay mobile par bar bar test kar sakta
-     hai. Aam user ko ye link nahi milta, usay sirf aik dafa
-     dikhta hai, cache/data clear ho to phir aik dafa. */
+  else if(isHome&&!stage)mode='home';
+  /* TESTING MODE (user order 2026-12-14): homepage khultay hi
+     demo har dafa chalta hai, reload par bhi dobara. Koi
+     single-time check nahi, test link ki bhi zaroorat nahi. */
   else{if(stage){setStage('');restoreDemoData();}return;}
   var handUrl=(scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp?v=3'):'assets/swipe-hand.webp?v=3');
   var img=new Image();img.src=handUrl;
