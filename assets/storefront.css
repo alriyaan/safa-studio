@@ -1086,3 +1086,10 @@ img,video,svg{max-width:100%}
  body .bag-checkout-bar .checkout-bar-main #fullBagCheckout:focus,
  body #bottomAction:hover,body #bottomAction:active,body #bottomAction:focus{background:#641428!important;border-color:#641428!important;color:#fff!important;outline:none}
 }
+@media(max-width:760px){
+ body .button-primary,body .checkout-button,body .primary-button{background:#641428!important;border-color:#641428!important;color:#fff!important;-webkit-tap-highlight-color:transparent}
+ body .button-primary:hover,body .button-primary:active,body .button-primary:focus,
+ body .checkout-button:hover,body .checkout-button:active,body .checkout-button:focus,
+ body .primary-button:hover,body .primary-button:active,body .primary-button:focus{background:#641428!important;border-color:#641428!important;color:#fff!important;outline:none}
+ body .bayana-popup-actions .button-primary{background:linear-gradient(180deg,#e3c06a,#c9a24b)!important;color:#3B0B14!important}
+}
