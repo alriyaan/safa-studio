@@ -318,27 +318,34 @@
       karti. Phir finger move shuru karti hai, arrow movement ke
       END par show hota hai, front par nahi. Poora page aik hi
       smooth slide mein next page par jata hai, koi jhatka nahi.
-      Aise hi "Swipe left" par left wala page. Teen pages right,
-      teen pages left wapis homepage. Haath preview-backhand wala,
+      Aise hi "Swipe left" par left wala page. Do pages right,
+      do pages left wapis homepage. Haath preview-backhand wala,
       chhota size. */
+   var DEMOW=window.innerWidth,DEMOH=window.innerHeight;
    var arriveName={co:'Checkout',final:'Final payment',back:'Payment',arrive:''}[mode]||'';
    var ov=document.createElement('div');
    ov.setAttribute('aria-hidden','true');
-   ov.style.cssText='position:fixed;inset:0;z-index:10000;touch-action:none;opacity:0;transition:opacity .25s ease;overflow:hidden';
-   ov.innerHTML='<div class="safa-demo-pill" style="position:absolute;left:50%;top:12%;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap;opacity:0;transition:opacity .25s ease"></div>'
-    +'<div class="safa-demo-arrow" style="position:absolute;top:44%;color:#3B0B14;font:700 40px/1 system-ui,sans-serif;opacity:0"></div>'
-    +'<div class="safa-demo-hand" style="position:absolute;top:46%;width:80px;opacity:0;filter:drop-shadow(4px 8px 12px rgba(59,11,20,.30))">'
+   ov.style.cssText='position:fixed;left:0;top:0;width:'+DEMOW+'px;height:'+DEMOH+'px;z-index:10000;touch-action:none;opacity:0;transition:opacity .25s ease;overflow:hidden';
+   ov.innerHTML='<div class="safa-demo-pill" style="position:absolute;left:'+(DEMOW/2)+'px;top:'+Math.round(DEMOH*.12)+'px;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap;opacity:0;transition:opacity .25s ease"></div>'
+    +'<div class="safa-demo-arrow" style="position:absolute;top:'+Math.round(DEMOH*.44)+'px;color:#3B0B14;font:700 40px/1 system-ui,sans-serif;opacity:0"></div>'
+    +'<div class="safa-demo-hand" style="position:absolute;top:'+Math.round(DEMOH*.46)+'px;width:80px;opacity:0;filter:drop-shadow(4px 8px 12px rgba(59,11,20,.30))">'
     +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>';
    document.documentElement.appendChild(ov);
-   var prevOverflow=document.documentElement.style.overflowX;
-   document.documentElement.style.overflowX='hidden';
+   /* Haath/text aik hi jagah: page slide ke doran layout
+      viewport phailnay se overlay ki jagah badal sakti hai,
+      is liye html/body dono ka overflow band rakho. */
+   var prevOverflow=document.documentElement.style.overflow;
+   var prevBodyOverflow=document.body.style.overflow;
+   document.documentElement.style.overflow='hidden';
+   document.body.style.overflow='hidden';
    function blockEv(e){e.preventDefault();e.stopPropagation();}
    ['touchstart','touchmove','touchend','wheel','click'].forEach(function(t){
     document.addEventListener(t,blockEv,{capture:true,passive:false});
    });
    function cleanup(){
     ov.remove();
-    document.documentElement.style.overflowX=prevOverflow;
+    document.documentElement.style.overflow=prevOverflow;
+    document.body.style.overflow=prevBodyOverflow;
     ['touchstart','touchmove','touchend','wheel','click'].forEach(function(t){
      document.removeEventListener(t,blockEv,{capture:true,passive:false});
     });
@@ -353,38 +360,42 @@
     pill.textContent=text;
     pill.style.opacity=text?'1':'0';
    }
-   /* Haath rakho: right swipe par left side se ungli right taraf,
-      left swipe par right side se mirror, ungli left taraf. */
    /* Preview-backhand wala haath (user pick 2026-12-14): peeth
       hamari taraf, nakhun screen par, chhota size, burgundy
-      sleeve rose-gold bangle. Right swipe par haath left side
-      se right jata hai, left swipe par right side se left,
-      mirror nahi hota, bilkul preview jaisa. */
-   function placeHand(dir,visible){
-    hand.style.left=dir===1?'16%':'auto';
-    hand.style.right=dir===1?'auto':'16%';
+      sleeve rose-gold bangle. Haath ki position kabhi upar
+      neeche nahi hoti, haath aik hi jagah (top 46%) par rehta
+      hai, Swipe right / Swipe left text bhi aik hi jagah
+      (top 12%) par rehta hai. Haath sirf dayein-bayein chalta
+      hai: darmiyan se aik qadam left se shuru, right swipe par
+      darmiyan, doosray right par aik qadam right, phir left
+      swipe par wapis darmiyan, doosray left par wapis shuru
+      wali jagah. Slow hai, jaldi nahi. */
+   function placeHand(pos,visible){
+    if(hand.getAnimations)hand.getAnimations().forEach(function(a){a.cancel();});
+    hand.style.left=(Math.round(DEMOW/2)+pos*110-40)+'px';
+    hand.style.right='auto';
     hand.style.transform='';
     hand.style.opacity=visible?'1':'0';
     hand.style.transition='opacity .3s ease';
    }
-   /* Aik swipe: pehle text + finger still, phir finger aur page
-      aik hi smooth slide mein saath move, arrow end par. */
-   function doSwipe(dir,done){
+   /* Aik swipe slow: pehle text likha aata hai, thaharta hai,
+      haath khara rehta hai, phir haath swipe karta hai aur page
+      usi taraf smooth ho jata hai, arrow movement ke END par. */
+   function doSwipe(dir,pos,done){
     showPill(dir===1?'Swipe right':'Swipe left');
-    placeHand(dir,true);
+    placeHand(pos,true);
     arrow.textContent=dir===1?'\u203A':'\u2039';
     arrow.style.left=dir===1?'auto':'30px';
     arrow.style.right=dir===1?'30px':'auto';
+    
     arrow.style.opacity='0';
     setTimeout(function(){
-     var D=620;
+     var D=950;
      hand.style.transition='none';
-     var base='';
      hand.animate([
-      {transform:base+'translateX(0)',offset:0},
-      {transform:base+'translateX('+(dir*120)+'px)',offset:1}
+      {transform:'translateX(0)',offset:0},
+      {transform:'translateX('+(dir*110)+'px)',offset:1}
      ],{duration:D,easing:EASE,fill:'forwards'});
-     /* Arrow sirf movement ke end par show hota hai. */
      arrow.animate([
       {opacity:0,transform:'translateX('+(-dir*16)+'px)',offset:0},
       {opacity:0,transform:'translateX('+(-dir*16)+'px)',offset:.68},
@@ -392,51 +403,50 @@
      ],{duration:D,easing:EASE,fill:'forwards'});
      document.body.animate([
       {transform:'translateX(0)',offset:0},
-      {transform:'translateX('+(dir*window.innerWidth)+'px)',offset:1}
+      {transform:'translateX('+(dir*DEMOW)+'px)',offset:1}
      ],{duration:D,easing:EASE,fill:'forwards'});
-     setTimeout(done,D+30);
-    },720);
+     setTimeout(done,D+60);
+    },1500);
    }
    /* Naya page/step doosri taraf se smooth andar aata hai,
-      naam pill mein dikhta hai, phir agla swipe. */
-   function slideIn(dir,name,done){
+      naam usi text wali jagah par dikhta hai, haath usi jagah
+      khara rehta hai, phir thahar kar agla swipe. */
+   function slideIn(dir,name,pos,done){
+    /* Purani body animation khatam karo warna layout viewport
+       phail kar haath/text ki jagah badal deti hai. */
+    if(document.body.getAnimations)document.body.getAnimations().forEach(function(a){a.cancel();});
     showPill(name);
-    placeHand(dir,true);
+    placeHand(pos,true);
     arrow.style.opacity='0';
     document.body.animate([
-     {transform:'translateX('+(-dir*window.innerWidth)+'px)',offset:0},
+     {transform:'translateX('+(-dir*DEMOW)+'px)',offset:0},
      {transform:'translateX(0)',offset:1}
-    ],{duration:520,easing:EASE,fill:'forwards'});
-    setTimeout(done,520+520);
+    ],{duration:750,easing:EASE,fill:'forwards'});
+    setTimeout(function(){if(document.body.getAnimations)document.body.getAnimations().forEach(function(a){a.cancel();});done();},750+900);
    }
-   function swipeStep(dir,stepNo,name,done){
-    doSwipe(dir,function(){
+   function swipeStep(dir,pos,stepNo,name,done){
+    doSwipe(dir,pos,function(){
      if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(stepNo);
-     slideIn(dir,name,done);
+     slideIn(dir,name,pos+dir,done);
     });
    }
+   /* Sirf do right steps aur do left steps (user 2026-12-14):
+      homepage se right checkout, right payment, phir left
+      checkout, left homepage. Bas, enough hai. */
    if(mode==='home'){
     seedDemoData();
-    doSwipe(1,function(){setStage('co');location.href='checkout.html?selected=1';});
+    doSwipe(1,-1,function(){setStage('co');location.href='checkout.html?selected=1';});
    }else if(mode==='co'){
-    slideIn(1,'Checkout',function(){
-     swipeStep(1,2,'Payment',function(){
-      doSwipe(1,function(){setStage('final');location.href='manual-payment.html?selected=1';});
-     });
-    });
-   }else if(mode==='final'){
-    slideIn(1,'Final payment',function(){
-     doSwipe(-1,function(){setStage('back');location.href='checkout.html?selected=1';});
-    });
-   }else if(mode==='back'){
-    if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(2);
-    slideIn(-1,'Payment',function(){
-     swipeStep(-1,1,'Checkout',function(){
-      doSwipe(-1,function(){setStage('arrive');location.href='index.html';});
+    if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(1);
+    slideIn(1,'Checkout',0,function(){
+     swipeStep(1,0,2,'Payment',function(){
+      swipeStep(-1,1,1,'Checkout',function(){
+       doSwipe(-1,0,function(){setStage('arrive');location.href='index.html';});
+      });
      });
     });
    }else{ /* arrive: homepage wapis, demo khatam, touch khula */
-    slideIn(-1,'',function(){
+    slideIn(-1,'',-1,function(){
      hand.style.transition='opacity .35s ease';
      hand.style.opacity='0';
      ov.style.opacity='0';
