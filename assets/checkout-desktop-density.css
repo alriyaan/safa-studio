@@ -491,3 +491,19 @@
   #paymentCard .wallet-squares{grid-template-columns:repeat(3,44px)!important;gap:44px!important;justify-items:start!important;justify-content:start!important;padding-left:91px!important}
   #paymentCard .wallet-choice{width:44px!important;min-width:44px!important}
 }
+
+/* JazzCash logo balance (2026-12-14 user order): box size theek hai lekin
+   JazzCash ke andar logo baqi se chhota lagta tha. JazzCash image square
+   hai aur andar mark+text stacked hai, is liye sirf usi logo ko scale
+   karke bara kiya hai. Box 44x44 waisa hi, gap 44, pehla box upar
+   JazzCash ke right kinare se shuru waisa hi, logo box se bahar nahi
+   nikalta, center mein hai. Bayana mein bhi JazzCash logo 38 se 46
+   height, Easypaisa/U Paisa ke balance mein. Sirf touch desktop view,
+   PC mouse aur normal mobile waisay. */
+@media(min-width:761px) and (pointer:coarse){
+  #paymentCard .wallet-choice[data-wallet="jazzcash"]>span{padding:0!important;overflow:hidden!important}
+  #paymentCard .wallet-choice[data-wallet="jazzcash"] img{transform:scale(1.02)}
+  #paymentCard .wallet-main-icon{overflow:hidden!important}
+  #paymentCard .wallet-main-icon img{transform:scale(1.15)}
+  #paymentCard.bayana-open .bayana-method-card[data-method="jazzcash"] img{height:46px!important}
+}
