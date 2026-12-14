@@ -157,7 +157,7 @@
     right/back). -1 = naya right se, purana left (swipe left/
     aagay). apply() step change ke liye, targetUrl doosray
     page ke liye. onProgress(e) haath ko saath chalanay ke liye. */
- function pageTransition(dir,dur,apply,targetUrl,onProgress,done){
+ function pageTransition(dir,dur,apply,targetUrl,onProgress,done,previewStep){
   var W=window.innerWidth,H=window.innerHeight;
   var clone=pageClone();
   var incoming=null,started=false;
@@ -180,8 +180,17 @@
     if(k<1)requestAnimationFrame(frame);
     else{
      clone.remove();
-     if(incoming)incoming.remove();
      document.body.style.transform='';document.body.style.willChange='';
+     /* END flash fix (user phone 2026-12-14 16:39): doosray page
+        par jatay waqt incoming iframe NAHI hatana. Pehle iframe
+        hat jata tha aur asal navigation se pehle peeche wala
+        purana page (demo ke aakhir mein checkout) aik dafa phir
+        nazar aa kar ghaib hota tha. Ab naya page iframe mein
+        apni jagah khara rehta hai, done() asal navigation karta
+        hai, browser naya page paint karne tak yahi dikhta hai,
+        puranay page ki jhalak bilkul nahi. Navigation kisi wajah
+        se na ho to 6 second baad safai ho jati hai. */
+     if(incoming)setTimeout(function(){if(incoming.parentNode)incoming.remove();},6000);
      if(done)done();
     }
    }
@@ -194,7 +203,28 @@
    incoming.src=targetUrl+(targetUrl.indexOf('?')>-1?'&':'?')+'safademoframe=1';
    document.documentElement.appendChild(incoming);
    var loaded=false;
-   incoming.onload=function(){loaded=true;setTimeout(begin,60);};
+   incoming.onload=function(){
+    loaded=true;
+    /* START fix (user phone 2026-12-14 16:40): saved address ki
+       wajah se checkout khud payment step par khulta hai, is liye
+       click ke baad pehle payment page nazar aata tha. Preview
+       iframe ko slide se pehle majbooran usi step par rakho jo
+       dikhana hai: demo mein pehla page checkout/address step. */
+    try{
+     if(previewStep&&incoming.contentWindow&&incoming.contentWindow.SAFA_SWIPE_STEP)incoming.contentWindow.SAFA_SWIPE_STEP(previewStep);
+     /* Demo mein checkout page par sirf address, payment page
+        par sirf payment: warna dono card aik hi page par dikhte
+        hain aur har page payment lagta hai (user 16:40). */
+     if(previewStep&&(demoStage()||isHome)){
+      var d=incoming.contentDocument;
+      var stl=d.createElement('style');
+      stl.textContent='body.safa-demo-step1 #paymentCard,body.safa-demo-step1 .coupon-card,body.safa-demo-step1 .bayana,body.safa-demo-step1 .order-card{display:none!important}body.safa-demo-step2 #addressCard{display:none!important}';
+      d.head.appendChild(stl);
+      d.body.classList.add('safa-demo-step'+previewStep);
+     }
+    }catch(e){}
+    setTimeout(begin,60);
+   };
    setTimeout(function(){if(!loaded)begin();},1500);
   }else begin();
  }
@@ -202,7 +232,7 @@
  function slide(dir,apply,targetUrl){
   pageTransition(-dir,340,apply,targetUrl,null,function(){
    if(targetUrl)location.href=targetUrl;
-  });
+  },/checkout\.html/.test(targetUrl||'')?(page==='final'?2:1):0);
  }
  function go(dir){ /* dir: 1 = agla (swipe left), -1 = pehla (swipe right) */
   var f=flags();
@@ -383,6 +413,13 @@
      Bina refresh homepage par wapis aane (navigate/back) se
      demo bilkul nahi aata. Testing mode mein bhi sirf refresh. */
   else{if(stage){setStage('');restoreDemoData();}return;}
+  if(mode==='co'){
+   if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(1);
+   var stl0=document.createElement('style');
+   stl0.textContent='body.safa-demo-step1 #paymentCard,body.safa-demo-step1 .coupon-card,body.safa-demo-step1 .bayana,body.safa-demo-step1 .order-card{display:none!important}body.safa-demo-step2 #addressCard{display:none!important}';
+   document.head.appendChild(stl0);
+   document.body.classList.add('safa-demo-step1');
+  }
   var handUrl=(scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp?v=3'):'assets/swipe-hand.webp?v=3');
   var img=new Image();img.src=handUrl;
   setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?450:120);
@@ -482,7 +519,7 @@
       hand.style.left=Math.round(startX+dir*TRAVEL*e)+'px';
       if(e>.75)arrow.style.opacity='1';
      },function(){setTimeout(done,300);});
-    },600);
+    },1000);
    }
    /* Checkout click step (user sequence 2026-12-14): haath aata
       hai, "Checkout" likha aata hai, haath bakayda tap/click
@@ -525,7 +562,7 @@
     arrow.style.transition='none';
     arrow.style.opacity='0';
     document.body.style.transform='';document.body.style.willChange='';
-    setTimeout(done,350);
+    setTimeout(done,1000);
    }
    /* Finger lift: haath ghayab ho kar nayi start jagah par
       aata hai, screen par aagay peeche ghaseet-ta nahi. */
@@ -540,7 +577,10 @@
    function swipeStep(dir,pos,stepNo,name,done){
     doSwipe(dir,pos,function(){
      if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(stepNo);
-    },null,function(){showPill('');arrow.style.opacity='0';setTimeout(done,250);});
+     document.body.classList.remove('safa-demo-step1','safa-demo-step2');
+     document.body.classList.add('safa-demo-step'+stepNo);
+     window.scrollTo(0,0);
+    },null,function(){showPill('');arrow.style.opacity='0';setTimeout(done,1000);});
    }
    /* Naya sequence (user 2026-12-14 16:24-16:27, slow smooth):
       Checkout click -> checkout page -> "Swipe left" (aagay)
@@ -551,7 +591,7 @@
       aagay peeche bhatakta nahi. pos .5 = center se 65px. */
    if(mode==='home'){
     seedDemoData();
-    tapCheckout(function(){pageTransition(-1,900,null,'checkout.html?selected=1',null,function(){setStage('co');location.href='checkout.html?selected=1';});});
+    tapCheckout(function(){pageTransition(-1,900,null,'checkout.html?selected=1',null,function(){setStage('co');location.href='checkout.html?selected=1';},1);});
    }else if(mode==='co'){
     if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(1);
     slideIn(1,'Checkout',.5,function(){
@@ -563,12 +603,22 @@
       });
      });
     });
-   }else{ /* arrive: homepage wapis, demo khatam, touch khula */
+   }else{ /* arrive: homepage wapis, OK text, demo khatam */
     slideIn(1,'',.5,function(){
      hand.style.transition='opacity .5s ease';
      hand.style.opacity='0';
-     ov.style.opacity='0';
-     setTimeout(function(){cleanup();markDemoDone();},450);
+     arrow.style.opacity='0';
+     /* User order 2026-12-14 16:40: aakhir mein good/OK wala
+        text ke pata chale ab ok ho gaya, surfing kar sakte ho. */
+     pill.style.background='rgba(30,125,50,.96)';
+     pill.style.transform='translateX(-50%) scale(.85)';
+     pill.style.transition='opacity .3s ease,transform .45s cubic-bezier(.22,1.4,.36,1)';
+     showPill('\u2713 You can surf now');
+     requestAnimationFrame(function(){pill.style.transform='translateX(-50%) scale(1)';});
+     setTimeout(function(){
+      ov.style.opacity='0';
+      setTimeout(function(){cleanup();markDemoDone();},450);
+     },1700);
     });
    }
   }
