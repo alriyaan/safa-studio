@@ -313,7 +313,7 @@
   else{if(stage){setStage('');restoreDemoData();}return;}
   var handUrl=(scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp?v=3'):'assets/swipe-hand.webp?v=3');
   var img=new Image();img.src=handUrl;
-  setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?700:40);
+  setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?200:40);
   function runDemo(mode,handUrl){
    /* Sequence (user final 2026-12-14): pehle sirf "Swipe right"
       likha aata hai, finger smooth khari rehti hai, kuch nahi
@@ -401,7 +401,7 @@
        mein slide hota hai. Swipe right = haath right, left = left.
        Haath screen ke andar rehta hai, bahar nahi nikalta. */
     setTimeout(function(){
-     var D=1500,t0=null;
+     var D=600,t0=null;
      var startX=Math.round(DEMOW/2)+pos*TRAVEL-40;
      document.body.style.transition='none';
      document.body.style.willChange='transform';
@@ -413,17 +413,17 @@
       document.body.style.transform='translateX('+Math.round(dir*DEMOW*.55*e)+'px)';
       if(k>.75)arrow.style.opacity='1';
       if(k<1)requestAnimationFrame(frame);
-      else setTimeout(done,60);
+      else setTimeout(done,30);
      }
      requestAnimationFrame(frame);
-    },650);
+    },150);
    }
    /* Checkout click step (user sequence 2026-12-14): haath aata
       hai, "Checkout" likha aata hai, haath bakayda tap/click
       karta hai (dabta hai, ring phailti hai), phir checkout
       page khul jata hai. */
    function tapCheckout(done){
-    showPill('Checkout');
+    showPill('');
     placeHand(0,true);
     arrow.style.opacity='0';
     var ring=document.createElement('div');
@@ -431,7 +431,7 @@
     ring.style.left=(Math.round(DEMOW/2)-40)+'px';
     ov.appendChild(ring);
     setTimeout(function(){
-     var t0=null,D=700;
+     var t0=null,D=450;
      function frame(ts){
       if(!t0)t0=ts;
       var k=Math.min(1,(ts-t0)/D);
@@ -440,29 +440,29 @@
       ring.style.transform='scale('+(0.6+0.9*k).toFixed(3)+')';
       ring.style.opacity=String(Math.max(0,.9-k));
       if(k<1)requestAnimationFrame(frame);
-      else{hand.style.transform='';ring.remove();setTimeout(done,250);}
+      else{hand.style.transform='';ring.remove();setTimeout(done,80);}
      }
      requestAnimationFrame(frame);
-    },650);
+    },150);
    }
    /* Naya page/step doosri taraf se smooth andar aata hai,
       naam usi text wali jagah par dikhta hai, haath usi jagah
       khara rehta hai, phir thahar kar agla swipe. */
    function slideIn(dir,name,pos,done){
     if(document.body.getAnimations)document.body.getAnimations().forEach(function(a){a.cancel();});
-    showPill(name);
+    showPill(''); /* sirf Swipe right/left text, page naam nahi (user 2026-12-14) */
     placeHand(pos,true);
     arrow.style.transition='none';
     arrow.style.opacity='0';
     document.body.style.transition='none';
-    var t0=null,D=650,from=-dir*Math.round(DEMOW*.55);
+    var t0=null,D=280,from=-dir*Math.round(DEMOW*.55);
     document.body.style.transform='translateX('+from+'px)';
     function frame(ts){
      if(!t0)t0=ts;
      var k=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-k,3);
      document.body.style.transform='translateX('+Math.round(from*(1-e))+'px)';
      if(k<1)requestAnimationFrame(frame);
-     else{document.body.style.transform='';document.body.style.willChange='';setTimeout(done,350);}
+     else{document.body.style.transform='';document.body.style.willChange='';setTimeout(done,60);}
     }
     requestAnimationFrame(frame);
    }
@@ -492,7 +492,7 @@
      hand.style.transition='opacity .35s ease';
      hand.style.opacity='0';
      ov.style.opacity='0';
-     setTimeout(function(){cleanup();markDemoDone();},380);
+     setTimeout(function(){cleanup();markDemoDone();},200);
     });
    }
   }
