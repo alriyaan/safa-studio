@@ -41,7 +41,7 @@ h1{font-size:24px;margin:4px 0 6px}
 <h1>My Orders</h1>
 <p class="sub">Your orders on this phone, with live status.</p>
 <div id="list"></div>
-<p class="note">Order kisi aur phone par kiya tha?<br><a href="track-order.html">Order number + phone se track karo →</a></p>
+<p class="note">Placed your order on another phone?<br><a href="track-order.html">Track with your order number + phone →</a></p>
 </main>
 <footer class="footer safa-home-footer" id="footer"><div class="wrap"><div class="footer-top"><div><div class="footer-brand">SAFA STUDIO</div><p>Beauty, fashion and lifestyle<span class="footer-dash">—</span>thoughtfully brought together.</p></div><div><h3>Explore</h3><a href="index.html#shop">Shop all</a><a href="index.html#categories">Categories</a><a href="index.html#story">Our story</a></div><div><h3>Customer care</h3><a href="contact.html">Contact us</a><a href="my-orders.html">My Orders</a><a href="track-order.html">Track order</a><a class="safa-returns-bottom" href="returns.html">Returns &amp; exchanges</a></div></div><div class="copyright"><span>© 2026 Safa Studio</span></div></div></footer>
 <script src="assets/products.js?v=3"></script>
@@ -61,7 +61,7 @@ function render(){
   return '<div class="card"><div class="row"><div><div class="ord">Order #'+esc(o.number)+'</div><div class="date">'+esc(o.date||'')+(o.method?' · '+esc(o.method):'')+'</div></div><span class="status '+st[1]+'">'+st[0]+'</span></div>'
   +'<div class="items">'+(Array.isArray(o.items)?o.items.map(function(it){var pid=it.id;if(!pid&&window.SAFA_PRODUCTS){var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name});if(f)pid=f.id}var link=pid?'product.html?id='+encodeURIComponent(pid):'index.html#shop';return '<div class="item"><a href="'+link+'">'+(it.image?'<img src="'+esc(it.image)+'" alt="">':'')+'<div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+esc(it.qty)+'</div></div></a></div>'}).join(''):esc(o.items||''))+'</div>'
   +'<div class="row"><span style="color:#8a6a5f;font-size:13px">Total</span><span class="total">'+money(o.total)+'</span></div>'
-  +(o.tracking?'<div style="border-top:1px solid #f0e4dc;margin-top:12px;padding-top:12px"><div style="font-weight:700;color:#3B0B14">Courier: '+esc(o.courier||'TCS')+'</div><div style="color:#8a6a5f;font-size:13px;margin:3px 0 6px">Tracking number: '+esc(o.tracking)+'</div><div style="color:#5a4a44;font-size:13px;margin:0 0 10px">Aapka parcel TCS ke paas hai. Parcel kahan hai, live dekhein:</div><a href="'+esc(o.tracking_url||'https://www.tcsexpress.com/track')+'" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:30px;background:#3B0B14;color:#fff;text-decoration:none;font-weight:700">Track your order</a></div>':'')
+  +(o.tracking?'<div style="border-top:1px solid #f0e4dc;margin-top:12px;padding-top:12px"><div style="font-weight:700;color:#3B0B14">Courier: '+esc(o.courier||'TCS')+'</div><div style="color:#8a6a5f;font-size:13px;margin:3px 0 6px">Tracking number: '+esc(o.tracking)+'</div><div style="color:#5a4a44;font-size:13px;margin:0 0 10px">Your parcel is with TCS. See where your parcel is, live:</div><a href="'+esc(o.tracking_url||'https://www.tcsexpress.com/track')+'" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:30px;background:#3B0B14;color:#fff;text-decoration:none;font-weight:700">Track your order</a></div>':'')
   +'<div class="steps">'+steps+'</div></div>';
  }).join('');
 }

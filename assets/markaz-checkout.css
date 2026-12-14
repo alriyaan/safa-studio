@@ -224,3 +224,34 @@
   .bayana-method-card:not(.bank) small{display:none}
   .bayana-method-card.bank small{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);width:70px}
 }
+
+/* Mobile handover fixes (2026-12-14 user order, sirf mobile, PC
+   bilkul nahi chhera): checkout bottom box neeche edge tak solid
+   safed, peeche data/scroll nazar nahi aata; button bag wala hi
+   size/jagah (158x48, right 14, bottom 5) aur subtotal text bag
+   jitna hi, sirf text badalta hai. Bayana boxes Advance ke paas
+   se shuru, poori chaudai mein barabar gaps, "Bank transfer"
+   box ke ANDAR likha hai bahar neeche nahi. */
+@media(max-width:760px){
+ .bottom-bar{background:#fff;border-top:1px solid #ebdfd9;box-shadow:0 -5px 25px rgba(53,17,11,.08);padding:5px 0 calc(5px + env(safe-area-inset-bottom));box-sizing:border-box}
+ .bottom-wrap{width:calc(100% - 28px);margin:auto;box-sizing:border-box}
+ .bottom-inner{width:100%;min-height:48px;height:48px;align-items:center;gap:8px;box-sizing:border-box}
+ .bottom-amount{transform:none!important;display:grid;grid-template-columns:auto auto;align-items:baseline;column-gap:6px;min-width:0;flex:1 1 auto}
+ .bottom-amount small{position:static;grid-column:1/-1;font-size:10px;line-height:15px;letter-spacing:.07em;margin:0}
+ .bottom-amount strong{line-height:1.2;white-space:nowrap}
+ .bottom-amount span{font-size:13px!important;line-height:19.5px;white-space:nowrap;margin:0!important}
+ #bottomAction{flex:0 0 158px;width:158px;min-width:158px!important;max-width:158px;height:48px;min-height:48px;max-height:48px;padding:0 10px!important;box-sizing:border-box;font-size:12px;line-height:1.15;white-space:normal}
+ .bayana-method-cards{margin-left:0;width:100%;box-sizing:border-box;grid-template-columns:repeat(4,54px);justify-content:space-between;gap:0;margin-bottom:0}
+ .bayana-method-card.bank{gap:2px}
+ .bayana-method-card.bank img{width:22px;height:22px}
+ .bayana-method-card.bank small{position:static;transform:none;width:auto;font-size:8.5px;line-height:1;text-align:center}
+}
+@media(max-width:760px){.bottom-amount small{position:static!important;display:block!important}}
+@media(max-width:760px){
+ .bottom-amount{display:grid!important}
+ .bottom-inner{align-items:flex-start!important}
+ #bottomAction{margin-top:0!important}
+}
+@media(max-width:760px){.bottom-wrap{padding-top:0!important;padding-bottom:0!important}.bottom-amount{margin-top:0!important}}
+@media(max-width:760px){.bottom-inner{padding-top:0!important;padding-bottom:0!important}.bottom-amount{align-self:flex-start!important}}
+@media(max-width:760px){body .bottom-bar .bottom-inner{align-items:flex-start!important}body .bottom-bar .bottom-amount{transform:none!important;align-self:flex-start!important}}

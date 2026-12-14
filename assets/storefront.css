@@ -1008,3 +1008,53 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 html,body{overflow-x:clip}
 img,video,svg{max-width:100%}
 @media(min-width:761px) and (max-width:900px){.price-stars{font-size:10px;letter-spacing:0;margin-left:4px;min-width:0;overflow:hidden}}
+
+/* Mobile handover fixes (2026-12-14 user order, sirf mobile, PC
+   bilkul nahi chhera): header menu button screen se 5px kata tha,
+   story card right edge se bahar tha, bag ka Checkout button box
+   se bahar nikla tha kyunke subtotal text bara tha. Bag ka text
+   checkout jitna chhota, button checkout wala hi size/jagah
+   (158x48, right 14, bottom 5) taake page badle to button
+   chhota bara na ho. Bag box neeche edge tak solid, peeche
+   data/scroll nazar nahi aata. */
+@media(max-width:760px){
+ .masthead .head-inner{width:calc(100% - 32px);margin-left:16px;margin-right:16px;box-sizing:border-box}
+ .story{grid-template-columns:minmax(0,1fr)}
+ .story-card{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+ img[src=""],img:not([src]){display:none!important}
+ .markaz-bag{padding-bottom:150px}
+ .bag-checkout-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border:0;border-top:1px solid #ebdfd9;border-radius:0;box-shadow:0 -5px 25px rgba(53,17,11,.08);padding:8px 14px calc(5px + env(safe-area-inset-bottom));box-sizing:border-box}
+ .checkout-bar-main{width:100%;box-sizing:border-box;align-items:center;gap:8px;min-height:48px}
+ .checkout-bar-main>div{flex:1 1 auto;min-width:0;width:auto;max-width:none}
+ .checkout-bar-main>div>span{font-size:10px!important;line-height:15px!important;letter-spacing:.07em}
+ .checkout-bar-main strong{font-size:16px!important;line-height:1.2!important;white-space:nowrap}
+ .checkout-bar-main del{font-size:11px!important;line-height:13px!important}
+ .checkout-bar-main small{font-size:13px!important;line-height:19.5px!important;white-space:nowrap}
+ .checkout-bar-main .checkout-button{flex:0 0 158px;width:158px;min-width:158px;max-width:158px;height:48px;min-height:48px;max-height:48px;padding:0 10px;box-sizing:border-box;font-size:12px;line-height:1.15;white-space:normal}
+}
+
+/* Bag subtotal text = checkout ka asal measured size: 390 par PKR 18px. */
+@media(min-width:361px) and (max-width:760px){.checkout-bar-main strong{font-size:18px!important}}
+/* Bag text checkout ke asal measured size par (360: 10/16/13,
+   390: 10/18/13), purani ID/inline rules se upar. */
+@media(max-width:760px){
+ body .bag-checkout-bar .checkout-bar-main{align-items:center!important}
+ body .bag-checkout-bar .checkout-bar-main>div{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important}
+ body .bag-checkout-bar .checkout-bar-main>div>span{font-size:10px!important;line-height:15px!important}
+ body .bag-checkout-bar #fullBagSubtotal{font-size:16px!important;line-height:1.2!important;width:auto!important}
+ body .bag-checkout-bar .checkout-bar-main .checkout-button{margin-top:0!important;flex:0 0 158px!important}
+}
+@media(min-width:361px) and (max-width:760px){body .bag-checkout-bar #fullBagSubtotal{font-size:18px!important}}
+@media(max-width:760px){
+ body .bag-checkout-bar .checkout-bar-main{height:48px!important;min-height:48px!important}
+ body .bag-checkout-bar .checkout-bar-main>div>span{transform:none!important}
+ body .bag-checkout-bar .checkout-bar-main .subtotal-old-row{line-height:15px!important}
+ body .bag-checkout-bar .checkout-bar-main del,body .bag-checkout-bar .checkout-bar-main small{line-height:15px!important}
+}
+@media(max-width:760px){
+ body .bag-checkout-bar .checkout-bar-main>div{display:block!important}
+ body .bag-checkout-bar .checkout-bar-main>div>span{display:block!important;margin:0!important}
+ body .bag-checkout-bar #fullBagSubtotal{display:block!important;margin:0!important}
+ body .bag-checkout-bar .checkout-bar-main .subtotal-old-row{margin:0!important}
+}
+@media(max-width:760px){body .bag-checkout-bar .checkout-bar-main .subtotal-old-row{display:flex!important;height:15px!important;align-items:baseline!important}}
