@@ -255,3 +255,14 @@
 @media(max-width:760px){.bottom-wrap{padding-top:0!important;padding-bottom:0!important}.bottom-amount{margin-top:0!important}}
 @media(max-width:760px){.bottom-inner{padding-top:0!important;padding-bottom:0!important}.bottom-amount{align-self:flex-start!important}}
 @media(max-width:760px){body .bottom-bar .bottom-inner{align-items:flex-start!important}body .bottom-bar .bottom-amount{transform:none!important;align-self:flex-start!important}}
+
+/* Continue to payment button content-size pill + FREE delivery
+   PKR ke bilkul neeche (2026-12-14 user order, sirf mobile):
+   arrow khatam (JS), button sirf text jitna sides golai height 48,
+   + FREE delivery PKR wali line se neeche wali line mein left se,
+   pehle page jaisa. PC bilkul nahi chhera. */
+@media(max-width:760px){
+ .bottom-amount{grid-template-columns:auto}
+ body .bottom-bar .bottom-amount>span{grid-column:1;line-height:15px!important;margin-top:2px!important;margin-left:-4px!important}
+ #bottomAction{flex:0 0 auto;width:fit-content;min-width:0!important;max-width:none;height:48px;min-height:48px;max-height:48px;padding:0 18px!important;border-radius:999px;white-space:nowrap;box-sizing:border-box}
+}

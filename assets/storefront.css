@@ -1065,3 +1065,11 @@ img,video,svg{max-width:100%}
 @media(max-width:760px){
  body .bag-checkout-bar .checkout-bar-main #fullBagCheckout{flex:0 0 auto!important;width:fit-content!important;min-width:0!important;max-width:none!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 18px!important;border-radius:999px!important;white-space:nowrap!important;box-sizing:border-box!important}
 }
+
+/* + FREE delivery bilkul PKR ke neeche left se (2026-12-14 user
+   order, sirf mobile): pehle struck price ke baad right taraf tha,
+   ab pehle FREE delivery phir struck price, checkout jaisa. */
+@media(max-width:760px){
+ body .bag-checkout-bar .checkout-bar-main .subtotal-old-row{justify-content:flex-start!important;gap:6px!important}
+ body .bag-checkout-bar .checkout-bar-main .subtotal-old-row small{order:-1;margin-left:0!important}
+}
