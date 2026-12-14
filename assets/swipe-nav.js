@@ -433,14 +433,14 @@
     +'<div class="safa-demo-hand" style="position:absolute;top:'+Math.round(DEMOH*.46)+'px;width:80px;opacity:0;filter:drop-shadow(4px 8px 12px rgba(59,11,20,.30));transform-origin:50% 0">'
     +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>'
     /* End wala good tick + text, page ke bilkul CENTER mein
-       (user 2026-12-14 16:54: You can surf now center mein
+       (user 2026-12-14 16:54: You can shop now center mein
        aaye, upar good ka tick stylish bane, neeche text). */
     +'<div class="safa-demo-done" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;transition:opacity .35s ease,transform .5s cubic-bezier(.22,1.4,.36,1);pointer-events:none">'
     +'<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="filter:drop-shadow(0 10px 22px rgba(30,125,50,.35))">'
     +'<circle class="safa-done-ring" cx="60" cy="60" r="54" fill="rgba(255,255,255,.96)" stroke="#1E7D32" stroke-width="5" stroke-linecap="round" transform="rotate(-90 60 60)"/>'
     +'<path class="safa-done-tick" d="M34 62 L52 80 L88 40" fill="none" stroke="#1E7D32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
     +'</svg>'
-    +'<div style="background:rgba(30,125,50,.96);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap">You can surf now</div>'
+    +'<div style="background:rgba(30,125,50,.96);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap">You can shop now</div>'
     +'</div>';
    document.documentElement.appendChild(ov);
    /* Haath/text aik hi jagah: page slide ke doran layout
@@ -591,7 +591,7 @@
       page (checkout.html asal poora, address aur payment
       option saath) -> wait, Swipe right -> checkout wala
       page wapis -> wait, Swipe right -> homepage ->
-      You can surf now. Koi hissa chhupana nahi. */
+      You can shop now. Koi hissa chhupana nahi. */
    if(mode==='home'){
     seedDemoData();
     tapCheckout(function(){pageTransition(-1,900,null,'bag.html',null,function(){setStage('bag');location.href='bag.html';});});
@@ -618,7 +618,7 @@
      /* User order 2026-12-14 16:54-16:55: end par good tick
         page ke CENTER mein stylish bane, tick ki line pehle
         neeche ko jaye phir upar proper, neeche likha aaye
-        You can surf now. Upar wala pill yahan nahi aayega. */
+        You can shop now. Upar wala pill yahan nahi aayega. */
      showPill('');
      var doneBox=ov.querySelector('.safa-demo-done');
      var ring=ov.querySelector('.safa-done-ring');
