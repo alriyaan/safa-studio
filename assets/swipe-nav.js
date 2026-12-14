@@ -15,6 +15,7 @@
    nahi badalta. */
 (function(){
  if(!window.matchMedia||!matchMedia('(max-width:760px)').matches)return;
+ if(/safademoframe=1/.test(location.search))return; /* transition preview iframe, asal page nahi */
  var KEY='safa-swipe-opened-v1';
  function flags(){try{return JSON.parse(sessionStorage.getItem(KEY)||'{}')}catch(e){return{}}}
  function mark(name){var f=flags();f[name]=true;try{sessionStorage.setItem(KEY,JSON.stringify(f))}catch(e){}}
@@ -113,7 +114,7 @@
    /* Final page se swipe right = checkout par wapas.
       Swipe left kuch nahi karta: order swipe se kabhi
       submit nahi hoga. */
-   if(dir===-1)slide(dir,function(){location.href='checkout.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1');});
+   if(dir===-1)slide(dir,null,'checkout.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1'));
    return;
   }
   var s=step();if(s===prevStep)return;
@@ -122,50 +123,114 @@
    prevStep=s;
   }).observe(stepsEl,{attributes:true,subtree:true,attributeFilter:['aria-current']});}
  function setStep(n){if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(n);}
- /* Page dayein-bayein slide karke badlo, scroll bilkul nahi. */
- function slide(dir,done){
-  var el=document.querySelector('main')||document.body;
-  el.style.transition='transform .18s ease,opacity .18s ease';
-  el.style.transform='translateX('+(dir===-1?60:-60)+'px)';
-  el.style.opacity='0.25';
-  setTimeout(function(){
-   done();
-   el.style.transition='none';
-   el.style.transform='translateX('+(dir===-1?-60:60)+'px)';
-   requestAnimationFrame(function(){
-    el.style.transition='transform .18s ease,opacity .18s ease';
-    el.style.transform='';el.style.opacity='';
-    setTimeout(function(){el.style.transition='';},200);
-   });
-  },185);
+ /* Page-change smoothness (user order 2026-12-14 16:33): page
+    ghaib ho ke nahi aayega. Puranay page ki copy (clone) aik
+    taraf slide out hoti hai aur naya page/step usi waqt doosri
+    taraf se us ki jagah slide in hota hai, dono transition ke
+    doran aik saath screen par nazar aatay hain, khaali/ghaib
+    wala pal bilkul nahi. Doosray page ke liye naya page pehle
+    chhupay iframe mein load hota hai, phir dono saath chaltay
+    hain, aakhir mein asal navigation hota hai aur naya page
+    apni jagah par khara milta hai, jump nahi. */
+ function pageClone(){
+  var W=window.innerWidth,H=window.innerHeight;
+  var wrap=document.createElement('div');
+  wrap.setAttribute('aria-hidden','true');
+  wrap.style.cssText='position:fixed;left:0;top:0;width:'+W+'px;height:'+H+'px;z-index:9990;overflow:hidden;pointer-events:none;background:#FAF7F4';
+  var inner=document.createElement('div');
+  inner.style.cssText='width:'+W+'px;transform:translateY('+(-window.scrollY)+'px)';
+  Array.prototype.slice.call(document.body.childNodes).forEach(function(n){
+   if(n.nodeType!==1)return;
+   if(n.tagName==='SCRIPT')return;
+   if(n.classList&&(n.classList.contains('safa-swipe-hint')))return;
+   inner.appendChild(n.cloneNode(true));
+  });
+  /* Chhupay hue modal/success/drawer clone mein na aayen,
+     sirf jo screen par dikh raha hai wahi slide ho. */
+  inner.querySelectorAll('[hidden],dialog,.modal,.drawer,.toast,#checkoutSuccess').forEach(function(n){n.remove();});
+  wrap.appendChild(inner);
+  document.documentElement.appendChild(wrap);
+  return wrap;
+ }
+ function easeIO(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;}
+ /* dir: 1 = naya page left se aaye, purana right jaye (swipe
+    right/back). -1 = naya right se, purana left (swipe left/
+    aagay). apply() step change ke liye, targetUrl doosray
+    page ke liye. onProgress(e) haath ko saath chalanay ke liye. */
+ function pageTransition(dir,dur,apply,targetUrl,onProgress,done){
+  var W=window.innerWidth,H=window.innerHeight;
+  var clone=pageClone();
+  var incoming=null,started=false;
+  function begin(){
+   if(started)return;started=true;
+   if(apply)apply();
+   if(!targetUrl){
+    document.body.style.transition='none';
+    document.body.style.willChange='transform';
+    document.body.style.transform='translateX('+(-dir*W)+'px)';
+   }
+   var t0=null;
+   function frame(ts){
+    if(!t0)t0=ts;
+    var k=Math.min(1,(ts-t0)/dur),e=easeIO(k);
+    clone.style.transform='translateX('+Math.round(dir*W*e)+'px)';
+    if(incoming)incoming.style.transform='translateX('+Math.round(-dir*W*(1-e))+'px)';
+    else document.body.style.transform='translateX('+Math.round(-dir*W*(1-e))+'px)';
+    if(onProgress)onProgress(e);
+    if(k<1)requestAnimationFrame(frame);
+    else{
+     clone.remove();
+     if(incoming)incoming.remove();
+     document.body.style.transform='';document.body.style.willChange='';
+     if(done)done();
+    }
+   }
+   requestAnimationFrame(frame);
+  }
+  if(targetUrl){
+   incoming=document.createElement('iframe');
+   incoming.setAttribute('aria-hidden','true');
+   incoming.style.cssText='position:fixed;left:0;top:0;width:'+W+'px;height:'+H+'px;border:0;z-index:9989;pointer-events:none;background:#FAF7F4;transform:translateX('+(-dir*W)+'px)';
+   incoming.src=targetUrl+(targetUrl.indexOf('?')>-1?'&':'?')+'safademoframe=1';
+   document.documentElement.appendChild(incoming);
+   var loaded=false;
+   incoming.onload=function(){loaded=true;setTimeout(begin,60);};
+   setTimeout(function(){if(!loaded)begin();},1500);
+  }else begin();
+ }
+ /* Asal swipe: wahi smooth dono-page transition, fade/ghaib nahi. */
+ function slide(dir,apply,targetUrl){
+  pageTransition(-dir,340,apply,targetUrl,null,function(){
+   if(targetUrl)location.href=targetUrl;
+  });
  }
  function go(dir){ /* dir: 1 = agla (swipe left), -1 = pehla (swipe right) */
   var f=flags();
   if(page==='site'){
    var st2=stackState();
-   if(dir===-1&&st2.idx>0)slide(dir,function(){location.href=st2.stack[st2.idx-1];});
-   else if(dir===1&&st2.idx<st2.stack.length-1)slide(dir,function(){location.href=st2.stack[st2.idx+1];});
+   if(dir===-1&&st2.idx>0)slide(dir,null,st2.stack[st2.idx-1]);
+   else if(dir===1&&st2.idx<st2.stack.length-1)slide(dir,null,st2.stack[st2.idx+1]);
    return;
   }
   if(page==='bag'){
-   if(dir===1&&f.address)slide(dir,function(){location.href='checkout.html?selected=1';});
-   else if(dir===-1){var st3=stackState();if(st3.idx>0)slide(dir,function(){location.href=st3.stack[st3.idx-1];});}
+   if(dir===1&&f.address)slide(dir,null,'checkout.html?selected=1');
+   else if(dir===-1){var st3=stackState();if(st3.idx>0)slide(dir,null,st3.stack[st3.idx-1]);}
    return;
   }
   if(page==='final'){
    /* Final page se swipe right = checkout par wapas.
       Swipe left kuch nahi karta: order swipe se kabhi
       submit nahi hoga. */
-   if(dir===-1)slide(dir,function(){location.href='checkout.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1');});
+   if(dir===-1)slide(dir,null,'checkout.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1'));
    return;
   }
   var s=step();
   if(dir===-1){
-   if(s===1)slide(dir,function(){try{sessionStorage.setItem('safa-checkout-bag-return','1')}catch(e){}location.href='bag.html';});
+   if(s===1)slide(dir,function(){try{sessionStorage.setItem('safa-checkout-bag-return','1')}catch(e){}},'bag.html');
    else slide(dir,function(){setStep(s-1);});
   }else{
    if(s===1&&f.payment)slide(dir,function(){setStep(2);});
-   else if(s>=2&&f.final)slide(dir,function(){location.href='manual-payment.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1');});
+   else if(s>=2&&f.final)slide(dir,null,'manual-payment.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1'));
    /* Final page pehle khula ho tabhi aagay jata hai; order
       swipe se kabhi submit nahi hota. */
   }
@@ -393,7 +458,7 @@
    /* Aik swipe slow: pehle text likha aata hai, thaharta hai,
       haath khara rehta hai, phir haath swipe karta hai aur page
       usi taraf smooth ho jata hai, arrow movement ke END par. */
-   function doSwipe(dir,pos,done){
+   function doSwipe(dir,pos,apply,targetUrl,done){
     showPill(dir===1?'Swipe right':'Swipe left');
     hand.style.left=(Math.round(DEMOW/2)+pos*TRAVEL-40)+'px';
     hand.style.opacity='1';hand.style.transition='none';
@@ -409,21 +474,14 @@
        mein slide hota hai. Swipe right = haath right, left = left.
        Haath screen ke andar rehta hai, bahar nahi nikalta. */
     setTimeout(function(){
-     var D=1150,t0=null;
+     /* Dono page aik saath: purana clone slide out, naya page/
+        step usi waqt slide in, haath same direction same speed.
+        Khaali/ghaib wala pal nahi (user 2026-12-14 16:33). */
      var startX=Math.round(DEMOW/2)+pos*TRAVEL-40;
-     document.body.style.transition='none';
-     document.body.style.willChange='transform';
-     function frame(ts){
-      if(!t0)t0=ts;
-      var k=Math.min(1,(ts-t0)/D);
-      var e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+     pageTransition(dir,1150,apply,targetUrl,function(e){
       hand.style.left=Math.round(startX+dir*TRAVEL*e)+'px';
-      document.body.style.transform='translateX('+Math.round(dir*DEMOW*.42*e)+'px)';
-      if(k>.75)arrow.style.opacity='1';
-      if(k<1)requestAnimationFrame(frame);
-      else setTimeout(done,300);
-     }
-     requestAnimationFrame(frame);
+      if(e>.75)arrow.style.opacity='1';
+     },function(){setTimeout(done,300);});
     },600);
    }
    /* Checkout click step (user sequence 2026-12-14): haath aata
@@ -457,24 +515,17 @@
       naam usi text wali jagah par dikhta hai, haath usi jagah
       khara rehta hai, phir thahar kar agla swipe. */
    function slideIn(dir,name,pos,done){
-    if(document.body.getAnimations)document.body.getAnimations().forEach(function(a){a.cancel();});
-    showPill(''); /* sirf Swipe right/left text, page naam nahi (user 2026-12-14) */
+    /* Naya page pehle hi apni jagah par hai (transition mein
+       dono page saath chalay thay), yahan offset jump nahi,
+       sirf haath saaf jagah par fade-in hota hai. */
+    showPill('');
     placeHand(pos,false);
     hand.style.transition='opacity .45s ease';
     requestAnimationFrame(function(){hand.style.opacity='1';});
     arrow.style.transition='none';
     arrow.style.opacity='0';
-    document.body.style.transition='none';
-    var t0=null,D=800,from=-dir*Math.round(DEMOW*.42);
-    document.body.style.transform='translateX('+from+'px)';
-    function frame(ts){
-     if(!t0)t0=ts;
-     var k=Math.min(1,(ts-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-     document.body.style.transform='translateX('+Math.round(from*(1-e))+'px)';
-     if(k<1)requestAnimationFrame(frame);
-     else{document.body.style.transform='';document.body.style.willChange='';setTimeout(done,250);}
-    }
-    requestAnimationFrame(frame);
+    document.body.style.transform='';document.body.style.willChange='';
+    setTimeout(done,350);
    }
    /* Finger lift: haath ghayab ho kar nayi start jagah par
       aata hai, screen par aagay peeche ghaseet-ta nahi. */
@@ -489,8 +540,7 @@
    function swipeStep(dir,pos,stepNo,name,done){
     doSwipe(dir,pos,function(){
      if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(stepNo);
-     slideIn(dir,name,pos+dir,done);
-    });
+    },null,function(){showPill('');arrow.style.opacity='0';setTimeout(done,250);});
    }
    /* Naya sequence (user 2026-12-14 16:24-16:27, slow smooth):
       Checkout click -> checkout page -> "Swipe left" (aagay)
@@ -501,14 +551,14 @@
       aagay peeche bhatakta nahi. pos .5 = center se 65px. */
    if(mode==='home'){
     seedDemoData();
-    tapCheckout(function(){setStage('co');location.href='checkout.html?selected=1';});
+    tapCheckout(function(){pageTransition(-1,900,null,'checkout.html?selected=1',null,function(){setStage('co');location.href='checkout.html?selected=1';});});
    }else if(mode==='co'){
     if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(1);
     slideIn(1,'Checkout',.5,function(){
      swipeStep(-1,.5,2,'Payment',function(){
       swipeStep(1,-.5,1,'Checkout',function(){
        reposition(-.5,function(){
-        doSwipe(1,-.5,function(){setStage('arrive');location.href='index.html';});
+        restoreDemoData();doSwipe(1,-.5,null,'index.html',function(){setStage('arrive');location.href='index.html';});
        });
       });
      });
