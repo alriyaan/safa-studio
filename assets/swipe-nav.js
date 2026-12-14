@@ -175,6 +175,16 @@
     right/back). -1 = naya right se, purana left (swipe left/
     aagay). apply() step change ke liye, targetUrl doosray
     page ke liye. onProgress(e) haath ko saath chalanay ke liye. */
+ var preloads={};
+ function preloadPage(url){
+  if(!url||preloads[url])return;
+  var f=document.createElement('iframe');
+  f.setAttribute('aria-hidden','true');
+  f.style.cssText='position:fixed;left:-9999px;top:0;width:'+window.innerWidth+'px;height:'+window.innerHeight+'px;border:0;visibility:hidden;pointer-events:none';
+  f.src=url+(url.indexOf('?')>-1?'&':'?')+'safademoframe=1';
+  document.documentElement.appendChild(f);
+  preloads[url]=f;
+ }
  function pageTransition(dir,dur,apply,targetUrl,onProgress,done,previewStep){
   var W=window.innerWidth,H=window.innerHeight;
   var clone=pageClone();
@@ -228,13 +238,14 @@
    requestAnimationFrame(frame);
   }
   if(targetUrl){
-   incoming=document.createElement('iframe');
+   incoming=preloads[targetUrl]||document.createElement('iframe');
+   delete preloads[targetUrl];
    incoming.setAttribute('aria-hidden','true');
-   incoming.style.cssText='position:fixed;left:0;top:0;width:'+W+'px;height:'+H+'px;border:0;z-index:9989;pointer-events:none;background:#FAF7F4;transform:translateX('+(-dir*W)+'px)';
-   incoming.src=targetUrl+(targetUrl.indexOf('?')>-1?'&':'?')+'safademoframe=1';
-   document.documentElement.appendChild(incoming);
+   incoming.style.cssText='position:fixed;left:0;top:0;width:'+W+'px;height:'+H+'px;border:0;z-index:9989;pointer-events:none;background:#FAF7F4;visibility:visible;transform:translateX('+(-dir*W)+'px)';
+   if(!incoming.src)incoming.src=targetUrl+(targetUrl.indexOf('?')>-1?'&':'?')+'safademoframe=1';
+   if(!incoming.parentNode)document.documentElement.appendChild(incoming);
    var loaded=false;
-   incoming.onload=function(){
+   var onIncomingLoad=function(){
     loaded=true;
     /* START fix (user phone 2026-12-14 16:40): saved address ki
        wajah se checkout khud payment step par khulta hai, is liye
@@ -253,13 +264,20 @@
      var ready=true;
      try{
       var d=incoming.contentDocument;
-      var amt=d&&d.querySelector('#bottomSubtotal,.bag-checkout-bar .subtotal strong,.bag-checkout-bar strong');
+      var amt=d&&d.querySelector('#bottomSubtotal,#fullBagSubtotal,.bag-checkout-bar .subtotal strong,.bag-checkout-bar strong');
       if(amt&&/PKR\s*0\b/.test(amt.textContent))ready=false;
+      var bar=d&&d.querySelector('.bottom-bar,.bag-checkout-bar');
+      if(bar){bar.style.setProperty('position','fixed','important');bar.style.setProperty('left','0','important');bar.style.setProperty('right','0','important');bar.style.setProperty('bottom','0','important');bar.style.setProperty('visibility','visible','important');bar.style.setProperty('opacity','1','important');}
+      else if(/bag\.html|checkout\.html/.test(targetUrl))ready=false;
      }catch(e){}
      if(ready||++tries>24)setTimeout(begin,60);
      else setTimeout(waitBar,50);
     })();
    };
+   incoming.onload=onIncomingLoad;
+   try{
+    if(incoming.contentDocument&&incoming.contentDocument.readyState==='complete'&&incoming.contentWindow&&incoming.contentWindow.location.href!=='about:blank')onIncomingLoad();
+   }catch(e){}
    setTimeout(function(){if(!loaded)begin();},1500);
   }else begin();
  }
@@ -457,7 +475,10 @@
   else{if(stage){setStage('');restoreDemoData();}return;}
   var handUrl=(scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp?v=3'):'assets/swipe-hand.webp?v=3');
   var img=new Image();img.src=handUrl;
-  setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?450:120);
+  if(mode==='home'){seedDemoData();preloadPage('bag.html');}
+  else if(mode==='bag')preloadPage('checkout.html?selected=1');
+  else if(mode==='pay'||mode==='back')preloadPage(mode==='pay'?'bag.html':'index.html');
+  setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?150:120);
   function runDemo(mode,handUrl){
    /* Sequence (user final 2026-12-14): pehle sirf "Swipe right"
       likha aata hai, finger smooth khari rehti hai, kuch nahi
@@ -530,7 +551,7 @@
    var TRAVEL=130;
    function placeHand(pos,visible){
     if(hand.getAnimations)hand.getAnimations().forEach(function(a){a.cancel();});
-    hand.style.left=(Math.round(DEMOW/2)+pos*TRAVEL-40)+'px';
+    hand.style.left=(Math.round(DEMOW/2)-40)+'px'; /* haath hamesha center se start (user 2026-12-14) */
     hand.style.right='auto';
     hand.style.transform='translateX(0)';
     hand.style.opacity=visible?'1':'0';
@@ -542,7 +563,7 @@
       usi taraf smooth ho jata hai, arrow movement ke END par. */
    function doSwipe(dir,pos,apply,targetUrl,done){
     showPill(dir===1?'Swipe right':'Swipe left');
-    hand.style.left=(Math.round(DEMOW/2)+pos*TRAVEL-40)+'px';
+    hand.style.left=(Math.round(DEMOW/2)-40)+'px'; /* center se right/left */
     hand.style.opacity='1';hand.style.transition='none';
     arrow.textContent=dir===1?'\u203A':'\u2039';
     arrow.style.left=dir===1?'auto':'30px';
@@ -559,7 +580,7 @@
      /* Dono page aik saath: purana clone slide out, naya page/
         step usi waqt slide in, haath same direction same speed.
         Khaali/ghaib wala pal nahi (user 2026-12-14 16:33). */
-     var startX=Math.round(DEMOW/2)+pos*TRAVEL-40;
+     var startX=Math.round(DEMOW/2)-40;
      pageTransition(dir,1150,apply,targetUrl,function(e){
       hand.style.left=Math.round(startX+dir*TRAVEL*e)+'px';
       if(e>.75)arrow.style.opacity='1';
@@ -579,19 +600,20 @@
     ring.style.left=(Math.round(DEMOW/2)-40)+'px';
     ov.appendChild(ring);
     setTimeout(function(){
-     var t0=null,D=650;
+     /* Click ke saath foran page change (user 2026-12-14):
+        haath/page zoom-out bilkul nahi, sirf chhoti ring,
+        phir usi lamhay transition shuru. */
+     var t0=null,D=280;
      function frame(ts){
       if(!t0)t0=ts;
       var k=Math.min(1,(ts-t0)/D);
-      var press=k<.5?1-.18*(k*2):.82+.18*((k-.5)*2);
-      hand.style.transform='scale('+press.toFixed(3)+')';
       ring.style.transform='scale('+(0.6+0.9*k).toFixed(3)+')';
       ring.style.opacity=String(Math.max(0,.9-k));
       if(k<1)requestAnimationFrame(frame);
-      else{hand.style.transform='';ring.remove();setTimeout(done,400);}
+      else{ring.remove();done();}
      }
      requestAnimationFrame(frame);
-    },600);
+    },250);
    }
    /* Naya page/step doosri taraf se smooth andar aata hai,
       naam usi text wali jagah par dikhta hai, haath usi jagah
@@ -614,7 +636,7 @@
    function reposition(pos,done){
     hand.style.transition='opacity .4s ease';hand.style.opacity='0';
     setTimeout(function(){
-     hand.style.left=(Math.round(DEMOW/2)+pos*TRAVEL-40)+'px';
+     hand.style.left=(Math.round(DEMOW/2)-40)+'px';
      hand.style.opacity='1';
      setTimeout(done,350);
     },350);
@@ -637,17 +659,19 @@
       page wapis -> wait, Swipe right -> homepage ->
       You can shop now. Koi hissa chhupana nahi. */
    if(mode==='home'){
-    seedDemoData();
     tapCheckout(function(){pageTransition(-1,900,null,'bag.html',null,function(){setStage('bag');location.href='bag.html';});});
    }else if(mode==='bag'){
+    preloadPage('checkout.html?selected=1');
     slideIn(1,'',.5,function(){
      swipeToPage(-1,.5,'checkout.html?selected=1','pay');
     });
    }else if(mode==='pay'){
+    preloadPage('bag.html');
     slideIn(-1,'',-.5,function(){
      swipeToPage(1,-.5,'bag.html','back');
     });
    }else if(mode==='back'){
+    preloadPage('index.html');
     slideIn(1,'',.5,function(){
      reposition(-.5,function(){
       restoreDemoData();
