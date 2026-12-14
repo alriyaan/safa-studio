@@ -270,7 +270,7 @@
       if(bar){bar.style.setProperty('position','fixed','important');bar.style.setProperty('left','0','important');bar.style.setProperty('right','0','important');bar.style.setProperty('bottom','0','important');bar.style.setProperty('visibility','visible','important');bar.style.setProperty('opacity','1','important');}
       else if(/bag\.html|checkout\.html/.test(targetUrl))ready=false;
      }catch(e){}
-     if(ready||++tries>24)setTimeout(begin,60);
+     if(ready||++tries>10)setTimeout(begin,30);
      else setTimeout(waitBar,50);
     })();
    };
