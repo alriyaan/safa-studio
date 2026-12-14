@@ -475,3 +475,16 @@
   #orderProcessing .op-dots i:nth-child(2){animation-delay:.157s}
   #orderProcessing .op-dots i:nth-child(3){animation-delay:.314s}
 }
+
+/* Desktop view wallet box gap aik box jitna (2026-12-14 user order):
+   box 44x44 ho gaye thay lekin grid 3 barabar columnon mein center thay,
+   is liye darmiyan gap 980 par 97 aur 1280 par 132 tha, do teen box
+   jitna door door. Ab teeno box 44 ke column mein hain aur darmiyan
+   gap bilkul 44, yani sirf aik JazzCash box aa sake itna. Pehla box
+   upar walay JazzCash icon ke bilkul neeche hai (icon left se 51,
+   wallet row ka padding-left bhi 51), baqi usi line mein spacing ke
+   saath. Sirf touch desktop view, PC mouse aur normal mobile waisay. */
+@media(min-width:761px) and (pointer:coarse){
+  #paymentCard .wallet-squares{grid-template-columns:repeat(3,44px)!important;gap:44px!important;justify-items:start!important;justify-content:start!important;padding-left:51px!important}
+  #paymentCard .wallet-choice{width:44px!important;min-width:44px!important}
+}
