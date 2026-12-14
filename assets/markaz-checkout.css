@@ -177,8 +177,35 @@
   .bottom-amount strong{font-size:16px!important;white-space:nowrap!important}
   .bottom-amount span{font-size:10px!important}
   #bottomAction{min-width:128px!important;padding:0 10px!important}
-  .wallet-squares{padding-left:12px!important;gap:6px!important}
-  .wallet-choice{flex:1 1 0!important;min-width:0!important}
-  .wallet-choice>span{width:100%!important;box-sizing:border-box!important}
+  .wallet-squares{padding-left:12px!important;gap:8px!important;flex-wrap:nowrap!important}
+  .wallet-choice{flex:0 0 62px!important;min-width:62px!important}
+  .wallet-choice>span{width:54px!important;height:54px!important;box-sizing:border-box!important}
 }
 @media(max-width:760px){.head-inner{max-width:calc(100% - 32px)!important;box-sizing:border-box!important}}
+
+/* Mobile payment boxes pehle jaisay + Bayana ke andar saare options
+   (2026-12-14 user order, sirf mobile, PC bilkul nahi chhera):
+   360 wali screen par wallet box chaura ho gaya tha, JazzCash ka
+   square logo box se bahar nikal kar naam par overlap ho raha tha.
+   Ab teeno box pehle walay barabar 54x54 hain, logo andar contained,
+   naam neeche saaf. Bayana open ho (khud ya PKR 10,000 se upar
+   auto) to JazzCash/Easypaisa/U Paisa/Bank aur Cash on delivery
+   (disabled, partial payment wali note ke saath) usi Bayana box ke
+   andar hi dikhte hain, upar scroll nahi karna parta. COD wala card
+   sirf mobile ke liye hai, PC par chhupa rehta hai. */
+@media(max-width:760px){
+  .wallet-choice img{max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important}
+  .bayana-advance{display:block;margin-bottom:14px}
+  .bayana-method-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+  .bayana-method-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:6px 2px;background:#fff;border:1px solid #cfe8d8;border-radius:12px;cursor:pointer;font:inherit;color:#3B0B14;min-width:0}
+  .bayana-method-card img{height:24px;max-width:92%;object-fit:contain}
+  .bayana-method-card[data-method="jazzcash"] img{height:30px}
+  .bayana-method-card.bank img{width:28px;height:28px}
+  .bayana-method-card small{font-size:10px;line-height:1.15;text-align:center}
+  .bayana-method-card.selected{border:2px solid #17a65a;padding:5px 1px;background:#f2fbf5}
+  .bayana-cod-card{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:6px 8px;min-height:0;padding:8px 10px;opacity:.8;cursor:not-allowed;background:#faf9f8}
+  .bayana-cod-card img{height:26px}
+  .bayana-cod-card small{font-size:12px;font-weight:700}
+  .bayana-cod-note{font-size:10.5px;color:#8b3042;background:#f4d8de;border-radius:6px;padding:3px 7px;font-weight:700;line-height:1.3;text-align:left}
+}
+@media(min-width:761px){.bayana-cod-card{display:none!important}}
