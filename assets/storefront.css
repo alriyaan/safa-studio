@@ -1073,3 +1073,16 @@ img,video,svg{max-width:100%}
  body .bag-checkout-bar .checkout-bar-main .subtotal-old-row{justify-content:flex-start!important;gap:6px!important}
  body .bag-checkout-bar .checkout-bar-main .subtotal-old-row small{order:-1;margin-left:0!important}
 }
+
+/* Button colour fixed (2026-12-14 user order, sirf mobile):
+   bag Checkout, checkout Continue/Place order sab aik hi halka
+   burgundy #641428 (pehle page wala), click/selection/hover
+   par colour nahi badalta. PC nahi chhera. */
+@media(max-width:760px){
+ body .bag-checkout-bar .checkout-bar-main #fullBagCheckout,
+ body #bottomAction{background:#641428!important;border-color:#641428!important;color:#fff!important;-webkit-tap-highlight-color:transparent}
+ body .bag-checkout-bar .checkout-bar-main #fullBagCheckout:hover,
+ body .bag-checkout-bar .checkout-bar-main #fullBagCheckout:active,
+ body .bag-checkout-bar .checkout-bar-main #fullBagCheckout:focus,
+ body #bottomAction:hover,body #bottomAction:active,body #bottomAction:focus{background:#641428!important;border-color:#641428!important;color:#fff!important;outline:none}
+}
