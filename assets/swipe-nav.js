@@ -431,7 +431,17 @@
    ov.innerHTML='<div class="safa-demo-pill" style="position:absolute;left:'+(DEMOW/2)+'px;top:'+Math.round(DEMOH*.12)+'px;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap;opacity:0;transition:opacity .25s ease"></div>'
     +'<div class="safa-demo-arrow" style="position:absolute;top:'+Math.round(DEMOH*.44)+'px;color:#3B0B14;font:700 40px/1 system-ui,sans-serif;opacity:0"></div>'
     +'<div class="safa-demo-hand" style="position:absolute;top:'+Math.round(DEMOH*.46)+'px;width:80px;opacity:0;filter:drop-shadow(4px 8px 12px rgba(59,11,20,.30));transform-origin:50% 0">'
-    +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>';
+    +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>'
+    /* End wala good tick + text, page ke bilkul CENTER mein
+       (user 2026-12-14 16:54: You can surf now center mein
+       aaye, upar good ka tick stylish bane, neeche text). */
+    +'<div class="safa-demo-done" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;transition:opacity .35s ease,transform .5s cubic-bezier(.22,1.4,.36,1);pointer-events:none">'
+    +'<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="filter:drop-shadow(0 10px 22px rgba(30,125,50,.35))">'
+    +'<circle class="safa-done-ring" cx="60" cy="60" r="54" fill="rgba(255,255,255,.96)" stroke="#1E7D32" stroke-width="5" stroke-linecap="round" transform="rotate(-90 60 60)"/>'
+    +'<path class="safa-done-tick" d="M34 62 L52 80 L88 40" fill="none" stroke="#1E7D32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+    +'</svg>'
+    +'<div style="background:rgba(30,125,50,.96);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap">You can surf now</div>'
+    +'</div>';
    document.documentElement.appendChild(ov);
    /* Haath/text aik hi jagah: page slide ke doran layout
       viewport phailnay se overlay ki jagah badal sakti hai,
@@ -605,17 +615,35 @@
      hand.style.transition='opacity .5s ease';
      hand.style.opacity='0';
      arrow.style.opacity='0';
-     /* User order 2026-12-14 16:40: aakhir mein good/OK wala
-        text ke pata chale ab ok ho gaya, surfing kar sakte ho. */
-     pill.style.background='rgba(30,125,50,.96)';
-     pill.style.transform='translateX(-50%) scale(.85)';
-     pill.style.transition='opacity .3s ease,transform .45s cubic-bezier(.22,1.4,.36,1)';
-     showPill('\u2713 You can surf now');
-     requestAnimationFrame(function(){pill.style.transform='translateX(-50%) scale(1)';});
+     /* User order 2026-12-14 16:54-16:55: end par good tick
+        page ke CENTER mein stylish bane, tick ki line pehle
+        neeche ko jaye phir upar proper, neeche likha aaye
+        You can surf now. Upar wala pill yahan nahi aayega. */
+     showPill('');
+     var doneBox=ov.querySelector('.safa-demo-done');
+     var ring=ov.querySelector('.safa-done-ring');
+     var tick=ov.querySelector('.safa-done-tick');
+     var ringLen=2*Math.PI*54,tickLen=tick.getTotalLength();
+     ring.style.strokeDasharray=ringLen;
+     ring.style.strokeDashoffset=ringLen;
+     tick.style.strokeDasharray=tickLen;
+     tick.style.strokeDashoffset=tickLen;
+     requestAnimationFrame(function(){
+      doneBox.style.opacity='1';
+      doneBox.style.transform='translate(-50%,-50%) scale(1)';
+      ring.style.transition='stroke-dashoffset .8s cubic-bezier(.22,.61,.36,1)';
+      ring.style.strokeDashoffset='0';
+      setTimeout(function(){
+       /* Tick drawing: pehle neeche wali line, phir upar wali
+          lambi line, smooth aik hi harkat mein. */
+       tick.style.transition='stroke-dashoffset .65s cubic-bezier(.65,0,.35,1)';
+       tick.style.strokeDashoffset='0';
+      },450);
+     });
      setTimeout(function(){
       ov.style.opacity='0';
       setTimeout(function(){cleanup();markDemoDone();},450);
-     },1700);
+     },2400);
     });
    }
   }
