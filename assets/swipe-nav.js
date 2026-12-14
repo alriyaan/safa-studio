@@ -61,8 +61,8 @@
   /* Demo chal raha ho ya homepage par pehli dafa demo aana ho to
      chhoti hint nahi dikhti, sirf bara haath dikhta hai. */
   try{
-   if(sessionStorage.getItem('safa-swipe-demo-stage-v2'))return;
-   if(/(^|\/)(index\.html)?$/.test(location.pathname)&&!localStorage.getItem('safa-swipe-demo-v2'))return;
+   if(sessionStorage.getItem('safa-swipe-demo-stage-v3'))return;
+   if(/(^|\/)(index\.html)?$/.test(location.pathname)&&!localStorage.getItem('safa-swipe-demo-v3'))return;
   }catch(e){}
   var seen=hintSeen();if(seen[name])return;seen[name]=true;
   try{sessionStorage.setItem(HINTKEY,JSON.stringify(seen))}catch(e){}
@@ -214,25 +214,29 @@
   go(dx<0?1:-1);
  },{passive:true});
  document.addEventListener('touchcancel',function(){blocked=true;locked=false;},{passive:true});
- /* Swipe sikhane wali animation (user correction 2026-12-14,
-    Option 3 wala haath, baray size mein): sirf HOMEPAGE se pehli
-    dafa shuru hoti hai. Haath swipe right karta hai to POORA page
-    change ho kar asal agla page (pehli category) khul jata hai,
-    sirf slide ka dhoka nahi. Phir wahan haath swipe left karta
-    hai aur page asal mein wapis homepage par aa jata hai. Poori
-    der 3-5 second user ka touch band rehta hai. localStorage
-    nishan lag jata hai, har dafa nahi hoti. Order is se kabhi
-    submit nahi hota. */
- var DEMOKEY='safa-swipe-demo-v2';
- var STAGEKEY='safa-swipe-demo-stage-v2';
+ /* Swipe sikhane wali animation (user final scope 2026-12-14,
+    Option 3 wala bara haath, haath ki back hamari taraf):
+    HOMEPAGE se pehli dafa shuru. Haath right swipe karay to asal
+    checkout page, phir right swipe payment page, phir right
+    swipe final payment page (naam pill mein dikhta hai). Phir
+    left swipe wapis payment, left swipe wapis checkout, left
+    swipe wapis homepage. Poori der user ka touch band, khatam
+    par touch khul jata hai. Demo mein asal order kabhi nahi
+    banta, sirf pages dikhte hain: demo item/address aarzi lagta
+    hai aur khatam par user ka asal cart/address wapis aa jata
+    hai. localStorage nishan, sirf pehli dafa, sirf mobile. */
+ var DEMOKEY='safa-swipe-demo-v3';
+ var STAGEKEY='safa-swipe-demo-stage-v3';
+ var BACKUPKEY='safa-swipe-demo-backup-v3';
  var scriptSrc=(document.currentScript&&document.currentScript.src)||'';
  var isHome=/(^|\/)(index\.html)?$/.test(location.pathname);
- var isNext=/\/categories\/artificial-jewellery\.html$/.test(location.pathname);
+ var isCheckout=/\/checkout\.html$/.test(location.pathname);
+ var isFinal=/\/manual-payment\.html$/.test(location.pathname);
  function demoStage(){
   try{
    var raw=sessionStorage.getItem(STAGEKEY);if(!raw)return '';
    var o=JSON.parse(raw);
-   if(!o||Date.now()-o.t>30000){sessionStorage.removeItem(STAGEKEY);return '';}
+   if(!o||Date.now()-o.t>60000){sessionStorage.removeItem(STAGEKEY);return '';}
    return o.s||'';
   }catch(e){return '';}
  }
@@ -243,29 +247,82 @@
   }catch(e){}
  }
  function demoDone(){try{return !!localStorage.getItem(DEMOKEY);}catch(e){return true;}}
- function markDemoDone(){try{localStorage.setItem(DEMOKEY,'1');}catch(e){}setStage('');}
+ function seedDemoData(){
+  try{
+   var backup={
+    sel:sessionStorage.getItem('safa-selected-cart-v1'),
+    state:sessionStorage.getItem('safa-checkout-preview-state-v1'),
+    manS:sessionStorage.getItem('safa-manual-preview'),
+    manL:localStorage.getItem('safa-manual-preview'),
+    book:localStorage.getItem('safa-local-address-book-v1')
+   };
+   sessionStorage.setItem(BACKUPKEY,JSON.stringify(backup));
+   sessionStorage.setItem('safa-selected-cart-v1',JSON.stringify({'jewellery-02':1}));
+   sessionStorage.removeItem('safa-checkout-preview-state-v1');
+   var book=[];try{book=JSON.parse(backup.book||'[]');}catch(e){}
+   if(!Array.isArray(book)||!book.length){
+    localStorage.setItem('safa-local-address-book-v1',JSON.stringify([{
+     id:'safa-demo-addr',name:'Demo',phone:'03000000000',city:'Faisalabad',
+     area:'Demo Area',address:'Demo address, sirf swipe demo ke liye',
+     landmark:'',isDefault:true
+    }]));
+   }
+   var preview=JSON.stringify({
+    items:[{id:'jewellery-02',name:'Oval Greenstone Earrings',
+     image:'assets/products/jewellery-02.webp',price:1850,q:1,size:'',color:''}],
+    gross:1850,cartDiscount:0,couponDiscount:0,total:1850,partial:false,
+    method:'jazzcash',orderNumber:'DEMO',orderTotal:2049,phone:''
+   });
+   sessionStorage.setItem('safa-manual-preview',preview);
+   localStorage.setItem('safa-manual-preview',preview);
+  }catch(e){}
+ }
+ function restoreDemoData(){
+  try{
+   var b=JSON.parse(sessionStorage.getItem(BACKUPKEY)||'null');
+   sessionStorage.removeItem(BACKUPKEY);
+   if(!b)return;
+   function put(store,k,v){if(v===null||v===undefined)store.removeItem(k);else store.setItem(k,v);}
+   put(sessionStorage,'safa-selected-cart-v1',b.sel);
+   put(sessionStorage,'safa-checkout-preview-state-v1',b.state);
+   put(sessionStorage,'safa-manual-preview',b.manS);
+   put(localStorage,'safa-manual-preview',b.manL);
+   put(localStorage,'safa-local-address-book-v1',b.book);
+  }catch(e){}
+ }
+ function markDemoDone(){
+  try{localStorage.setItem(DEMOKEY,'1');}catch(e){}
+  setStage('');restoreDemoData();
+ }
  function swipeDemo(){
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){markDemoDone();return;}
-  var stage=demoStage();
-  var mode='';
-  if(isHome&&stage==='home')mode='arrive';
-  else if(isNext&&stage==='next')mode='left';
-  else if(isHome&&!stage&&!demoDone())mode='right';
-  else {if(stage)setStage('');return;}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){
+   if(!demoDone())markDemoDone();return;
+  }
+  var stage=demoStage(),mode='';
+  if(isHome&&stage==='arrive')mode='arrive';
+  else if(isCheckout&&stage==='co')mode='co';
+  else if(isFinal&&stage==='final')mode='final';
+  else if(isCheckout&&stage==='back')mode='back';
+  else if(isHome&&!stage&&(!demoDone()||/[?&]swipe-demo=1/.test(location.search)))mode='home';
+  /* Test link: homepage par ?swipe-demo=1 laganay se demo dobara
+     chal jata hai, user apnay mobile par bar bar test kar sakta
+     hai. Aam user ko ye link nahi milta, usay sirf aik dafa
+     dikhta hai, cache/data clear ho to phir aik dafa. */
+  else{if(stage){setStage('');restoreDemoData();}return;}
   var handUrl=scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp'):'assets/swipe-hand.webp';
   var img=new Image();img.src=handUrl;
-  var delay=(mode==='right')?800:60;
-  setTimeout(function(){runDemo(mode,handUrl);},delay);
+  setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?700:60);
   function runDemo(mode,handUrl){
+   var pillText={home:'Swipe',co:'Checkout',final:'Final payment',back:'Payment',arrive:'Swipe'}[mode];
    var ov=document.createElement('div');
    ov.setAttribute('aria-hidden','true');
    ov.style.cssText='position:fixed;inset:0;z-index:10000;touch-action:none;background:rgba(250,247,244,.28);opacity:0;transition:opacity .3s ease;overflow:hidden';
-   ov.innerHTML='<div style="position:absolute;left:50%;top:15%;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 30px/1 system-ui,sans-serif;padding:16px 46px;border-radius:999px;letter-spacing:.01em">Swipe</div>'
-    +'<div class="safa-demo-hand" style="position:absolute;left:50%;top:31%;width:190px;margin-left:-95px;filter:drop-shadow(6px 10px 14px rgba(59,11,20,.35))">'
+   ov.innerHTML='<div class="safa-demo-pill" style="position:absolute;left:50%;top:13%;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 28px/1 system-ui,sans-serif;padding:16px 42px;border-radius:999px;letter-spacing:.01em;white-space:nowrap">'+pillText+'</div>'
+    +'<div class="safa-demo-hand" style="position:absolute;left:50%;top:30%;width:140px;margin-left:-70px;filter:drop-shadow(6px 10px 14px rgba(59,11,20,.35))">'
     +'<div style="position:absolute;left:42%;top:1%;width:64px;height:64px;margin:-32px 0 0 -32px;border:4px solid rgba(216,156,126,.9);border-radius:50%;box-shadow:0 0 0 14px rgba(216,156,126,.22)"></div>'
     +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>'
-    +'<div style="position:absolute;left:26px;top:33%;color:#3B0B14;font:700 44px/1 system-ui,sans-serif">&#8592;</div>'
-    +'<div style="position:absolute;right:26px;top:33%;color:#3B0B14;font:700 44px/1 system-ui,sans-serif">&#8594;</div>';
+    +'<div style="position:absolute;left:26px;top:32%;color:#3B0B14;font:700 44px/1 system-ui,sans-serif">&#8592;</div>'
+    +'<div style="position:absolute;right:26px;top:32%;color:#3B0B14;font:700 44px/1 system-ui,sans-serif">&#8594;</div>';
    document.documentElement.appendChild(ov);
    var prevOverflow=document.documentElement.style.overflowX;
    document.documentElement.style.overflowX='hidden';
@@ -282,11 +339,67 @@
    }
    requestAnimationFrame(function(){ov.style.opacity='1';});
    var hand=ov.querySelector('.safa-demo-hand');
-   if(mode==='arrive'){
-    /* Wapis homepage aa gaye: haath center mein halka sa dikha
-       kar gayab, touch khul jata hai, demo khatam. */
+   var pill=ov.querySelector('.safa-demo-pill');
+   /* Aik swipe: haath dir taraf jata hai, poora page usi taraf
+      nikalta hai, phir done() asal agla page/step laata hai. */
+   function swipe(dir,done){
+    var fromX=dir===-1?64:-64,toX=-fromX,D=1150;
     hand.animate([
-     {transform:'translateX(-40px)',opacity:1,offset:0},
+     {transform:'translateX('+fromX+'px)',opacity:1,offset:0},
+     {transform:'translateX('+fromX+'px)',opacity:1,offset:.28},
+     {transform:'translateX('+toX+'px)',opacity:1,offset:.85},
+     {transform:'translateX('+toX+'px)',opacity:1,offset:1}
+    ],{duration:D,easing:'ease-in-out',fill:'forwards'});
+    document.body.animate([
+     {transform:'translateX(0)',offset:0},
+     {transform:'translateX(0)',offset:.28},
+     {transform:'translateX('+(dir*window.innerWidth)+'px)',offset:.94},
+     {transform:'translateX('+(dir*window.innerWidth)+'px)',offset:1}
+    ],{duration:D,easing:'ease-in-out',fill:'forwards'});
+    setTimeout(done,D-50);
+   }
+   /* Page ke andar step badlo: page nikalta hai, step badalta
+      hai, page doosri taraf se wapis aata hai. */
+   function swipeStep(dir,stepNo,label,done){
+    swipe(dir,function(){
+     if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(stepNo);
+     pill.textContent=label;
+     document.body.animate([
+      {transform:'translateX('+(-dir*window.innerWidth)+'px)',offset:0},
+      {transform:'translateX(0)',offset:1}
+     ],{duration:520,easing:'ease-out',fill:'forwards'});
+     hand.animate([
+      {transform:'translateX('+(dir===-1?-64:64)+'px)',opacity:0,offset:0},
+      {transform:'translateX('+(dir===-1?64:-64)+'px)',opacity:1,offset:1}
+     ],{duration:520,easing:'ease-out',fill:'forwards'});
+     setTimeout(done,900);
+    });
+   }
+   if(mode==='home'){
+    seedDemoData();
+    swipe(1,function(){setStage('co');location.href='checkout.html?selected=1';});
+   }else if(mode==='co'){
+    setTimeout(function(){
+     swipeStep(1,2,'Payment',function(){
+      swipe(1,function(){setStage('final');location.href='manual-payment.html?selected=1';});
+     });
+    },650);
+   }else if(mode==='final'){
+    setTimeout(function(){
+     swipe(-1,function(){setStage('back');location.href='checkout.html?selected=1';});
+    },950);
+   }else if(mode==='back'){
+    /* Payment step par wapis aaye hain (saved step), left swipe
+       checkout address, phir left swipe homepage. */
+    if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(2);
+    setTimeout(function(){
+     swipeStep(-1,1,'Checkout',function(){
+      swipe(-1,function(){setStage('arrive');location.href='index.html';});
+     });
+    },650);
+   }else{ /* arrive: homepage wapis, demo khatam, touch khula */
+    hand.animate([
+     {transform:'translateX(40px)',opacity:1,offset:0},
      {transform:'translateX(0)',opacity:1,offset:.55},
      {transform:'translateX(0)',opacity:0,offset:1}
     ],{duration:750,easing:'ease-in-out',fill:'forwards'});
@@ -294,29 +407,7 @@
      ov.style.opacity='0';
      setTimeout(function(){cleanup();markDemoDone();},320);
     },700);
-    return;
    }
-   var dir=(mode==='right')?1:-1; /* right: homepage -> agla page, left: wapis homepage */
-   var fromX=dir===-1?82:-82,toX=-fromX;
-   var D=1750;
-   hand.animate([
-    {transform:'translateX('+fromX+'px)',offset:0},
-    {transform:'translateX('+fromX+'px)',offset:.30},
-    {transform:'translateX('+toX+'px)',offset:.82},
-    {transform:'translateX('+toX+'px)',offset:1}
-   ],{duration:D,easing:'ease-in-out',fill:'forwards'});
-   /* Poora page haath ke saath usi taraf nikalta hai, phir asal
-      doosra page khul jata hai. */
-   document.body.animate([
-    {transform:'translateX(0)',offset:0},
-    {transform:'translateX(0)',offset:.30},
-    {transform:'translateX('+(dir*window.innerWidth)+'px)',offset:.92},
-    {transform:'translateX('+(dir*window.innerWidth)+'px)',offset:1}
-   ],{duration:D,easing:'ease-in-out',fill:'forwards'});
-   setTimeout(function(){
-    if(mode==='right'){setStage('next');location.href='categories/artificial-jewellery.html';}
-    else{setStage('home');location.href='../index.html';}
-   },D-60);
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',swipeDemo);
