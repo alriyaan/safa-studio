@@ -281,3 +281,13 @@
  .bayana-amounts{padding:8px 12px}
  .bayana-body .bayana-note:last-of-type{margin-bottom:0}
 }
+
+/* Steps line top se judi hui (2026-12-14 user order, sirf mobile):
+   Address/Payment/Confirm wali line header ke bilkul neeche,
+   beech/peeche koi gap nahi, jaise bottom bar neeche juda hai.
+   Upar ke corners square, poori chaudai, sticky top header ke
+   neeche chipka hua. PC bilkul nahi chhera. */
+@media(max-width:760px){
+ .checkout-container{padding-top:0}
+ .steps{top:72px;margin-left:-16px;margin-right:-16px;border-radius:0 0 17px 17px}
+}
