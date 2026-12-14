@@ -291,3 +291,16 @@
  .checkout-container{padding-top:0}
  .steps{top:72px;margin-left:-16px;margin-right:-16px;border-radius:0 0 17px 17px}
 }
+
+/* Checkout bottom teen lines straight box ke andar (2026-12-14
+   user order, sirf mobile): SUBTOTAL / PKR / + FREE delivery
+   teeno ka left edge bilkul aik seedh mein, halka sa aage (2px),
+   aur teeno 48px box ke andar, neeche bahar nahi. Pehle FREE
+   wali line 4px peeche thi aur kul height 51.2px box se bahar
+   ja rahi thi. Button size/place, Bayana, PC bilkul waisay hi. */
+@media(max-width:760px){
+ body .bottom-bar .bottom-amount{margin-left:2px!important;align-self:center!important}
+ body .bottom-bar .bottom-amount>small{line-height:13px!important;margin:0!important}
+ body .bottom-bar .bottom-amount>strong{line-height:18px!important;margin:0!important}
+ body .bottom-bar .bottom-amount>span{line-height:14px!important;margin-top:1px!important;margin-left:0!important}
+}
