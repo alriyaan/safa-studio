@@ -1117,6 +1117,6 @@ img,video,svg{max-width:100%}
 @media(max-width:760px){
  body .bag-checkout-bar .checkout-bar-main>div{position:relative!important;flex:0 0 auto!important;width:fit-content!important;max-width:none!important}
  body .bag-checkout-bar .checkout-bar-main>div>span:first-child{font-size:13px!important;line-height:15px!important}
- body .bag-checkout-bar #originalSubtotal{position:absolute!important;grid-column:auto!important;grid-row:auto!important;left:79px;top:4px;margin:0!important}
+ body .bag-checkout-bar #originalSubtotal{position:absolute!important;grid-column:auto!important;grid-row:auto!important;left:76.5px;top:4.5px;margin:0!important}
  body .bag-checkout-bar .checkout-bar-main .subtotal-old-row small{margin-left:-3px!important}
 }
