@@ -189,10 +189,10 @@
    square logo box se bahar nikal kar naam par overlap ho raha tha.
    Ab teeno box pehle walay barabar 54x54 hain, logo andar contained,
    naam neeche saaf. Bayana open ho (khud ya PKR 10,000 se upar
-   auto) to JazzCash/Easypaisa/U Paisa/Bank aur Cash on delivery
-   (disabled, partial payment wali note ke saath) usi Bayana box ke
-   andar hi dikhte hain, upar scroll nahi karna parta. COD wala card
-   sirf mobile ke liye hai, PC par chhupa rehta hai. */
+   auto) to JazzCash/Easypaisa/U Paisa/Bank usi Bayana box ke andar
+   hi dikhte hain, upar scroll nahi karna parta. Bayana advance
+   payment hai, is liye COD andar nahi hai; COD bahar apni jagah
+   disabled note ke saath rehta hai jab Bayana on ho. */
 @media(max-width:760px){
   .wallet-choice img{max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important}
   .bayana-advance{display:block;margin-bottom:14px}
@@ -203,9 +203,4 @@
   .bayana-method-card.bank img{width:28px;height:28px}
   .bayana-method-card small{font-size:10px;line-height:1.15;text-align:center}
   .bayana-method-card.selected{border:2px solid #17a65a;padding:5px 1px;background:#f2fbf5}
-  .bayana-cod-card{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:6px 8px;min-height:0;padding:8px 10px;opacity:.8;cursor:not-allowed;background:#faf9f8}
-  .bayana-cod-card img{height:26px}
-  .bayana-cod-card small{font-size:12px;font-weight:700}
-  .bayana-cod-note{font-size:10.5px;color:#8b3042;background:#f4d8de;border-radius:6px;padding:3px 7px;font-weight:700;line-height:1.3;text-align:left}
 }
-@media(min-width:761px){.bayana-cod-card{display:none!important}}
