@@ -18,7 +18,7 @@
  var KEY='safa-swipe-opened-v1';
  function flags(){try{return JSON.parse(sessionStorage.getItem(KEY)||'{}')}catch(e){return{}}}
  function mark(name){var f=flags();f[name]=true;try{sessionStorage.setItem(KEY,JSON.stringify(f))}catch(e){}}
- var page=/bag\.html/.test(location.pathname)?'bag':/checkout\.html/.test(location.pathname)?'checkout':/manual-payment\.html/.test(location.pathname)?'final':null;
+ var page=/bag\.html/.test(location.pathname)?'bag':/checkout\.html/.test(location.pathname)?'checkout':/manual-payment\.html/.test(location.pathname)?'final':'site';
  if(!page)return;
  /* Box ke andar se swipe (2026-12-14 user order): page/cards par
     touch-action pan-y, taake browser upar-neeche scroll khud
@@ -26,8 +26,23 @@
     touchcancel na ho. Horizontal scrollers aur slider/input
     apni jagah waisay hi rehte hain. */
  var taStyle=document.createElement('style');
- taStyle.textContent='main,.checkout-card,.order-card,.bayana,.payment-options,.steps,.bag-page,.bag-brief,.full-bag-list,.card,.wrap{touch-action:pan-y}input,textarea,select,.bayana-range{touch-action:auto}';
+ taStyle.textContent='main,section,article,.checkout-card,.order-card,.bayana,.payment-options,.steps,.bag-page,.bag-brief,.full-bag-list,.card,.wrap,.product-card,.shop-grid,.products-grid{touch-action:pan-y}input,textarea,select,.bayana-range{touch-action:auto}';
  document.head.appendChild(taStyle);
+ /* Poori website swipe (2026-12-14 user order): har mobile page
+    par swipe right = peeche khulay hue page par, swipe left =
+    aagay sirf tab jab wo page pehle khul chuka ho aur user
+    peeche aaya ho. Session stack se pata chalta hai. */
+ var STACKKEY='safa-swipe-stack-v1';
+ function stackState(){try{return JSON.parse(sessionStorage.getItem(STACKKEY)||'{"stack":[],"idx":-1}')}catch(e){return{stack:[],idx:-1}}}
+ function saveStack(st){try{sessionStorage.setItem(STACKKEY,JSON.stringify(st))}catch(e){}}
+ var curUrl=location.pathname+location.search;
+ var st=stackState();
+ if(st.stack[st.idx]===curUrl){}
+ else if(st.stack[st.idx-1]===curUrl)st.idx--;
+ else if(st.stack[st.idx+1]===curUrl)st.idx++;
+ else{st.stack=st.stack.slice(0,st.idx+1);st.stack.push(curUrl);st.idx=st.stack.length-1;}
+ if(st.stack.length>40){st.stack=st.stack.slice(st.stack.length-40);st.idx=st.stack.length-1;}
+ saveStack(st);
  function step(){var b=document.querySelector('.steps button[aria-current="step"]');return b?Number(b.dataset.goto)||1:1}
  /* Swipe hint LOGIC (user final 2026-12-14): user jis page
     par hai sirf BACK hint; agla page band hai to next hint
@@ -69,6 +84,10 @@
  if(page==='final'){
   mark('final');
   showHint('final-back',BACK);
+ }
+ if(page==='site'){
+  if(st.idx<st.stack.length-1)showHint('site-fwd-'+location.pathname,FWD);
+  else if(st.idx>0)showHint('site-back-'+location.pathname,BACK);
  }
  if(page==='checkout'){
   var prevStep=step();
@@ -114,8 +133,15 @@
  }
  function go(dir){ /* dir: 1 = agla (swipe left), -1 = pehla (swipe right) */
   var f=flags();
+  if(page==='site'){
+   var st2=stackState();
+   if(dir===-1&&st2.idx>0)slide(dir,function(){location.href=st2.stack[st2.idx-1];});
+   else if(dir===1&&st2.idx<st2.stack.length-1)slide(dir,function(){location.href=st2.stack[st2.idx+1];});
+   return;
+  }
   if(page==='bag'){
    if(dir===1&&f.address)slide(dir,function(){location.href='checkout.html?selected=1';});
+   else if(dir===-1){var st3=stackState();if(st3.idx>0)slide(dir,function(){location.href=st3.stack[st3.idx-1];});}
    return;
   }
   if(page==='final'){
@@ -131,8 +157,9 @@
    else slide(dir,function(){setStep(s-1);});
   }else{
    if(s===1&&f.payment)slide(dir,function(){setStep(2);});
-   /* step 2/3 par swipe left kuch nahi karta: order swipe se
-      kabhi submit nahi hoga. */
+   else if(s>=2&&f.final)slide(dir,function(){location.href='manual-payment.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1');});
+   /* Final page pehle khula ho tabhi aagay jata hai; order
+      swipe se kabhi submit nahi hota. */
   }
  }
  var sx=0,sy=0,st=0,scrollY0=0,blocked=false,locked=false;
