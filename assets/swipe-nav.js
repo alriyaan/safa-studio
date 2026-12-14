@@ -58,6 +58,12 @@
  var HINTKEY='safa-swipe-hint-v2';
  function hintSeen(){try{return JSON.parse(sessionStorage.getItem(HINTKEY)||'{}')}catch(e){return{}}}
  function showHint(name,text){
+  /* Demo chal raha ho ya homepage par pehli dafa demo aana ho to
+     chhoti hint nahi dikhti, sirf bara haath dikhta hai. */
+  try{
+   if(sessionStorage.getItem('safa-swipe-demo-stage-v2'))return;
+   if(/(^|\/)(index\.html)?$/.test(location.pathname)&&!localStorage.getItem('safa-swipe-demo-v2'))return;
+  }catch(e){}
   var seen=hintSeen();if(seen[name])return;seen[name]=true;
   try{sessionStorage.setItem(HINTKEY,JSON.stringify(seen))}catch(e){}
   setTimeout(function(){
@@ -208,25 +214,49 @@
   go(dx<0?1:-1);
  },{passive:true});
  document.addEventListener('touchcancel',function(){blocked=true;locked=false;},{passive:true});
- /* Swipe sikhane wali animation (user order 2026-12-14, Option 3
-    wala haath, baray size mein): pehli dafa page khulay to haath
-    center mein aata hai, 3-5 second user ka touch band rehta hai,
-    haath khud swipe right karta hai aur page right slide hota hai,
-    phir swipe left aur page left slide, phir page asal jagah wapis
-    aur touch dobara kaam karta hai. localStorage mein yaad rehta
-    hai, har dafa tang nahi karta. Order is se kabhi submit nahi
-    hota, ye sirf dikhawa hai, page asal mein badalta nahi. */
- var DEMOKEY='safa-swipe-demo-v1';
+ /* Swipe sikhane wali animation (user correction 2026-12-14,
+    Option 3 wala haath, baray size mein): sirf HOMEPAGE se pehli
+    dafa shuru hoti hai. Haath swipe right karta hai to POORA page
+    change ho kar asal agla page (pehli category) khul jata hai,
+    sirf slide ka dhoka nahi. Phir wahan haath swipe left karta
+    hai aur page asal mein wapis homepage par aa jata hai. Poori
+    der 3-5 second user ka touch band rehta hai. localStorage
+    nishan lag jata hai, har dafa nahi hoti. Order is se kabhi
+    submit nahi hota. */
+ var DEMOKEY='safa-swipe-demo-v2';
+ var STAGEKEY='safa-swipe-demo-stage-v2';
  var scriptSrc=(document.currentScript&&document.currentScript.src)||'';
+ var isHome=/(^|\/)(index\.html)?$/.test(location.pathname);
+ var isNext=/\/categories\/artificial-jewellery\.html$/.test(location.pathname);
+ function demoStage(){
+  try{
+   var raw=sessionStorage.getItem(STAGEKEY);if(!raw)return '';
+   var o=JSON.parse(raw);
+   if(!o||Date.now()-o.t>30000){sessionStorage.removeItem(STAGEKEY);return '';}
+   return o.s||'';
+  }catch(e){return '';}
+ }
+ function setStage(v){
+  try{
+   if(v)sessionStorage.setItem(STAGEKEY,JSON.stringify({s:v,t:Date.now()}));
+   else sessionStorage.removeItem(STAGEKEY);
+  }catch(e){}
+ }
+ function demoDone(){try{return !!localStorage.getItem(DEMOKEY);}catch(e){return true;}}
+ function markDemoDone(){try{localStorage.setItem(DEMOKEY,'1');}catch(e){}setStage('');}
  function swipeDemo(){
-  try{if(localStorage.getItem(DEMOKEY))return;localStorage.setItem(DEMOKEY,'1');}catch(e){return;}
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){markDemoDone();return;}
+  var stage=demoStage();
+  var mode='';
+  if(isHome&&stage==='home')mode='arrive';
+  else if(isNext&&stage==='next')mode='left';
+  else if(isHome&&!stage&&!demoDone())mode='right';
+  else {if(stage)setStage('');return;}
   var handUrl=scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp'):'assets/swipe-hand.webp';
-  var img=new Image();
-  img.onload=function(){setTimeout(runDemo,800);};
-  img.src=handUrl;
-  function runDemo(){
-   var main=document.querySelector('main')||document.body;
+  var img=new Image();img.src=handUrl;
+  var delay=(mode==='right')?800:60;
+  setTimeout(function(){runDemo(mode,handUrl);},delay);
+  function runDemo(mode,handUrl){
    var ov=document.createElement('div');
    ov.setAttribute('aria-hidden','true');
    ov.style.cssText='position:fixed;inset:0;z-index:10000;touch-action:none;background:rgba(250,247,244,.28);opacity:0;transition:opacity .3s ease;overflow:hidden';
@@ -243,37 +273,50 @@
    ['touchstart','touchmove','touchend','wheel','click'].forEach(function(t){
     document.addEventListener(t,blockEv,{capture:true,passive:false});
    });
+   function cleanup(){
+    ov.remove();
+    document.documentElement.style.overflowX=prevOverflow;
+    ['touchstart','touchmove','touchend','wheel','click'].forEach(function(t){
+     document.removeEventListener(t,blockEv,{capture:true,passive:false});
+    });
+   }
    requestAnimationFrame(function(){ov.style.opacity='1';});
    var hand=ov.querySelector('.safa-demo-hand');
-   var D=4200;
+   if(mode==='arrive'){
+    /* Wapis homepage aa gaye: haath center mein halka sa dikha
+       kar gayab, touch khul jata hai, demo khatam. */
+    hand.animate([
+     {transform:'translateX(-40px)',opacity:1,offset:0},
+     {transform:'translateX(0)',opacity:1,offset:.55},
+     {transform:'translateX(0)',opacity:0,offset:1}
+    ],{duration:750,easing:'ease-in-out',fill:'forwards'});
+    setTimeout(function(){
+     ov.style.opacity='0';
+     setTimeout(function(){cleanup();markDemoDone();},320);
+    },700);
+    return;
+   }
+   var dir=(mode==='right')?1:-1; /* right: homepage -> agla page, left: wapis homepage */
+   var fromX=dir===-1?82:-82,toX=-fromX;
+   var D=1750;
    hand.animate([
-    {transform:'translateX(-82px)',offset:0},
-    {transform:'translateX(-82px)',offset:.12},
-    {transform:'translateX(82px)',offset:.36},
-    {transform:'translateX(82px)',offset:.46},
-    {transform:'translateX(-82px)',offset:.70},
-    {transform:'translateX(0)',offset:.88},
-    {transform:'translateX(0)',offset:1}
+    {transform:'translateX('+fromX+'px)',offset:0},
+    {transform:'translateX('+fromX+'px)',offset:.30},
+    {transform:'translateX('+toX+'px)',offset:.82},
+    {transform:'translateX('+toX+'px)',offset:1}
    ],{duration:D,easing:'ease-in-out',fill:'forwards'});
-   main.animate([
+   /* Poora page haath ke saath usi taraf nikalta hai, phir asal
+      doosra page khul jata hai. */
+   document.body.animate([
     {transform:'translateX(0)',offset:0},
-    {transform:'translateX(0)',offset:.12},
-    {transform:'translateX(48px)',offset:.36},
-    {transform:'translateX(48px)',offset:.46},
-    {transform:'translateX(-48px)',offset:.70},
-    {transform:'translateX(0)',offset:.88},
-    {transform:'translateX(0)',offset:1}
+    {transform:'translateX(0)',offset:.30},
+    {transform:'translateX('+(dir*window.innerWidth)+'px)',offset:.92},
+    {transform:'translateX('+(dir*window.innerWidth)+'px)',offset:1}
    ],{duration:D,easing:'ease-in-out',fill:'forwards'});
    setTimeout(function(){
-    ov.style.opacity='0';
-    setTimeout(function(){
-     ov.remove();
-     document.documentElement.style.overflowX=prevOverflow;
-     ['touchstart','touchmove','touchend','wheel','click'].forEach(function(t){
-      document.removeEventListener(t,blockEv,{capture:true,passive:false});
-     });
-    },320);
-   },D-250);
+    if(mode==='right'){setStage('next');location.href='categories/artificial-jewellery.html';}
+    else{setStage('home');location.href='../index.html';}
+   },D-60);
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',swipeDemo);
