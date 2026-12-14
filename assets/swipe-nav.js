@@ -149,6 +149,24 @@
      sirf jo screen par dikh raha hai wahi slide ho. */
   inner.querySelectorAll('[hidden],dialog,.modal,.drawer,.toast,#checkoutSuccess').forEach(function(n){n.remove();});
   wrap.appendChild(inner);
+  /* Amount wali patti page ke saath (user 2026-12-14 16:58):
+     bottom bar fixed hoti hai, clone ke andar wo page ki poori
+     lambai ke neeche chali jati thi, is liye slide ke doran
+     neeche khaali hota tha aur amount baad mein achanak aata
+     tha. Asal bar ki copy ko clone wrap mein bilkul usi jagah
+     pin karo jahan screen par hai, taake patti page ke saath
+     hi slide kare, kisi frame mein neeche khaali na ho. */
+  ['.bottom-bar','.bag-checkout-bar'].forEach(function(sel){
+   var orig=document.querySelector(sel);
+   var copy=inner.querySelector(sel);
+   if(copy)copy.remove();
+   if(!orig)return;
+   var r=orig.getBoundingClientRect();
+   if(r.height<10||r.bottom<0||r.top>H)return;
+   var bar=orig.cloneNode(true);
+   bar.style.cssText+=';position:absolute!important;left:'+Math.round(r.left)+'px!important;top:'+Math.round(r.top)+'px!important;right:auto!important;bottom:auto!important;width:'+Math.round(r.width)+'px!important;margin:0!important;transform:none!important';
+   wrap.appendChild(bar);
+  });
   document.documentElement.appendChild(wrap);
   return wrap;
  }
@@ -160,7 +178,7 @@
  function pageTransition(dir,dur,apply,targetUrl,onProgress,done,previewStep){
   var W=window.innerWidth,H=window.innerHeight;
   var clone=pageClone();
-  var incoming=null,started=false;
+  var incoming=null,started=false,inBar=null;
   function begin(){
    if(started)return;started=true;
    if(apply)apply();
@@ -168,6 +186,18 @@
     document.body.style.transition='none';
     document.body.style.willChange='transform';
     document.body.style.transform='translateX('+(-dir*W)+'px)';
+    /* Step change mein body transform se asal fixed bottom bar
+       page ke neeche chali jati hai. Us ki copy fixed overlay
+       mein page ke saath slide karo (user 16:58 amount patti). */
+    var ob=document.querySelector('.bottom-bar,.bag-checkout-bar');
+    if(ob){
+     var br=ob.getBoundingClientRect();
+     if(br.height>=10){
+      inBar=ob.cloneNode(true);
+      inBar.style.cssText+=';position:fixed!important;left:'+Math.round(br.left)+'px!important;top:'+Math.round(br.top)+'px!important;right:auto!important;bottom:auto!important;width:'+Math.round(br.width)+'px!important;margin:0!important;z-index:9991;pointer-events:none;transform:translateX('+(-dir*W)+'px)';
+      document.documentElement.appendChild(inBar);
+     }
+    }
    }
    var t0=null;
    function frame(ts){
@@ -175,11 +205,12 @@
     var k=Math.min(1,(ts-t0)/dur),e=easeIO(k);
     clone.style.transform='translateX('+Math.round(dir*W*e)+'px)';
     if(incoming)incoming.style.transform='translateX('+Math.round(-dir*W*(1-e))+'px)';
-    else document.body.style.transform='translateX('+Math.round(-dir*W*(1-e))+'px)';
+    else{document.body.style.transform='translateX('+Math.round(-dir*W*(1-e))+'px)';
+     if(inBar)inBar.style.transform='translateX('+Math.round(-dir*W*(1-e))+'px)';}
     if(onProgress)onProgress(e);
     if(k<1)requestAnimationFrame(frame);
     else{
-     clone.remove();
+     clone.remove();if(inBar)inBar.remove();
      document.body.style.transform='';document.body.style.willChange='';
      /* END flash fix (user phone 2026-12-14 16:39): doosray page
         par jatay waqt incoming iframe NAHI hatana. Pehle iframe
@@ -214,7 +245,20 @@
        chhupana nahi, koi simple page nahi. Page jaisa asal
        khulta hai waisa hi slide mein aata hai. */
     try{if(incoming.contentWindow)incoming.contentWindow.scrollTo(0,0);}catch(e){}
-    setTimeout(begin,60);
+    /* Amount patti tayyar ho tab slide shuru karo (user 16:58):
+       naye page ki bottom bar mein amount bhar jaye, phir page
+       move ho, taake pehle khaali phir amount wala jhatka na ho. */
+    var tries=0;
+    (function waitBar(){
+     var ready=true;
+     try{
+      var d=incoming.contentDocument;
+      var amt=d&&d.querySelector('#bottomSubtotal,.bag-checkout-bar .subtotal strong,.bag-checkout-bar strong');
+      if(amt&&/PKR\s*0\b/.test(amt.textContent))ready=false;
+     }catch(e){}
+     if(ready||++tries>24)setTimeout(begin,60);
+     else setTimeout(waitBar,50);
+    })();
    };
    setTimeout(function(){if(!loaded)begin();},1500);
   }else begin();
