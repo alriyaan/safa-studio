@@ -236,6 +236,13 @@
  var isHome=/(^|\/)(index\.html)?$/.test(location.pathname);
  var isCheckout=/\/checkout\.html$/.test(location.pathname);
  var isFinal=/\/manual-payment\.html$/.test(location.pathname);
+ function isReload(){
+  try{
+   var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+   if(n)return n.type==='reload';
+   return !!(performance.navigation&&performance.navigation.type===1);
+  }catch(e){return false;}
+ }
  function demoStage(){
   try{
    var raw=sessionStorage.getItem(STAGEKEY);if(!raw)return '';
@@ -295,7 +302,7 @@
  }
  function markDemoDone(){
   /* Testing mode: koi single-time nishan nahi lagta, purana
-     nishan bhi saaf kar do taake demo har reload par aaye. */
+     nishan bhi saaf kar do taake demo sirf refresh par aaye, bina refresh nahi. */
   try{localStorage.removeItem(DEMOKEY);}catch(e){}
   setStage('');restoreDemoData();
  }
@@ -306,14 +313,14 @@
   else if(isCheckout&&stage==='co')mode='co';
   else if(isFinal&&stage==='final')mode='final';
   else if(isCheckout&&stage==='back')mode='back';
-  else if(isHome&&!stage)mode='home';
-  /* TESTING MODE (user order 2026-12-14): homepage khultay hi
-     demo har dafa chalta hai, reload par bhi dobara. Koi
-     single-time check nahi, test link ki bhi zaroorat nahi. */
+  else if(isHome&&!stage&&isReload())mode='home';
+  /* User order 2026-12-14 16:24: demo SIRF page refresh par.
+     Bina refresh homepage par wapis aane (navigate/back) se
+     demo bilkul nahi aata. Testing mode mein bhi sirf refresh. */
   else{if(stage){setStage('');restoreDemoData();}return;}
   var handUrl=(scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp?v=3'):'assets/swipe-hand.webp?v=3');
   var img=new Image();img.src=handUrl;
-  setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?200:40);
+  setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?450:120);
   function runDemo(mode,handUrl){
    /* Sequence (user final 2026-12-14): pehle sirf "Swipe right"
       likha aata hai, finger smooth khari rehti hai, kuch nahi
@@ -388,7 +395,8 @@
       usi taraf smooth ho jata hai, arrow movement ke END par. */
    function doSwipe(dir,pos,done){
     showPill(dir===1?'Swipe right':'Swipe left');
-    placeHand(pos,true);
+    hand.style.left=(Math.round(DEMOW/2)+pos*TRAVEL-40)+'px';
+    hand.style.opacity='1';hand.style.transition='none';
     arrow.textContent=dir===1?'\u203A':'\u2039';
     arrow.style.left=dir===1?'auto':'30px';
     arrow.style.right=dir===1?'30px':'auto';
@@ -401,22 +409,22 @@
        mein slide hota hai. Swipe right = haath right, left = left.
        Haath screen ke andar rehta hai, bahar nahi nikalta. */
     setTimeout(function(){
-     var D=600,t0=null;
+     var D=1150,t0=null;
      var startX=Math.round(DEMOW/2)+pos*TRAVEL-40;
      document.body.style.transition='none';
      document.body.style.willChange='transform';
      function frame(ts){
       if(!t0)t0=ts;
       var k=Math.min(1,(ts-t0)/D);
-      var e=1-Math.pow(1-k,3);
+      var e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
       hand.style.left=Math.round(startX+dir*TRAVEL*e)+'px';
-      document.body.style.transform='translateX('+Math.round(dir*DEMOW*.55*e)+'px)';
+      document.body.style.transform='translateX('+Math.round(dir*DEMOW*.42*e)+'px)';
       if(k>.75)arrow.style.opacity='1';
       if(k<1)requestAnimationFrame(frame);
-      else setTimeout(done,30);
+      else setTimeout(done,300);
      }
      requestAnimationFrame(frame);
-    },150);
+    },600);
    }
    /* Checkout click step (user sequence 2026-12-14): haath aata
       hai, "Checkout" likha aata hai, haath bakayda tap/click
@@ -431,7 +439,7 @@
     ring.style.left=(Math.round(DEMOW/2)-40)+'px';
     ov.appendChild(ring);
     setTimeout(function(){
-     var t0=null,D=450;
+     var t0=null,D=650;
      function frame(ts){
       if(!t0)t0=ts;
       var k=Math.min(1,(ts-t0)/D);
@@ -440,10 +448,10 @@
       ring.style.transform='scale('+(0.6+0.9*k).toFixed(3)+')';
       ring.style.opacity=String(Math.max(0,.9-k));
       if(k<1)requestAnimationFrame(frame);
-      else{hand.style.transform='';ring.remove();setTimeout(done,80);}
+      else{hand.style.transform='';ring.remove();setTimeout(done,400);}
      }
      requestAnimationFrame(frame);
-    },150);
+    },600);
    }
    /* Naya page/step doosri taraf se smooth andar aata hai,
       naam usi text wali jagah par dikhta hai, haath usi jagah
@@ -451,20 +459,32 @@
    function slideIn(dir,name,pos,done){
     if(document.body.getAnimations)document.body.getAnimations().forEach(function(a){a.cancel();});
     showPill(''); /* sirf Swipe right/left text, page naam nahi (user 2026-12-14) */
-    placeHand(pos,true);
+    placeHand(pos,false);
+    hand.style.transition='opacity .45s ease';
+    requestAnimationFrame(function(){hand.style.opacity='1';});
     arrow.style.transition='none';
     arrow.style.opacity='0';
     document.body.style.transition='none';
-    var t0=null,D=280,from=-dir*Math.round(DEMOW*.55);
+    var t0=null,D=800,from=-dir*Math.round(DEMOW*.42);
     document.body.style.transform='translateX('+from+'px)';
     function frame(ts){
      if(!t0)t0=ts;
-     var k=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-k,3);
+     var k=Math.min(1,(ts-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
      document.body.style.transform='translateX('+Math.round(from*(1-e))+'px)';
      if(k<1)requestAnimationFrame(frame);
-     else{document.body.style.transform='';document.body.style.willChange='';setTimeout(done,60);}
+     else{document.body.style.transform='';document.body.style.willChange='';setTimeout(done,250);}
     }
     requestAnimationFrame(frame);
+   }
+   /* Finger lift: haath ghayab ho kar nayi start jagah par
+      aata hai, screen par aagay peeche ghaseet-ta nahi. */
+   function reposition(pos,done){
+    hand.style.transition='opacity .4s ease';hand.style.opacity='0';
+    setTimeout(function(){
+     hand.style.left=(Math.round(DEMOW/2)+pos*TRAVEL-40)+'px';
+     hand.style.opacity='1';
+     setTimeout(done,350);
+    },350);
    }
    function swipeStep(dir,pos,stepNo,name,done){
     doSwipe(dir,pos,function(){
@@ -472,27 +492,33 @@
      slideIn(dir,name,pos+dir,done);
     });
    }
-   /* Sirf do right steps aur do left steps (user 2026-12-14):
-      homepage se right checkout, right payment, phir left
-      checkout, left homepage. Bas, enough hai. */
+   /* Naya sequence (user 2026-12-14 16:24-16:27, slow smooth):
+      Checkout click -> checkout page -> "Swipe left" (aagay)
+      payment page, processing par NAHI jana -> "Swipe right"
+      (peeche) checkout -> "Swipe right" homepage. Haath har
+      swipe se pehle saaf start jagah par fade-in hota hai
+      (finger lift), phir aik hi direction mein slow chalta hai,
+      aagay peeche bhatakta nahi. pos .5 = center se 65px. */
    if(mode==='home'){
     seedDemoData();
     tapCheckout(function(){setStage('co');location.href='checkout.html?selected=1';});
    }else if(mode==='co'){
     if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(1);
-    slideIn(1,'Checkout',0,function(){
-     swipeStep(1,0,2,'Payment',function(){
-      swipeStep(-1,1,1,'Checkout',function(){
-       doSwipe(-1,0,function(){setStage('arrive');location.href='index.html';});
+    slideIn(1,'Checkout',.5,function(){
+     swipeStep(-1,.5,2,'Payment',function(){
+      swipeStep(1,-.5,1,'Checkout',function(){
+       reposition(-.5,function(){
+        doSwipe(1,-.5,function(){setStage('arrive');location.href='index.html';});
+       });
       });
      });
     });
    }else{ /* arrive: homepage wapis, demo khatam, touch khula */
-    slideIn(-1,'',-1,function(){
-     hand.style.transition='opacity .35s ease';
+    slideIn(1,'',.5,function(){
+     hand.style.transition='opacity .5s ease';
      hand.style.opacity='0';
      ov.style.opacity='0';
-     setTimeout(function(){cleanup();markDemoDone();},200);
+     setTimeout(function(){cleanup();markDemoDone();},450);
     });
    }
   }
