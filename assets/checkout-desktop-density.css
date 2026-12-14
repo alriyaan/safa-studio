@@ -420,3 +420,27 @@
   #paymentCard .wallet-choice{min-width:0!important}
   #paymentCard .wallet-choice>span,#paymentCard .wallet-choice[data-wallet="easypaisa"]>span,#paymentCard .wallet-choice[data-wallet="upaisa"]>span{width:100%!important;max-width:140px!important}
 }
+
+/* Chrome mobile desktop view payment standard size (2026-12-14 user order,
+   sirf 761-1100 desktop view): wallet logo box 127x68 bohat bare thay,
+   ab standard 92x56 teeno barabar, JazzCash alag text hata diya kyunke
+   logo mein hi brand name hai, Bayana boxes bhi standard 76 height,
+   teeno wallet ke neeche duplicate naam hata, Bank transfer naam waisa
+   hi. Normal mobile (<=760) aur PC (>=1101) bilkul nahi chhere. */
+@media(min-width:761px) and (max-width:1100px){
+  #paymentCard .wallet-copy{display:none!important}
+  #paymentCard .wallet-choice{height:62px!important}
+  #paymentCard .wallet-choice>span,
+  #paymentCard .wallet-choice[data-wallet="easypaisa"]>span,
+  #paymentCard .wallet-choice[data-wallet="upaisa"]>span{width:92px!important;max-width:92px!important;height:56px!important;padding:5px 7px!important}
+  #paymentCard.bayana-open .bayana-method-card{min-height:76px!important;height:76px!important;justify-content:center!important;padding:6px 4px!important}
+  #paymentCard.bayana-open .bayana-method-card.selected{padding:5px 3px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="jazzcash"] small,
+  #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"] small,
+  #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"] small{display:none!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="jazzcash"] img{height:38px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"] img{height:30px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"] img{height:32px!important}
+  #paymentCard.bayana-open .bayana-method-card.bank img{width:36px!important;height:36px!important}
+  #paymentCard.bayana-open .bayana-method-card.bank small{font-size:11.5px!important;white-space:nowrap}
+}
