@@ -61,8 +61,8 @@
   /* Demo chal raha ho ya homepage par pehli dafa demo aana ho to
      chhoti hint nahi dikhti, sirf bara haath dikhta hai. */
   try{
-   if(sessionStorage.getItem('safa-swipe-demo-stage-v3'))return;
-   if(/(^|\/)(index\.html)?$/.test(location.pathname)&&!localStorage.getItem('safa-swipe-demo-v3'))return;
+   if(sessionStorage.getItem('safa-swipe-demo-stage-v4'))return;
+   if(/(^|\/)(index\.html)?$/.test(location.pathname)&&!localStorage.getItem('safa-swipe-demo-v4'))return;
   }catch(e){}
   var seen=hintSeen();if(seen[name])return;seen[name]=true;
   try{sessionStorage.setItem(HINTKEY,JSON.stringify(seen))}catch(e){}
@@ -225,8 +225,8 @@
     banta, sirf pages dikhte hain: demo item/address aarzi lagta
     hai aur khatam par user ka asal cart/address wapis aa jata
     hai. localStorage nishan, sirf pehli dafa, sirf mobile. */
- var DEMOKEY='safa-swipe-demo-v3';
- var STAGEKEY='safa-swipe-demo-stage-v3';
+ var DEMOKEY='safa-swipe-demo-v4';
+ var STAGEKEY='safa-swipe-demo-stage-v4';
  var BACKUPKEY='safa-swipe-demo-backup-v3';
  var scriptSrc=(document.currentScript&&document.currentScript.src)||'';
  var isHome=/(^|\/)(index\.html)?$/.test(location.pathname);
@@ -309,20 +309,26 @@
      hai. Aam user ko ye link nahi milta, usay sirf aik dafa
      dikhta hai, cache/data clear ho to phir aik dafa. */
   else{if(stage){setStage('');restoreDemoData();}return;}
-  var handUrl=scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp'):'assets/swipe-hand.webp';
+  var handUrl=(scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp?v=2'):'assets/swipe-hand.webp?v=2');
   var img=new Image();img.src=handUrl;
-  setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?700:60);
+  setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?700:40);
   function runDemo(mode,handUrl){
-   var pillText={home:'Swipe',co:'Checkout',final:'Final payment',back:'Payment',arrive:'Swipe'}[mode];
+   /* Sequence (user final 2026-12-14): pehle sirf "Swipe right"
+      likha aata hai, finger smooth khari rehti hai, kuch nahi
+      karti. Phir finger move shuru karti hai, arrow movement ke
+      END par show hota hai, front par nahi. Poora page aik hi
+      smooth slide mein next page par jata hai, koi jhatka nahi.
+      Aise hi "Swipe left" par left wala page. Teen pages right,
+      teen pages left wapis homepage. Haath natural pose wala,
+      chhota size. */
+   var arriveName={co:'Checkout',final:'Final payment',back:'Payment',arrive:''}[mode]||'';
    var ov=document.createElement('div');
    ov.setAttribute('aria-hidden','true');
-   ov.style.cssText='position:fixed;inset:0;z-index:10000;touch-action:none;background:rgba(250,247,244,.28);opacity:0;transition:opacity .3s ease;overflow:hidden';
-   ov.innerHTML='<div class="safa-demo-pill" style="position:absolute;left:50%;top:13%;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 28px/1 system-ui,sans-serif;padding:16px 42px;border-radius:999px;letter-spacing:.01em;white-space:nowrap">'+pillText+'</div>'
-    +'<div class="safa-demo-hand" style="position:absolute;left:50%;top:30%;width:140px;margin-left:-70px;filter:drop-shadow(6px 10px 14px rgba(59,11,20,.35))">'
-    +'<div style="position:absolute;left:42%;top:1%;width:64px;height:64px;margin:-32px 0 0 -32px;border:4px solid rgba(216,156,126,.9);border-radius:50%;box-shadow:0 0 0 14px rgba(216,156,126,.22)"></div>'
-    +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>'
-    +'<div style="position:absolute;left:26px;top:32%;color:#3B0B14;font:700 44px/1 system-ui,sans-serif">&#8592;</div>'
-    +'<div style="position:absolute;right:26px;top:32%;color:#3B0B14;font:700 44px/1 system-ui,sans-serif">&#8594;</div>';
+   ov.style.cssText='position:fixed;inset:0;z-index:10000;touch-action:none;opacity:0;transition:opacity .25s ease;overflow:hidden';
+   ov.innerHTML='<div class="safa-demo-pill" style="position:absolute;left:50%;top:12%;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap;opacity:0;transition:opacity .25s ease"></div>'
+    +'<div class="safa-demo-arrow" style="position:absolute;top:44%;color:#3B0B14;font:700 40px/1 system-ui,sans-serif;opacity:0"></div>'
+    +'<div class="safa-demo-hand" style="position:absolute;top:42%;width:150px;opacity:0;filter:drop-shadow(4px 8px 12px rgba(59,11,20,.30))">'
+    +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>';
    document.documentElement.appendChild(ov);
    var prevOverflow=document.documentElement.style.overflowX;
    document.documentElement.style.overflowX='hidden';
@@ -336,77 +342,101 @@
     ['touchstart','touchmove','touchend','wheel','click'].forEach(function(t){
      document.removeEventListener(t,blockEv,{capture:true,passive:false});
     });
+    document.body.getAnimations&&document.body.getAnimations().forEach(function(a){a.cancel();});
    }
    requestAnimationFrame(function(){ov.style.opacity='1';});
    var hand=ov.querySelector('.safa-demo-hand');
    var pill=ov.querySelector('.safa-demo-pill');
-   /* Aik swipe: haath dir taraf jata hai, poora page usi taraf
-      nikalta hai, phir done() asal agla page/step laata hai. */
-   function swipe(dir,done){
-    var fromX=dir===-1?64:-64,toX=-fromX,D=1150;
-    hand.animate([
-     {transform:'translateX('+fromX+'px)',opacity:1,offset:0},
-     {transform:'translateX('+fromX+'px)',opacity:1,offset:.28},
-     {transform:'translateX('+toX+'px)',opacity:1,offset:.85},
-     {transform:'translateX('+toX+'px)',opacity:1,offset:1}
-    ],{duration:D,easing:'ease-in-out',fill:'forwards'});
-    document.body.animate([
-     {transform:'translateX(0)',offset:0},
-     {transform:'translateX(0)',offset:.28},
-     {transform:'translateX('+(dir*window.innerWidth)+'px)',offset:.94},
-     {transform:'translateX('+(dir*window.innerWidth)+'px)',offset:1}
-    ],{duration:D,easing:'ease-in-out',fill:'forwards'});
-    setTimeout(done,D-50);
+   var arrow=ov.querySelector('.safa-demo-arrow');
+   var EASE='cubic-bezier(.22,.61,.36,1)';
+   function showPill(text){
+    pill.textContent=text;
+    pill.style.opacity=text?'1':'0';
    }
-   /* Page ke andar step badlo: page nikalta hai, step badalta
-      hai, page doosri taraf se wapis aata hai. */
-   function swipeStep(dir,stepNo,label,done){
-    swipe(dir,function(){
-     if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(stepNo);
-     pill.textContent=label;
-     document.body.animate([
-      {transform:'translateX('+(-dir*window.innerWidth)+'px)',offset:0},
-      {transform:'translateX(0)',offset:1}
-     ],{duration:520,easing:'ease-out',fill:'forwards'});
+   /* Haath rakho: right swipe par left side se ungli right taraf,
+      left swipe par right side se mirror, ungli left taraf. */
+   function placeHand(dir,visible){
+    hand.style.left=dir===1?'-14px':'auto';
+    hand.style.right=dir===1?'auto':'-14px';
+    hand.style.transform=dir===1?'':'scaleX(-1)';
+    hand.style.opacity=visible?'1':'0';
+    hand.style.transition='opacity .3s ease';
+   }
+   /* Aik swipe: pehle text + finger still, phir finger aur page
+      aik hi smooth slide mein saath move, arrow end par. */
+   function doSwipe(dir,done){
+    showPill(dir===1?'Swipe right':'Swipe left');
+    placeHand(dir,true);
+    arrow.textContent=dir===1?'\u203A':'\u2039';
+    arrow.style.left=dir===1?'auto':'30px';
+    arrow.style.right=dir===1?'30px':'auto';
+    arrow.style.opacity='0';
+    setTimeout(function(){
+     var D=620;
+     hand.style.transition='none';
+     var base=dir===1?'':'scaleX(-1) ';
      hand.animate([
-      {transform:'translateX('+(dir===-1?-64:64)+'px)',opacity:0,offset:0},
-      {transform:'translateX('+(dir===-1?64:-64)+'px)',opacity:1,offset:1}
-     ],{duration:520,easing:'ease-out',fill:'forwards'});
-     setTimeout(done,900);
+      {transform:base+'translateX(0)',offset:0},
+      {transform:base+'translateX('+(dir*120)+'px)',offset:1}
+     ],{duration:D,easing:EASE,fill:'forwards'});
+     /* Arrow sirf movement ke end par show hota hai. */
+     arrow.animate([
+      {opacity:0,transform:'translateX('+(-dir*16)+'px)',offset:0},
+      {opacity:0,transform:'translateX('+(-dir*16)+'px)',offset:.68},
+      {opacity:1,transform:'translateX(0)',offset:1}
+     ],{duration:D,easing:EASE,fill:'forwards'});
+     document.body.animate([
+      {transform:'translateX(0)',offset:0},
+      {transform:'translateX('+(dir*window.innerWidth)+'px)',offset:1}
+     ],{duration:D,easing:EASE,fill:'forwards'});
+     setTimeout(done,D+30);
+    },720);
+   }
+   /* Naya page/step doosri taraf se smooth andar aata hai,
+      naam pill mein dikhta hai, phir agla swipe. */
+   function slideIn(dir,name,done){
+    showPill(name);
+    placeHand(dir,true);
+    arrow.style.opacity='0';
+    document.body.animate([
+     {transform:'translateX('+(-dir*window.innerWidth)+'px)',offset:0},
+     {transform:'translateX(0)',offset:1}
+    ],{duration:520,easing:EASE,fill:'forwards'});
+    setTimeout(done,520+520);
+   }
+   function swipeStep(dir,stepNo,name,done){
+    doSwipe(dir,function(){
+     if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(stepNo);
+     slideIn(dir,name,done);
     });
    }
    if(mode==='home'){
     seedDemoData();
-    swipe(1,function(){setStage('co');location.href='checkout.html?selected=1';});
+    doSwipe(1,function(){setStage('co');location.href='checkout.html?selected=1';});
    }else if(mode==='co'){
-    setTimeout(function(){
+    slideIn(1,'Checkout',function(){
      swipeStep(1,2,'Payment',function(){
-      swipe(1,function(){setStage('final');location.href='manual-payment.html?selected=1';});
+      doSwipe(1,function(){setStage('final');location.href='manual-payment.html?selected=1';});
      });
-    },650);
+    });
    }else if(mode==='final'){
-    setTimeout(function(){
-     swipe(-1,function(){setStage('back');location.href='checkout.html?selected=1';});
-    },950);
+    slideIn(1,'Final payment',function(){
+     doSwipe(-1,function(){setStage('back');location.href='checkout.html?selected=1';});
+    });
    }else if(mode==='back'){
-    /* Payment step par wapis aaye hain (saved step), left swipe
-       checkout address, phir left swipe homepage. */
     if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(2);
-    setTimeout(function(){
+    slideIn(-1,'Payment',function(){
      swipeStep(-1,1,'Checkout',function(){
-      swipe(-1,function(){setStage('arrive');location.href='index.html';});
+      doSwipe(-1,function(){setStage('arrive');location.href='index.html';});
      });
-    },650);
+    });
    }else{ /* arrive: homepage wapis, demo khatam, touch khula */
-    hand.animate([
-     {transform:'translateX(40px)',opacity:1,offset:0},
-     {transform:'translateX(0)',opacity:1,offset:.55},
-     {transform:'translateX(0)',opacity:0,offset:1}
-    ],{duration:750,easing:'ease-in-out',fill:'forwards'});
-    setTimeout(function(){
+    slideIn(-1,'',function(){
+     hand.style.transition='opacity .35s ease';
+     hand.style.opacity='0';
      ov.style.opacity='0';
-     setTimeout(function(){cleanup();markDemoDone();},320);
-    },700);
+     setTimeout(function(){cleanup();markDemoDone();},380);
+    });
    }
   }
  }
