@@ -210,19 +210,10 @@
        click ke baad pehle payment page nazar aata tha. Preview
        iframe ko slide se pehle majbooran usi step par rakho jo
        dikhana hai: demo mein pehla page checkout/address step. */
-    try{
-     if(previewStep&&incoming.contentWindow&&incoming.contentWindow.SAFA_SWIPE_STEP)incoming.contentWindow.SAFA_SWIPE_STEP(previewStep);
-     /* Demo mein checkout page par sirf address, payment page
-        par sirf payment: warna dono card aik hi page par dikhte
-        hain aur har page payment lagta hai (user 16:40). */
-     if(previewStep&&(demoStage()||isHome)){
-      var d=incoming.contentDocument;
-      var stl=d.createElement('style');
-      stl.textContent='body.safa-demo-step1 #paymentCard,body.safa-demo-step1 .coupon-card,body.safa-demo-step1 .bayana,body.safa-demo-step1 .order-card{display:none!important}body.safa-demo-step2 #addressCard{display:none!important}';
-      d.head.appendChild(stl);
-      d.body.classList.add('safa-demo-step'+previewStep);
-     }
-    }catch(e){}
+    /* ASAL page poora (user 16:52): preview mein koi hissa
+       chhupana nahi, koi simple page nahi. Page jaisa asal
+       khulta hai waisa hi slide mein aata hai. */
+    try{if(incoming.contentWindow)incoming.contentWindow.scrollTo(0,0);}catch(e){}
     setTimeout(begin,60);
    };
    setTimeout(function(){if(!loaded)begin();},1500);
@@ -330,6 +321,7 @@
  var scriptSrc=(document.currentScript&&document.currentScript.src)||'';
  var isHome=/(^|\/)(index\.html)?$/.test(location.pathname);
  var isCheckout=/\/checkout\.html$/.test(location.pathname);
+ var isBag=/\/bag\.html$/.test(location.pathname);
  var isFinal=/\/manual-payment\.html$/.test(location.pathname);
  function isReload(){
   try{
@@ -359,10 +351,15 @@
     state:sessionStorage.getItem('safa-checkout-preview-state-v1'),
     manS:sessionStorage.getItem('safa-manual-preview'),
     manL:localStorage.getItem('safa-manual-preview'),
-    book:localStorage.getItem('safa-local-address-book-v1')
+    book:localStorage.getItem('safa-local-address-book-v1'),
+    cart:localStorage.getItem('safa-studio-cart-v3')
    };
    sessionStorage.setItem(BACKUPKEY,JSON.stringify(backup));
-   sessionStorage.setItem('safa-selected-cart-v1',JSON.stringify({'jewellery-02':1}));
+   var selObj={};try{selObj=JSON.parse(backup.sel||'{}')||{};}catch(e){}
+   if(!Object.keys(selObj).length){try{selObj=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}')||{};}catch(e){}}
+   if(!Object.keys(selObj).length)selObj={'jewellery-02':1};
+   sessionStorage.setItem('safa-selected-cart-v1',JSON.stringify(selObj));
+   if(!localStorage.getItem('safa-studio-cart-v3')||localStorage.getItem('safa-studio-cart-v3')==='{}')localStorage.setItem('safa-studio-cart-v3',JSON.stringify(selObj));
    sessionStorage.removeItem('safa-checkout-preview-state-v1');
    var book=[];try{book=JSON.parse(backup.book||'[]');}catch(e){}
    if(!Array.isArray(book)||!book.length){
@@ -393,6 +390,7 @@
    put(sessionStorage,'safa-manual-preview',b.manS);
    put(localStorage,'safa-manual-preview',b.manL);
    put(localStorage,'safa-local-address-book-v1',b.book);
+   put(localStorage,'safa-studio-cart-v3',b.cart);
   }catch(e){}
  }
  function markDemoDone(){
@@ -405,21 +403,14 @@
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var stage=demoStage(),mode='';
   if(isHome&&stage==='arrive')mode='arrive';
-  else if(isCheckout&&stage==='co')mode='co';
-  else if(isFinal&&stage==='final')mode='final';
-  else if(isCheckout&&stage==='back')mode='back';
+  else if(isBag&&stage==='bag')mode='bag';
+  else if(isCheckout&&stage==='pay')mode='pay';
+  else if(isBag&&stage==='back')mode='back';
   else if(isHome&&!stage&&isReload())mode='home';
   /* User order 2026-12-14 16:24: demo SIRF page refresh par.
      Bina refresh homepage par wapis aane (navigate/back) se
      demo bilkul nahi aata. Testing mode mein bhi sirf refresh. */
   else{if(stage){setStage('');restoreDemoData();}return;}
-  if(mode==='co'){
-   if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(1);
-   var stl0=document.createElement('style');
-   stl0.textContent='body.safa-demo-step1 #paymentCard,body.safa-demo-step1 .coupon-card,body.safa-demo-step1 .bayana,body.safa-demo-step1 .order-card{display:none!important}body.safa-demo-step2 #addressCard{display:none!important}';
-   document.head.appendChild(stl0);
-   document.body.classList.add('safa-demo-step1');
-  }
   var handUrl=(scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp?v=3'):'assets/swipe-hand.webp?v=3');
   var img=new Image();img.src=handUrl;
   setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?450:120);
@@ -574,13 +565,8 @@
      setTimeout(done,350);
     },350);
    }
-   function swipeStep(dir,pos,stepNo,name,done){
-    doSwipe(dir,pos,function(){
-     if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(stepNo);
-     document.body.classList.remove('safa-demo-step1','safa-demo-step2');
-     document.body.classList.add('safa-demo-step'+stepNo);
-     window.scrollTo(0,0);
-    },null,function(){showPill('');arrow.style.opacity='0';setTimeout(done,1000);});
+   function swipeToPage(dir,pos,targetUrl,nextStage){
+    doSwipe(dir,pos,null,targetUrl,function(){setStage(nextStage);location.href=targetUrl;});
    }
    /* Naya sequence (user 2026-12-14 16:24-16:27, slow smooth):
       Checkout click -> checkout page -> "Swipe left" (aagay)
@@ -589,18 +575,29 @@
       swipe se pehle saaf start jagah par fade-in hota hai
       (finger lift), phir aik hi direction mein slow chalta hai,
       aagay peeche bhatakta nahi. pos .5 = center se 65px. */
+   /* User sequence 16:52, bilkul seedha asal pages:
+      homepage click -> checkout wala page (bag, Checkout
+      button wala asal page) -> Swipe left -> payment wala
+      page (checkout.html asal poora, address aur payment
+      option saath) -> wait, Swipe right -> checkout wala
+      page wapis -> wait, Swipe right -> homepage ->
+      You can surf now. Koi hissa chhupana nahi. */
    if(mode==='home'){
     seedDemoData();
-    tapCheckout(function(){pageTransition(-1,900,null,'checkout.html?selected=1',null,function(){setStage('co');location.href='checkout.html?selected=1';},1);});
-   }else if(mode==='co'){
-    if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(1);
-    slideIn(1,'Checkout',.5,function(){
-     swipeStep(-1,.5,2,'Payment',function(){
-      swipeStep(1,-.5,1,'Checkout',function(){
-       reposition(-.5,function(){
-        restoreDemoData();doSwipe(1,-.5,null,'index.html',function(){setStage('arrive');location.href='index.html';});
-       });
-      });
+    tapCheckout(function(){pageTransition(-1,900,null,'bag.html',null,function(){setStage('bag');location.href='bag.html';});});
+   }else if(mode==='bag'){
+    slideIn(1,'',.5,function(){
+     swipeToPage(-1,.5,'checkout.html?selected=1','pay');
+    });
+   }else if(mode==='pay'){
+    slideIn(-1,'',-.5,function(){
+     swipeToPage(1,-.5,'bag.html','back');
+    });
+   }else if(mode==='back'){
+    slideIn(1,'',.5,function(){
+     reposition(-.5,function(){
+      restoreDemoData();
+      doSwipe(1,-.5,null,'index.html',function(){setStage('arrive');location.href='index.html';});
      });
     });
    }else{ /* arrive: homepage wapis, OK text, demo khatam */
