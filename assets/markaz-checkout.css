@@ -304,3 +304,18 @@
  body .bottom-bar .bottom-amount>strong{line-height:18px!important;margin:0!important}
  body .bottom-bar .bottom-amount>span{line-height:14px!important;margin-top:1px!important;margin-left:0!important}
 }
+
+/* Mobile wallet boxes sirf logo (2026-12-14 user order, sirf mobile,
+   PC/desktop-view bilkul nahi chhera): JazzCash/Easypaisa/U Paisa ke
+   neeche naam likha tha jabke naam logo mein hi hai, user ne naam
+   hatane ko kaha, sirf logo kafi hai. Box size/alignment waisa hi
+   (54x54, left line 85), Bayana pehle se logo-only hai aur Bank
+   transfer box ke andar waisa hi, COD waisa hi. */
+@media(max-width:760px){
+ .wallet-choice small{display:none!important}
+ /* Size dono jagah bilkul same (2026-12-14 user order): upar
+    selection walay wallet box aur neeche Bayana ke andar walay
+    box dono 54x54, logo centre mein. */
+ .wallet-choice>span{width:54px!important;height:54px!important;box-sizing:border-box!important}
+ .bayana-method-card{width:54px!important;height:54px!important;min-height:54px!important;box-sizing:border-box!important}
+}
