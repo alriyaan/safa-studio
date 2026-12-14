@@ -20,6 +20,14 @@
  function mark(name){var f=flags();f[name]=true;try{sessionStorage.setItem(KEY,JSON.stringify(f))}catch(e){}}
  var page=/bag\.html/.test(location.pathname)?'bag':/checkout\.html/.test(location.pathname)?'checkout':null;
  if(!page)return;
+ /* Box ke andar se swipe (2026-12-14 user order): page/cards par
+    touch-action pan-y, taake browser upar-neeche scroll khud
+    sambhale aur dayein-bayein swipe JS ko mile, beech mein
+    touchcancel na ho. Horizontal scrollers aur slider/input
+    apni jagah waisay hi rehte hain. */
+ var taStyle=document.createElement('style');
+ taStyle.textContent='main,.checkout-card,.order-card,.bayana,.payment-options,.steps,.bag-page,.bag-brief,.full-bag-list{touch-action:pan-y}input,textarea,select,.bayana-range{touch-action:auto}';
+ document.head.appendChild(taStyle);
  function step(){var b=document.querySelector('.steps button[aria-current="step"]');return b?Number(b.dataset.goto)||1:1}
  /* Swipe hint LOGIC (user final 2026-12-14): user jis page
     par hai sirf BACK hint; agla page band hai to next hint
@@ -132,23 +140,26 @@
   var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
   /* Page zara bhi scroll hua to ye touch scroll hai, swipe nahi:
      isi waqt cancel, page kabhi nahi badlega. */
-  if(Math.abs(window.scrollY-scrollY0)>3){blocked=true;return;}
+  if(!locked&&Math.abs(window.scrollY-scrollY0)>10){blocked=true;return;}
   if(!locked){
    /* Shuru ki harkat hi faisla karti hai: upar-neeche harkat
       dayein-bayein se zyada ya barabar hui to scroll hai, cancel.
       Sirf saaf dayein-bayein harkat swipe lock karti hai. */
-   if(Math.abs(dy)>12&&Math.abs(dy)>=Math.abs(dx)*0.6){blocked=true;return;}
-   if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)*2.5)locked=true;
-  }else if(Math.abs(dy)>45){blocked=true;}
+   if(Math.abs(dy)>16&&Math.abs(dy)>=Math.abs(dx)){blocked=true;return;}
+   if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(dy)*1.8)locked=true;
+  }else if(Math.abs(dy)>60){blocked=true;}
  },{passive:true});
  document.addEventListener('touchend',function(e){
   if(blocked||!locked||!e.changedTouches.length)return;
-  if(Math.abs(window.scrollY-scrollY0)>3)return;
+  if(!locked&&Math.abs(window.scrollY-scrollY0)>10)return;
   var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-  if(Date.now()-st>800)return;
+  if(Date.now()-st>900)return;
   /* Lamba saaf swipe hi page badalta hai: dayein-bayein kam az
      kam 90, upar-neeche 40 se zyada bilkul nahi. */
-  if(Math.abs(dx)<90||Math.abs(dy)>40||Math.abs(dx)<Math.abs(dy)*3)return;
+  if(Math.abs(dx)<80||Math.abs(dy)>55||Math.abs(dx)<Math.abs(dy)*2.2)return;
+  var suppress=function(ev){ev.preventDefault();ev.stopPropagation();document.removeEventListener('click',suppress,true);};
+  document.addEventListener('click',suppress,true);
+  setTimeout(function(){document.removeEventListener('click',suppress,true);},400);
   go(dx<0?1:-1);
  },{passive:true});
  document.addEventListener('touchcancel',function(){blocked=true;locked=false;},{passive:true});
