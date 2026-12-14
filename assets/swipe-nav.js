@@ -4,9 +4,15 @@
    lekin sirf jab wo page pehle khul chuka ho; jo page khula hi
    nahi, swipe se wahan nahi ja sakte. Order swipe se kabhi
    submit nahi hota, order sirf submit button se hota hai.
-   Lamba horizontal swipe hi page badalta hai, vertical scroll
-   disturb nahi hota. Form typing/selection, horizontal scroll
-   areas aur Bayana slider par swipe page nahi badalta. */
+   FIX 2026-12-14 (user complaint): swipe sirf page badalta hai,
+   scroll par nahi laga. Jo touch zara bhi upar-neeche scroll
+   kare, wo touch usi waqt cancel ho jata hai aur page kabhi
+   nahi badalta. Sirf saaf dayein-bayein swipe, jis mein
+   upar-neeche harkat na honay ke barabar ho, page badalta hai.
+   Page badaltay waqt page dayein-bayein slide hota hai,
+   upar-neeche scroll nahi hota. Form typing/selection,
+   horizontal scroll areas aur Bayana slider par swipe page
+   nahi badalta. */
 (function(){
  if(!window.matchMedia||!matchMedia('(max-width:760px)').matches)return;
  var KEY='safa-swipe-opened-v1';
@@ -17,22 +23,43 @@
  function step(){var b=document.querySelector('.steps button[aria-current="step"]');return b?Number(b.dataset.goto)||1:1}
  if(page==='bag')mark('bag');
  if(page==='checkout'){mark('address');if(step()>=2)mark('payment');
-  new MutationObserver(function(){if(step()>=2)mark('payment')}).observe(document.querySelector('.steps'),{attributes:true,subtree:true,attributeFilter:['aria-current']});}
+  var stepsEl=document.querySelector('.steps');
+  if(stepsEl)new MutationObserver(function(){if(step()>=2)mark('payment')}).observe(stepsEl,{attributes:true,subtree:true,attributeFilter:['aria-current']});}
  function setStep(n){if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(n);}
+ /* Page dayein-bayein slide karke badlo, scroll bilkul nahi. */
+ function slide(dir,done){
+  var el=document.querySelector('main')||document.body;
+  el.style.transition='transform .18s ease,opacity .18s ease';
+  el.style.transform='translateX('+(dir===-1?60:-60)+'px)';
+  el.style.opacity='0.25';
+  setTimeout(function(){
+   done();
+   el.style.transition='none';
+   el.style.transform='translateX('+(dir===-1?-60:60)+'px)';
+   requestAnimationFrame(function(){
+    el.style.transition='transform .18s ease,opacity .18s ease';
+    el.style.transform='';el.style.opacity='';
+    setTimeout(function(){el.style.transition='';},200);
+   });
+  },185);
+ }
  function go(dir){ /* dir: 1 = agla (swipe left), -1 = pehla (swipe right) */
   var f=flags();
-  if(page==='bag'){if(dir===1&&f.address)location.href='checkout.html?selected=1';return;}
+  if(page==='bag'){
+   if(dir===1&&f.address)slide(dir,function(){location.href='checkout.html?selected=1';});
+   return;
+  }
   var s=step();
   if(dir===-1){
-   if(s===1){try{sessionStorage.setItem('safa-checkout-bag-return','1')}catch(e){}location.href='bag.html';}
-   else setStep(s-1);
+   if(s===1)slide(dir,function(){try{sessionStorage.setItem('safa-checkout-bag-return','1')}catch(e){}location.href='bag.html';});
+   else slide(dir,function(){setStep(s-1);});
   }else{
-   if(s===1&&f.payment)setStep(2);
+   if(s===1&&f.payment)slide(dir,function(){setStep(2);});
    /* step 2/3 par swipe left kuch nahi karta: order swipe se
       kabhi submit nahi hoga. */
   }
  }
- var sx=0,sy=0,st=0,blocked=false;
+ var sx=0,sy=0,st=0,scrollY0=0,blocked=false,locked=false;
  function guard(t){
   if(!t||!t.closest)return false;
   if(t.closest('input,textarea,select,[contenteditable="true"],.bayana-range,dialog[open],.drawer.open,.modal.open'))return true;
@@ -46,14 +73,33 @@
  }
  document.addEventListener('touchstart',function(e){
   if(e.touches.length!==1){blocked=true;return;}
-  blocked=guard(e.target);
+  blocked=guard(e.target);locked=false;
   sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();
+  scrollY0=window.scrollY;
+ },{passive:true});
+ document.addEventListener('touchmove',function(e){
+  if(blocked||e.touches.length!==1)return;
+  var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+  /* Page zara bhi scroll hua to ye touch scroll hai, swipe nahi:
+     isi waqt cancel, page kabhi nahi badlega. */
+  if(Math.abs(window.scrollY-scrollY0)>3){blocked=true;return;}
+  if(!locked){
+   /* Shuru ki harkat hi faisla karti hai: upar-neeche harkat
+      dayein-bayein se zyada ya barabar hui to scroll hai, cancel.
+      Sirf saaf dayein-bayein harkat swipe lock karti hai. */
+   if(Math.abs(dy)>12&&Math.abs(dy)>=Math.abs(dx)*0.6){blocked=true;return;}
+   if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)*2.5)locked=true;
+  }else if(Math.abs(dy)>45){blocked=true;}
  },{passive:true});
  document.addEventListener('touchend',function(e){
-  if(blocked||!e.changedTouches.length)return;
+  if(blocked||!locked||!e.changedTouches.length)return;
+  if(Math.abs(window.scrollY-scrollY0)>3)return;
   var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-  if(Date.now()-st>1000)return;
-  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;
+  if(Date.now()-st>800)return;
+  /* Lamba saaf swipe hi page badalta hai: dayein-bayein kam az
+     kam 90, upar-neeche 40 se zyada bilkul nahi. */
+  if(Math.abs(dx)<90||Math.abs(dy)>40||Math.abs(dx)<Math.abs(dy)*3)return;
   go(dx<0?1:-1);
  },{passive:true});
+ document.addEventListener('touchcancel',function(){blocked=true;locked=false;},{passive:true});
 })();
