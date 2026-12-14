@@ -210,4 +210,17 @@
      35px peeche. Style/size waisa hi, sirf start line theek ki hai. */
   .wallet-squares{padding-left:47px!important}
   .bayana-method-cards{margin-left:35px}
+  /* Bayana boxes natural size (2026-12-14 user order, sirf mobile):
+     chaaron boxes payment option walay 54x54 size ke, zyada lambe
+     nahi. JazzCash/Easypaisa/U Paisa ke neeche naam nahi, sirf
+     logo (naam logo mein hi hai); Bank ke neeche "Bank transfer"
+     likha rahega. Left straight-line alignment (85) barkarar. */
+  .bayana-method-cards{grid-template-columns:repeat(4,54px);gap:6px;margin-bottom:30px}
+  .bayana-method-card{width:54px;height:54px;min-height:54px;padding:4px;box-sizing:border-box;position:relative;border-radius:9px}
+  .bayana-method-card.selected{padding:3px}
+  .bayana-method-card img{width:46px;height:auto;max-width:100%;max-height:34px;object-fit:contain}
+  .bayana-method-card[data-method="jazzcash"] img{width:40px;height:40px;max-height:40px}
+  .bayana-method-card.bank img{width:30px;height:30px}
+  .bayana-method-card:not(.bank) small{display:none}
+  .bayana-method-card.bank small{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);width:70px}
 }
