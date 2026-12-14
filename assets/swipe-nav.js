@@ -330,7 +330,7 @@
    ov.style.cssText='position:fixed;left:0;top:0;width:'+DEMOW+'px;height:'+DEMOH+'px;z-index:10000;touch-action:none;opacity:0;transition:opacity .25s ease;overflow:hidden';
    ov.innerHTML='<div class="safa-demo-pill" style="position:absolute;left:'+(DEMOW/2)+'px;top:'+Math.round(DEMOH*.12)+'px;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap;opacity:0;transition:opacity .25s ease"></div>'
     +'<div class="safa-demo-arrow" style="position:absolute;top:'+Math.round(DEMOH*.44)+'px;color:#3B0B14;font:700 40px/1 system-ui,sans-serif;opacity:0"></div>'
-    +'<div class="safa-demo-hand" style="position:absolute;top:'+Math.round(DEMOH*.46)+'px;width:80px;opacity:0;filter:drop-shadow(4px 8px 12px rgba(59,11,20,.30))">'
+    +'<div class="safa-demo-hand" style="position:absolute;top:'+Math.round(DEMOH*.46)+'px;width:80px;opacity:0;filter:drop-shadow(4px 8px 12px rgba(59,11,20,.30));transform-origin:50% 0">'
     +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>';
    document.documentElement.appendChild(ov);
    /* Haath/text aik hi jagah: page slide ke doran layout
@@ -380,7 +380,7 @@
     hand.style.right='auto';
     hand.style.transform='translateX(0)';
     hand.style.opacity=visible?'1':'0';
-    hand.style.transition='opacity .3s ease';
+    hand.style.transition='none';
     hand.style.willChange='transform';
    }
    /* Aik swipe slow: pehle text likha aata hai, thaharta hai,
@@ -392,53 +392,79 @@
     arrow.textContent=dir===1?'\u203A':'\u2039';
     arrow.style.left=dir===1?'auto':'30px';
     arrow.style.right=dir===1?'30px':'auto';
-    
     arrow.style.opacity='0';
-    /* FIX 2026-12-14 (user: haath khara silent hai, move nahi
-       karta): pehle text pause 1500ms + page aane ka wait
-       1650ms = haath 3 second se zyada khara rehta tha aur
-       asal swipe sirf 950ms ka tha, page poori screen slide
-       karke finger se aagay nikal jata tha. Ab text pause
-       sirf 650ms, haath ka swipe lamba 1400ms CSS transition
-       se (WAAPI nahi, har phone par chalta hai), direction
-       text se match: Swipe right = haath right, Swipe left
-       = haath left. Page bhi usi 1400ms mein usi direction
-       mein finger ke saath slide hota hai. */
+    /* FIX2 2026-12-14 (user phone: haath still, sirf page swipe):
+       CSS transition par bharosa khatam. Haath overlay page-slide
+       (body transform) se BAHAR fixed hai aur uski left har frame
+       JS requestAnimationFrame se badalti hai, is liye visual x
+       lazmi badalta hai. Page bhi usi progress par usi direction
+       mein slide hota hai. Swipe right = haath right, left = left.
+       Haath screen ke andar rehta hai, bahar nahi nikalta. */
     setTimeout(function(){
-     var D=1400;
-     hand.style.transition='transform '+D+'ms '+EASE;
-     arrow.style.transition='opacity .35s ease '+(D-350)+'ms';
-     document.body.style.transition='transform '+D+'ms '+EASE;
+     var D=1500,t0=null;
+     var startX=Math.round(DEMOW/2)+pos*TRAVEL-40;
+     document.body.style.transition='none';
      document.body.style.willChange='transform';
-     requestAnimationFrame(function(){requestAnimationFrame(function(){
-      hand.style.transform='translateX('+(dir*TRAVEL)+'px)';
-      arrow.style.opacity='1';
-      document.body.style.transform='translateX('+(dir*Math.round(DEMOW*.55))+'px)';
-     });});
-     setTimeout(done,D+60);
+     function frame(ts){
+      if(!t0)t0=ts;
+      var k=Math.min(1,(ts-t0)/D);
+      var e=1-Math.pow(1-k,3);
+      hand.style.left=Math.round(startX+dir*TRAVEL*e)+'px';
+      document.body.style.transform='translateX('+Math.round(dir*DEMOW*.55*e)+'px)';
+      if(k>.75)arrow.style.opacity='1';
+      if(k<1)requestAnimationFrame(frame);
+      else setTimeout(done,60);
+     }
+     requestAnimationFrame(frame);
+    },650);
+   }
+   /* Checkout click step (user sequence 2026-12-14): haath aata
+      hai, "Checkout" likha aata hai, haath bakayda tap/click
+      karta hai (dabta hai, ring phailti hai), phir checkout
+      page khul jata hai. */
+   function tapCheckout(done){
+    showPill('Checkout');
+    placeHand(0,true);
+    arrow.style.opacity='0';
+    var ring=document.createElement('div');
+    ring.style.cssText='position:absolute;top:'+Math.round(DEMOH*.46)+'px;width:80px;height:80px;border:3px solid #D89C7E;border-radius:50%;opacity:0;pointer-events:none';
+    ring.style.left=(Math.round(DEMOW/2)-40)+'px';
+    ov.appendChild(ring);
+    setTimeout(function(){
+     var t0=null,D=700;
+     function frame(ts){
+      if(!t0)t0=ts;
+      var k=Math.min(1,(ts-t0)/D);
+      var press=k<.5?1-.18*(k*2):.82+.18*((k-.5)*2);
+      hand.style.transform='scale('+press.toFixed(3)+')';
+      ring.style.transform='scale('+(0.6+0.9*k).toFixed(3)+')';
+      ring.style.opacity=String(Math.max(0,.9-k));
+      if(k<1)requestAnimationFrame(frame);
+      else{hand.style.transform='';ring.remove();setTimeout(done,250);}
+     }
+     requestAnimationFrame(frame);
     },650);
    }
    /* Naya page/step doosri taraf se smooth andar aata hai,
       naam usi text wali jagah par dikhta hai, haath usi jagah
       khara rehta hai, phir thahar kar agla swipe. */
    function slideIn(dir,name,pos,done){
-    /* Purani body animation khatam karo warna layout viewport
-       phail kar haath/text ki jagah badal deti hai. */
     if(document.body.getAnimations)document.body.getAnimations().forEach(function(a){a.cancel();});
     showPill(name);
     placeHand(pos,true);
     arrow.style.transition='none';
     arrow.style.opacity='0';
     document.body.style.transition='none';
-    document.body.style.transform='translateX('+(-dir*Math.round(DEMOW*.55))+'px)';
-    requestAnimationFrame(function(){requestAnimationFrame(function(){
-     document.body.style.transition='transform 650ms '+EASE;
-     document.body.style.transform='translateX(0)';
-    });});
-    setTimeout(function(){
-     document.body.style.transition='';document.body.style.transform='';document.body.style.willChange='';
-     done();
-    },650+350);
+    var t0=null,D=650,from=-dir*Math.round(DEMOW*.55);
+    document.body.style.transform='translateX('+from+'px)';
+    function frame(ts){
+     if(!t0)t0=ts;
+     var k=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-k,3);
+     document.body.style.transform='translateX('+Math.round(from*(1-e))+'px)';
+     if(k<1)requestAnimationFrame(frame);
+     else{document.body.style.transform='';document.body.style.willChange='';setTimeout(done,350);}
+    }
+    requestAnimationFrame(frame);
    }
    function swipeStep(dir,pos,stepNo,name,done){
     doSwipe(dir,pos,function(){
@@ -451,7 +477,7 @@
       checkout, left homepage. Bas, enough hai. */
    if(mode==='home'){
     seedDemoData();
-    doSwipe(1,-1,function(){setStage('co');location.href='checkout.html?selected=1';});
+    tapCheckout(function(){setStage('co');location.href='checkout.html?selected=1';});
    }else if(mode==='co'){
     if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(1);
     slideIn(1,'Checkout',0,function(){
