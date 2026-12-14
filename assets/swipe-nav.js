@@ -352,6 +352,7 @@
      document.removeEventListener(t,blockEv,{capture:true,passive:false});
     });
     document.body.getAnimations&&document.body.getAnimations().forEach(function(a){a.cancel();});
+    document.body.style.transition='';document.body.style.transform='';document.body.style.willChange='';
    }
    requestAnimationFrame(function(){ov.style.opacity='1';});
    var hand=ov.querySelector('.safa-demo-hand');
@@ -372,13 +373,15 @@
       darmiyan, doosray right par aik qadam right, phir left
       swipe par wapis darmiyan, doosray left par wapis shuru
       wali jagah. Slow hai, jaldi nahi. */
+   var TRAVEL=130;
    function placeHand(pos,visible){
     if(hand.getAnimations)hand.getAnimations().forEach(function(a){a.cancel();});
-    hand.style.left=(Math.round(DEMOW/2)+pos*110-40)+'px';
+    hand.style.left=(Math.round(DEMOW/2)+pos*TRAVEL-40)+'px';
     hand.style.right='auto';
-    hand.style.transform='';
+    hand.style.transform='translateX(0)';
     hand.style.opacity=visible?'1':'0';
     hand.style.transition='opacity .3s ease';
+    hand.style.willChange='transform';
    }
    /* Aik swipe slow: pehle text likha aata hai, thaharta hai,
       haath khara rehta hai, phir haath swipe karta hai aur page
@@ -391,24 +394,29 @@
     arrow.style.right=dir===1?'30px':'auto';
     
     arrow.style.opacity='0';
+    /* FIX 2026-12-14 (user: haath khara silent hai, move nahi
+       karta): pehle text pause 1500ms + page aane ka wait
+       1650ms = haath 3 second se zyada khara rehta tha aur
+       asal swipe sirf 950ms ka tha, page poori screen slide
+       karke finger se aagay nikal jata tha. Ab text pause
+       sirf 650ms, haath ka swipe lamba 1400ms CSS transition
+       se (WAAPI nahi, har phone par chalta hai), direction
+       text se match: Swipe right = haath right, Swipe left
+       = haath left. Page bhi usi 1400ms mein usi direction
+       mein finger ke saath slide hota hai. */
     setTimeout(function(){
-     var D=950;
-     hand.style.transition='none';
-     hand.animate([
-      {transform:'translateX(0)',offset:0},
-      {transform:'translateX('+(dir*110)+'px)',offset:1}
-     ],{duration:D,easing:EASE,fill:'forwards'});
-     arrow.animate([
-      {opacity:0,transform:'translateX('+(-dir*16)+'px)',offset:0},
-      {opacity:0,transform:'translateX('+(-dir*16)+'px)',offset:.68},
-      {opacity:1,transform:'translateX(0)',offset:1}
-     ],{duration:D,easing:EASE,fill:'forwards'});
-     document.body.animate([
-      {transform:'translateX(0)',offset:0},
-      {transform:'translateX('+(dir*DEMOW)+'px)',offset:1}
-     ],{duration:D,easing:EASE,fill:'forwards'});
+     var D=1400;
+     hand.style.transition='transform '+D+'ms '+EASE;
+     arrow.style.transition='opacity .35s ease '+(D-350)+'ms';
+     document.body.style.transition='transform '+D+'ms '+EASE;
+     document.body.style.willChange='transform';
+     requestAnimationFrame(function(){requestAnimationFrame(function(){
+      hand.style.transform='translateX('+(dir*TRAVEL)+'px)';
+      arrow.style.opacity='1';
+      document.body.style.transform='translateX('+(dir*Math.round(DEMOW*.55))+'px)';
+     });});
      setTimeout(done,D+60);
-    },1500);
+    },650);
    }
    /* Naya page/step doosri taraf se smooth andar aata hai,
       naam usi text wali jagah par dikhta hai, haath usi jagah
@@ -419,12 +427,18 @@
     if(document.body.getAnimations)document.body.getAnimations().forEach(function(a){a.cancel();});
     showPill(name);
     placeHand(pos,true);
+    arrow.style.transition='none';
     arrow.style.opacity='0';
-    document.body.animate([
-     {transform:'translateX('+(-dir*DEMOW)+'px)',offset:0},
-     {transform:'translateX(0)',offset:1}
-    ],{duration:750,easing:EASE,fill:'forwards'});
-    setTimeout(function(){if(document.body.getAnimations)document.body.getAnimations().forEach(function(a){a.cancel();});done();},750+900);
+    document.body.style.transition='none';
+    document.body.style.transform='translateX('+(-dir*Math.round(DEMOW*.55))+'px)';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+     document.body.style.transition='transform 650ms '+EASE;
+     document.body.style.transform='translateX(0)';
+    });});
+    setTimeout(function(){
+     document.body.style.transition='';document.body.style.transform='';document.body.style.willChange='';
+     done();
+    },650+350);
    }
    function swipeStep(dir,pos,stepNo,name,done){
     doSwipe(dir,pos,function(){
