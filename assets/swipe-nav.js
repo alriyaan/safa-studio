@@ -208,4 +208,74 @@
   go(dx<0?1:-1);
  },{passive:true});
  document.addEventListener('touchcancel',function(){blocked=true;locked=false;},{passive:true});
+ /* Swipe sikhane wali animation (user order 2026-12-14, Option 3
+    wala haath, baray size mein): pehli dafa page khulay to haath
+    center mein aata hai, 3-5 second user ka touch band rehta hai,
+    haath khud swipe right karta hai aur page right slide hota hai,
+    phir swipe left aur page left slide, phir page asal jagah wapis
+    aur touch dobara kaam karta hai. localStorage mein yaad rehta
+    hai, har dafa tang nahi karta. Order is se kabhi submit nahi
+    hota, ye sirf dikhawa hai, page asal mein badalta nahi. */
+ var DEMOKEY='safa-swipe-demo-v1';
+ var scriptSrc=(document.currentScript&&document.currentScript.src)||'';
+ function swipeDemo(){
+  try{if(localStorage.getItem(DEMOKEY))return;localStorage.setItem(DEMOKEY,'1');}catch(e){return;}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var handUrl=scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp'):'assets/swipe-hand.webp';
+  var img=new Image();
+  img.onload=function(){setTimeout(runDemo,800);};
+  img.src=handUrl;
+  function runDemo(){
+   var main=document.querySelector('main')||document.body;
+   var ov=document.createElement('div');
+   ov.setAttribute('aria-hidden','true');
+   ov.style.cssText='position:fixed;inset:0;z-index:10000;touch-action:none;background:rgba(250,247,244,.28);opacity:0;transition:opacity .3s ease;overflow:hidden';
+   ov.innerHTML='<div style="position:absolute;left:50%;top:15%;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 30px/1 system-ui,sans-serif;padding:16px 46px;border-radius:999px;letter-spacing:.01em">Swipe</div>'
+    +'<div class="safa-demo-hand" style="position:absolute;left:50%;top:31%;width:190px;margin-left:-95px;filter:drop-shadow(6px 10px 14px rgba(59,11,20,.35))">'
+    +'<div style="position:absolute;left:42%;top:1%;width:64px;height:64px;margin:-32px 0 0 -32px;border:4px solid rgba(216,156,126,.9);border-radius:50%;box-shadow:0 0 0 14px rgba(216,156,126,.22)"></div>'
+    +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>'
+    +'<div style="position:absolute;left:26px;top:33%;color:#3B0B14;font:700 44px/1 system-ui,sans-serif">&#8592;</div>'
+    +'<div style="position:absolute;right:26px;top:33%;color:#3B0B14;font:700 44px/1 system-ui,sans-serif">&#8594;</div>';
+   document.documentElement.appendChild(ov);
+   var prevOverflow=document.documentElement.style.overflowX;
+   document.documentElement.style.overflowX='hidden';
+   function blockEv(e){e.preventDefault();e.stopPropagation();}
+   ['touchstart','touchmove','touchend','wheel','click'].forEach(function(t){
+    document.addEventListener(t,blockEv,{capture:true,passive:false});
+   });
+   requestAnimationFrame(function(){ov.style.opacity='1';});
+   var hand=ov.querySelector('.safa-demo-hand');
+   var D=4200;
+   hand.animate([
+    {transform:'translateX(-82px)',offset:0},
+    {transform:'translateX(-82px)',offset:.12},
+    {transform:'translateX(82px)',offset:.36},
+    {transform:'translateX(82px)',offset:.46},
+    {transform:'translateX(-82px)',offset:.70},
+    {transform:'translateX(0)',offset:.88},
+    {transform:'translateX(0)',offset:1}
+   ],{duration:D,easing:'ease-in-out',fill:'forwards'});
+   main.animate([
+    {transform:'translateX(0)',offset:0},
+    {transform:'translateX(0)',offset:.12},
+    {transform:'translateX(48px)',offset:.36},
+    {transform:'translateX(48px)',offset:.46},
+    {transform:'translateX(-48px)',offset:.70},
+    {transform:'translateX(0)',offset:.88},
+    {transform:'translateX(0)',offset:1}
+   ],{duration:D,easing:'ease-in-out',fill:'forwards'});
+   setTimeout(function(){
+    ov.style.opacity='0';
+    setTimeout(function(){
+     ov.remove();
+     document.documentElement.style.overflowX=prevOverflow;
+     ['touchstart','touchmove','touchend','wheel','click'].forEach(function(t){
+      document.removeEventListener(t,blockEv,{capture:true,passive:false});
+     });
+    },320);
+   },D-250);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',swipeDemo);
+ else swipeDemo();
 })();
