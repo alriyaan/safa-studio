@@ -203,4 +203,11 @@
   .bayana-method-card.bank img{width:28px;height:28px}
   .bayana-method-card small{font-size:10px;line-height:1.15;text-align:center}
   .bayana-method-card.selected{border:2px solid #17a65a;padding:5px 1px;background:#f2fbf5}
+  /* Alignment (2026-12-14 user order, sirf mobile): JazzCash/Easypaisa
+     boxes aur Bayana ke andar walay cards usi straight line se shuru
+     hon jahan se Bank/main wallet icon ki lining shuru hoti hai
+     (left 85). Pehle 360 par dono 50 se shuru ho rahe thay, line se
+     35px peeche. Style/size waisa hi, sirf start line theek ki hai. */
+  .wallet-squares{padding-left:47px!important}
+  .bayana-method-cards{margin-left:35px}
 }
