@@ -266,3 +266,18 @@
  body .bottom-bar .bottom-amount>span{grid-column:1;line-height:15px!important;margin-top:2px!important;margin-left:-4px!important}
  #bottomAction{flex:0 0 auto;width:fit-content;min-width:0!important;max-width:none;height:48px;min-height:48px;max-height:48px;padding:0 18px!important;border-radius:999px;white-space:nowrap;box-sizing:border-box}
 }
+
+/* Bayana full view chhoti height (2026-12-14, sirf mobile): 640px
+   jaisi chhoti screen par poora green section steps aur sticky bar
+   ke beech fit ho, is liye sirf andar ki spacing thodi kam;
+   54x54 boxes/design waisay hi. PC bilkul nahi chhera. */
+@media(max-width:760px) and (max-height:700px){
+ .bayana-head{padding:9px 15px}
+ .bayana-body{padding:10px 16px}
+ .bayana-advance{margin-bottom:8px}
+ .bayana-percentage{margin:6px 0 2px}
+ .bayana-range{margin:6px 0 8px}
+ .bayana-body p{margin:4px 0 6px}
+ .bayana-amounts{padding:8px 12px}
+ .bayana-body .bayana-note:last-of-type{margin-bottom:0}
+}
