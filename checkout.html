@@ -132,6 +132,33 @@
 .safa-gift-dots i{width:8px;height:8px}
 }
 
+/* Mobile gift card chhota (2026-12-14 user screenshot: card pura page jitna bara tha,
+   360 par 317x379). Mobile par bhi desktop wala 248px size, center, peeche page normal.
+   Sirf mobile, desktop 185px box / 248px animation rule nahi badla. */
+@media(max-width:760px){
+.safa-gift-card{width:min(248px,78vw);padding:15px 14px 17px;border-radius:15px}
+.safa-gift-brand{font-size:11px}
+.safa-gift-stage{width:143px;margin:8px auto 2px}
+.safa-gift{width:98px;height:93px}
+.safa-gift-body{width:90px;height:65px}
+.safa-gift-ribbon{width:19px}
+.safa-gift-glow{width:74px;height:16px}
+.safa-gift-lidwrap{bottom:62px;width:105px;height:35px}
+.safa-gift-lid{height:21px}
+.safa-gift-lid i{width:19px}
+.safa-gift-bow{width:27px;height:27px;border-width:5px;bottom:16px}
+.safa-gift-bow.left{left:21px}.safa-gift-bow.right{right:21px}
+.safa-gift-label{bottom:59px;font-size:19px;padding:10px 9px}
+.safa-gift-star{font-size:16px}
+.safa-gift-mark{width:36px;height:36px;font-size:23px}
+.safa-gift-cross{width:105px;height:99px}
+.safa-gift-cross:before,.safa-gift-cross:after{height:9px}
+.safa-gift-caption{margin-top:8px;font-size:16px}
+.safa-gift-caption small{margin-top:5px;font-size:11px}
+.safa-gift-dots{margin-top:8px;gap:6px}
+.safa-gift-dots i{width:8px;height:8px}
+}
+
 /* Style 2 Ring desktop 248px (mobile par gift hi banta hai, ye CSS mobile par istemal nahi hoti) */
 .safa-ring-card{position:relative;z-index:2;width:248px;background:#fff8ec;border:2px solid #D89C7E;border-radius:20px;box-shadow:0 14px 38px rgba(59,11,20,.25),0 4px 12px rgba(59,11,20,.12);text-align:center;padding:20px 14px 18px;box-sizing:border-box;animation:safaRingCardIn .45s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes safaRingCardIn{0%{transform:scale(.82);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -328,4 +355,4 @@ if(vl)vl.addEventListener('click',function(e){
 },true);
 })();
 </script>
-<script src="assets/swipe-nav.js?v=3"></script></body></html>
+<script src="assets/swipe-nav.js?v=4"></script></body></html>

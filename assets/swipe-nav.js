@@ -21,32 +21,60 @@
  var page=/bag\.html/.test(location.pathname)?'bag':/checkout\.html/.test(location.pathname)?'checkout':null;
  if(!page)return;
  function step(){var b=document.querySelector('.steps button[aria-current="step"]');return b?Number(b.dataset.goto)||1:1}
- /* Swipe hint (user order 2026-12-14): pehli baar har step
-    khule to halki si hint, side arrows ke saath "Swipe" likha,
-    2 second mein fade ho jati hai. Sirf bag/address/payment
-    steps par, scroll/touch mein koi rukawat nahi
-    (pointer-events none). Site English hai, hint English mein. */
- var HINTKEY='safa-swipe-hint-v1';
+ /* Swipe hint LOGIC (user final 2026-12-14): user jis page
+    par hai sirf BACK hint; agla page band hai to next hint
+    bilkul nahi. Jab wo peeche aa jaye kisi page se, tab
+    FORWARD hint dikhao kyunke agla page khula hai (mostly
+    user peeche hi aata hai). Bag pehla page hai: pehli baar
+    koi hint nahi, checkout se peeche aane par forward hint.
+    Address/payment par pehli baar sirf back hint. Har step
+    par har direction ki hint session mein sirf ek baar.
+    2 second mein fade, scroll/touch mein rukawat nahi
+    (pointer-events none). Site English, hint English mein.
+    Swipe right = back, swipe left = next page. */
+ var HINTKEY='safa-swipe-hint-v2';
  function hintSeen(){try{return JSON.parse(sessionStorage.getItem(HINTKEY)||'{}')}catch(e){return{}}}
- function showHint(name){
+ function showHint(name,text){
   var seen=hintSeen();if(seen[name])return;seen[name]=true;
   try{sessionStorage.setItem(HINTKEY,JSON.stringify(seen))}catch(e){}
   setTimeout(function(){
-   if(document.querySelector('.safa-swipe-hint'))return;
+   var old=document.querySelector('.safa-swipe-hint');if(old)old.remove();
    var h=document.createElement('div');
    h.className='safa-swipe-hint';h.setAttribute('aria-hidden','true');
-   h.textContent='\u2039  Swipe  \u203A';
-   h.style.cssText='position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9999;pointer-events:none;background:rgba(59,11,20,.88);color:#FAF7F4;font:600 13px/1 system-ui,sans-serif;letter-spacing:.14em;padding:10px 18px;border-radius:999px;border:1px solid rgba(216,156,126,.65);opacity:0;transition:opacity .45s ease;white-space:nowrap';
+   h.textContent=text;
+   h.style.cssText='position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9999;pointer-events:none;background:rgba(59,11,20,.88);color:#FAF7F4;font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;padding:10px 18px;border-radius:999px;border:1px solid rgba(216,156,126,.65);opacity:0;transition:opacity .45s ease;white-space:nowrap';
    document.body.appendChild(h);
    requestAnimationFrame(function(){h.style.opacity='1';});
    setTimeout(function(){h.style.opacity='0';setTimeout(function(){h.remove();},500);},2000);
   },600);
  }
- function hintForStep(){showHint(page==='bag'?'bag':step()>=2?'payment':'address');}
- if(page==='bag'){mark('bag');hintForStep();}
- if(page==='checkout'){mark('address');if(step()>=2)mark('payment');hintForStep();
+ var BACK='Swipe right to go back  \u203A';
+ var FWD='\u2039  Swipe left for next page';
+ if(page==='bag'){
+  var wasCheckout=!!flags().address;
+  mark('bag');
+  /* Pehli baar bag par koi hint nahi (peeche kuch nahi,
+     agla band hai). Checkout khul chuka hai matlab user
+     peeche aaya hai: tab forward hint. */
+  if(wasCheckout)showHint('bag-fwd',FWD);
+ }
+ if(page==='checkout'){
+  var prevStep=step();
+  mark('address');if(prevStep>=2)mark('payment');
+  /* Payment pehle khul chuka aur ab address par hain matlab
+     peeche aaye hain: forward hint. Warna sirf back hint.
+     Payment step par sirf back hint, next kabhi nahi
+     (order swipe se submit nahi hota). */
+  if(prevStep>=2)showHint('payment-back',BACK);
+  else if(flags().payment)showHint('address-fwd',FWD);
+  else showHint('address-back',BACK);
   var stepsEl=document.querySelector('.steps');
-  if(stepsEl)new MutationObserver(function(){if(step()>=2)mark('payment');hintForStep();}).observe(stepsEl,{attributes:true,subtree:true,attributeFilter:['aria-current']});}
+  if(stepsEl)new MutationObserver(function(){
+   var s=step();if(s===prevStep)return;
+   if(s>=2){mark('payment');showHint('payment-back',BACK);}
+   else if(s<prevStep)showHint('address-fwd',FWD);
+   prevStep=s;
+  }).observe(stepsEl,{attributes:true,subtree:true,attributeFilter:['aria-current']});}
  function setStep(n){if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(n);}
  /* Page dayein-bayein slide karke badlo, scroll bilkul nahi. */
  function slide(dir,done){
