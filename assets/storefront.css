@@ -1093,3 +1093,18 @@ img,video,svg{max-width:100%}
  body .primary-button:hover,body .primary-button:active,body .primary-button:focus{background:#641428!important;border-color:#641428!important;color:#fff!important;outline:none}
  body .bayana-popup-actions .button-primary{background:linear-gradient(180deg,#e3c06a,#c9a24b)!important;color:#3B0B14!important}
 }
+
+/* Bag subtotal do lines (2026-12-14 user order, sirf mobile):
+   line 1 SUBTOTAL + cutting wali asal rakam, line 2 final rakam
+   + FREE delivery. Dono lines Checkout button ki 48px height ke
+   andar, upar/neeche/left/right overflow bilkul nahi.
+   PC bilkul nahi chhera. */
+@media(max-width:760px){
+ body .bag-checkout-bar .checkout-bar-main{align-items:center!important}
+ body .bag-checkout-bar .checkout-bar-main>div{display:grid!important;grid-template-columns:auto auto;grid-template-rows:24px 24px;height:48px;max-height:48px;column-gap:8px;row-gap:0;align-items:center;width:fit-content;max-width:calc(100vw - 147px);padding:0!important}
+ body .bag-checkout-bar .checkout-bar-main>div>span:first-child{grid-row:1;grid-column:1;font-size:10px!important;line-height:12px!important;letter-spacing:.07em;transform:none!important;align-self:center;margin:0!important}
+ body .bag-checkout-bar #fullBagSubtotal{grid-row:2;grid-column:1;font-size:17px!important;line-height:20px!important;margin:0!important;width:auto;text-align:left;align-self:center;white-space:nowrap}
+ body .bag-checkout-bar .checkout-bar-main .subtotal-old-row{display:contents!important}
+ body .bag-checkout-bar #originalSubtotal{grid-row:1;grid-column:2;font-size:13px!important;line-height:15px!important;align-self:center;white-space:nowrap}
+ body .bag-checkout-bar .checkout-bar-main .subtotal-old-row small{grid-row:2;grid-column:2;font-size:11.5px!important;line-height:14px!important;align-self:center;white-space:nowrap;margin:0!important}
+}
