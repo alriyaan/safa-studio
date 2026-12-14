@@ -18,7 +18,7 @@
  var KEY='safa-swipe-opened-v1';
  function flags(){try{return JSON.parse(sessionStorage.getItem(KEY)||'{}')}catch(e){return{}}}
  function mark(name){var f=flags();f[name]=true;try{sessionStorage.setItem(KEY,JSON.stringify(f))}catch(e){}}
- var page=/bag\.html/.test(location.pathname)?'bag':/checkout\.html/.test(location.pathname)?'checkout':null;
+ var page=/bag\.html/.test(location.pathname)?'bag':/checkout\.html/.test(location.pathname)?'checkout':/manual-payment\.html/.test(location.pathname)?'final':null;
  if(!page)return;
  /* Box ke andar se swipe (2026-12-14 user order): page/cards par
     touch-action pan-y, taake browser upar-neeche scroll khud
@@ -26,7 +26,7 @@
     touchcancel na ho. Horizontal scrollers aur slider/input
     apni jagah waisay hi rehte hain. */
  var taStyle=document.createElement('style');
- taStyle.textContent='main,.checkout-card,.order-card,.bayana,.payment-options,.steps,.bag-page,.bag-brief,.full-bag-list{touch-action:pan-y}input,textarea,select,.bayana-range{touch-action:auto}';
+ taStyle.textContent='main,.checkout-card,.order-card,.bayana,.payment-options,.steps,.bag-page,.bag-brief,.full-bag-list,.card,.wrap{touch-action:pan-y}input,textarea,select,.bayana-range{touch-action:auto}';
  document.head.appendChild(taStyle);
  function step(){var b=document.querySelector('.steps button[aria-current="step"]');return b?Number(b.dataset.goto)||1:1}
  /* Swipe hint LOGIC (user final 2026-12-14): user jis page
@@ -66,6 +66,10 @@
      peeche aaya hai: tab forward hint. */
   if(wasCheckout)showHint('bag-fwd',FWD);
  }
+ if(page==='final'){
+  mark('final');
+  showHint('final-back',BACK);
+ }
  if(page==='checkout'){
   var prevStep=step();
   mark('address');if(prevStep>=2)mark('payment');
@@ -78,7 +82,14 @@
   else showHint('address-back',BACK);
   var stepsEl=document.querySelector('.steps');
   if(stepsEl)new MutationObserver(function(){
-   var s=step();if(s===prevStep)return;
+   if(page==='final'){
+   /* Final page se swipe right = checkout par wapas.
+      Swipe left kuch nahi karta: order swipe se kabhi
+      submit nahi hoga. */
+   if(dir===-1)slide(dir,function(){location.href='checkout.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1');});
+   return;
+  }
+  var s=step();if(s===prevStep)return;
    if(s>=2){mark('payment');showHint('payment-back',BACK);}
    else if(s<prevStep)showHint('address-fwd',FWD);
    prevStep=s;
@@ -105,6 +116,13 @@
   var f=flags();
   if(page==='bag'){
    if(dir===1&&f.address)slide(dir,function(){location.href='checkout.html?selected=1';});
+   return;
+  }
+  if(page==='final'){
+   /* Final page se swipe right = checkout par wapas.
+      Swipe left kuch nahi karta: order swipe se kabhi
+      submit nahi hoga. */
+   if(dir===-1)slide(dir,function(){location.href='checkout.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1');});
    return;
   }
   var s=step();
