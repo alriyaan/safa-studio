@@ -309,7 +309,7 @@
      hai. Aam user ko ye link nahi milta, usay sirf aik dafa
      dikhta hai, cache/data clear ho to phir aik dafa. */
   else{if(stage){setStage('');restoreDemoData();}return;}
-  var handUrl=(scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp?v=2'):'assets/swipe-hand.webp?v=2');
+  var handUrl=(scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp?v=3'):'assets/swipe-hand.webp?v=3');
   var img=new Image();img.src=handUrl;
   setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?700:40);
   function runDemo(mode,handUrl){
@@ -319,7 +319,7 @@
       END par show hota hai, front par nahi. Poora page aik hi
       smooth slide mein next page par jata hai, koi jhatka nahi.
       Aise hi "Swipe left" par left wala page. Teen pages right,
-      teen pages left wapis homepage. Haath natural pose wala,
+      teen pages left wapis homepage. Haath preview-backhand wala,
       chhota size. */
    var arriveName={co:'Checkout',final:'Final payment',back:'Payment',arrive:''}[mode]||'';
    var ov=document.createElement('div');
@@ -327,7 +327,7 @@
    ov.style.cssText='position:fixed;inset:0;z-index:10000;touch-action:none;opacity:0;transition:opacity .25s ease;overflow:hidden';
    ov.innerHTML='<div class="safa-demo-pill" style="position:absolute;left:50%;top:12%;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap;opacity:0;transition:opacity .25s ease"></div>'
     +'<div class="safa-demo-arrow" style="position:absolute;top:44%;color:#3B0B14;font:700 40px/1 system-ui,sans-serif;opacity:0"></div>'
-    +'<div class="safa-demo-hand" style="position:absolute;top:42%;width:150px;opacity:0;filter:drop-shadow(4px 8px 12px rgba(59,11,20,.30))">'
+    +'<div class="safa-demo-hand" style="position:absolute;top:46%;width:80px;opacity:0;filter:drop-shadow(4px 8px 12px rgba(59,11,20,.30))">'
     +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>';
    document.documentElement.appendChild(ov);
    var prevOverflow=document.documentElement.style.overflowX;
@@ -355,10 +355,15 @@
    }
    /* Haath rakho: right swipe par left side se ungli right taraf,
       left swipe par right side se mirror, ungli left taraf. */
+   /* Preview-backhand wala haath (user pick 2026-12-14): peeth
+      hamari taraf, nakhun screen par, chhota size, burgundy
+      sleeve rose-gold bangle. Right swipe par haath left side
+      se right jata hai, left swipe par right side se left,
+      mirror nahi hota, bilkul preview jaisa. */
    function placeHand(dir,visible){
-    hand.style.left=dir===1?'-14px':'auto';
-    hand.style.right=dir===1?'auto':'-14px';
-    hand.style.transform=dir===1?'':'scaleX(-1)';
+    hand.style.left=dir===1?'16%':'auto';
+    hand.style.right=dir===1?'auto':'16%';
+    hand.style.transform='';
     hand.style.opacity=visible?'1':'0';
     hand.style.transition='opacity .3s ease';
    }
@@ -374,7 +379,7 @@
     setTimeout(function(){
      var D=620;
      hand.style.transition='none';
-     var base=dir===1?'':'scaleX(-1) ';
+     var base='';
      hand.animate([
       {transform:base+'translateX(0)',offset:0},
       {transform:base+'translateX('+(dir*120)+'px)',offset:1}
