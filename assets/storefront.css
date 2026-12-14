@@ -1058,3 +1058,10 @@ img,video,svg{max-width:100%}
  body .bag-checkout-bar .checkout-bar-main .subtotal-old-row{margin:0!important}
 }
 @media(max-width:760px){body .bag-checkout-bar .checkout-bar-main .subtotal-old-row{display:flex!important;height:15px!important;align-items:baseline!important}}
+
+/* Bag Checkout button content-size pill (2026-12-14 user order,
+   sirf pehla page/mobile): button sirf "Checkout (digit)" jitna,
+   sides golai. Doosre pages ka button waisa hi. */
+@media(max-width:760px){
+ body .bag-checkout-bar .checkout-bar-main #fullBagCheckout{flex:0 0 auto!important;width:fit-content!important;min-width:0!important;max-width:none!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 18px!important;border-radius:999px!important;white-space:nowrap!important;box-sizing:border-box!important}
+}
