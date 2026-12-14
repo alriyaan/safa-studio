@@ -21,10 +21,32 @@
  var page=/bag\.html/.test(location.pathname)?'bag':/checkout\.html/.test(location.pathname)?'checkout':null;
  if(!page)return;
  function step(){var b=document.querySelector('.steps button[aria-current="step"]');return b?Number(b.dataset.goto)||1:1}
- if(page==='bag')mark('bag');
- if(page==='checkout'){mark('address');if(step()>=2)mark('payment');
+ /* Swipe hint (user order 2026-12-14): pehli baar har step
+    khule to halki si hint, side arrows ke saath "Swipe" likha,
+    2 second mein fade ho jati hai. Sirf bag/address/payment
+    steps par, scroll/touch mein koi rukawat nahi
+    (pointer-events none). Site English hai, hint English mein. */
+ var HINTKEY='safa-swipe-hint-v1';
+ function hintSeen(){try{return JSON.parse(sessionStorage.getItem(HINTKEY)||'{}')}catch(e){return{}}}
+ function showHint(name){
+  var seen=hintSeen();if(seen[name])return;seen[name]=true;
+  try{sessionStorage.setItem(HINTKEY,JSON.stringify(seen))}catch(e){}
+  setTimeout(function(){
+   if(document.querySelector('.safa-swipe-hint'))return;
+   var h=document.createElement('div');
+   h.className='safa-swipe-hint';h.setAttribute('aria-hidden','true');
+   h.textContent='\u2039  Swipe  \u203A';
+   h.style.cssText='position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9999;pointer-events:none;background:rgba(59,11,20,.88);color:#FAF7F4;font:600 13px/1 system-ui,sans-serif;letter-spacing:.14em;padding:10px 18px;border-radius:999px;border:1px solid rgba(216,156,126,.65);opacity:0;transition:opacity .45s ease;white-space:nowrap';
+   document.body.appendChild(h);
+   requestAnimationFrame(function(){h.style.opacity='1';});
+   setTimeout(function(){h.style.opacity='0';setTimeout(function(){h.remove();},500);},2000);
+  },600);
+ }
+ function hintForStep(){showHint(page==='bag'?'bag':step()>=2?'payment':'address');}
+ if(page==='bag'){mark('bag');hintForStep();}
+ if(page==='checkout'){mark('address');if(step()>=2)mark('payment');hintForStep();
   var stepsEl=document.querySelector('.steps');
-  if(stepsEl)new MutationObserver(function(){if(step()>=2)mark('payment')}).observe(stepsEl,{attributes:true,subtree:true,attributeFilter:['aria-current']});}
+  if(stepsEl)new MutationObserver(function(){if(step()>=2)mark('payment');hintForStep();}).observe(stepsEl,{attributes:true,subtree:true,attributeFilter:['aria-current']});}
  function setStep(n){if(window.SAFA_SWIPE_STEP)window.SAFA_SWIPE_STEP(n);}
  /* Page dayein-bayein slide karke badlo, scroll bilkul nahi. */
  function slide(dir,done){
