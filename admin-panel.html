@@ -89,6 +89,11 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .profitnote{font-size:12px;color:#a08b7d;margin-top:3px;line-height:1.35;font-weight:bold}
 #orderCards .card.profitcard div.profitnote{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card.profitcard div{font-size:24px}
+.card.profitcard small{color:#176b2e;font-weight:bold}
+.card.profitcard>div{color:#176b2e}
+.card.profitcard.profitneg small,.card.profitcard.profitneg>div{color:#a11}
+.total-line.netline span{color:#176b2e;font-weight:bold}
+.total-line.netline.neg span{color:#a11}
 #orderCards .card{overflow:hidden}
 .dactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
 .dactions .lbl{color:#a08b7d;font-weight:bold;font-size:13px;letter-spacing:1px;margin-right:2px}
@@ -692,7 +697,7 @@ function renderOrderCards(){
   [t('cardSales'),fmt(sales)],
   [t('cardAvg'),fmt(live.length?Math.round(sales/live.length):0)],
   [t('cardCod'),fmt(codPending)],
-  [t('cardProfit'),profitValue,profitNote,'profitcard']
+  [t('cardProfit'),profitValue,profitNote,'profitcard'+(prof.profit<0?' profitneg':'')]
  ];
  document.getElementById('orderCards').innerHTML=cards.map(function(c){
   return '<div class="card'+(c[3]?' '+c[3]:'')+'"><small>'+c[0]+'</small><div>'+c[1]+'</div>'
@@ -710,7 +715,7 @@ function orderProfitHtml(o){
  if(r.missing===0){
   if(o.discount)h+='<div class="total-line"><span>'+t('discount')+'</span><b class="red">− '+fmt(o.discount)+'</b></div>';
   if(o.delivery)h+='<div class="total-line"><span>'+t('deliveryFee')+'</span><b class="red">− '+fmt(o.delivery)+'</b></div>';
-  h+='<div class="total-line"><span>'+t('netProfit')+'</span><b class="'+(r.net<0?'red':'green')+'">'
+  h+='<div class="total-line netline'+(r.net<0?' neg':'')+'"><span>'+t('netProfit')+'</span><b class="'+(r.net<0?'red':'green')+'">'
    +fmt(r.net)+' ('+pctText(r.pct)+')</b></div>';
  }
  if(r.missing)h+='<div class="profitnote">'+t('missingCostNote').replace('{n}',r.missing)+'</div>';
