@@ -53,6 +53,10 @@ tr.detail td{background:#fff;border:2px solid #f3e7de;border-radius:22px;padding
 .btn.wa{background:#25D366;color:#fff}
 .btn.small{padding:8px 14px;font-size:13px}
 .btn.shotbtn{padding:6px 18px;min-height:38px;font-size:14px;line-height:1}
+.shotimg{display:block;width:180px;max-width:100%;border:2px solid #ecd9ca;border-radius:16px;margin:10px 0 4px;cursor:pointer}
+.shotlight{position:fixed;inset:0;background:rgba(20,5,10,.88);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
+.shotlight img{max-width:min(94vw,520px);max-height:92vh;border-radius:18px;display:block}
+.shotlight .shotclose{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#3B0B14;font-size:22px;font-weight:bold;cursor:pointer}
 .status{padding:6px 14px;border-radius:16px;font-weight:bold;font-size:13px;display:inline-block;white-space:nowrap}
 .st-New{background:#dbeafe;color:#1d4ed8}.st-Processing{background:#fef3c7;color:#b45309}.st-Shipped{background:#ede9fe;color:#6d28d9}.st-Delivered,.st-Complete{background:#dcfce7;color:#15803d}.st-Cancelled{background:#fee2e2;color:#b91c1c}
 .thumb{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:22px;flex:none}
@@ -692,7 +696,7 @@ function badgeLabel(b){if(b==='New')return t('badgeNew');if(b==='Popular')return
 /* daysAgo: 0 = today. Dates are worked out from the real today,
    so every date-filter range always has orders in it. */
 var orders=[
- {id:1098,name:'Fatima Noor',phone:'0300 1234567',alt:'0321 5554433',house:'House 12, Street 4',area:'Madina Town',city:'Faisalabad',landmarkEn:'Near Madina Town clock tower',landmarkUr:'Madina Town clock tower ke paas',daysAgo:0,time:'6:42 PM',pay:'JazzCash',bayana:0,shot:true,payCheck:true,courier:'',track:'',status:'New',delivery:199,discount:0,
+ {id:1098,name:'Fatima Noor',phone:'0300 1234567',alt:'0321 5554433',house:'House 12, Street 4',area:'Madina Town',city:'Faisalabad',landmarkEn:'Near Madina Town clock tower',landmarkUr:'Madina Town clock tower ke paas',daysAgo:0,time:'6:42 PM',pay:'JazzCash',bayana:0,shot:true,shotImg:'payment-shot-1098.png',payCheck:true,courier:'',track:'',status:'New',delivery:199,discount:0,
   items:[{name:'Two-Tone Slides',qty:1,price:4900,cost:4083,color:'#b07d5f'}]},
  {id:1097,name:'Hira Shahid',phone:'0312 4567890',alt:'',house:'Flat 8-B, Block C',area:'Gulberg III',city:'Lahore',landmarkEn:'Opposite Liberty Market',landmarkUr:'Liberty Market ke saamne',daysAgo:0,time:'5:15 PM',pay:'Easypaisa',bayana:0,shot:true,payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
   items:[{name:'Rose Nail Polish Set',qty:1,price:1850,cost:1542,color:'#c47a8a'},{name:'Pearl Hair Clip Set',qty:2,price:900,cost:750,color:'#a08b7d'}]},
@@ -728,6 +732,8 @@ function orderItemsTotal(o){return o.items.reduce(function(a,it){return a+it.qty
 function orderTotal(o){return orderItemsTotal(o)+o.delivery-o.discount;}
 function orderBaqi(o){return orderTotal(o)-o.bayana;}
 var toastTimer=null;
+function openShot(src){var d=document.createElement('div');d.className='shotlight';d.id='shotLight';d.innerHTML='<button class="shotclose" aria-label="Close" onclick="closeShot()">✕</button><img src="'+src+'" alt="">';d.onclick=function(e){if(e.target===d)closeShot();};document.body.appendChild(d);}
+function closeShot(){var d=document.getElementById('shotLight');if(d)d.remove();}
 function showToast(msg){
  var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},2600);
@@ -1086,7 +1092,8 @@ function orderDetailInner(o,i){
   +'<div class="kv"><span>'+t('orderDate')+'</span><b>'+dateLabel(orderDate(o))+', '+o.time+'</b></div>'
   +'<div class="kv"><span>'+t('payment')+'</span><b>'+esc(payLabel(o.pay))+payBadgeHtml(o)+'</b></div>'
   +(o.shot&&o.status==='New'?'<div class="kv"><span>'+t('amountToCheck')+'</span><b class="'+(o.payCheck?'red':'green')+'">'+fmt(o.bayana>0?o.bayana:orderTotal(o))+'</b></div>':'')
-  +(o.shot?'<div class="kv"><span>'+t('screenshot')+'</span><b><button class="btn ghost shotbtn" onclick="showToast(t(\'toastShot\'))">'+t('view')+'</button></b></div>'
+  +(o.shot?'<div class="kv"><span>'+t('screenshot')+'</span><b><button class="btn ghost shotbtn" onclick="'+(o.shotImg?'openShot(\''+o.shotImg+'\')':'showToast(t(\'toastShot\'))')+'">'+t('view')+'</button></b></div>'
+        +(o.shotImg?'<img class="shotimg" src="'+o.shotImg+'" alt="'+t('screenshot')+'" onclick="openShot(\''+o.shotImg+'\')">':'')
          :'<div class="kv"><span>'+t('screenshot')+'</span><b>—</b></div>')
   +courierHtml
   +'</div>'
