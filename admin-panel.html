@@ -104,6 +104,16 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .chkbox{margin:0 0 16px;background:#FFF8F1;border:2px solid #D89C7E;border-radius:20px;padding:14px 20px}
 .paybadge{display:inline-block;margin-top:4px;background:#B3261E;color:#fff;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:999px}
 .card.clickable{cursor:pointer}
+.card.clickable:hover{border-color:#D89C7E}
+.card.clickable.active{background:#3B0B14;border-color:#3B0B14}
+.card.clickable.active small{color:#ecd9ca}.card.clickable.active div{color:#fff}
+#orderCards .card div.profitnote{font-size:12px;margin-top:3px;line-height:1.35}
+#orderCards .card.clickable.active div.profitnote{color:#ecd9ca}
+.filternote{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#FFF8F1;border:2px solid #D89C7E;border-radius:18px;padding:10px 16px;margin:0 0 14px;font-weight:bold;color:#3B0B14}
+.filternote .btn{margin-left:auto}
+.empty .btn{margin-top:14px}
+.stbtn.ready{background:#176b2e;color:#fff;border-color:#176b2e;padding:14px 28px;font-size:16px;box-shadow:0 4px 14px rgba(23,107,46,.35)}
+.chknote.ok{font-size:16px}
 .chkbox h3{margin:0 0 6px;color:#3B0B14;font-size:15px;letter-spacing:1px}
 .chkrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f0e2d4;cursor:pointer;font-size:15px;color:#3B0B14}
 .chkrow:last-of-type{border-bottom:0}
@@ -289,6 +299,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <input class="search" id="orderSearch">
 <div class="chips" id="orderFilters"></div>
 </div>
+<div class="filternote hidden" id="ordersFilterNote"></div>
 <table><thead><tr id="orderHead"></tr></thead>
 <tbody id="ordersBody"></tbody></table>
 <div class="empty hidden" id="ordersEmpty"></div>
@@ -356,7 +367,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  orderSearch:'Search by order number, phone or name...',
  all:'All',stNew:'New',stProcessing:'Processing',stShipped:'Shipped',stComplete:'Complete',stCancelled:'Cancelled',
  thOrder:'ORDER / DATE',thName:'NAME / PHONE',thCity:'CITY',thTotal:'TOTAL',thPayment:'PAYMENT',thStatus:'STATUS',
- ordersEmpty:'No orders found in this date range — try a different date filter, search or status.',
+ ordersEmpty:'No orders in this filter.',showAllOrders:'Show all orders',filterShowing:'Showing only:',
  cardOrders:'Orders in this range',cardNew:'New orders',cardPayCheck:'Payment to check',cardProcessing:'Processing',
  cardComplete:'Complete',cardSales:'Sales in this range',cardAvg:'Average order',cardCod:'COD / balance pending',cardProfit:'Net profit in this range',
  detail:'View detail',close:'Close',
@@ -377,7 +388,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  chkConfirm:'Customer confirmed (call / WhatsApp)',
  chkTotal:'Total amount correct (items, discount, delivery)',
  chkLeft:'{n} check(s) left — tick all, then Processing will open',
- chkDone:'All checks done — ready for Processing',amountToCheck:'Amount to check',tapToSee:'tap to see these orders',
+ chkDone:'All checks done — press Processing',amountToCheck:'Amount to check',tapToSee:'tap to see these orders',
  advance:'Advance 20%',bank:'Bank transfer',
  toastShot:'The payment screenshot will open here',
  toastWa:'WhatsApp will open for the customer — ',
@@ -435,7 +446,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  orderSearch:'Order number, phone ya naam likh kar dhoondo...',
  all:'Sab',stNew:'Naya',stProcessing:'Processing',stShipped:'Shipped',stComplete:'Complete',stCancelled:'Cancel',
  thOrder:'ORDER / DATE',thName:'NAAM / PHONE',thCity:'CITY',thTotal:'TOTAL',thPayment:'PAYMENT',thStatus:'STATUS',
- ordersEmpty:'Is date range mein koi order nahi mila — date filter, search ya status badal kar dekho.',
+ ordersEmpty:'Is filter mein koi order nahi hai.',showAllOrders:'Saaray orders dikhao',filterShowing:'Sirf ye dikh rahe hain:',
  cardOrders:'Is range ke orders',cardNew:'Naye orders',cardPayCheck:'Payment check',cardProcessing:'Processing',
  cardComplete:'Complete',cardSales:'Is range ki sale',cardAvg:'Average order',cardCod:'COD / baqi amount',cardProfit:'Is range mein net profit',
  detail:'Detail dekho',close:'Band karo',
@@ -456,7 +467,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  chkConfirm:'Customer ne confirm kar diya (call / WhatsApp)',
  chkTotal:'Total rakam sahi hai (items, discount, delivery)',
  chkLeft:'{n} tick baqi hain — sab tick karo, phir Processing khulega',
- chkDone:'Sab check ho gaye — Processing ke liye tayyar hai',amountToCheck:'Check karne wali rakam',tapToSee:'ye orders dekhne ke liye dabao',
+ chkDone:'Sab check ho gaye — Processing dabao',amountToCheck:'Check karne wali rakam',tapToSee:'ye orders dekhne ke liye dabao',
  advance:'Bayana 20%',bank:'Bank transfer',
  toastShot:'Payment screenshot yahan khulega',
  toastWa:'Customer ko WhatsApp khulega — ',
@@ -659,7 +670,34 @@ function renderOrderFilters(){
   return '<button class="chip'+(f===orderFilter?' on':'')+'" onclick="setOrderFilter(\''+f+'\')">'+label+'</button>';
  }).join('');
 }
+function matchesOrderFilter(o,f){
+ if(f==='PayCheck')return !!o.payCheck;
+ if(f==='All')return true;
+ return o.status===f;
+}
 function setOrderFilter(f){orderFilter=f;renderOrders();}
+function cardClicked(f){
+ var search=document.getElementById('orderSearch');if(search)search.value='';
+ openOrder=null;
+ var matching=orders.filter(function(o){return matchesOrderFilter(o,f);});
+ if(matching.length&&!matching.some(inRange)){
+  if(matching.some(function(o){return o.daysAgo<=29;})){dateRange='last30';}
+  else{
+   var earliest=matching.reduce(function(a,o){return o.daysAgo>a.daysAgo?o:a;},matching[0]);
+   customFrom=orderDate(earliest);customTo=startOfDay(new Date());dateRange='custom';
+   document.getElementById('dateFrom').value=isoDate(customFrom);
+   document.getElementById('dateTo').value=isoDate(customTo);
+  }
+ }
+ orderFilter=f;renderOrders();
+ var el=document.getElementById('ordersFilterNote');
+ if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function clearOrderFilters(){
+ orderFilter='All';dateRange='last30';openOrder=null;
+ var search=document.getElementById('orderSearch');if(search)search.value='';
+ renderOrders();
+}
 /* ================= PROFIT ================= */
 /* Net profit = items sale - cost - discount - delivery.
    Item profit = (order sale price - cost price) x qty.
@@ -723,18 +761,18 @@ function renderOrderCards(){
  var profitValue=prof.known?fmt(prof.profit)+' ('+pctText(sales?prof.profit/sales*100:0)+')':t('costNotSet');
  var profitNote=prof.missing?t('missingCostNote').replace('{n}',prof.missing):'';
  var cards=[
-  [t('cardOrders'),list.length],
-  [t('cardNew'),list.filter(function(o){return o.status==='New';}).length],
-  [t('cardPayCheck'),list.filter(function(o){return o.payCheck;}).length,t('tapToSee'),'clickable'],
-  [t('cardProcessing'),list.filter(function(o){return o.status==='Processing';}).length],
-  [t('cardComplete'),list.filter(function(o){return o.status==='Complete';}).length],
+  [t('cardOrders'),list.length,t('tapToSee'),'clickable'+(orderFilter==='All'?' active':''),'All'],
+  [t('cardNew'),list.filter(function(o){return o.status==='New';}).length,t('tapToSee'),'clickable'+(orderFilter==='New'?' active':''),'New'],
+  [t('cardPayCheck'),list.filter(function(o){return o.payCheck;}).length,t('tapToSee'),'clickable'+(orderFilter==='PayCheck'?' active':''),'PayCheck'],
+  [t('cardProcessing'),list.filter(function(o){return o.status==='Processing';}).length,t('tapToSee'),'clickable'+(orderFilter==='Processing'?' active':''),'Processing'],
+  [t('cardComplete'),list.filter(function(o){return o.status==='Complete';}).length,t('tapToSee'),'clickable'+(orderFilter==='Complete'?' active':''),'Complete'],
   [t('cardSales'),fmt(sales)],
   [t('cardAvg'),fmt(live.length?Math.round(sales/live.length):0)],
   [t('cardCod'),fmt(codPending)],
   [t('cardProfit'),profitValue,profitNote,'profitcard'+(prof.profit<0?' profitneg':'')]
  ];
  document.getElementById('orderCards').innerHTML=cards.map(function(c,ci){
-  return '<div class="card'+(c[3]?' '+c[3]:'')+'"'+(ci===2?' onclick="setOrderFilter(\'PayCheck\')" title="'+t('tapToSee')+'"':'')+'><small>'+c[0]+'</small><div>'+c[1]+'</div>'
+  return '<div class="card'+(c[3]?' '+c[3]:'')+'"'+(c[4]?' onclick="cardClicked(\''+c[4]+'\')" title="'+t('tapToSee')+'"':'')+'><small>'+c[0]+'</small><div>'+c[1]+'</div>'
    +(c[2]?'<div class="profitnote">'+c[2]+'</div>':'')+'</div>';
  }).join('');
 }
@@ -798,7 +836,8 @@ function orderDetailHtml(o,i){
  var procLocked=(o.status==='New'&&checksLeft(o)>0);
  var statusBtns=['New','Processing','Shipped','Complete','Cancelled'].map(function(s){
   var dis=(s==='Processing'&&procLocked);
-  return '<button class="stbtn'+(s===o.status?' on':'')+'"'+(dis?' disabled':'')
+  var ready=(s==='Processing'&&o.status==='New'&&!procLocked);
+  return '<button class="stbtn'+(s===o.status?' on':'')+(ready?' ready':'')+'"'+(dis?' disabled':'')
    +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
  }).join('');
  return '<tr class="detail"><td colspan="7">'+checklistHtml(o,i)+'<div class="dgrid">'
@@ -851,7 +890,17 @@ function renderOrders(){
   if(openOrder===i)h+=orderDetailHtml(o,i);
  });
  document.getElementById('ordersBody').innerHTML=h;
- document.getElementById('ordersEmpty').classList.toggle('hidden',shown>0);
+ var note=document.getElementById('ordersFilterNote');
+ if(orderFilter!=='All'){
+  var flabel=(orderFilter==='PayCheck')?t('cardPayCheck'):stLabel(orderFilter);
+  note.innerHTML='<span>'+t('filterShowing')+' '+flabel+' ('+shown+')</span>'
+   +'<button class="btn" onclick="clearOrderFilters()">'+t('showAllOrders')+'</button>';
+  note.classList.remove('hidden');
+ }else{note.innerHTML='';note.classList.add('hidden');}
+ var emptyEl=document.getElementById('ordersEmpty');
+ emptyEl.innerHTML='<div>'+t('ordersEmpty')+'</div>'
+  +'<button class="btn" onclick="clearOrderFilters()">'+t('showAllOrders')+'</button>';
+ emptyEl.classList.toggle('hidden',shown>0);
 }
 function toggleOrder(i){openOrder=(openOrder===i?null:i);renderOrders();}
 function setStatus(i,s){
