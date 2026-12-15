@@ -147,8 +147,12 @@ td.selcell label{display:inline-flex;align-items:center;justify-content:center;m
 .egrid .full{grid-column:1/-1}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#3B0B14;color:#fff;padding:15px 20px;border-radius:18px;font-weight:bold;font-size:15px;text-align:center;z-index:50;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s;max-width:520px;margin:0 auto}
 #toast.show{opacity:1;transform:none}
-.trackrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.trackrow input{flex:1;min-width:150px;padding:12px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;outline:none;background:#fff}
+.trackrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.trackrow input{flex:1;min-width:140px;padding:0 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;outline:none;background:#fff;height:48px}
+.trackrow .btn{height:48px;min-height:48px;flex:none}
+.courierpick{margin-top:12px}
+.courierpick label{display:block;font-size:13px;color:#a08b7d;font-weight:bold;letter-spacing:1px;margin-bottom:6px}
+.courierpick select{width:100%;height:48px;border:2px solid #D89C7E;border-radius:16px;background:#fff;font-weight:bold;font-size:15px;color:#3B0B14;padding:0 12px;outline:none;cursor:pointer}
 .noimg{width:52px;height:52px;border-radius:14px;background:#f3e7de;color:#3B0B14;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px;flex:none}
 .noimg.big{width:150px;height:150px;border-radius:24px;font-size:56px;margin:6px auto 14px}
 :root{color-scheme:light}
@@ -338,7 +342,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  detail:'View detail',close:'Close',
  customer:'CUSTOMER',name:'Name',phone:'Phone',altPhone:'Second phone',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'View',courier:'Courier',notShipped:'Not shipped yet',trackingNo:'Tracking number',
- trackPlaceholder:'Courier + tracking, e.g. TCS 5550001112',addTrack:'Add tracking',
+ trackPlaceholder:'Tracking number, e.g. 5550001112',addTrack:'Save tracking',selectCourier:'Select courier',
  address:'ADDRESS',house:'House',area:'Area',city:'City',landmark:'Nearest landmark',whatsapp:'WhatsApp the customer',
  itemsCalc:'ITEMS AND TOTAL',subtotal:'Items subtotal',deliveryFee:'Delivery fee',free:'FREE',discount:'Discount',
  costNotSet:'Cost not set',writeCostHint:'write cost in Products, profit will show here',itemsProfit:'Items profit',profitAfterDiscount:'Profit after discount',missingCostNote:'{n} item(s) cost not set',notInProducts:'item not in Products list',
@@ -348,8 +352,8 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  toastShot:'The payment screenshot will open here',
  toastWa:'WhatsApp will open for the customer — ',
  toastStatus:' status is now: ',toastSuffix:'',
- toastTrackFirst:'First write the courier and tracking number, e.g. TCS 5550001112',
- toastTrackDone:'Tracking added',
+ toastTrackFirst:'First write the tracking number, e.g. 5550001112',toastCourierFirst:'First select a courier from the list',
+ toastTrackDone:'Courier and tracking saved',
  newProduct:'+ New Product',newProductTitle:'Add a New Product',npName:'Product name',npPrice:'Price PKR',npStock:'Stock',npAdd:'Add',
  productSearch:'Search by name, SKU or category...',
  sortDefault:'Sort: Original order',sortPriceAsc:'Price: low to high',sortPriceDesc:'Price: high to low',sortName:'Name: A to Z',sortStock:'Stock: lowest first',
@@ -407,7 +411,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  detail:'Detail dekho',close:'Band karo',
  customer:'CUSTOMER',name:'Naam',phone:'Phone',altPhone:'Doosra phone',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'Dekho',courier:'Courier',notShipped:'Abhi nahi bheja',trackingNo:'Tracking number',
- trackPlaceholder:'Courier + tracking, masalan TCS 5550001112',addTrack:'Tracking dalo',
+ trackPlaceholder:'Tracking number, masalan 5550001112',addTrack:'Tracking save karo',selectCourier:'Courier chuno',
  address:'ADDRESS',house:'Ghar',area:'Area',city:'City',landmark:'Qareebi nishani',whatsapp:'Customer ko WhatsApp',
  itemsCalc:'ITEMS AUR HISAAB',subtotal:'Items subtotal',deliveryFee:'Delivery fee',free:'FREE',discount:'Discount',
  costNotSet:'Cost nahi likhi',writeCostHint:'Products mein cost likho, profit yahan aa jayega',itemsProfit:'Items ka profit',profitAfterDiscount:'Discount ke baad profit',missingCostNote:'{n} item(s) ki cost nahi likhi',notInProducts:'item Products list mein nahi hai',
@@ -417,8 +421,8 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  toastShot:'Payment screenshot yahan khulega',
  toastWa:'Customer ko WhatsApp khulega — ',
  toastStatus:' ka status: ',toastSuffix:'',
- toastTrackFirst:'Pehle courier aur tracking number likho, masalan TCS 5550001112',
- toastTrackDone:'Tracking lag gaya',
+ toastTrackFirst:'Pehle tracking number likho, masalan 5550001112',toastCourierFirst:'Pehle list mein se courier chuno',
+ toastTrackDone:'Courier aur tracking save ho gaya',
  newProduct:'+ Naya Product',newProductTitle:'Naya Product Jodo',npName:'Product ka naam',npPrice:'Price PKR',npStock:'Stock',npAdd:'Jod Do',
  productSearch:'Naam, SKU ya category likh kar dhoondo...',
  sortDefault:'Sort: Asal order',sortPriceAsc:'Price: kam se zyada',sortPriceDesc:'Price: zyada se kam',sortName:'Naam: A se Z',sortStock:'Stock: kam pehle',
@@ -566,6 +570,43 @@ document.getElementById('dateApply').onclick=function(){
 /* ================= ORDERS ================= */
 var orderFilter='All',openOrder=null;
 var orderFilterList=['All','New','Processing','Shipped','Complete','Cancelled'];
+var COURIERS=['TCS','Leopards','PostEx','Trax','CallCourier','M&P','BlueEx','Pakistan Post'];
+var ORDERS_KEY='safa-admin-panel-orders-v1';
+function persistOrders(){try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders));}catch(e){}}
+function loadOrders(){
+ try{
+  var stored=JSON.parse(localStorage.getItem(ORDERS_KEY)||'null');
+  if(stored&&stored.length&&stored[0]&&stored[0].id&&stored[0].items)orders=stored;
+ }catch(e){}
+}
+loadOrders();
+function courierHtmlFor(o,i){
+ /* Tracking is added when the parcel is handed to the courier,
+    so New orders do not show it. Saved tracking always shows. */
+ var show=!!o.track||o.status==='Processing'||o.status==='Shipped'||o.status==='Complete';
+ if(!show)return '';
+ var opts='<option value="">'+t('selectCourier')+'</option>'+COURIERS.map(function(c){
+  return '<option value="'+esc(c)+'"'+(o.courier===c?' selected':'')+'>'+esc(c)+'</option>';
+ }).join('');
+ if(o.courier&&COURIERS.indexOf(o.courier)===-1)
+  opts+='<option value="'+esc(o.courier)+'" selected>'+esc(o.courier)+'</option>';
+ var h='';
+ if(o.track){
+  h+='<div class="kv"><span>'+t('courier')+'</span><b>'+esc(o.courier)+'</b></div>'
+    +'<div class="kv"><span>'+t('trackingNo')+'</span><b>'+esc(o.track)+'</b></div>';
+ }
+ h+='<div class="courierpick"><label for="courierSel">'+t('courier').toUpperCase()+'</label>'
+  +'<select id="courierSel" onchange="courierPicked(this)">'+opts+'</select></div>'
+  +'<div class="trackrow'+(o.courier?'':' hidden')+'" id="trackRow">'
+  +'<input id="trackInput" placeholder="'+esc(t('trackPlaceholder'))+'" value="'+esc(o.track||'')+'">'
+  +'<button class="btn ghost" onclick="addTrack('+i+')">'+t('addTrack')+'</button></div>';
+ return h;
+}
+function courierPicked(sel){
+ var row=document.getElementById('trackRow');
+ if(row)row.classList.toggle('hidden',!sel.value);
+ if(sel.value){var inp=document.getElementById('trackInput');if(inp)inp.focus();}
+}
 function renderOrderFilters(){
  document.getElementById('orderFilters').innerHTML=orderFilterList.map(function(f){
   var label=(f==='All')?t('all'):stLabel(f);
@@ -670,9 +711,7 @@ function orderDetailHtml(o,i){
   ?'<div class="kv"><span>'+t('advancePaid')+'</span><b class="green">'+fmt(o.bayana)+'</b></div>'
    +'<div class="kv"><span>'+t('balanceOnDelivery')+'</span><b class="red">'+fmt(orderBaqi(o))+'</b></div>'
   :'';
- var courierHtml=o.track
-  ?'<div class="kv"><span>'+t('courier')+'</span><b>'+esc(o.courier)+'</b></div><div class="kv"><span>'+t('trackingNo')+'</span><b>'+esc(o.track)+'</b></div>'
-  :'<div class="kv"><span>'+t('courier')+'</span><b>'+t('notShipped')+'</b></div>';
+ var courierHtml=courierHtmlFor(o,i);
  var statusBtns=['New','Processing','Shipped','Complete','Cancelled'].map(function(s){
   return '<button class="stbtn'+(s===o.status?' on':'')+'" onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
  }).join('');
@@ -686,7 +725,6 @@ function orderDetailHtml(o,i){
   +(o.shot?'<div class="kv"><span>'+t('screenshot')+'</span><b><button class="btn ghost small" onclick="showToast(t(\'toastShot\'))">'+t('view')+'</button></b></div>'
          :'<div class="kv"><span>'+t('screenshot')+'</span><b>—</b></div>')
   +courierHtml
-  +(!o.track?'<div class="trackrow"><input id="trackInput" placeholder="'+esc(t('trackPlaceholder'))+'"><button class="btn ghost" onclick="addTrack('+i+')">'+t('addTrack')+'</button></div>':'')
   +'</div>'
   +'<div class="dbox"><h3>'+t('address')+'</h3>'
   +'<div class="kv"><span>'+t('house')+'</span><b>'+esc(o.house)+'</b></div>'
@@ -730,13 +768,18 @@ function renderOrders(){
 function toggleOrder(i){openOrder=(openOrder===i?null:i);renderOrders();}
 function setStatus(i,s){
  orders[i].status=s;if(s!=='New')orders[i].payCheck=false;
+ persistOrders();
  renderOrders();showToast('Order #'+orders[i].id+t('toastStatus')+stLabel(s)+t('toastSuffix'));
 }
 function addTrack(i){
+ var sel=document.getElementById('courierSel');
+ var courier=sel?sel.value:'';
+ if(!courier){showToast(t('toastCourierFirst'));return;}
  var el=document.getElementById('trackInput');
  var v=el?el.value.trim():'';
  if(!v){showToast(t('toastTrackFirst'));return;}
- var parts=v.split(/\s+/);orders[i].courier=parts[0];orders[i].track=parts.slice(1).join(' ')||v;
+ orders[i].courier=courier;orders[i].track=v;
+ persistOrders();
  renderOrders();showToast(t('toastTrackDone'));
 }
 document.getElementById('orderSearch').addEventListener('input',renderOrders);
