@@ -1,0 +1,814 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Safa Studio Admin Panel — Demo</title><style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#ffffff;color:#2b2b2b}
+header{padding:22px 44px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f3e7de;flex-wrap:wrap;gap:14px}
+header b{letter-spacing:3px;color:#3B0B14;font-size:20px}
+.headright{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pill{background:#FAF7F4;color:#3B0B14;border:2px solid #D89C7E;padding:7px 16px;border-radius:24px;font-weight:bold;font-size:13px}
+.roleswitch,.langswitch{display:flex;gap:6px;background:#FAF7F4;border:2px solid #ecd9ca;border-radius:24px;padding:4px}
+.roleswitch button,.langswitch button{border:0;background:transparent;padding:8px 16px;border-radius:20px;font-weight:bold;color:#3B0B14;cursor:pointer;font-size:13px;min-height:40px}
+.roleswitch button.on{background:#3B0B14;color:#fff}
+.langswitch{border-color:#D89C7E;background:#fff8f4}
+.langswitch button.on{background:#D89C7E;color:#3B0B14}
+main{padding:34px 44px;max-width:1280px;margin:0 auto}h1{margin:0 0 8px;color:#3B0B14;font-size:36px}.sub{color:#888;margin-bottom:30px;font-size:17px;line-height:1.55}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px}
+.big button{padding:30px;border-radius:26px;text-align:center;font-size:26px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif}
+.big .on{background:#3B0B14;color:#fff;border:2px solid #3B0B14}.big .off{background:#FAF7F4;color:#3B0B14;border:2px solid #ecd9ca}
+.big.single{grid-template-columns:1fr}
+.datebar{background:#FAF7F4;border:2px solid #ecd9ca;border-radius:24px;padding:18px 20px;margin-bottom:22px}
+.datebar .dlabel{font-weight:bold;color:#3B0B14;font-size:14px;letter-spacing:1px;margin-bottom:12px}
+.datechips{display:flex;gap:8px;flex-wrap:wrap}
+.dchip{border:2px solid #ecd9ca;background:#fff;color:#3B0B14;padding:10px 18px;border-radius:22px;font-weight:bold;cursor:pointer;font-size:14px;min-height:44px}
+.dchip.on{background:#3B0B14;color:#fff;border-color:#3B0B14}
+.customrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.customrow label{font-size:14px;color:#7a5a4a;font-weight:bold;display:flex;gap:8px;align-items:center}
+.customrow input[type=date]{padding:11px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;background:#fff;outline:none;min-height:44px}
+.rangeline{margin-top:12px;color:#7a5a4a;font-size:15px}
+.rangeline b{color:#3B0B14}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+.card{background:#FAF7F4;border-radius:26px;padding:24px}.card small{color:#a08b7d}.card div{font-size:28px;font-weight:bold;color:#3B0B14;margin-top:8px;word-break:break-word}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search{flex:1;min-width:0;padding:15px 20px;border:2px solid #ecd9ca;border-radius:24px;font-size:16px;background:#FAF7F4;color:#2b2b2b;outline:none}
+.search:focus{border-color:#D89C7E;background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid #ecd9ca;background:#fff;color:#3B0B14;padding:10px 18px;border-radius:22px;font-weight:bold;cursor:pointer;font-size:14px;min-height:44px}
+.chip.on{background:#3B0B14;color:#fff;border-color:#3B0B14}
+table{width:100%;border-collapse:separate;border-spacing:0 10px}th{text-align:left;padding:6px 18px;color:#a08b7d;font-size:13px;letter-spacing:1px}
+td{padding:18px;background:#FAF7F4;vertical-align:middle}td:first-child{border-radius:18px 0 0 18px}td:last-child{border-radius:0 18px 18px 0}
+tr.row{cursor:pointer}tr.row:hover td{background:#f6ece4}
+tr.detail td{background:#fff;border:2px solid #f3e7de;border-radius:22px;padding:26px}
+.btn{background:#D89C7E;color:#3B0B14;border:0;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:14px;min-height:44px}
+.btn.ghost{background:#fff;border:2px solid #ecd9ca}
+.btn.dark{background:#3B0B14;color:#fff}
+.btn.wa{background:#25D366;color:#fff}
+.btn.small{padding:8px 14px;font-size:13px}
+.status{padding:6px 14px;border-radius:16px;font-weight:bold;font-size:13px;display:inline-block;white-space:nowrap}
+.st-New{background:#fde8e8;color:#a11}.st-Processing{background:#fff3d6;color:#8a6100}.st-Shipped{background:#e3ecfd;color:#1d4fa1}.st-Complete{background:#e2f5e6;color:#176b2e}.st-Cancelled{background:#eee;color:#666}
+.thumb{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:22px;flex:none}
+.thumb.big{width:150px;height:150px;border-radius:24px;font-size:56px}
+img.thumb{object-fit:cover;background:#FAF7F4}
+.cat{background:#f3e7de;color:#3B0B14;padding:5px 12px;border-radius:14px;font-size:13px;font-weight:bold;white-space:nowrap}
+.note{margin-top:24px;border:1px dashed #D89C7E;border-radius:20px;padding:16px;color:#7a5a4a;background:#fff8f4;line-height:1.6}
+.toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:14px;flex-wrap:wrap}
+.hidden{display:none!important}
+.empty{padding:34px;text-align:center;color:#a08b7d;background:#FAF7F4;border-radius:22px;font-size:16px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:22px}
+.dbox{background:#FAF7F4;border-radius:20px;padding:20px}
+.dbox h3{margin:0 0 14px;color:#3B0B14;font-size:16px;letter-spacing:1px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid #f3e7de;font-size:15px}
+.kv:last-child{border-bottom:0}.kv span{color:#a08b7d}.kv b{text-align:right;word-break:break-word}
+.item{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #f3e7de}
+.item:last-child{border-bottom:0}.item .thumb{width:46px;height:46px;font-size:19px;border-radius:12px}
+.item .grow{flex:1;min-width:0}.item small{color:#a08b7d}
+.total-line{display:flex;justify-content:space-between;padding:7px 0;font-size:15px}
+.total-line.grand{border-top:2px solid #ecd9ca;margin-top:8px;padding-top:12px;font-size:19px;font-weight:bold;color:#3B0B14}
+.green{color:#176b2e;font-weight:bold}.red{color:#a11;font-weight:bold}
+.dactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.dactions .lbl{color:#a08b7d;font-weight:bold;font-size:13px;letter-spacing:1px;margin-right:2px}
+.stbtn{border:2px solid #ecd9ca;background:#fff;color:#3B0B14;padding:9px 16px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:14px;min-height:44px}
+.stbtn.on{background:#3B0B14;color:#fff;border-color:#3B0B14}
+.switch{position:relative;width:58px;height:32px;flex:none;cursor:pointer}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#ddd;border-radius:20px;transition:.2s}
+.slider:before{content:"";position:absolute;width:24px;height:24px;left:4px;top:4px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:#176b2e}
+.switch input:checked + .slider:before{transform:translateX(26px)}
+.vis{padding:6px 14px;border-radius:16px;font-weight:bold;font-size:13px;display:inline-block;white-space:nowrap}
+.vis-on{background:#e2f5e6;color:#176b2e}.vis-off{background:#eee;color:#666}
+.strike{text-decoration:line-through;color:#a08b7d;font-size:14px}
+.form{background:#FAF7F4;border-radius:24px;padding:24px;margin-bottom:22px}
+.form h3{margin:0 0 16px;color:#3B0B14}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:12px}
+.fgrid input,.fgrid select{padding:14px 16px;border:2px solid #ecd9ca;border-radius:18px;font-size:15px;background:#fff;outline:none;width:100%}
+.sortsel{padding:13px 16px;border:2px solid #ecd9ca;border-radius:24px;font-size:15px;background:#fff;color:#3B0B14;font-weight:bold;outline:none}
+.bulkbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff8f4;border:2px dashed #D89C7E;border-radius:22px;padding:16px 18px;margin-bottom:18px}
+.bulkbar b{color:#3B0B14}
+.bulkbar input{width:110px;padding:11px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;outline:none;min-height:44px}
+.countline{color:#a08b7d;margin:0 0 14px;font-size:15px}
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.egrid label{font-size:13px;color:#a08b7d;font-weight:bold;letter-spacing:.5px;display:block}
+.egrid input,.egrid select,.egrid textarea{width:100%;margin-top:6px;padding:12px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;background:#fff;outline:none;font-family:Arial,sans-serif}
+.egrid .full{grid-column:1/-1}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#3B0B14;color:#fff;padding:15px 20px;border-radius:18px;font-weight:bold;font-size:15px;text-align:center;z-index:50;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s;max-width:520px;margin:0 auto}
+#toast.show{opacity:1;transform:none}
+.trackrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.trackrow input{flex:1;min-width:150px;padding:12px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;outline:none;background:#fff}
+.noimg{width:52px;height:52px;border-radius:14px;background:#f3e7de;color:#3B0B14;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px;flex:none}
+.noimg.big{width:150px;height:150px;border-radius:24px;font-size:56px;margin:6px auto 14px}
+:root{color-scheme:light}
+html,body{overflow-x:hidden}
+button,input,select,textarea{font-family:Arial,sans-serif}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){
+ main{padding:22px 16px}.cards{grid-template-columns:1fr 1fr;gap:12px}.card{padding:18px}.card div{font-size:20px}
+ header{padding:16px}h1{font-size:30px}
+ .headright{width:100%}
+ .roleswitch,.langswitch{width:100%}
+ .roleswitch button,.langswitch button{flex:1;padding:10px 4px;font-size:13px;min-height:44px}
+ .pill{width:100%;text-align:center}
+ .big{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.big.single{grid-template-columns:minmax(0,1fr)}
+ .big button{padding:22px 6px;font-size:21px;border-radius:22px}
+ .datebar{padding:16px}
+ .dchip{flex:1 1 42%;padding:10px 6px}
+ .customrow label{flex:1 1 100%;justify-content:space-between}
+ .customrow input[type=date]{flex:1}
+ .customrow .btn{width:100%}
+ .search{width:100%;flex:1 1 100%}
+ .chips{width:100%}
+ .chip{flex:1 1 auto;padding:10px 8px}
+ .sortsel{width:100%}
+ .bulkbar button{flex:1 1 42%}
+ .bulkbar input{flex:1 1 90px}
+ #demoReset{margin-left:0!important;flex:1 1 100%}
+ .toprow .btn{width:100%}
+ table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
+ tr.row{background:#FAF7F4;border-radius:18px;padding:8px 16px;margin-bottom:14px}
+ tr.row td{background:transparent;padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;border-bottom:1px solid #f3e7de}
+ tr.row td:last-child{border-bottom:0;justify-content:stretch}
+ tr.row td:last-child .btn{width:100%}
+ tr.row td:first-child,tr.row td:last-child{border-radius:0}
+ tr.detail td{padding:18px;margin-bottom:14px}
+ .fgrid{grid-template-columns:1fr}
+ .egrid{grid-template-columns:1fr}
+ .dactions .btn,.dactions .stbtn{flex:1 1 42%}
+}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head><body>
+<header><b>SAFA STUDIO</b>
+<div class="headright">
+<div class="langswitch" id="langSwitch" role="group" aria-label="Language">
+<button data-lang="en" class="on">English</button>
+<button data-lang="ur">Roman Urdu</button>
+</div>
+<div class="roleswitch" id="roleSwitch">
+<button data-role="owner" class="on" id="roleOwner">Owner</button>
+<button data-role="orders" id="roleOrders">Orders only</button>
+<button data-role="products" id="roleProducts">Products only</button>
+</div>
+<span class="pill" id="demoPill">ONE PANEL · DEMO</span>
+</div></header>
+<main>
+<h1 id="pageTitle">Admin Panel</h1>
+<div class="sub" id="pageSub"></div>
+
+<div class="big" id="bigTabs">
+<button id="tabOrders" class="on">Orders</button>
+<button id="tabProducts" class="off">Products</button>
+</div>
+
+<!-- ORDERS -->
+<section id="secOrders">
+<div class="datebar">
+<div class="dlabel" id="dateFilterLabel">DATE FILTER</div>
+<div class="datechips" id="dateChips"></div>
+<div class="customrow hidden" id="customRow">
+<label><span id="fromLabel">From</span><input type="date" id="dateFrom"></label>
+<label><span id="toLabel">To</span><input type="date" id="dateTo"></label>
+<button class="btn dark" id="dateApply">Apply</button>
+</div>
+<div class="rangeline" id="rangeLine"></div>
+</div>
+<div class="cards" id="orderCards"></div>
+<div class="toolbar">
+<input class="search" id="orderSearch">
+<div class="chips" id="orderFilters"></div>
+</div>
+<table><thead><tr id="orderHead"></tr></thead>
+<tbody id="ordersBody"></tbody></table>
+<div class="empty hidden" id="ordersEmpty"></div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="secProducts" class="hidden">
+<div class="toprow"><div class="sub" style="margin:0" id="productsSub"></div>
+<button class="btn dark" id="toggleForm"></button></div>
+<div class="cards" id="productCards" style="margin-top:20px"></div>
+<div class="form hidden" id="productForm">
+<h3 id="newProductTitle"></h3>
+<div class="fgrid">
+<input id="npName">
+<input id="npPrice" type="number">
+<select id="npCat"><option>Shoes</option><option>Handbags</option><option>Jewellery</option><option>Clothing</option><option>Beauty</option><option>Nails</option><option>Fashion</option></select>
+<input id="npStock" type="number">
+<button class="btn dark" id="npAdd"></button>
+</div></div>
+<div class="toolbar">
+<input class="search" id="productSearch">
+<select class="sortsel" id="productSort"></select>
+</div>
+<div class="chips" id="productFilters" style="margin-bottom:16px"></div>
+<div class="bulkbar">
+<b id="bulkTitle"></b>
+<span id="bulkScope"></span>
+<input id="bulkPct" type="number" min="1" max="90">
+<button class="btn" id="bulkApply"></button>
+<button class="btn ghost" id="bulkRemove"></button>
+<button class="btn ghost" id="demoReset" style="margin-left:auto"></button>
+</div>
+<p class="countline" id="productCount"></p>
+<table><thead><tr id="productHead"></tr></thead>
+<tbody id="productsBody"></tbody></table>
+<div class="empty hidden" id="productsEmpty"></div>
+</section>
+
+<div class="note" id="demoNote"></div>
+</main><div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ================= LANGUAGE ================= */
+var lang='en';
+var L={
+en:{
+ pill:'ONE PANEL · DEMO',roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
+ title:'Admin Panel',
+ sub:'Everything in one place, with two sections inside — Orders and Products. <b>This is a testing demo: the products, photos and prices are from the real website; stock and orders are demo data, and changes do not go to the live website.</b>',
+ tabOrders:'Orders',tabProducts:'Products',
+ dateFilter:'DATE FILTER',today:'Today',last2:'Last 2 days',last7:'Last 7 days',last15:'Last 15 days',last30:'Last 30 days',custom:'Custom',
+ from:'From',to:'To',apply:'Apply',
+ showing:'Showing',ordersWord:'orders',salesWord:'sales',
+ orderSearch:'Search by order number, phone or name...',
+ all:'All',stNew:'New',stProcessing:'Processing',stShipped:'Shipped',stComplete:'Complete',stCancelled:'Cancelled',
+ thOrder:'ORDER / DATE',thName:'NAME / PHONE',thCity:'CITY',thTotal:'TOTAL',thPayment:'PAYMENT',thStatus:'STATUS',
+ ordersEmpty:'No orders found in this date range — try a different date filter, search or status.',
+ cardOrders:'Orders in this range',cardNew:'New orders',cardPayCheck:'Payment to check',cardProcessing:'Processing',
+ cardComplete:'Complete',cardSales:'Sales in this range',cardAvg:'Average order',cardCod:'COD / balance pending',
+ detail:'View detail',close:'Close',
+ customer:'CUSTOMER',name:'Name',phone:'Phone',altPhone:'Second phone',orderDate:'Order date',payment:'Payment',
+ screenshot:'Payment screenshot',view:'View',courier:'Courier',notShipped:'Not shipped yet',trackingNo:'Tracking number',
+ trackPlaceholder:'Courier + tracking, e.g. TCS 5550001112',addTrack:'Add tracking',
+ address:'ADDRESS',house:'House',area:'Area',city:'City',landmark:'Nearest landmark',whatsapp:'WhatsApp the customer',
+ itemsCalc:'ITEMS AND TOTAL',subtotal:'Items subtotal',deliveryFee:'Delivery fee',free:'FREE',discount:'Discount',
+ grandTotal:'Grand total',advancePaid:'Advance paid',balanceOnDelivery:'Balance on delivery',
+ changeStatus:'CHANGE STATUS:',
+ advance:'Advance 20%',bank:'Bank transfer',
+ toastShot:'Demo: the payment screenshot will open here',
+ toastWa:'Demo: WhatsApp will open for the customer — ',
+ toastStatus:' status is now: ',toastDemo:' (demo)',
+ toastTrackFirst:'First write the courier and tracking number, e.g. TCS 5550001112',
+ toastTrackDone:'Tracking added (demo)',
+ productsSub:'Products / Catalog — all <b>70 products</b> from the website, with real photos and prices. <b>Stock is demo data</b> (testing only, nothing changes on the live website).',
+ newProduct:'+ New Product',newProductTitle:'Add a New Product (demo)',npName:'Product name',npPrice:'Price PKR',npStock:'Stock',npAdd:'Add',
+ productSearch:'Search by name, SKU or category...',
+ sortDefault:'Sort: Original order',sortPriceAsc:'Price: low to high',sortPriceDesc:'Price: high to low',sortName:'Name: A to Z',sortStock:'Stock: lowest first',
+ bulkTitle:'Bulk discount (testing):',bulkPct:'% e.g. 10',bulkApply:'Apply % discount',bulkRemove:'Remove discount',demoReset:'Reset demo',
+ bulkAll:'On all {n} products',bulkCat:'On {n} products in {c}',
+ thPhoto:'PHOTO',thProdName:'NAME / SKU',thPrice:'PRICE',thCategory:'CATEGORY',thStock:'STOCK',thOnSite:'ON WEBSITE',
+ productsEmpty:'No products found — try a different search or category.',
+ pCardTotal:'Total products',pCardCats:'Categories',pCardVisible:'Showing on website',pCardHidden:'Hidden',
+ pCardSale:'On sale',pCardLow:'Low stock',pCardOut:'Out of stock',pCardAvg:'Average price',
+ outOfStock:'Out of stock',lowStock:'Low',inStock:'In stock',showingSite:'Showing',hiddenSite:'Hidden',
+ countLine:'Showing {n} of {total} products',countCat:' — category: ',
+ realPhoto:'real photo from the website',colour:'Colour: ',size:'Size: ',
+ detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Regular price',salePrice:'Sale price',
+ stockDemo:'Stock (demo)',stockStatus:'Stock status',onWebsite:'On website',showingFull:'Showing on website',hiddenFull:'Hidden from website',
+ editH:'EDIT EASILY (demo)',eName:'Name',ePrice:'Regular price PKR',eSale:'Sale price PKR',eStock:'Stock',
+ eCategory:'Category',eBadge:'Badge',noBadge:'No badge',eSku:'SKU',eColours:'Colours (separated by commas)',
+ eSizes:'Sizes (separated by commas)',eDesc:'Description',showOnSite:'Show on website',
+ save:'Save',off10:'10% off',removeDiscount:'Remove discount',
+ saveNote:'Saving only happens in this demo; nothing goes to the live website.',
+ badgeNew:'New',badgePopular:'Popular',
+ toastVisible:'The product will show on the website (demo)',toastHidden:'The product is now hidden (demo)',
+ toastSaved:'Saved (demo) — the list has updated',toastOff:'% off applied (demo)',toastOffRemoved:'Discount removed (demo)',
+ toastPctFirst:'First enter a correct %, e.g. 10',
+ toastBulk:'% discount applied to {n} products (demo)',toastBulkRemoved:'Discount removed from {n} products (demo)',
+ resetConfirm:'Reset for sure? Press again — all testing changes will be removed',
+ toastResetPress:'Press the button again to reset',
+ toastResetDone:'Demo reset — all 70 products are back to their original state',
+ toastNameFirst:'First write the product name',toastPriceFirst:'Enter a correct price',
+ newDesc:'New demo product — description to be written later.',
+ note:'This is a testing demo — it is not connected to the live website. All 70 products are from the website, with their real photos and prices; stock is demo data and orders are demo data. Any change you make here stays on this page only; close the page and open it again and everything returns to its original state. Click any order or product to open its full detail. Try changing the role at the top: the Orders-only role cannot see Products, the Products-only role cannot see Orders, and the Owner sees both. In the real panel this same data will come from WooCommerce.',
+ toastDateBad:'Please pick a correct From and To date.'
+},
+ur:{
+ pill:'EK PANEL · DEMO',roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
+ title:'Admin Panel',
+ sub:'Ek hi jagah, andar do hisay — Orders aur Products. <b>Ye testing demo hai: products, tasveerein aur prices asal website walay hain; stock aur orders demo hain, aur changes live website par nahi jate.</b>',
+ tabOrders:'Orders',tabProducts:'Products',
+ dateFilter:'DATE FILTER',today:'Aaj',last2:'Pichle 2 din',last7:'Pichle 7 din',last15:'Pichle 15 din',last30:'Pichle 30 din',custom:'Custom',
+ from:'Se',to:'Tak',apply:'Lagao',
+ showing:'Dikh rahe hain',ordersWord:'orders',salesWord:'sale',
+ orderSearch:'Order number, phone ya naam likh kar dhoondo...',
+ all:'Sab',stNew:'Naya',stProcessing:'Processing',stShipped:'Shipped',stComplete:'Complete',stCancelled:'Cancel',
+ thOrder:'ORDER / DATE',thName:'NAAM / PHONE',thCity:'CITY',thTotal:'TOTAL',thPayment:'PAYMENT',thStatus:'STATUS',
+ ordersEmpty:'Is date range mein koi order nahi mila — date filter, search ya status badal kar dekho.',
+ cardOrders:'Is range ke orders',cardNew:'Naye orders',cardPayCheck:'Payment check',cardProcessing:'Processing',
+ cardComplete:'Complete',cardSales:'Is range ki sale',cardAvg:'Average order',cardCod:'COD / baqi amount',
+ detail:'Detail dekho',close:'Band karo',
+ customer:'CUSTOMER',name:'Naam',phone:'Phone',altPhone:'Doosra phone',orderDate:'Order date',payment:'Payment',
+ screenshot:'Payment screenshot',view:'Dekho',courier:'Courier',notShipped:'Abhi nahi bheja',trackingNo:'Tracking number',
+ trackPlaceholder:'Courier + tracking, masalan TCS 5550001112',addTrack:'Tracking dalo',
+ address:'ADDRESS',house:'Ghar',area:'Area',city:'City',landmark:'Qareebi nishani',whatsapp:'Customer ko WhatsApp',
+ itemsCalc:'ITEMS AUR HISAAB',subtotal:'Items subtotal',deliveryFee:'Delivery fee',free:'FREE',discount:'Discount',
+ grandTotal:'Kul total',advancePaid:'Bayana diya',balanceOnDelivery:'Delivery par baqi',
+ changeStatus:'STATUS BADLO:',
+ advance:'Bayana 20%',bank:'Bank transfer',
+ toastShot:'Demo: payment screenshot yahan khulega',
+ toastWa:'Demo: customer ko WhatsApp khulega — ',
+ toastStatus:' ka status: ',toastDemo:' (demo)',
+ toastTrackFirst:'Pehle courier aur tracking number likho, masalan TCS 5550001112',
+ toastTrackDone:'Tracking lag gaya (demo)',
+ productsSub:'Products / Catalog — website ke saaray <b>70 products</b>, tasveerein aur price asal website walay, <b>stock demo hai</b> (demo testing, live website par change nahi jata).',
+ newProduct:'+ Naya Product',newProductTitle:'Naya Product Jodo (demo)',npName:'Product ka naam',npPrice:'Price PKR',npStock:'Stock',npAdd:'Jod Do',
+ productSearch:'Naam, SKU ya category likh kar dhoondo...',
+ sortDefault:'Sort: Asal order',sortPriceAsc:'Price: kam se zyada',sortPriceDesc:'Price: zyada se kam',sortName:'Naam: A se Z',sortStock:'Stock: kam pehle',
+ bulkTitle:'Bulk discount (testing):',bulkPct:'% masalan 10',bulkApply:'% Discount lagao',bulkRemove:'Discount hatao',demoReset:'Demo reset karo',
+ bulkAll:'Sab {n} products par',bulkCat:'{c} ke {n} products par',
+ thPhoto:'TASVEER',thProdName:'NAAM / SKU',thPrice:'PRICE',thCategory:'CATEGORY',thStock:'STOCK',thOnSite:'WEBSITE PAR',
+ productsEmpty:'Koi product nahi mila — search ya category badal kar dekho.',
+ pCardTotal:'Kul products',pCardCats:'Categories',pCardVisible:'Website par dikh rahe',pCardHidden:'Chhupe hue',
+ pCardSale:'Sale walay',pCardLow:'Stock kam walay',pCardOut:'Khatam stock',pCardAvg:'Average price',
+ outOfStock:'Khatam',lowStock:'Kam',inStock:'In stock',showingSite:'Dikh raha',hiddenSite:'Chhupa hai',
+ countLine:'{total} mein se {n} products dikh rahe hain',countCat:' — category: ',
+ realPhoto:'website wali asal tasveer',colour:'Rang: ',size:'Size: ',
+ detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Asal price',salePrice:'Sale price',
+ stockDemo:'Stock (demo)',stockStatus:'Stock status',onWebsite:'Website par',showingFull:'Dikh raha hai',hiddenFull:'Chhupa hai',
+ editH:'ASAANI SE BADLO (demo)',eName:'Naam',ePrice:'Asal price PKR',eSale:'Sale price PKR',eStock:'Stock',
+ eCategory:'Category',eBadge:'Badge',noBadge:'Koi badge nahi',eSku:'SKU',eColours:'Rang (comma se alag)',
+ eSizes:'Size (comma se alag)',eDesc:'Description',showOnSite:'Website par dikhao',
+ save:'Save karo',off10:'10% off',removeDiscount:'Discount hatao',
+ saveNote:'Save sirf is demo mein hota hai, live website par kuch nahi jata.',
+ badgeNew:'Naya',badgePopular:'Mashhoor',
+ toastVisible:'Product website par dikhega (demo)',toastHidden:'Product chhupa diya (demo)',
+ toastSaved:'Save ho gaya (demo) — list mein foran badal gaya',toastOff:'% off lag gaya (demo)',toastOffRemoved:'Discount hat gaya (demo)',
+ toastPctFirst:'Pehle sahi % likho, masalan 10',
+ toastBulk:'% discount {n} products par lag gaya (demo)',toastBulkRemoved:'{n} products ka discount hat gaya (demo)',
+ resetConfirm:'Pakka reset? Dobara dabao — saari testing changes hat jayengi',
+ toastResetPress:'Reset ke liye button dobara dabao',
+ toastResetDone:'Demo reset ho gaya — 70 products asal halat mein wapas',
+ toastNameFirst:'Pehle product ka naam likho',toastPriceFirst:'Sahi price likho',
+ newDesc:'Naya demo product — description baad mein likhi jayegi.',
+ note:'Testing demo hai — live website par nahi lagaya. Products website walay saaray 70 hain, un ki tasveerein aur price asal website walay hain, stock demo hai, orders demo hain. Jo change yahan karo ge woh sirf is page par rahega, page band kar ke dobara kholo ge to asal halat wapas aa jayegi. Kisi order ya product par click karo, poori detail khul jayegi. Upar role badal kar dekho: Orders walay ko Products nazar nahi aayega, Products walay ko Orders nazar nahi aayega, Owner ko dono. Asal panel mein yehi data WooCommerce se aayega.',
+ toastDateBad:'Sahi From aur To date chuno.'
+}};
+function t(k){return L[lang][k]||L.en[k]||k;}
+function stLabel(s){return t('st'+s);}
+function payLabel(p){if(p==='Advance')return t('advance');if(p==='Bank')return t('bank');return p;}
+function badgeLabel(b){if(b==='New')return t('badgeNew');if(b==='Popular')return t('badgePopular');return b;}
+
+/* ================= DATA ================= */
+/* daysAgo: 0 = today. Dates are worked out from the real today,
+   so every date-filter range always has demo orders in it. */
+var orders=[
+ {id:1098,name:'Fatima Noor',phone:'0300 1234567',alt:'0321 5554433',house:'House 12, Street 4',area:'Madina Town',city:'Faisalabad',landmarkEn:'Near Madina Town clock tower',landmarkUr:'Madina Town clock tower ke paas',daysAgo:0,time:'6:42 PM',pay:'JazzCash',bayana:0,shot:true,payCheck:true,courier:'',track:'',status:'New',delivery:199,discount:0,
+  items:[{name:'Two-Tone Slides',qty:1,price:4900,color:'#b07d5f'}]},
+ {id:1097,name:'Hira Shahid',phone:'0312 4567890',alt:'',house:'Flat 8-B, Block C',area:'Gulberg III',city:'Lahore',landmarkEn:'Opposite Liberty Market',landmarkUr:'Liberty Market ke saamne',daysAgo:0,time:'5:15 PM',pay:'Easypaisa',bayana:0,shot:true,payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
+  items:[{name:'Rose Nail Polish Set',qty:1,price:1850,color:'#c47a8a'},{name:'Pearl Hair Clip Set',qty:2,price:900,color:'#a08b7d'}]},
+ {id:1096,name:'Ayesha Khan',phone:'0321 7654321',alt:'0300 1112233',house:'House 45, Lane 2',area:'DHA Phase 5',city:'Karachi',landmarkEn:'DHA library street',landmarkUr:'DHA library wali gali',daysAgo:0,time:'2:03 PM',pay:'Advance',bayana:2500,shot:true,payCheck:false,courier:'TCS',track:'1234567890',status:'Processing',delivery:0,discount:0,
+  items:[{name:'Blue City Handbag',qty:1,price:12500,color:'#8a5a6b'}]},
+ {id:1095,name:'Maryam Ali',phone:'0333 1112223',alt:'0345 2223344',house:'House 7, Mohalla Islam Nagar',area:'Satiana Road',city:'Faisalabad',landmarkEn:'Behind Satiana Road petrol pump',landmarkUr:'Satiana Road petrol pump ke peeche',daysAgo:1,time:'11:27 AM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'',track:'',status:'Processing',delivery:199,discount:0,
+  items:[{name:'Green Crystal Earrings',qty:1,price:2450,color:'#5f7d5a'},{name:'Pearl Hair Clip Set',qty:1,price:900,color:'#a08b7d'}]},
+ {id:1094,name:'Noor Fatima',phone:'0301 9876543',alt:'',house:'House 21, Street 9',area:'F-10 Markaz',city:'Islamabad',landmarkEn:'Near F-10 park',landmarkUr:'F-10 park ke qareeb',daysAgo:1,time:'9:50 AM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'Leopards',track:'LPD 778899001',status:'Shipped',delivery:0,discount:500,
+  items:[{name:'Silver Dial Dress Watch',qty:1,price:13800,color:'#6b6f7d'}]},
+ {id:1093,name:'Zainab Tariq',phone:'0345 9998887',alt:'0311 7776655',house:'House 3, Block R',area:'Johar Town',city:'Lahore',landmarkEn:'Behind Emporium Mall',landmarkUr:'Emporium Mall ke peeche',daysAgo:3,time:'8:14 PM',pay:'Bank',bayana:0,shot:true,payCheck:false,courier:'TCS',track:'0987654321',status:'Complete',delivery:0,discount:0,
+  items:[{name:'Blue City Handbag',qty:1,price:12500,color:'#8a5a6b'},{name:'Green Crystal Earrings',qty:1,price:2450,color:'#5f7d5a'}]},
+ {id:1092,name:'Amna Riaz',phone:'0322 3344556',alt:'',house:'House 18, Street 1',area:'Cantt',city:'Multan',landmarkEn:'Near Cantt gate',landmarkUr:'Cantt gate ke paas',daysAgo:5,time:'4:36 PM',pay:'Advance',bayana:1960,shot:true,payCheck:false,courier:'TCS',track:'1122334455',status:'Shipped',delivery:0,discount:0,
+  items:[{name:'Two-Tone Slides',qty:2,price:4900,color:'#b07d5f'}]},
+ {id:1091,name:'Sana Iqbal',phone:'0305 6677889',alt:'0334 9988776',house:'House 9, Mohalla Farooqabad',area:'Susan Road',city:'Faisalabad',landmarkEn:'Opposite Susan Road bank',landmarkUr:'Susan Road bank ke saamne',daysAgo:6,time:'1:22 PM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'',track:'',status:'Cancelled',delivery:199,discount:0,
+  items:[{name:'Rose Nail Polish Set',qty:1,price:1850,color:'#c47a8a'}]},
+ {id:1090,name:'Iqra Bibi',phone:'0313 2223344',alt:'',house:'House 30, Street 6',area:'Peoples Colony',city:'Faisalabad',landmarkEn:'Near D-Ground',landmarkUr:'D-Ground ke paas',daysAgo:10,time:'3:40 PM',pay:'JazzCash',bayana:0,shot:true,payCheck:false,courier:'TCS',track:'2233445566',status:'Complete',delivery:0,discount:0,
+  items:[{name:'Black Pointed Heels',qty:1,price:4900,color:'#3B0B14'}]},
+ {id:1089,name:'Mahnoor Fatima',phone:'0324 5556677',alt:'0309 8889900',house:'House 14, Block D',area:'Model Town',city:'Lahore',landmarkEn:'Near Model Town park',landmarkUr:'Model Town park ke paas',daysAgo:14,time:'12:05 PM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'Leopards',track:'LPD 112233445',status:'Complete',delivery:0,discount:1000,
+  items:[{name:'Structured Rose Tote',qty:1,price:18500,color:'#c47a8a'}]},
+ {id:1088,name:'Kiran Shahzadi',phone:'0346 7778899',alt:'',house:'House 5, Street 11',area:'G-9 Markaz',city:'Islamabad',landmarkEn:'Opposite G-9 bus stop',landmarkUr:'G-9 bus stop ke saamne',daysAgo:20,time:'7:18 PM',pay:'Easypaisa',bayana:0,shot:true,payCheck:false,courier:'TCS',track:'3344556677',status:'Complete',delivery:0,discount:0,
+  items:[{name:'Velvet Red Lipstick',qty:2,price:1450,color:'#a11'}]},
+ {id:1087,name:'Rabia Aslam',phone:'0307 4445566',alt:'0320 1119900',house:'House 22, Mohalla Sharifpura',area:'Jhang Road',city:'Faisalabad',landmarkEn:'Near Jhang Road chowk',landmarkUr:'Jhang Road chowk ke paas',daysAgo:28,time:'10:30 AM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'TCS',track:'4455667788',status:'Complete',delivery:199,discount:0,
+  items:[{name:'Classic Black Sunglasses',qty:1,price:2900,color:'#2b2b2b'}]},
+ {id:1086,name:'Shazia Parveen',phone:'0335 6667788',alt:'',house:'House 41, Street 3',area:'Clifton Block 5',city:'Karachi',landmarkEn:'Near Clifton beach road',landmarkUr:'Clifton beach road ke paas',daysAgo:40,time:'4:52 PM',pay:'Bank',bayana:0,shot:true,payCheck:false,courier:'TCS',track:'5566778899',status:'Complete',delivery:0,discount:0,
+  items:[{name:'Moonphase Bracelet Watch',qty:1,price:19500,color:'#6b6f7d'}]}
+];
+var SITE_PRODUCTS=[{"id": "shoes-01", "name": "Black Pointed Heels", "sku": "SHOES-01", "cat": "Shoes", "price": 4900, "sale": 4900, "stock": 3, "img": "assets/products/shoes-01.webp", "badge": "Popular", "visible": true, "desc": "Black Pointed Heels — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Multicolor"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-02", "name": "Sculpted Heel Pumps", "sku": "SHOES-02", "cat": "Shoes", "price": 8900, "sale": 8900, "stock": 10, "img": "assets/products/shoes-02.webp", "badge": "New", "visible": true, "desc": "Sculpted Heel Pumps — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-03", "name": "Golden Evening Heels", "sku": "SHOES-03", "cat": "Shoes", "price": 10500, "sale": 10500, "stock": 17, "img": "assets/products/shoes-03.webp", "badge": "", "visible": true, "desc": "Golden Evening Heels — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Gold"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-04", "name": "Blush Occasion Sandals", "sku": "SHOES-04", "cat": "Shoes", "price": 7450, "sale": 7450, "stock": 24, "img": "assets/products/shoes-04.webp", "badge": "", "visible": true, "desc": "Blush Occasion Sandals — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Pink"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-05", "name": "Ruby Pointed Pumps", "sku": "SHOES-05", "cat": "Shoes", "price": 9800, "sale": 9800, "stock": 3, "img": "assets/products/shoes-05.webp", "badge": "", "visible": true, "desc": "Ruby Pointed Pumps — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Red"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-06", "name": "Black Satin Vintage Pumps", "sku": "SHOES-06", "cat": "Shoes", "price": 11800, "sale": 11800, "stock": 0, "img": "assets/products/shoes-06.webp", "badge": "New", "visible": true, "desc": "Black Satin Vintage Pumps — a sample ladies shoes listing illustrated with a public museum collection photograph. Confirm actual stock and price before launch.", "colors": ["Black"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-07", "name": "Dusky Rose Cork-Wedge Heels", "sku": "SHOES-07", "cat": "Shoes", "price": 12900, "sale": 12900, "stock": 3, "img": "assets/products/shoes-07.webp", "badge": "", "visible": true, "desc": "Dusky Rose Cork-Wedge Heels — a sample ladies shoes listing illustrated with a public museum collection photograph. Confirm actual stock and price before launch.", "colors": ["Rose"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-08", "name": "Polka Dot Court Shoes", "sku": "SHOES-08", "cat": "Shoes", "price": 6900, "sale": 6900, "stock": 10, "img": "assets/products/shoes-08.webp", "badge": "", "visible": true, "desc": "Polka Dot Court Shoes — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Multicolor"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-09", "name": "Classic High-Heel Pair", "sku": "SHOES-09", "cat": "Shoes", "price": 8200, "sale": 8200, "stock": 17, "img": "assets/products/shoes-09.webp", "badge": "", "visible": true, "desc": "Classic High-Heel Pair — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-10", "name": "Soft Satin Occasion Heels", "sku": "SHOES-10", "cat": "Shoes", "price": 9250, "sale": 9250, "stock": 24, "img": "assets/products/shoes-10.webp", "badge": "", "visible": true, "desc": "Soft Satin Occasion Heels — a sample ladies shoes listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "handbags-01", "name": "Blue City Handbag", "sku": "HANDBAGS-01", "cat": "Handbags", "price": 12500, "sale": 12500, "stock": 31, "img": "assets/products/handbags-01.webp", "badge": "Popular", "visible": true, "desc": "Blue City Handbag — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Blue"], "sizes": []}, {"id": "handbags-02", "name": "Soft Leather Shoulder Bag", "sku": "HANDBAGS-02", "cat": "Handbags", "price": 14800, "sale": 14800, "stock": 38, "img": "assets/products/handbags-02.webp", "badge": "New", "visible": true, "desc": "Soft Leather Shoulder Bag — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "handbags-03", "name": "Structured Rose Tote", "sku": "HANDBAGS-03", "cat": "Handbags", "price": 18500, "sale": 18500, "stock": 3, "img": "assets/products/handbags-03.webp", "badge": "", "visible": true, "desc": "Structured Rose Tote — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Rose"], "sizes": []}, {"id": "handbags-04", "name": "Ivory Mini Backpack", "sku": "HANDBAGS-04", "cat": "Handbags", "price": 8900, "sale": 8900, "stock": 3, "img": "assets/products/handbags-04.webp", "badge": "", "visible": true, "desc": "Ivory Mini Backpack — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Ivory"], "sizes": []}, {"id": "handbags-05", "name": "Black Everyday Satchel", "sku": "HANDBAGS-05", "cat": "Handbags", "price": 10900, "sale": 10900, "stock": 17, "img": "assets/products/handbags-05.webp", "badge": "", "visible": true, "desc": "Black Everyday Satchel — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Black"], "sizes": []}, {"id": "handbags-06", "name": "Leather Day Tote", "sku": "HANDBAGS-06", "cat": "Handbags", "price": 13200, "sale": 13200, "stock": 24, "img": "assets/products/handbags-06.webp", "badge": "New", "visible": true, "desc": "Leather Day Tote — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "handbags-07", "name": "Mini Evening Purse", "sku": "HANDBAGS-07", "cat": "Handbags", "price": 8400, "sale": 8400, "stock": 31, "img": "assets/products/handbags-07.webp", "badge": "", "visible": true, "desc": "Mini Evening Purse — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "handbags-08", "name": "Pink Boutique Handbag", "sku": "HANDBAGS-08", "cat": "Handbags", "price": 11700, "sale": 11700, "stock": 38, "img": "assets/products/handbags-08.webp", "badge": "", "visible": true, "desc": "Pink Boutique Handbag — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Pink"], "sizes": []}, {"id": "handbags-09", "name": "Vintage Frame Handbag", "sku": "HANDBAGS-09", "cat": "Handbags", "price": 16900, "sale": 16900, "stock": 3, "img": "assets/products/handbags-09.webp", "badge": "", "visible": true, "desc": "Vintage Frame Handbag — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "handbags-10", "name": "Purple Leather Clutch", "sku": "HANDBAGS-10", "cat": "Handbags", "price": 9800, "sale": 9800, "stock": 10, "img": "assets/products/handbags-10.webp", "badge": "", "visible": true, "desc": "Purple Leather Clutch — a sample handbags listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Purple"], "sizes": []}, {"id": "jewellery-01", "name": "Green Crystal Drop Earrings", "sku": "JEWELLERY-01", "cat": "Jewellery", "price": 2450, "sale": 2450, "stock": 17, "img": "assets/products/jewellery-01.webp", "badge": "Popular", "visible": true, "desc": "Green Crystal Drop Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Green"], "sizes": []}, {"id": "jewellery-02", "name": "Oval Greenstone Earrings", "sku": "JEWELLERY-02", "cat": "Jewellery", "price": 1850, "sale": 1850, "stock": 24, "img": "assets/products/jewellery-02.webp", "badge": "New", "visible": true, "desc": "Oval Greenstone Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Green"], "sizes": []}, {"id": "jewellery-03", "name": "Tropical Bloom Earrings", "sku": "JEWELLERY-03", "cat": "Jewellery", "price": 3200, "sale": 3200, "stock": 0, "img": "assets/products/jewellery-03.webp", "badge": "", "visible": true, "desc": "Tropical Bloom Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Multicolor"], "sizes": []}, {"id": "jewellery-04", "name": "Briolette Fashion Earrings", "sku": "JEWELLERY-04", "cat": "Jewellery", "price": 3750, "sale": 3750, "stock": 38, "img": "assets/products/jewellery-01.webp", "badge": "", "visible": true, "desc": "Briolette Fashion Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "jewellery-05", "name": "Purple Crystal Stud Earrings", "sku": "JEWELLERY-05", "cat": "Jewellery", "price": 2900, "sale": 2900, "stock": 3, "img": "assets/products/jewellery-05.webp", "badge": "", "visible": true, "desc": "Purple crystal stud earrings — a sample artificial jewellery listing. Confirm final stock, materials and price before launch.", "colors": ["Purple"], "sizes": []}, {"id": "jewellery-06", "name": "Crystal Bridal Earrings", "sku": "JEWELLERY-06", "cat": "Jewellery", "price": 4250, "sale": 4250, "stock": 10, "img": "assets/products/jewellery-06.webp", "badge": "New", "visible": true, "desc": "Crystal Bridal Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "jewellery-07", "name": "Ruby Cluster Earrings", "sku": "JEWELLERY-07", "cat": "Jewellery", "price": 3450, "sale": 3450, "stock": 17, "img": "assets/products/jewellery-07.webp", "badge": "", "visible": true, "desc": "Ruby Cluster Earrings — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Red"], "sizes": []}, {"id": "jewellery-08", "name": "Briolette Layered Necklace", "sku": "JEWELLERY-08", "cat": "Jewellery", "price": 3900, "sale": 3900, "stock": 24, "img": "assets/products/jewellery-08.webp", "badge": "", "visible": true, "desc": "Briolette Layered Necklace — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Red"], "sizes": []}, {"id": "jewellery-09", "name": "Vintage Cameo Brooch", "sku": "JEWELLERY-09", "cat": "Jewellery", "price": 2650, "sale": 2650, "stock": 31, "img": "assets/products/jewellery-09.webp", "badge": "", "visible": true, "desc": "Vintage Cameo Brooch — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "jewellery-10", "name": "Rose Tone Bracelet", "sku": "JEWELLERY-10", "cat": "Jewellery", "price": 2250, "sale": 2250, "stock": 38, "img": "assets/products/jewellery-10.webp", "badge": "", "visible": true, "desc": "Rose Tone Bracelet — a sample artificial jewellery listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Rose"], "sizes": []}, {"id": "clothing-01", "name": "Black Evening Gown", "sku": "CLOTHING-01", "cat": "Clothing", "price": 12900, "sale": 12900, "stock": 3, "img": "assets/products/clothing-01.webp", "badge": "Popular", "visible": true, "desc": "Black Evening Gown — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Black"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-02", "name": "Corset & Skirt Set", "sku": "CLOTHING-02", "cat": "Clothing", "price": 11900, "sale": 11900, "stock": 3, "img": "assets/products/clothing-02.webp", "badge": "New", "visible": true, "desc": "Corset & Skirt Set — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-03", "name": "Black Corset Midi Set", "sku": "CLOTHING-03", "cat": "Clothing", "price": 10900, "sale": 10900, "stock": 17, "img": "assets/products/clothing-03.webp", "badge": "", "visible": true, "desc": "Black Corset Midi Set — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Black"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-04", "name": "Soft Tailored Dress", "sku": "CLOTHING-04", "cat": "Clothing", "price": 9800, "sale": 9800, "stock": 24, "img": "assets/products/clothing-04.webp", "badge": "", "visible": true, "desc": "Soft Tailored Dress — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Red"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-05", "name": "Crimson Formal Suit", "sku": "CLOTHING-05", "cat": "Clothing", "price": 15800, "sale": 15800, "stock": 31, "img": "assets/products/clothing-05.webp", "badge": "", "visible": true, "desc": "Crimson Formal Suit — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Red"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-06", "name": "Blue Frock", "sku": "CLOTHING-06", "cat": "Clothing", "price": 6500, "sale": 6500, "stock": 38, "img": "assets/products/clothing-06.webp", "badge": "New", "visible": true, "desc": "Blue Frock — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Blue"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-07", "name": "Summer Day Dress", "sku": "CLOTHING-07", "cat": "Clothing", "price": 7200, "sale": 7200, "stock": 3, "img": "assets/products/clothing-07.webp", "badge": "", "visible": true, "desc": "Summer Day Dress — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-08", "name": "Grey Occasion Dress", "sku": "CLOTHING-08", "cat": "Clothing", "price": 8900, "sale": 8900, "stock": 10, "img": "assets/products/clothing-08.webp", "badge": "", "visible": true, "desc": "Grey Occasion Dress — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Grey"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-09", "name": "Short Party Frock", "sku": "CLOTHING-09", "cat": "Clothing", "price": 6950, "sale": 6950, "stock": 17, "img": "assets/products/clothing-09.webp", "badge": "", "visible": true, "desc": "Short Party Frock — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-10", "name": "Tartan Shirt Dress", "sku": "CLOTHING-10", "cat": "Clothing", "price": 9400, "sale": 9400, "stock": 0, "img": "assets/products/clothing-10.webp", "badge": "", "visible": true, "desc": "Tartan Shirt Dress — a sample women's clothing listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Multicolor"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "beauty-01", "name": "Lash Defining Mascara", "sku": "BEAUTY-01", "cat": "Beauty", "price": 1850, "sale": 1850, "stock": 3, "img": "assets/products/beauty-01.webp", "badge": "Popular", "visible": true, "desc": "Lash Defining Mascara — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "beauty-02", "name": "Rose Mirror Eyeshadow Palette", "sku": "BEAUTY-02", "cat": "Beauty", "price": 2850, "sale": 2850, "stock": 38, "img": "assets/products/beauty-02.webp", "badge": "New", "visible": true, "desc": "Rose Mirror Eyeshadow Palette — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Rose"], "sizes": []}, {"id": "beauty-03", "name": "Soft Finish Face Powder", "sku": "BEAUTY-03", "cat": "Beauty", "price": 2100, "sale": 2100, "stock": 3, "img": "assets/products/beauty-03.webp", "badge": "", "visible": true, "desc": "Soft Finish Face Powder — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "beauty-04", "name": "Velvet Red Lipstick", "sku": "BEAUTY-04", "cat": "Beauty", "price": 1450, "sale": 1450, "stock": 10, "img": "assets/products/beauty-04.webp", "badge": "", "visible": true, "desc": "Velvet Red Lipstick — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Red"], "sizes": []}, {"id": "beauty-05", "name": "Ruby Nail Colour", "sku": "BEAUTY-05", "cat": "Beauty", "price": 950, "sale": 950, "stock": 17, "img": "assets/products/beauty-05.webp", "badge": "", "visible": true, "desc": "Ruby Nail Colour — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Red"], "sizes": []}, {"id": "beauty-06", "name": "Fresh Citrus Eau de Parfum", "sku": "BEAUTY-06", "cat": "Beauty", "price": 5400, "sale": 5400, "stock": 24, "img": "assets/products/beauty-06.webp", "badge": "New", "visible": true, "desc": "Fresh Citrus Eau de Parfum — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "beauty-07", "name": "Noir Evening Fragrance", "sku": "BEAUTY-07", "cat": "Beauty", "price": 8900, "sale": 8900, "stock": 31, "img": "assets/products/beauty-07.webp", "badge": "", "visible": true, "desc": "Noir Evening Fragrance — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "beauty-08", "name": "Floral Gold Perfume", "sku": "BEAUTY-08", "cat": "Beauty", "price": 7200, "sale": 7200, "stock": 38, "img": "assets/products/beauty-08.webp", "badge": "", "visible": true, "desc": "Floral Gold Perfume — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Multicolor"], "sizes": []}, {"id": "beauty-09", "name": "Dolce Bloom Eau de Toilette", "sku": "BEAUTY-09", "cat": "Beauty", "price": 6800, "sale": 6800, "stock": 3, "img": "assets/products/beauty-09.webp", "badge": "", "visible": true, "desc": "Dolce Bloom Eau de Toilette — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "beauty-10", "name": "Petal Garden Eau de Parfum", "sku": "BEAUTY-10", "cat": "Beauty", "price": 7500, "sale": 7500, "stock": 3, "img": "assets/products/beauty-10.webp", "badge": "", "visible": true, "desc": "Petal Garden Eau de Parfum — a sample beauty products listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Pink"], "sizes": []}, {"id": "nails-01", "name": "Sea Glass Nail Lacquer Collection", "sku": "NAILS-01", "cat": "Nails", "price": 1250, "sale": 1250, "stock": 17, "img": "assets/products/nails-01.webp", "badge": "Popular", "visible": true, "desc": "A colorful wall of nail lacquer shades, presented as a sample Nails & Accessories listing. Confirm final stock and pricing before launch.", "colors": ["Teal"], "sizes": []}, {"id": "nails-02", "name": "Classic Two-Shade Polish Set", "sku": "NAILS-02", "cat": "Nails", "price": 1750, "sale": 1750, "stock": 24, "img": "assets/products/nails-02.webp", "badge": "New", "visible": true, "desc": "Classic Two-Shade Polish Set — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Multicolor"], "sizes": []}, {"id": "nails-03", "name": "Glitter Finish Nail Polish", "sku": "NAILS-03", "cat": "Nails", "price": 1450, "sale": 1450, "stock": 31, "img": "assets/products/nails-03.webp", "badge": "", "visible": true, "desc": "Glitter Finish Nail Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Multicolor"], "sizes": []}, {"id": "nails-04", "name": "Everyday Colour Duo", "sku": "NAILS-04", "cat": "Nails", "price": 1650, "sale": 1650, "stock": 38, "img": "assets/products/nails-04.webp", "badge": "", "visible": true, "desc": "Everyday Colour Duo — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "nails-05", "name": "Cosmic Sparkle Lacquer", "sku": "NAILS-05", "cat": "Nails", "price": 1850, "sale": 1850, "stock": 3, "img": "assets/products/nails-05.webp", "badge": "", "visible": true, "desc": "Cosmic Sparkle Lacquer — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Multicolor"], "sizes": []}, {"id": "nails-06", "name": "Neon Melon Polish", "sku": "NAILS-06", "cat": "Nails", "price": 950, "sale": 950, "stock": 10, "img": "assets/products/nails-06.webp", "badge": "New", "visible": true, "desc": "Neon Melon Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Neon"], "sizes": []}, {"id": "nails-07", "name": "Daredevil Red Polish", "sku": "NAILS-07", "cat": "Nails", "price": 950, "sale": 950, "stock": 0, "img": "assets/products/nails-07.webp", "badge": "", "visible": true, "desc": "Daredevil Red Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Red"], "sizes": []}, {"id": "nails-08", "name": "Petal Pink Nail Polish", "sku": "NAILS-08", "cat": "Nails", "price": 900, "sale": 900, "stock": 24, "img": "assets/products/nails-08.webp", "badge": "", "visible": true, "desc": "Petal Pink Nail Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Pink"], "sizes": []}, {"id": "nails-09", "name": "Ruby Ruby Nail Polish", "sku": "NAILS-09", "cat": "Nails", "price": 1050, "sale": 1050, "stock": 3, "img": "assets/products/nails-09.webp", "badge": "", "visible": true, "desc": "Ruby Ruby Nail Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Red"], "sizes": []}, {"id": "nails-10", "name": "Cinderella Shimmer Polish", "sku": "NAILS-10", "cat": "Nails", "price": 1150, "sale": 1150, "stock": 38, "img": "assets/products/nails-10.webp", "badge": "", "visible": true, "desc": "Cinderella Shimmer Polish — a sample nails & accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "fashion-01", "name": "Classic Black Sunglasses", "sku": "FASHION-01", "cat": "Fashion", "price": 2900, "sale": 2900, "stock": 3, "img": "assets/products/fashion-01.webp", "badge": "Popular", "visible": true, "desc": "Classic Black Sunglasses — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Black"], "sizes": []}, {"id": "fashion-02", "name": "Sculpted Tortoise Sunglasses", "sku": "FASHION-02", "cat": "Fashion", "price": 3200, "sale": 3200, "stock": 10, "img": "assets/products/fashion-02.webp", "badge": "New", "visible": true, "desc": "Sculpted Tortoise Sunglasses — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Tortoise"], "sizes": []}, {"id": "fashion-03", "name": "Olive Frame Sunglasses", "sku": "FASHION-03", "cat": "Fashion", "price": 3500, "sale": 3500, "stock": 17, "img": "assets/products/fashion-03.webp", "badge": "", "visible": true, "desc": "Olive Frame Sunglasses — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Olive"], "sizes": []}, {"id": "fashion-04", "name": "Party Rose Sunglasses", "sku": "FASHION-04", "cat": "Fashion", "price": 2400, "sale": 2400, "stock": 24, "img": "assets/products/fashion-04.webp", "badge": "", "visible": true, "desc": "Party Rose Sunglasses — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Rose"], "sizes": []}, {"id": "fashion-05", "name": "Everyday Square Sunglasses", "sku": "FASHION-05", "cat": "Fashion", "price": 2750, "sale": 2750, "stock": 31, "img": "assets/products/fashion-05.webp", "badge": "", "visible": true, "desc": "Everyday Square Sunglasses — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "fashion-06", "name": "Silver Dial Dress Watch", "sku": "FASHION-06", "cat": "Fashion", "price": 13800, "sale": 13800, "stock": 38, "img": "assets/products/fashion-06.webp", "badge": "New", "visible": true, "desc": "Silver Dial Dress Watch — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Silver"], "sizes": []}, {"id": "fashion-07", "name": "Moonphase Bracelet Watch", "sku": "FASHION-07", "cat": "Fashion", "price": 19500, "sale": 19500, "stock": 3, "img": "assets/products/fashion-07.webp", "badge": "", "visible": true, "desc": "Moonphase Bracelet Watch — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "fashion-08", "name": "Classic Date Watch", "sku": "FASHION-08", "cat": "Fashion", "price": 16700, "sale": 16700, "stock": 3, "img": "assets/products/fashion-08.webp", "badge": "", "visible": true, "desc": "Classic Date Watch — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}, {"id": "fashion-09", "name": "Rose Gold Mesh Watch", "sku": "FASHION-09", "cat": "Fashion", "price": 8900, "sale": 8900, "stock": 17, "img": "assets/products/fashion-09.webp", "badge": "", "visible": true, "desc": "Rose Gold Mesh Watch — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Rose Gold"], "sizes": []}, {"id": "fashion-10", "name": "Slim Leather Strap Watch", "sku": "FASHION-10", "cat": "Fashion", "price": 6500, "sale": 6500, "stock": 24, "img": "assets/products/fashion-10.webp", "badge": "", "visible": true, "desc": "Slim Leather Strap Watch — a sample fashion accessories listing for the Safa Studio preview. Confirm final stock, options and pricing before launch.", "colors": ["Assorted"], "sizes": []}];
+var products=[];
+function fmt(n){return 'PKR '+n.toLocaleString('en-US');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function orderItemsTotal(o){return o.items.reduce(function(a,it){return a+it.qty*it.price;},0);}
+function orderTotal(o){return orderItemsTotal(o)+o.delivery-o.discount;}
+function orderBaqi(o){return orderTotal(o)-o.bayana;}
+var toastTimer=null;
+function showToast(msg){
+ var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},2600);
+}
+
+/* ================= DATES ================= */
+var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function startOfDay(d){var x=new Date(d);x.setHours(0,0,0,0);return x;}
+function orderDate(o){var d=startOfDay(new Date());d.setDate(d.getDate()-o.daysAgo);return d;}
+function dateLabel(d){return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
+function isoDate(d){var m=('0'+(d.getMonth()+1)).slice(-2),day=('0'+d.getDate()).slice(-2);return d.getFullYear()+'-'+m+'-'+day;}
+var dateRange='last30'; /* today | last2 | last7 | last15 | last30 | custom */
+var customFrom=null,customTo=null;
+function rangeBounds(){
+ var today=startOfDay(new Date());
+ if(dateRange==='custom'&&customFrom&&customTo)return{from:customFrom,to:customTo};
+ var back={today:0,last2:1,last7:6,last15:14,last30:29}[dateRange];
+ var from=new Date(today);from.setDate(from.getDate()-back);
+ return{from:from,to:today};
+}
+function inRange(o){
+ var b=rangeBounds(),d=orderDate(o);
+ return d>=b.from&&d<=b.to;
+}
+function rangeOrders(){return orders.filter(inRange);}
+function renderDateChips(){
+ var opts=[['today','today'],['last2','last2'],['last7','last7'],['last15','last15'],['last30','last30'],['custom','custom']];
+ document.getElementById('dateChips').innerHTML=opts.map(function(o){
+  return '<button class="dchip'+(dateRange===o[0]?' on':'')+'" onclick="setDateRange(\''+o[0]+'\')">'+t(o[1])+'</button>';
+ }).join('');
+ document.getElementById('customRow').classList.toggle('hidden',dateRange!=='custom');
+ var b=rangeBounds(),list=rangeOrders();
+ var sales=list.filter(function(o){return o.status!=='Cancelled';}).reduce(function(a,o){return a+orderTotal(o);},0);
+ document.getElementById('rangeLine').innerHTML=
+  '<b>'+dateLabel(b.from)+(b.from.getTime()!==b.to.getTime()?' – '+dateLabel(b.to):'')+'</b>'
+  +' · '+t('showing')+' <b>'+list.length+' '+t('ordersWord')+'</b>'
+  +' · '+t('salesWord')+' <b>'+fmt(sales)+'</b>';
+}
+function setDateRange(r){
+ dateRange=r;
+ if(r==='custom'&&!customFrom){
+  var today=startOfDay(new Date());
+  customTo=today;customFrom=new Date(today);customFrom.setDate(customFrom.getDate()-6);
+  document.getElementById('dateFrom').value=isoDate(customFrom);
+  document.getElementById('dateTo').value=isoDate(customTo);
+ }
+ renderOrders();
+}
+document.getElementById('dateApply').onclick=function(){
+ var f=document.getElementById('dateFrom').value,to=document.getElementById('dateTo').value;
+ if(!f||!to){showToast(t('toastDateBad'));return;}
+ var from=startOfDay(new Date(f+'T00:00:00')),end=startOfDay(new Date(to+'T00:00:00'));
+ if(isNaN(from)||isNaN(end)||from>end){showToast(t('toastDateBad'));return;}
+ customFrom=from;customTo=end;dateRange='custom';renderOrders();
+};
+
+/* ================= ORDERS ================= */
+var orderFilter='All',openOrder=null;
+var orderFilterList=['All','New','Processing','Shipped','Complete','Cancelled'];
+function renderOrderFilters(){
+ document.getElementById('orderFilters').innerHTML=orderFilterList.map(function(f){
+  var label=(f==='All')?t('all'):stLabel(f);
+  return '<button class="chip'+(f===orderFilter?' on':'')+'" onclick="setOrderFilter(\''+f+'\')">'+label+'</button>';
+ }).join('');
+}
+function setOrderFilter(f){orderFilter=f;renderOrders();}
+function renderOrderCards(){
+ var list=rangeOrders();
+ var live=list.filter(function(o){return o.status!=='Cancelled';});
+ var sales=live.reduce(function(a,o){return a+orderTotal(o);},0);
+ var codPending=list.filter(function(o){return (o.pay==='COD'||o.bayana>0)&&o.status!=='Complete'&&o.status!=='Cancelled';})
+   .reduce(function(a,o){return a+orderBaqi(o);},0);
+ var cards=[
+  [t('cardOrders'),list.length],
+  [t('cardNew'),list.filter(function(o){return o.status==='New';}).length],
+  [t('cardPayCheck'),list.filter(function(o){return o.payCheck;}).length],
+  [t('cardProcessing'),list.filter(function(o){return o.status==='Processing';}).length],
+  [t('cardComplete'),list.filter(function(o){return o.status==='Complete';}).length],
+  [t('cardSales'),fmt(sales)],
+  [t('cardAvg'),fmt(live.length?Math.round(sales/live.length):0)],
+  [t('cardCod'),fmt(codPending)]
+ ];
+ document.getElementById('orderCards').innerHTML=cards.map(function(c){
+  return '<div class="card"><small>'+c[0]+'</small><div>'+c[1]+'</div></div>';
+ }).join('');
+}
+function orderDetailHtml(o,i){
+ var items=o.items.map(function(it){
+  return '<div class="item"><div class="thumb" style="background:'+it.color+'">'+esc(it.name.charAt(0))+'</div>'
+   +'<div class="grow"><b>'+esc(it.name)+'</b><br><small>'+fmt(it.price)+' × '+it.qty+'</small></div>'
+   +'<b>'+fmt(it.qty*it.price)+'</b></div>';
+ }).join('');
+ var bayanaHtml=o.bayana>0
+  ?'<div class="kv"><span>'+t('advancePaid')+'</span><b class="green">'+fmt(o.bayana)+'</b></div>'
+   +'<div class="kv"><span>'+t('balanceOnDelivery')+'</span><b class="red">'+fmt(orderBaqi(o))+'</b></div>'
+  :'';
+ var courierHtml=o.track
+  ?'<div class="kv"><span>'+t('courier')+'</span><b>'+esc(o.courier)+'</b></div><div class="kv"><span>'+t('trackingNo')+'</span><b>'+esc(o.track)+'</b></div>'
+  :'<div class="kv"><span>'+t('courier')+'</span><b>'+t('notShipped')+'</b></div>';
+ var statusBtns=['New','Processing','Shipped','Complete','Cancelled'].map(function(s){
+  return '<button class="stbtn'+(s===o.status?' on':'')+'" onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
+ }).join('');
+ return '<tr class="detail"><td colspan="7"><div class="dgrid">'
+  +'<div class="dbox"><h3>'+t('customer')+'</h3>'
+  +'<div class="kv"><span>'+t('name')+'</span><b>'+esc(o.name)+'</b></div>'
+  +'<div class="kv"><span>'+t('phone')+'</span><b>'+esc(o.phone)+'</b></div>'
+  +'<div class="kv"><span>'+t('altPhone')+'</span><b>'+(o.alt?esc(o.alt):'—')+'</b></div>'
+  +'<div class="kv"><span>'+t('orderDate')+'</span><b>'+dateLabel(orderDate(o))+', '+o.time+'</b></div>'
+  +'<div class="kv"><span>'+t('payment')+'</span><b>'+esc(payLabel(o.pay))+'</b></div>'
+  +(o.shot?'<div class="kv"><span>'+t('screenshot')+'</span><b><button class="btn ghost small" onclick="showToast(t(\'toastShot\'))">'+t('view')+'</button></b></div>'
+         :'<div class="kv"><span>'+t('screenshot')+'</span><b>—</b></div>')
+  +courierHtml
+  +(!o.track?'<div class="trackrow"><input id="trackInput" placeholder="'+esc(t('trackPlaceholder'))+'"><button class="btn ghost" onclick="addTrack('+i+')">'+t('addTrack')+'</button></div>':'')
+  +'</div>'
+  +'<div class="dbox"><h3>'+t('address')+'</h3>'
+  +'<div class="kv"><span>'+t('house')+'</span><b>'+esc(o.house)+'</b></div>'
+  +'<div class="kv"><span>'+t('area')+'</span><b>'+esc(o.area)+'</b></div>'
+  +'<div class="kv"><span>'+t('city')+'</span><b>'+esc(o.city)+'</b></div>'
+  +'<div class="kv"><span>'+t('landmark')+'</span><b>'+esc(lang==='ur'?o.landmarkUr:o.landmarkEn)+'</b></div>'
+  +'<div style="margin-top:14px"><button class="btn wa" onclick="showToast(t(\'toastWa\')+\''+esc(o.phone)+'\')">'+t('whatsapp')+'</button></div>'
+  +'</div>'
+  +'<div class="dbox"><h3>'+t('itemsCalc')+'</h3>'+items
+  +'<div class="total-line"><span>'+t('subtotal')+'</span><b>'+fmt(orderItemsTotal(o))+'</b></div>'
+  +'<div class="total-line"><span>'+t('deliveryFee')+'</span><b>'+(o.delivery?fmt(o.delivery):t('free'))+'</b></div>'
+  +(o.discount?'<div class="total-line"><span>'+t('discount')+'</span><b class="green">− '+fmt(o.discount)+'</b></div>':'')
+  +'<div class="total-line grand"><span>'+t('grandTotal')+'</span><span>'+fmt(orderTotal(o))+'</span></div>'
+  +bayanaHtml
+  +'</div></div>'
+  +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns+'</div>'
+  +'</td></tr>';
+}
+function renderOrders(){
+ renderDateChips();renderOrderFilters();renderOrderCards();
+ var q=document.getElementById('orderSearch').value.trim().toLowerCase();
+ var h='',shown=0;
+ orders.forEach(function(o,i){
+  if(!inRange(o))return;
+  if(orderFilter!=='All'&&o.status!==orderFilter)return;
+  if(q){
+   var hay=(o.id+' '+o.name+' '+o.phone+' '+o.alt).toLowerCase();
+   if(hay.indexOf(q)===-1)return;
+  }
+  shown++;
+  h+='<tr class="row" onclick="toggleOrder('+i+')"><td><b>#'+o.id+'</b><br><small style="color:#a08b7d">'+dateLabel(orderDate(o))+' · '+o.time+'</small></td>'
+   +'<td>'+esc(o.name)+'<br>'+esc(o.phone)+'</td><td>'+esc(o.city)+'</td><td><b>'+fmt(orderTotal(o))+'</b></td><td>'+esc(payLabel(o.pay))+'</td>'
+   +'<td><span class="status st-'+o.status+'">'+stLabel(o.status)+'</span></td>'
+   +'<td><button class="btn small">'+(openOrder===i?t('close'):t('detail'))+'</button></td></tr>';
+  if(openOrder===i)h+=orderDetailHtml(o,i);
+ });
+ document.getElementById('ordersBody').innerHTML=h;
+ document.getElementById('ordersEmpty').classList.toggle('hidden',shown>0);
+}
+function toggleOrder(i){openOrder=(openOrder===i?null:i);renderOrders();}
+function setStatus(i,s){
+ orders[i].status=s;if(s!=='New')orders[i].payCheck=false;
+ renderOrders();showToast('Order #'+orders[i].id+t('toastStatus')+stLabel(s)+t('toastDemo'));
+}
+function addTrack(i){
+ var el=document.getElementById('trackInput');
+ var v=el?el.value.trim():'';
+ if(!v){showToast(t('toastTrackFirst'));return;}
+ var parts=v.split(/\s+/);orders[i].courier=parts[0];orders[i].track=parts.slice(1).join(' ')||v;
+ renderOrders();showToast(t('toastTrackDone'));
+}
+document.getElementById('orderSearch').addEventListener('input',renderOrders);
+
+/* ================= PRODUCTS ================= */
+function loadProducts(){products=JSON.parse(JSON.stringify(SITE_PRODUCTS));}
+loadProducts();
+var productFilter='All',openProduct=null;
+function stockStatus(p){
+ if(p.stock<=0)return '<span class="status st-New">'+t('outOfStock')+'</span>';
+ if(p.stock<=8)return '<span class="status st-Processing">'+t('lowStock')+'</span>';
+ return '<span class="status st-Complete">'+t('inStock')+'</span>';
+}
+function priceHtml(p){
+ if(p.sale<p.price){
+  var off=Math.round((1-p.sale/p.price)*100);
+  return '<span class="strike">'+fmt(p.price)+'</span><br><b>'+fmt(p.sale)+'</b> <span class="green">−'+off+'%</span>';
+ }
+ return '<b>'+fmt(p.sale)+'</b>';
+}
+function renderProductFilters(){
+ var cats=['All'],counts={};
+ products.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1;if(cats.indexOf(p.cat)===-1)cats.push(p.cat);});
+ if(cats.indexOf(productFilter)===-1)productFilter='All';
+ document.getElementById('productFilters').innerHTML=cats.map(function(c){
+  var n=(c==='All')?products.length:counts[c];
+  var label=(c==='All')?t('all'):c;
+  return '<button class="chip'+(c===productFilter?' on':'')+'" onclick="setProductFilter(\''+c+'\')">'+label+' ('+n+')</button>';
+ }).join('');
+ document.getElementById('bulkScope').textContent=(productFilter==='All'
+  ?t('bulkAll').replace('{n}',products.length)
+  :t('bulkCat').replace('{n}',counts[productFilter]).replace('{c}',productFilter));
+}
+function setProductFilter(c){productFilter=c;renderProducts();}
+function renderProductCards(){
+ var cats={};products.forEach(function(p){cats[p.cat]=1;});
+ var avg=products.length?Math.round(products.reduce(function(a,p){return a+p.sale;},0)/products.length):0;
+ var cards=[
+  [t('pCardTotal'),products.length],
+  [t('pCardCats'),Object.keys(cats).length],
+  [t('pCardVisible'),products.filter(function(p){return p.visible;}).length],
+  [t('pCardHidden'),products.filter(function(p){return !p.visible;}).length],
+  [t('pCardSale'),products.filter(function(p){return p.sale<p.price;}).length],
+  [t('pCardLow'),products.filter(function(p){return p.stock>0&&p.stock<=8;}).length],
+  [t('pCardOut'),products.filter(function(p){return p.stock<=0;}).length],
+  [t('pCardAvg'),fmt(avg)]
+ ];
+ document.getElementById('productCards').innerHTML=cards.map(function(c){
+  return '<div class="card"><small>'+c[0]+'</small><div>'+c[1]+'</div></div>';
+ }).join('');
+}
+function chipsHtml(list,prefix){
+ if(!list||!list.length)return '';
+ return list.map(function(v){return '<span class="cat" style="margin:0 6px 6px 0;display:inline-block">'+prefix+esc(v)+'</span>';}).join('');
+}
+function productDetailHtml(p,i){
+ var cats=['Shoes','Handbags','Jewellery','Clothing','Beauty','Nails','Fashion'];
+ var catOpts=cats.map(function(c){return '<option'+(c===p.cat?' selected':'')+'>'+c+'</option>';}).join('');
+ var badgeOpts=['','New','Popular'].map(function(b){
+  return '<option value="'+b+'"'+(b===(p.badge||'')?' selected':'')+'>'+(b?badgeLabel(b):t('noBadge'))+'</option>';}).join('');
+ return '<tr class="detail"><td colspan="7"><div class="dgrid">'
+  +'<div class="dbox" style="text-align:center">'+(p.img?'<img class="thumb big" src="'+p.img+'" alt="'+esc(p.name)+'" style="margin:6px auto 14px;display:block">':'<div class="noimg big">'+esc(p.name.charAt(0))+'</div>')
+  +'<b style="color:#3B0B14;font-size:18px">'+esc(p.name)+'</b><br><small style="color:#a08b7d">'+esc(p.sku)+' · '+t('realPhoto')+'</small>'
+  +'<div style="margin-top:14px">'+chipsHtml(p.colors,t('colour'))+chipsHtml(p.sizes,t('size'))+'</div></div>'
+  +'<div class="dbox"><h3>'+t('detailH')+'</h3>'
+  +'<div class="kv"><span>'+t('skuId')+'</span><b>'+esc(p.sku)+'</b></div>'
+  +'<div class="kv"><span>'+t('category')+'</span><b>'+esc(p.cat)+'</b></div>'
+  +'<div class="kv"><span>'+t('badge')+'</span><b>'+(p.badge?esc(badgeLabel(p.badge)):'—')+'</b></div>'
+  +'<div class="kv"><span>'+t('regularPrice')+'</span><b>'+fmt(p.price)+'</b></div>'
+  +'<div class="kv"><span>'+t('salePrice')+'</span><b>'+fmt(p.sale)+'</b></div>'
+  +'<div class="kv"><span>'+t('stockDemo')+'</span><b>'+p.stock+'</b></div>'
+  +'<div class="kv"><span>'+t('stockStatus')+'</span><b>'+stockStatus(p)+'</b></div>'
+  +'<div class="kv"><span>'+t('onWebsite')+'</span><b>'+(p.visible?'<span class="vis vis-on">'+t('showingFull')+'</span>':'<span class="vis vis-off">'+t('hiddenFull')+'</span>')+'</b></div>'
+  +'<p style="margin:14px 0 0;line-height:1.55">'+esc(p.desc)+'</p>'
+  +'</div>'
+  +'<div class="dbox"><h3>'+t('editH')+'</h3><div class="egrid">'
+  +'<label class="full">'+t('eName')+'<input id="eName" value="'+esc(p.name)+'"></label>'
+  +'<label>'+t('ePrice')+'<input id="ePrice" type="number" value="'+p.price+'"></label>'
+  +'<label>'+t('eSale')+'<input id="eSale" type="number" value="'+p.sale+'"></label>'
+  +'<label>'+t('eStock')+'<input id="eStock" type="number" value="'+p.stock+'"></label>'
+  +'<label>'+t('eCategory')+'<select id="eCat">'+catOpts+'</select></label>'
+  +'<label>'+t('eBadge')+'<select id="eBadge">'+badgeOpts+'</select></label>'
+  +'<label>'+t('eSku')+'<input id="eSku" value="'+esc(p.sku)+'"></label>'
+  +'<label class="full">'+t('eColours')+'<input id="eColors" value="'+esc((p.colors||[]).join(', '))+'"></label>'
+  +'<label class="full">'+t('eSizes')+'<input id="eSizes" value="'+esc((p.sizes||[]).join(', '))+'"></label>'
+  +'<label class="full">'+t('eDesc')+'<textarea id="eDesc" rows="3">'+esc(p.desc)+'</textarea></label>'
+  +'</div>'
+  +'<div class="kv" style="margin-top:10px"><span>'+t('showOnSite')+'</span><label class="switch"><input type="checkbox" '+(p.visible?'checked':'')+' onchange="toggleVisible('+i+',this.checked)"><span class="slider"></span></label></div>'
+  +'<div class="dactions"><button class="btn dark" onclick="saveProduct('+i+')">'+t('save')+'</button>'
+  +'<button class="btn ghost" onclick="quickDiscount('+i+',10)">'+t('off10')+'</button>'
+  +'<button class="btn ghost" onclick="quickDiscount('+i+',0)">'+t('removeDiscount')+'</button></div>'
+  +'<small style="color:#a08b7d">'+t('saveNote')+'</small>'
+  +'</div></div></td></tr>';
+}
+function visibleProducts(){
+ var q=document.getElementById('productSearch').value.trim().toLowerCase();
+ var list=[];
+ products.forEach(function(p,i){
+  if(productFilter!=='All'&&p.cat!==productFilter)return;
+  if(q&&(p.name+' '+p.sku+' '+p.cat).toLowerCase().indexOf(q)===-1)return;
+  list.push({p:p,i:i});
+ });
+ var sort=document.getElementById('productSort').value;
+ if(sort==='priceAsc')list.sort(function(a,b){return a.p.sale-b.p.sale;});
+ else if(sort==='priceDesc')list.sort(function(a,b){return b.p.sale-a.p.sale;});
+ else if(sort==='nameAsc')list.sort(function(a,b){return a.p.name.localeCompare(b.p.name);});
+ else if(sort==='stockAsc')list.sort(function(a,b){return a.p.stock-b.p.stock;});
+ return list;
+}
+function renderProducts(){
+ renderProductFilters();renderProductCards();
+ var list=visibleProducts(),h='';
+ list.forEach(function(x){
+  var p=x.p,i=x.i;
+  h+='<tr class="row" onclick="toggleProduct('+i+')"><td>'+(p.img?'<img class="thumb" src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="noimg">'+esc(p.name.charAt(0))+'</div>')+'</td>'
+   +'<td><b>'+esc(p.name)+'</b>'+(p.badge?' <span class="cat">'+esc(badgeLabel(p.badge))+'</span>':'')+'<br><small style="color:#a08b7d">'+esc(p.sku)+'</small></td>'
+   +'<td>'+priceHtml(p)+'</td>'
+   +'<td><span class="cat">'+esc(p.cat)+'</span></td>'
+   +'<td>'+p.stock+'<br>'+stockStatus(p)+'</td>'
+   +'<td>'+(p.visible?'<span class="vis vis-on">'+t('showingSite')+'</span>':'<span class="vis vis-off">'+t('hiddenSite')+'</span>')+'</td>'
+   +'<td><button class="btn small">'+(openProduct===i?t('close'):t('detail'))+'</button></td></tr>';
+  if(openProduct===i)h+=productDetailHtml(p,i);
+ });
+ document.getElementById('productsBody').innerHTML=h;
+ document.getElementById('productsEmpty').classList.toggle('hidden',list.length>0);
+ document.getElementById('productCount').textContent=
+  t('countLine').replace('{n}',list.length).replace('{total}',products.length)
+  +(productFilter!=='All'?t('countCat')+productFilter:'');
+}
+function toggleProduct(i){openProduct=(openProduct===i?null:i);renderProducts();}
+function toggleVisible(i,v){products[i].visible=v;renderProducts();showToast(v?t('toastVisible'):t('toastHidden'));}
+function saveProduct(i){
+ var p=products[i];
+ p.name=document.getElementById('eName').value.trim()||p.name;
+ p.price=Math.max(0,+document.getElementById('ePrice').value||p.price);
+ p.sale=Math.max(0,+document.getElementById('eSale').value||p.sale);
+ p.stock=Math.max(0,+document.getElementById('eStock').value||0);
+ p.cat=document.getElementById('eCat').value;
+ p.badge=document.getElementById('eBadge').value;
+ p.sku=document.getElementById('eSku').value.trim()||p.sku;
+ p.colors=document.getElementById('eColors').value.split(',').map(function(x){return x.trim();}).filter(Boolean);
+ p.sizes=document.getElementById('eSizes').value.split(',').map(function(x){return x.trim();}).filter(Boolean);
+ p.desc=document.getElementById('eDesc').value;
+ renderProducts();showToast(t('toastSaved'));
+}
+function quickDiscount(i,pct){
+ products[i].sale=pct?Math.round(products[i].price*(100-pct)/100):products[i].price;
+ renderProducts();showToast(pct?pct+t('toastOff'):t('toastOffRemoved'));
+}
+function bulkTargets(){
+ return products.filter(function(p){return productFilter==='All'||p.cat===productFilter;});
+}
+document.getElementById('bulkApply').onclick=function(){
+ var pct=+document.getElementById('bulkPct').value;
+ if(!pct||pct<1||pct>90){showToast(t('toastPctFirst'));return;}
+ var targets=bulkTargets();
+ targets.forEach(function(p){p.sale=Math.round(p.price*(100-pct)/100);});
+ renderProducts();showToast(pct+t('toastBulk').replace('{n}',targets.length));
+};
+document.getElementById('bulkRemove').onclick=function(){
+ var targets=bulkTargets();
+ targets.forEach(function(p){p.sale=p.price;});
+ renderProducts();showToast(t('toastBulkRemoved').replace('{n}',targets.length));
+};
+var resetArmed=false,resetTimer=null;
+document.getElementById('demoReset').onclick=function(){
+ var btn=document.getElementById('demoReset');
+ if(!resetArmed){
+  resetArmed=true;btn.textContent=t('resetConfirm');
+  showToast(t('toastResetPress'));
+  clearTimeout(resetTimer);resetTimer=setTimeout(function(){resetArmed=false;btn.textContent=t('demoReset');},4000);
+  return;
+ }
+ resetArmed=false;btn.textContent=t('demoReset');
+ loadProducts();
+ productFilter='All';openProduct=null;
+ document.getElementById('productSearch').value='';
+ renderProducts();showToast(t('toastResetDone'));
+};
+document.getElementById('productSearch').addEventListener('input',renderProducts);
+document.getElementById('productSort').addEventListener('change',renderProducts);
+document.getElementById('toggleForm').onclick=function(){
+ document.getElementById('productForm').classList.toggle('hidden');
+};
+document.getElementById('npAdd').onclick=function(){
+ var n=document.getElementById('npName').value.trim();
+ var price=+document.getElementById('npPrice').value;
+ var cat=document.getElementById('npCat').value;
+ var stock=+document.getElementById('npStock').value;
+ if(!n){showToast(t('toastNameFirst'));return;}
+ if(!price||price<=0){showToast(t('toastPriceFirst'));return;}
+ products.unshift({id:'new-'+Date.now(),name:n,sku:'SAFA-NEW-'+(products.length+1),cat:cat,price:price,sale:price,
+  stock:(isNaN(stock)?0:stock),img:'',badge:'New',visible:true,
+  desc:t('newDesc'),colors:[],sizes:[]});
+ document.getElementById('npName').value='';document.getElementById('npPrice').value='';document.getElementById('npStock').value='';
+ document.getElementById('productForm').classList.add('hidden');
+ productFilter='All';document.getElementById('productSearch').value='';openProduct=0;
+ renderProducts();
+};
+
+/* ================= ROLE / TABS / LANGUAGE ================= */
+var role='owner',tab='orders';
+function applyView(){
+ var showOrders=(role!=='products'),showProducts=(role!=='orders');
+ document.getElementById('tabOrders').classList.toggle('hidden',!showOrders);
+ document.getElementById('tabProducts').classList.toggle('hidden',!showProducts);
+ document.getElementById('bigTabs').classList.toggle('single',!(showOrders&&showProducts));
+ if(role==='orders')tab='orders';
+ if(role==='products')tab='products';
+ document.getElementById('secOrders').classList.toggle('hidden',tab!=='orders');
+ document.getElementById('secProducts').classList.toggle('hidden',tab!=='products');
+ var to=document.getElementById('tabOrders'),tp=document.getElementById('tabProducts');
+ to.classList.toggle('on',tab==='orders');to.classList.toggle('off',tab!=='orders');
+ tp.classList.toggle('on',tab==='products');tp.classList.toggle('off',tab!=='products');
+}
+document.getElementById('tabOrders').onclick=function(){tab='orders';applyView();};
+document.getElementById('tabProducts').onclick=function(){tab='products';applyView();};
+document.querySelectorAll('#roleSwitch button').forEach(function(b){
+ b.onclick=function(){
+  document.querySelectorAll('#roleSwitch button').forEach(function(x){x.classList.remove('on');});
+  b.classList.add('on');role=b.dataset.role;applyView();
+ };
+});
+function setText(id,key){document.getElementById(id).textContent=t(key);}
+function applyLang(){
+ document.documentElement.lang=(lang==='ur'?'ur':'en');
+ document.querySelectorAll('#langSwitch button').forEach(function(b){
+  b.classList.toggle('on',b.dataset.lang===lang);
+ });
+ setText('demoPill','pill');setText('roleOwner','roleOwner');setText('roleOrders','roleOrders');setText('roleProducts','roleProducts');
+ setText('pageTitle','title');
+ document.getElementById('pageSub').innerHTML=t('sub');
+ setText('tabOrders','tabOrders');setText('tabProducts','tabProducts');
+ setText('dateFilterLabel','dateFilter');setText('fromLabel','from');setText('toLabel','to');setText('dateApply','apply');
+ document.getElementById('orderSearch').placeholder=t('orderSearch');
+ document.getElementById('orderHead').innerHTML=
+  '<th>'+t('thOrder')+'</th><th>'+t('thName')+'</th><th>'+t('thCity')+'</th><th>'+t('thTotal')+'</th><th>'+t('thPayment')+'</th><th>'+t('thStatus')+'</th><th></th>';
+ setText('ordersEmpty','ordersEmpty');
+ document.getElementById('productsSub').innerHTML=t('productsSub');
+ setText('toggleForm','newProduct');setText('newProductTitle','newProductTitle');
+ document.getElementById('npName').placeholder=t('npName');
+ document.getElementById('npPrice').placeholder=t('npPrice');
+ document.getElementById('npStock').placeholder=t('npStock');
+ setText('npAdd','npAdd');
+ document.getElementById('productSearch').placeholder=t('productSearch');
+ var sortEl=document.getElementById('productSort'),sortVal=sortEl.value||'default';
+ sortEl.innerHTML=
+  '<option value="default">'+t('sortDefault')+'</option>'
+  +'<option value="priceAsc">'+t('sortPriceAsc')+'</option>'
+  +'<option value="priceDesc">'+t('sortPriceDesc')+'</option>'
+  +'<option value="nameAsc">'+t('sortName')+'</option>'
+  +'<option value="stockAsc">'+t('sortStock')+'</option>';
+ sortEl.value=sortVal;
+ setText('bulkTitle','bulkTitle');
+ document.getElementById('bulkPct').placeholder=t('bulkPct');
+ setText('bulkApply','bulkApply');setText('bulkRemove','bulkRemove');
+ if(!resetArmed)setText('demoReset','demoReset');
+ document.getElementById('productHead').innerHTML=
+  '<th>'+t('thPhoto')+'</th><th>'+t('thProdName')+'</th><th>'+t('thPrice')+'</th><th>'+t('thCategory')+'</th><th>'+t('thStock')+'</th><th>'+t('thOnSite')+'</th><th></th>';
+ setText('productsEmpty','productsEmpty');
+ setText('demoNote','note');
+ renderOrders();renderProducts();
+}
+document.querySelectorAll('#langSwitch button').forEach(function(b){
+ b.onclick=function(){lang=b.dataset.lang;applyLang();};
+});
+applyLang();applyView();
+</script></body></html>
