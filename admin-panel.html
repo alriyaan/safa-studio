@@ -558,6 +558,8 @@ var orders=[
   items:[{name:'Blue City Handbag',sku:'HANDBAGS-01',qty:1,price:12500,cost:10417,color:'#8a5a6b'}]},
  {id:1093,name:'Zainab Tariq',phone:'0345 9998887',alt:'0311 7776655',house:'House 3, Block R',area:'Johar Town',city:'Lahore',landmarkEn:'Behind Emporium Mall',landmarkUr:'Emporium Mall ke peeche',daysAgo:0,time:'12:40 PM',pay:'Bank',bayana:0,shot:true,payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
   items:[{name:'Blue City Handbag',sku:'HANDBAGS-01',qty:1,price:12500,cost:10417,color:'#8a5a6b'},{name:'Green Crystal Earrings',sku:'JEWELLERY-01',qty:1,price:2450,cost:2042,color:'#5f7d5a'}]},
+ {id:1087,name:'Rabia Aslam',phone:'0307 4445566',alt:'0320 1119900',house:'House 22, Mohalla Sharifpura',area:'Jhang Road',city:'Faisalabad',landmarkEn:'Near Jhang Road chowk',landmarkUr:'Jhang Road chowk ke paas',daysAgo:0,time:'10:30 AM',pay:'U Paisa',bayana:0,shot:true,payCheck:true,courier:'',track:'',status:'New',delivery:199,discount:0,
+  items:[{name:'Classic Black Sunglasses',sku:'FASHION-01',qty:1,price:2900,cost:2417,color:'#2b2b2b'}]},
  {id:1095,name:'Maryam Ali',phone:'0333 1112223',alt:'0345 2223344',house:'House 7, Mohalla Islam Nagar',area:'Satiana Road',city:'Faisalabad',landmarkEn:'Behind Satiana Road petrol pump',landmarkUr:'Satiana Road petrol pump ke peeche',daysAgo:1,time:'11:27 AM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'',track:'',status:'Processing',delivery:199,discount:0,
   items:[{name:'Green Crystal Earrings',sku:'JEWELLERY-01',qty:1,price:2450,cost:2042,color:'#5f7d5a'},{name:'Pearl Hair Clip Set',qty:1,price:900,cost:750,color:'#a08b7d'}]},
  {id:1094,name:'Noor Fatima',phone:'0301 9876543',alt:'',house:'House 21, Street 9',area:'F-10 Markaz',city:'Islamabad',landmarkEn:'Near F-10 park',landmarkUr:'F-10 park ke qareeb',daysAgo:1,time:'9:50 AM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'Leopards',track:'LPD 778899001',status:'Shipped',delivery:0,discount:500,
@@ -572,8 +574,6 @@ var orders=[
   items:[{name:'Structured Rose Tote',sku:'HANDBAGS-03',qty:1,price:18500,cost:15417,color:'#c47a8a'}]},
  {id:1088,name:'Kiran Shahzadi',phone:'0346 7778899',alt:'',house:'House 5, Street 11',area:'G-9 Markaz',city:'Islamabad',landmarkEn:'Opposite G-9 bus stop',landmarkUr:'G-9 bus stop ke saamne',daysAgo:20,time:'7:18 PM',pay:'Easypaisa',bayana:0,shot:true,payCheck:false,courier:'TCS',track:'3344556677',status:'Delivered',delivery:0,discount:0,
   items:[{name:'Velvet Red Lipstick',sku:'BEAUTY-04',qty:2,price:1450,cost:1208,color:'#a11'}]},
- {id:1087,name:'Rabia Aslam',phone:'0307 4445566',alt:'0320 1119900',house:'House 22, Mohalla Sharifpura',area:'Jhang Road',city:'Faisalabad',landmarkEn:'Near Jhang Road chowk',landmarkUr:'Jhang Road chowk ke paas',daysAgo:28,time:'10:30 AM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'TCS',track:'4455667788',status:'Delivered',delivery:199,discount:0,
-  items:[{name:'Classic Black Sunglasses',sku:'FASHION-01',qty:1,price:2900,cost:2417,color:'#2b2b2b'}]},
  {id:1086,name:'Shazia Parveen',phone:'0335 6667788',alt:'',house:'House 41, Street 3',area:'Clifton Block 5',city:'Karachi',landmarkEn:'Near Clifton beach road',landmarkUr:'Clifton beach road ke paas',daysAgo:40,time:'4:52 PM',pay:'Bank',bayana:0,shot:true,payCheck:false,courier:'TCS',track:'5566778899',status:'Delivered',delivery:0,discount:0,
   items:[{name:'Moonphase Bracelet Watch',sku:'FASHION-07',qty:1,price:19500,cost:16250,color:'#6b6f7d'}]}
 ];
@@ -659,20 +659,30 @@ function loadOrders(){
    stored.forEach(function(o){(o.items||[]).forEach(function(it){
     if(!it.costSeeded20){if(!(it.cost!==null&&it.cost!==undefined&&isFinite(+it.cost)))it.cost=Math.round(it.price/1.2);it.costSeeded20=1;}
    });});
-   /* one-time: Payment to check shows 4 orders - JazzCash, Easypaisa,
-      Bank and a Bayana advance COD order over PKR 10,000. Screenshot
-      payments (JazzCash/Easypaisa/U Paisa/Bank) and Bayana advances
+   /* one-time: Payment to check shows 5 orders, one of every style -
+      JazzCash, Easypaisa, U Paisa, Bank and a Bayana advance COD
+      order over PKR 10,000. Screenshot payments and Bayana advances
       are always checked before Processing. */
-   if(!localStorage.getItem('safa-admin-panel-paycheck4-v1')){
-    var pc4={1098:{pay:'JazzCash',bayana:0},1097:{pay:'Easypaisa',bayana:0},
-             1096:{pay:'COD',bayana:2500},1093:{pay:'Bank',bayana:0}};
+   if(!localStorage.getItem('safa-admin-panel-paycheck5-v1')){
+    var pc5={1098:{pay:'JazzCash',bayana:0},1097:{pay:'Easypaisa',bayana:0},
+             1096:{pay:'COD',bayana:2500},1093:{pay:'Bank',bayana:0},
+             1087:{pay:'U Paisa',bayana:0}};
     stored.forEach(function(o){
-     var c=pc4[o.id];
+     var c=pc5[o.id];
      if(c){o.pay=c.pay;o.bayana=c.bayana;o.daysAgo=0;o.shot=true;o.payCheck=true;
       o.status='New';o.courier='';o.track='';if(o.checks)o.checks.pay=false;}
      else o.payCheck=false;
     });
-    localStorage.setItem('safa-admin-panel-paycheck4-v1','1');
+    /* the 5 Payment to check orders first, newest time first */
+    var pcOrder=[1098,1097,1096,1093,1087];
+    stored.sort(function(a,b){
+     var ia=pcOrder.indexOf(a.id),ib=pcOrder.indexOf(b.id);
+     if(ia!==-1&&ib!==-1)return ia-ib;
+     if(ia!==-1)return -1;
+     if(ib!==-1)return 1;
+     return 0;
+    });
+    localStorage.setItem('safa-admin-panel-paycheck5-v1','1');
    }
    orders=stored;persistOrders();
   }
