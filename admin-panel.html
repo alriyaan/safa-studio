@@ -940,6 +940,7 @@ function addTrack(i){
     so the order moves to Shipped straight away. */
  if(orders[i].status==='Processing'||orders[i].status==='New'){
   orders[i].status='Shipped';orders[i].payCheck=false;
+  if(orderFilter==='Processing')orderFilter='Shipped';
  }
  persistOrders();
  renderOrders();showToast(t('toastTrackDone'));
