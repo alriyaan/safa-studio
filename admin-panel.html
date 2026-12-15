@@ -160,25 +160,18 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .fgrid .npadd{align-self:end;height:50px;width:100%}
 .sortsel{padding:13px 16px;border:2px solid #ecd9ca;border-radius:24px;font-size:15px;background:#fff;color:#3B0B14;font-weight:bold;outline:none}
 .bulkslim{border-top:2px solid #ecd9ca;border-bottom:2px solid #ecd9ca;padding:8px 0;margin-bottom:14px}
-.bulkline{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
-.bulkline .bsel{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;flex:none;min-width:0}
-.bulkline .bsel label{display:flex;gap:8px;align-items:center;font-weight:bold;color:#3B0B14;cursor:pointer;min-height:48px;font-size:14px;white-space:nowrap}
-.bulkline .bdiscount{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;flex:1 1 auto;min-width:0}
-.bulkline .bdiscount input{width:64px;flex:none;padding:0 8px;border:2px solid #ecd9ca;border-radius:14px;font-size:15px;outline:none;height:48px;text-align:center}
-.bulkline .bdiscount #bulkApply{flex:1 1 0;min-width:118px}
-.bulkline .bdiscount #bulkRemove{flex:none;width:92px}
-.bulkline .bcat{flex:0 0 148px;min-width:0}
-.bulkline .bcat select{width:100%;height:48px;border:2px solid #D89C7E;border-radius:14px;background:#FAF7F4;font-weight:bold;font-size:13px;color:#3B0B14;padding:0 8px;outline:none;cursor:pointer}
+.bulkline{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.bulkline .bsel,.bulkline .bdiscount,.bulkline .bstock{display:contents}
+.bulkline .bsel label{display:flex;gap:7px;align-items:center;font-weight:bold;color:#3B0B14;cursor:pointer;min-height:52px;font-size:14px;white-space:nowrap;flex:none}
+.bulkline input[type=number]{width:56px;flex:0 0 56px;padding:0 6px;border:2px solid #ecd9ca;border-radius:14px;font-size:15px;outline:none;height:52px;text-align:center}
+.bulkline .bcat{flex:0 0 136px;min-width:0}
+.bulkline .bcat select{width:100%;height:52px;border:2px solid #D89C7E;border-radius:14px;background:#FAF7F4;font-weight:bold;font-size:13px;color:#3B0B14;padding:0 6px;outline:none;cursor:pointer}
 .bulkline .bcat.off{visibility:hidden}
-.bulkline .bstock{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;flex:none;min-width:0}
-.bulkline .bstock input{width:64px;flex:none;padding:0 8px;border:2px solid #ecd9ca;border-radius:14px;font-size:15px;outline:none;height:48px;text-align:center}
-.bulkslim .btn{border:2px solid transparent;white-space:nowrap;padding:0 8px;height:48px;min-height:48px;font-size:14px;text-align:center}
-.bulkline .bstock .btn{width:104px;flex:none}
-.bulkline .bstock #resetBtn{width:84px}
-.bulkline .bsel .btn{width:84px;flex:none}
-.bulkline .selcount{height:48px;display:inline-flex;align-items:center;padding:0 14px;white-space:nowrap}
-.bulkedit.off .bstock{opacity:.45}
-@media(max-width:1250px) and (min-width:801px){.bulkline{flex-wrap:wrap}.bulkline .bdiscount{order:5;flex:1 1 100%}}
+.bulkslim .btn{border:2px solid transparent;white-space:nowrap;padding:0 4px;height:52px;min-height:52px;font-size:14px;text-align:center;flex:1 1 0;min-width:0}
+.bulkline .selcount{height:52px;display:inline-flex;align-items:center;padding:0 12px;white-space:nowrap;flex:none}
+.bulkedit.off .bstockbtn,.bulkedit.off .bdiscbtn{opacity:.45}
+.bulkslim .btn:disabled{cursor:default}
+@media(max-width:1250px) and (min-width:801px){.bulkline{flex-wrap:wrap}.bulkline .bsel,.bulkline .bdiscount,.bulkline .bstock{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}.bulkline .bdiscount{order:5;flex:1 1 100%}.bulkline .bstock{flex:1 1 auto}}
 .stockcell{display:block;width:100%}
 .stockline{display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap;line-height:1.5}
 .stockline small{color:#7a5a4a;font-weight:bold;font-size:12px}
@@ -282,9 +275,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .bulkline{display:flex;flex-wrap:wrap;gap:8px}
  .bulkhint{display:block}
  .bulkhint span{display:block;text-align:left}
- .bulkline .bsel{flex:1 1 100%;flex-wrap:wrap}
- .bulkline .bdiscount{flex:1 1 100%}
- .bulkline .bstock{flex:1 1 100%}
+ .bulkline .bsel,.bulkline .bdiscount,.bulkline .bstock{display:flex;gap:8px;align-items:center;flex:1 1 100%;flex-wrap:wrap;min-width:0}
  .bulkline .bstock .btn{flex:1 1 0;width:auto}
  .bulkline .bstock #resetBtn{flex:0 0 76px;width:76px}
  .bulkline .bcat{flex:1 1 100%}
@@ -293,7 +284,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .selword{display:inline}
  tr.row td.selcell{justify-content:flex-start;gap:10px}
  .bulkline .bdiscount #bulkApply{min-width:0;font-size:13px;padding:0 4px}
- .bulkline .bdiscount #bulkRemove{width:84px;font-size:13px;padding:0 4px}
+ .bulkline .bdiscount #bulkRemove{flex:1 1 0;font-size:13px;padding:0 4px}
  .prodtable,.ordertable{table-layout:auto}
  .ordertable tr.row td{height:auto}
  #resetBtn{margin-left:auto!important}
@@ -379,19 +370,19 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <div class="bsel">
 <label><input type="checkbox" class="selcheck" id="selectAll" onchange="toggleSelectAll(this.checked)"><span id="selectAllLbl"></span></label>
 <span class="selcount zero" id="selCount"></span>
-<button class="btn ghost small hidden" id="clearSel" onclick="clearSelection()"></button>
+<button class="btn ghost" id="clearSel" onclick="clearSelection()"></button>
 </div>
 <div class="bdiscount">
 <input id="bulkPct" type="number" inputmode="numeric" min="1" max="90">
-<button class="btn" id="bulkApply"></button>
-<button class="btn ghost" id="bulkRemove"></button>
+<button class="btn bdiscbtn" id="bulkApply"></button>
+<button class="btn ghost bdiscbtn" id="bulkRemove"></button>
 </div>
 <div class="bcat off" id="bulkCatWrap"><select id="bulkCatSel" onchange="bulkCategory(this.value)"></select></div>
 <div class="bstock">
 <input id="beStockNum" type="number" inputmode="numeric" min="0" step="1">
-<button class="btn" id="beStockAdd" onclick="bulkStock(true)"></button>
-<button class="btn ghost" id="beStockSet" onclick="bulkStock(false)"></button>
-<button class="btn ghost small" id="resetBtn"></button>
+<button class="btn bstockbtn" id="beStockAdd" onclick="bulkStock(true)"></button>
+<button class="btn ghost bstockbtn" id="beStockSet" onclick="bulkStock(false)"></button>
+<button class="btn ghost" id="resetBtn"></button>
 </div>
 </div>
 <div class="bulkhint"><span id="beStockHint"></span></div>
@@ -1122,7 +1113,7 @@ function renderSelectionBar(list){
  var sc=document.getElementById('selCount');
  sc.textContent=t('selectedCount').replace('{n}',sel);
  sc.classList.toggle('zero',!sel);
- document.getElementById('clearSel').classList.toggle('hidden',!sel);
+ document.getElementById('clearSel').disabled=!sel;
  var be=document.getElementById('bulkEdit');
  be.classList.toggle('off',!sel);
  ['beStockNum','beStockAdd','beStockSet'].forEach(function(id){document.getElementById(id).disabled=!sel;});
