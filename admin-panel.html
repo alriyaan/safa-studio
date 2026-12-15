@@ -106,6 +106,9 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .bulkline{display:grid;grid-template-columns:5.4% 7.4% minmax(0,1fr) 20.1% 13.4% 12.6% 10.9% 10.9%;align-items:center}
 .bulkline .bsel{grid-column:1/5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
 .bulkline .bsel label{display:flex;gap:10px;align-items:center;font-weight:bold;color:#3B0B14;cursor:pointer;min-height:44px;font-size:15px}
+.bulkline .bcat{grid-column:5/6;padding-right:8px;min-width:0}
+.bulkline .bcat select{width:100%;height:44px;border:2px solid #D89C7E;border-radius:14px;background:#FAF7F4;font-weight:bold;font-size:13px;color:#3B0B14;padding:0 8px;outline:none;cursor:pointer}
+.bulkline .bcat.off{visibility:hidden}
 .bulkline .bstock{grid-column:6/9;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;min-width:0}
 .bulkline .bstock input{width:72px;flex:none;padding:0 10px;border:2px solid #ecd9ca;border-radius:14px;font-size:15px;outline:none;height:44px;text-align:center}
 .bulkslim .btn{border:2px solid transparent;white-space:nowrap;padding:0 8px;height:44px;min-height:44px;font-size:13px;text-align:center}
@@ -197,6 +200,8 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .sortsel{width:100%}
  .bulkline{display:flex;flex-wrap:wrap;gap:8px}
  .bulkline .bsel,.bulkline .bstock{flex:1 1 100%}
+ .bulkline .bcat{flex:1 1 100%;padding-right:0}
+ .bulkline .bcat.off{display:none}
  .bulkdiscount .btn{flex:1 1 42%;width:auto}
  .bulkline .bsel .btn{width:104px}
  .selword{display:inline}
@@ -287,6 +292,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <span class="selcount zero" id="selCount"></span>
 <button class="btn ghost small hidden" id="clearSel" onclick="clearSelection()"></button>
 </div>
+<div class="bcat off" id="bulkCatWrap"><select id="bulkCatSel" onchange="bulkCategory(this.value)"></select></div>
 <div class="bstock">
 <input id="beStockNum" type="number" inputmode="numeric" min="0" step="1">
 <button class="btn" id="beStockAdd" onclick="bulkStock(true)"></button>
@@ -361,11 +367,11 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  toastBadCost:'Write a correct cost (0 or more), or leave empty — old cost kept',
  toastPctFirst:'First enter a correct %, e.g. 10',
  selectAll:'Select all shown',selectedCount:'{n} selected',clearSel:'Clear',selectWord:'Select',
- beStockAdd:'Add stock',beStockSet:'Set stock',
+ beStockAdd:'Add stock',beStockSet:'Set stock',bulkCatPick:'Move to category',
   phStockNum:'10',
   toastSelectFirst:'First select some items (tick the boxes)',
  toastBadNum:'Write a correct number first',
- toastBulkStockAdd:'Stock added to {n} items',toastBulkStockSet:'Stock set on {n} items',
+ toastBulkStockAdd:'Stock added to {n} items',toastBulkStockSet:'Stock set on {n} items',toastBulkCat:'{n} items moved to {c}',
    toastBulk:'% discount applied to {n} products',toastBulkRemoved:'Discount removed from {n} products',
  resetConfirm:'Reset for sure? Press again — all changes will be removed',
  toastResetPress:'Press the button again to reset',
@@ -429,11 +435,11 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  toastBadCost:'Sahi cost likho (0 ya zyada), ya khaali chhod do — purani cost reh gayi',
  toastPctFirst:'Pehle sahi % likho, masalan 10',
  selectAll:'Dikhne wali sab select karo',selectedCount:'{n} select huin',clearSel:'Saaf karo',selectWord:'Select karo',
- beStockAdd:'Stock jodo',beStockSet:'Stock set karo',
+ beStockAdd:'Stock jodo',beStockSet:'Stock set karo',bulkCatPick:'Category mein bhejo',
   phStockNum:'10',
   toastSelectFirst:'Pehle kuch items select karo (dabbon par tick lagao)',
  toastBadNum:'Pehle sahi number likho',
- toastBulkStockAdd:'{n} items mein stock jud gaya',toastBulkStockSet:'{n} items ka stock set ho gaya',
+ toastBulkStockAdd:'{n} items mein stock jud gaya',toastBulkStockSet:'{n} items ka stock set ho gaya',toastBulkCat:'{n} items {c} mein chali gayin',
    toastBulk:'% discount {n} products par lag gaya',toastBulkRemoved:'{n} products ka discount hat gaya',
  resetConfirm:'Pakka reset? Dobara dabao — saari changes hat jayengi',
  toastResetPress:'Reset ke liye button dobara dabao',
@@ -699,6 +705,15 @@ function bulkStock(addMode){
  renderProducts();
  showToast(t(addMode?'toastBulkStockAdd':'toastBulkStockSet').replace('{n}',list.length));
 }
+function bulkCategory(cat){
+ if(!cat)return;
+ var list=selectedList();
+ if(list.length<2)return;
+ list.forEach(function(p){p.cat=cat;});
+ selectedKeys={};
+ renderProducts();
+ showToast(t('toastBulkCat').replace('{n}',list.length).replace('{c}',cat));
+}
 function renderSelectionBar(list){
  var sel=selectedList().length;
  var visSel=list.filter(function(x){return selectedKeys[pkey(x.p)];}).length;
@@ -712,6 +727,9 @@ function renderSelectionBar(list){
  var be=document.getElementById('bulkEdit');
  be.classList.toggle('off',!sel);
  ['beStockNum','beStockAdd','beStockSet'].forEach(function(id){document.getElementById(id).disabled=!sel;});
+ var showCat=sel>=2&&visSel<list.length;
+ document.getElementById('bulkCatWrap').classList.toggle('off',!showCat);
+ var bcs=document.getElementById('bulkCatSel');bcs.disabled=!showCat;bcs.value='';
 }
 var PRODUCT_CATS=['Shoes','Handbags','Jewellery','Clothing','Beauty','Nails','Fashion'];
 var PRODUCT_COLOURS=['Black','White','Red','Pink','Maroon','Burgundy','Brown','Beige','Golden','Gold','Rose Gold','Silver','Blue','Green','Purple','Grey','Rose','Ivory','Teal','Olive','Neon','Tortoise','Assorted','Multicolor'];
@@ -816,11 +834,13 @@ function startInlineStock(i,btn){startInline(i,'stock',btn);}
 function startInlinePrice(i,btn){startInline(i,'price',btn);}
 function startInlineCost(i,btn){startInline(i,'cost',btn);}
 function renderProductFilters(){
- var cats=['All'],counts={};
- products.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1;if(cats.indexOf(p.cat)===-1)cats.push(p.cat);});
+ var counts={};
+ products.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1;});
+ var cats=['All'].concat(PRODUCT_CATS);
+ Object.keys(counts).forEach(function(c){if(cats.indexOf(c)===-1)cats.push(c);});
  if(cats.indexOf(productFilter)===-1)productFilter='All';
  document.getElementById('productFilters').innerHTML=cats.map(function(c){
-  var n=(c==='All')?products.length:counts[c];
+  var n=(c==='All')?products.length:(counts[c]||0);
   var label=(c==='All')?t('all'):c;
   return '<button class="chip'+(c===productFilter?' on':'')+'" onclick="setProductFilter(\''+c+'\')">'+label+' ('+n+')</button>';
  }).join('');
@@ -1074,6 +1094,7 @@ function applyLang(){
  sortEl.value=sortVal;
  setText('selectAllLbl','selectAll');setText('clearSel','clearSel');
  setText('beStockAdd','beStockAdd');setText('beStockSet','beStockSet');
+ document.getElementById('bulkCatSel').innerHTML='<option value="">'+t('bulkCatPick')+'</option>'+PRODUCT_CATS.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
  document.getElementById('beStockNum').placeholder=t('phStockNum');
  setText('bulkTitle','bulkTitle');
  document.getElementById('bulkPct').placeholder=t('bulkPct');
