@@ -209,7 +209,7 @@ td.selcell label{display:inline-flex;align-items:center;justify-content:center;m
 .egrid label{font-size:13px;color:#a08b7d;font-weight:bold;letter-spacing:.5px;display:block}
 .egrid input,.egrid select,.egrid textarea{width:100%;margin-top:6px;padding:12px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;background:#fff;outline:none;font-family:Arial,sans-serif}
 .egrid .full{grid-column:1/-1}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#3B0B14;color:#fff;padding:15px 20px;border-radius:18px;font-weight:bold;font-size:15px;text-align:center;z-index:50;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s;max-width:520px;margin:0 auto}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#3B0B14;color:#fff;padding:15px 20px;border-radius:18px;font-weight:bold;font-size:15px;text-align:center;z-index:90;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s;max-width:520px;margin:0 auto}
 #toast.show{opacity:1;transform:none}
 .trackrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .trackrow input{flex:1;min-width:140px;padding:0 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;outline:none;background:#fff;height:48px}
@@ -386,6 +386,29 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .ordertable tr.row.open .msum .mchev{transform:rotate(90deg)}
  .ordertable tr.detail td{padding:16px}
 }
+
+/* mobile full-page detail: sirf usi order/product ki detail, poori screen */
+#mobileDetail{display:none}
+@media(max-width:800px){
+ body.mdopen{overflow:hidden}
+ #mobileDetail{display:block;position:fixed;inset:0;z-index:70;background:#FAF7F4;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ #mobileDetail.hidden{display:none!important}
+ .mdhead{position:sticky;top:0;z-index:2;background:#3B0B14;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(59,11,20,.25)}
+ .mdback{flex:none;background:#fff;color:#3B0B14;border:0;border-radius:999px;padding:12px 20px;font-weight:bold;font-size:16px;min-height:48px;cursor:pointer}
+ .mdtitle{min-width:0;flex:1}
+ .mdtitle b{display:block;font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mdtitle small{display:block;color:#ecd9ca;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mdbody{padding:16px 16px calc(30px + env(safe-area-inset-bottom,0px))}
+ .mdbody .dgrid{grid-template-columns:1fr;gap:14px}
+ .mdbody .dbox{padding:18px;background:#fff;border:2px solid #f3e7de}
+ .mdbody .chkbox{margin-bottom:14px}
+ .mdbody .dactions{margin-top:16px;gap:6px}
+ .mdbody .dactions .lbl{flex:1 1 100%}
+ .mdbody .dactions .stbtn{flex:1 1 0;min-width:0;padding:10px 2px;font-size:11px;letter-spacing:-.2px;min-height:44px;line-height:1.15;white-space:normal;text-align:center}
+ .mdbody .dactions .btn{flex:1 1 0;min-width:0;padding:10px 4px;font-size:13px;min-height:44px;line-height:1.15;white-space:normal;text-align:center}
+ /* date range wali line mobile par nahi, PC par waisi hi */
+ #secOrders .rangeline{display:none}
+}
 </style></head><body>
 <header><div class="headwrap"><img class="safaword" src="assets/safa-wordmark-panel.webp" alt="Safa">
 <div class="headright">
@@ -477,7 +500,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <div class="empty hidden" id="productsEmpty"></div>
 </section>
 
-</main><div id="toast" role="status" aria-live="polite"></div>
+</main><div id="mobileDetail" class="hidden" role="dialog" aria-modal="true"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* ================= LANGUAGE ================= */
 var lang='en';
@@ -494,7 +517,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  ordersEmpty:'No orders in this filter.',showAllOrders:'Show all orders',filterShowing:'Showing only:',
  cardOrders:'All orders',cardNew:'New orders',cardPayCheck:'Payment to check',cardProcessing:'Processing',
  cardDelivered:'Delivered',cardSales:'Sales',cardAvg:'Average order',cardCod:'COD / balance pending',cardProfit:'Net profit',
- detail:'View detail',viewSite:'View on site',close:'Close',
+ detail:'View detail',viewSite:'View on site',close:'Close',back:'Back',
  customer:'CUSTOMER',name:'Name',phone:'Phone',altPhone:'Second phone',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'View',courier:'Courier',notShipped:'Not shipped yet',trackingNo:'Tracking number',
  trackPlaceholder:'Tracking number, e.g. 5550001112',addTrack:'Save tracking',selectCourier:'Select courier',markDelivered:'Mark Delivered',toastDelivered:'Delivered successfully',
@@ -574,7 +597,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  ordersEmpty:'Is filter mein koi order nahi hai.',showAllOrders:'Saaray orders dikhao',filterShowing:'Sirf ye dikh rahe hain:',
  cardOrders:'Saaray orders',cardNew:'Naye orders',cardPayCheck:'Payment check',cardProcessing:'Processing',
  cardDelivered:'Deliver ho gaya',cardSales:'Kul sale',cardAvg:'Average order',cardCod:'COD / baqi amount',cardProfit:'Net profit',
- detail:'Detail dekho',viewSite:'Site par dekho',close:'Band karo',
+ detail:'Detail dekho',viewSite:'Site par dekho',close:'Band karo',back:'Wapas',
  customer:'CUSTOMER',name:'Naam',phone:'Phone',altPhone:'Doosra phone',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'Dekho',courier:'Courier',notShipped:'Abhi nahi bheja',trackingNo:'Tracking number',
  trackPlaceholder:'Tracking number, masalan 5550001112',addTrack:'Tracking save karo',selectCourier:'Courier chuno',markDelivered:'Deliver ho gaya',toastDelivered:'Kamyabi se deliver ho gaya',
@@ -1018,7 +1041,7 @@ function waCustomer(i){
   :'Assalam-o-Alaikum '+first+', this is Safa Studio. We have received your order #'+o.id+', total '+fmt(orderTotal(o))+'. Please confirm your order. Thank you.');
  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
 }
-function orderDetailHtml(o,i){
+function orderDetailInner(o,i){
  var items=o.items.map(function(it){
   return '<div class="item"><div class="thumb" style="background:'+it.color+'">'+esc(it.name.charAt(0))+'</div>'
    +'<div class="grow"><b>'+esc(it.name)+'</b><br><small>'+fmt(it.price)+' × '+it.qty+'</small>'
@@ -1037,7 +1060,7 @@ function orderDetailHtml(o,i){
   return '<button class="stbtn'+(s===o.status?' on':'')+(ready?' ready':'')+'"'+(dis?' disabled':'')
    +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
  }).join('');
- return '<tr class="detail"><td colspan="7">'+checklistHtml(o,i)+'<div class="dgrid">'
+ return checklistHtml(o,i)+'<div class="dgrid">'
   +'<div class="dbox"><h3>'+t('customer')+'</h3>'
   +'<div class="kv"><span>'+t('name')+'</span><b>'+esc(o.name)+'</b></div>'
   +'<div class="kv"><span>'+t('phone')+'</span><b>'+esc(o.phone)+'</b></div>'
@@ -1064,8 +1087,10 @@ function orderDetailHtml(o,i){
   +orderProfitHtml(o)
   +bayanaHtml
   +'</div></div>'
-  +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns+'</div>'
-  +'</td></tr>';
+  +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns+'</div>';
+}
+function orderDetailHtml(o,i){
+ return '<tr class="detail"><td colspan="7">'+orderDetailInner(o,i)+'</td></tr>';
 }
 function renderOrders(){
  renderDateChips();renderOrderFilters();renderOrderCards();
@@ -1073,8 +1098,9 @@ function renderOrders(){
  var h='',shown=0;
  orders.forEach(function(o,i){
   if(!inRange(o))return;
-  if(orderFilter==='PayCheck'){if(!o.payCheck&&openOrder!==i)return;}
-  else if(orderFilter!=='All'&&o.status!==orderFilter&&openOrder!==i)return;
+  var keepOpen=(openOrder===i)||(mobileDetail&&mobileDetail.type==='order'&&mobileDetail.i===i);
+  if(orderFilter==='PayCheck'){if(!o.payCheck&&!keepOpen)return;}
+  else if(orderFilter!=='All'&&o.status!==orderFilter&&!keepOpen)return;
   if(q){
    var hay=(o.id+' '+o.name+' '+o.phone+' '+o.alt).toLowerCase();
    if(hay.indexOf(q)===-1)return;
@@ -1085,7 +1111,7 @@ function renderOrders(){
    +'<td>'+esc(o.name)+'<br>'+esc(o.phone)+'</td><td>'+esc(o.city)+'</td><td><b>'+fmt(orderTotal(o))+'</b></td><td>'+esc(payLabel(o.pay))+payBadgeHtml(o)+'</td>'
    +'<td><span class="status st-'+o.status+'">'+stLabel(o.status)+'</span></td>'
    +'<td><button class="btn small">'+(openOrder===i?t('close'):t('detail'))+'</button></td></tr>';
-  if(openOrder===i)h+=orderDetailHtml(o,i);
+  if(openOrder===i&&!isMobilePanel())h+=orderDetailHtml(o,i);
  });
  document.getElementById('ordersBody').innerHTML=h;
  var note=document.getElementById('ordersFilterNote');
@@ -1099,8 +1125,9 @@ function renderOrders(){
  emptyEl.innerHTML='<div>'+t('ordersEmpty')+'</div>'
   +'<button class="btn" onclick="clearOrderFilters()">'+t('showAllOrders')+'</button>';
  emptyEl.classList.toggle('hidden',shown>0);
+ syncMobileDetail();
 }
-function toggleOrder(i){openOrder=(openOrder===i?null:i);renderOrders();}
+function toggleOrder(i){if(isMobilePanel()){openMobileDetail('order',i);return;}openOrder=(openOrder===i?null:i);renderOrders();}
 function setStatus(i,s){
  if(s==='Processing'&&orders[i].status==='New'&&checksLeft(orders[i])>0){
   showToast(t('chkLeft').replace('{n}',checksLeft(orders[i])));return;
@@ -1369,12 +1396,12 @@ function chipsHtml(list,prefix){
  if(!list||!list.length)return '';
  return list.map(function(v){return '<span class="cat" style="margin:0 6px 6px 0;display:inline-block">'+prefix+esc(v)+'</span>';}).join('');
 }
-function productDetailHtml(p,i){
+function productDetailInner(p,i){
  var cats=['Shoes','Handbags','Jewellery','Clothing','Beauty','Nails','Fashion'];
  var catOpts=cats.map(function(c){return '<option'+(c===p.cat?' selected':'')+'>'+c+'</option>';}).join('');
  var badgeOpts=['','New','Popular'].map(function(b){
   return '<option value="'+b+'"'+(b===(p.badge||'')?' selected':'')+'>'+(b?badgeLabel(b):t('noBadge'))+'</option>';}).join('');
- return '<tr class="detail"><td colspan="7"><div class="dgrid">'
+ return '<div class="dgrid">'
   +'<div class="dbox" style="text-align:center">'+(p.img?'<img class="thumb big" src="'+p.img+'" alt="'+esc(p.name)+'" style="margin:6px auto 14px;display:block">':'<div class="noimg big">'+esc(p.name.charAt(0))+'</div>')
   +'<b style="color:#3B0B14;font-size:18px">'+esc(p.name)+'</b><br><small style="color:#a08b7d">'+esc(p.sku)+' · '+t('realPhoto')+'</small>'
   +'<div style="margin-top:14px;text-align:left">'+colourChipsHtml(p.colors)+'<div style="margin-top:8px">'+chipsHtml(p.sizes,t('size'))+'</div></div></div>'
@@ -1411,12 +1438,16 @@ function productDetailHtml(p,i){
   +'<button class="btn ghost" onclick="quickDiscount('+i+',10)">'+t('off10')+'</button>'
   +'<button class="btn ghost" onclick="quickDiscount('+i+',0)">'+t('removeDiscount')+'</button></div>'
   +'<small style="color:#a08b7d">'+t('saveNote')+'</small>'
-  +'</div></div></td></tr>';
+  +'</div></div>';
+}
+function productDetailHtml(p,i){
+ return '<tr class="detail"><td colspan="7">'+productDetailInner(p,i)+'</td></tr>';
 }
 function visibleProducts(){
  var q=document.getElementById('productSearch').value.trim().toLowerCase();
  var list=[];
  products.forEach(function(p,i){
+  if(mobileDetail&&mobileDetail.type==='product'&&mobileDetail.i===i){list.push({p:p,i:i});return;}
   if(stockFilter==='low'&&!(siteStock(p)>0&&siteStock(p)<=8))return;
   if(stockFilter==='out'&&!(siteStock(p)<=0))return;
   if(stockFilter==='sale'&&!(p.sale<p.price))return;
@@ -1448,7 +1479,7 @@ function renderProducts(){
    +'<td class="stocktd"><button type="button" class="inlinebtn stockcell" title="'+t('editStock')+'" aria-label="'+t('editStock')+'" onclick="event.stopPropagation();startInlineStock('+i+',this)"><span class="stocknum">'+p.stock+'</span><span class="stockstatusline stockplain">'+stockStatusPlain(p)+'</span></button></td>'
    +'<td class="webcell"><span class="stocknum">'+siteStock(p)+'</span><span class="stockstatusline stockplain">'+(p.visible?t('showingSite'):t('hiddenSite'))+'</span></td>'
    +'<td><div class="detailbtns"><button class="btn small">'+(openProduct===i?t('close'):t('detail'))+'</button></div></td></tr>';
-  if(openProduct===i)h+=productDetailHtml(p,i);
+  if(openProduct===i&&!isMobilePanel())h+=productDetailHtml(p,i);
  });
  document.getElementById('productsBody').innerHTML=h;
  document.getElementById('productsEmpty').classList.toggle('hidden',list.length>0);
@@ -1461,8 +1492,9 @@ function renderProducts(){
   +(productFilter!=='All'?t('countCat')+productFilter:'');
  renderSelectionBar(list);
  persistProducts();
+ syncMobileDetail();
 }
-function toggleProduct(i){openProduct=(openProduct===i?null:i);renderProducts();}
+function toggleProduct(i){if(isMobilePanel()){openMobileDetail('product',i);return;}openProduct=(openProduct===i?null:i);renderProducts();}
 function toggleVisible(i,v){products[i].visible=v;renderProducts();showToast(v?t('toastVisible'):t('toastHidden'));}
 function saveProduct(i){
  var p=products[i];
@@ -1555,9 +1587,99 @@ document.getElementById('npAdd').onclick=function(){
  writeColourOverride(np.id,colour);
  ['npName','npPrice','npSale','npCost','npStock','npSizes','npDesc'].forEach(function(id){document.getElementById(id).value='';});
  document.getElementById('productForm').classList.add('hidden');
- productFilter='All';stockFilter='all';document.getElementById('productSearch').value='';openProduct=0;
+ productFilter='All';stockFilter='all';document.getElementById('productSearch').value='';openProduct=isMobilePanel()?null:0;
  renderProducts();showToast(t('toastSaved'));
 };
+
+
+/* ================= MOBILE FULL-PAGE DETAIL ================= */
+/* Mobile par order/product tap ho to sirf usi ki detail poori screen
+   par khulti hai. Back dabao to wapas single-line list, wahi jagah.
+   PC par purana inline detail hi chalta hai. */
+var mobileDetail=null,mobileSavedScroll=0,mobileDetailHist=false,mobileSuppressPop=false;
+function isMobilePanel(){return window.matchMedia('(max-width:800px)').matches;}
+function mobileDetailHeadHtml(){
+ var title='',sub='';
+ if(mobileDetail.type==='order'){
+  var o=orders[mobileDetail.i];if(!o)return '';
+  title='#'+o.id+' · '+o.name;
+  sub=stLabel(o.status)+' · '+fmt(orderTotal(o))+(o.payCheck?' · '+t('cardPayCheck'):'');
+ }else{
+  var p=products[mobileDetail.i];if(!p)return '';
+  title=p.name;
+  sub=p.sku+' · '+p.cat+' · '+fmt(p.sale);
+ }
+ return '<div class="mdhead"><button type="button" class="mdback" onclick="closeMobileDetail(false)">← '+t('back')+'</button>'
+  +'<div class="mdtitle"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div></div>';
+}
+function syncMobileDetail(){
+ var el=document.getElementById('mobileDetail');
+ if(!el)return;
+ if(!mobileDetail||!isMobilePanel()){
+  el.classList.add('hidden');el.innerHTML='';
+  document.body.classList.remove('mdopen');
+  return;
+ }
+ var st=el.scrollTop;
+ var inner=(mobileDetail.type==='order')
+  ?orderDetailInner(orders[mobileDetail.i],mobileDetail.i)
+  :productDetailInner(products[mobileDetail.i],mobileDetail.i);
+ el.innerHTML=mobileDetailHeadHtml()+'<div class="mdbody">'+inner+'</div>';
+ el.classList.remove('hidden');
+ document.body.classList.add('mdopen');
+ el.scrollTop=st;
+}
+function openMobileDetail(type,i){
+ mobileSavedScroll=window.scrollY||document.documentElement.scrollTop||0;
+ mobileDetail={type:type,i:i};
+ if(type==='order')openOrder=null;else openProduct=null;
+ syncMobileDetail();
+ var el=document.getElementById('mobileDetail');
+ if(el)el.scrollTop=0;
+ if(!mobileDetailHist){
+  try{history.pushState({safaMobileDetail:1},'');mobileDetailHist=true;}catch(e){}
+ }
+}
+function closeMobileDetail(fromPop){
+ if(!mobileDetail)return;
+ mobileDetail=null;
+ syncMobileDetail();
+ window.scrollTo(0,mobileSavedScroll);
+ if(mobileDetailHist&&!fromPop){
+  mobileSuppressPop=true;mobileDetailHist=false;
+  try{history.back();}catch(e){mobileSuppressPop=false;}
+ }
+ if(fromPop)mobileDetailHist=false;
+}
+window.addEventListener('popstate',function(){
+ if(mobileSuppressPop){mobileSuppressPop=false;return;}
+ if(mobileDetail)closeMobileDetail(true);
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&mobileDetail)closeMobileDetail(false);
+});
+var mobileWasMobile=isMobilePanel(),mobileResizeTimer=null;
+window.addEventListener('resize',function(){
+ clearTimeout(mobileResizeTimer);
+ mobileResizeTimer=setTimeout(function(){
+  var now=isMobilePanel();
+  if(now===mobileWasMobile)return;
+  mobileWasMobile=now;
+  if(!now&&mobileDetail){
+   var md=mobileDetail;mobileDetail=null;
+   if(mobileDetailHist){mobileSuppressPop=true;mobileDetailHist=false;try{history.back();}catch(e){mobileSuppressPop=false;}}
+   syncMobileDetail();
+   if(md.type==='order'){openOrder=md.i;renderOrders();}
+   else{openProduct=md.i;renderProducts();}
+  }else if(now&&(openOrder!==null||openProduct!==null)){
+   var type=(openOrder!==null)?'order':'product';
+   var idx=(openOrder!==null)?openOrder:openProduct;
+   openMobileDetail(type,idx);
+   if(type==='order')renderOrders();else renderProducts();
+   var el=document.getElementById('mobileDetail');if(el)el.scrollTop=0;
+  }
+ },150);
+});
 
 /* ================= ROLE / TABS / LANGUAGE ================= */
 var role='owner',tab='orders';
