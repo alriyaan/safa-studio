@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Safa Studio Admin Panel — Demo</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Safa Studio Admin Panel</title><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#ffffff;color:#2b2b2b}
 header{padding:22px 44px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f3e7de;flex-wrap:wrap;gap:14px}
 header b{letter-spacing:3px;color:#3B0B14;font-size:20px}
@@ -25,7 +25,12 @@ main{padding:34px 44px;max-width:1280px;margin:0 auto}h1{margin:0 0 8px;color:#3
 .rangeline{margin-top:12px;color:#7a5a4a;font-size:15px}
 .rangeline b{color:#3B0B14}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
-.card{background:#FAF7F4;border-radius:26px;padding:24px}.card small{color:#a08b7d}.card div{font-size:28px;font-weight:bold;color:#3B0B14;margin-top:8px;word-break:break-word}
+.card{background:#FAF7F4;border:2px solid transparent;border-radius:26px;padding:24px}.card small{color:#a08b7d}.card div{font-size:28px;font-weight:bold;color:#3B0B14;margin-top:8px;word-break:break-word}
+button.card{width:100%;text-align:left;cursor:pointer;font-family:Arial,sans-serif;min-height:44px}
+button.card:not(.active):hover{border-color:#D89C7E;background:#fff8f4}
+button.card:focus-visible{outline:3px solid #D89C7E;outline-offset:2px}
+.card.active{background:#3B0B14;border-color:#3B0B14}
+.card.active small{color:#ecd9ca}.card.active div{color:#fff}
 .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .search{flex:1;min-width:0;padding:15px 20px;border:2px solid #ecd9ca;border-radius:24px;font-size:16px;background:#FAF7F4;color:#2b2b2b;outline:none}
 .search:focus{border-color:#D89C7E;background:#fff}
@@ -118,7 +123,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .sortsel{width:100%}
  .bulkbar button{flex:1 1 42%}
  .bulkbar input{flex:1 1 90px}
- #demoReset{margin-left:0!important;flex:1 1 100%}
+ #resetBtn{margin-left:0!important;flex:1 1 100%}
  .toprow .btn{width:100%}
  table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
  tr.row{background:#FAF7F4;border-radius:18px;padding:8px 16px;margin-bottom:14px}
@@ -144,7 +149,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <button data-role="orders" id="roleOrders">Orders only</button>
 <button data-role="products" id="roleProducts">Products only</button>
 </div>
-<span class="pill" id="demoPill">ONE PANEL · DEMO</span>
+<span class="pill" id="panelPill">ONE PANEL</span>
 </div></header>
 <main>
 <h1 id="pageTitle">Admin Panel</h1>
@@ -202,7 +207,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <input id="bulkPct" type="number" min="1" max="90">
 <button class="btn" id="bulkApply"></button>
 <button class="btn ghost" id="bulkRemove"></button>
-<button class="btn ghost" id="demoReset" style="margin-left:auto"></button>
+<button class="btn ghost" id="resetBtn" style="margin-left:auto"></button>
 </div>
 <p class="countline" id="productCount"></p>
 <table><thead><tr id="productHead"></tr></thead>
@@ -210,16 +215,16 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <div class="empty hidden" id="productsEmpty"></div>
 </section>
 
-<div class="note" id="demoNote"></div>
+<div class="note" id="panelNote"></div>
 </main><div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* ================= LANGUAGE ================= */
 var lang='en';
 var L={
 en:{
- pill:'ONE PANEL · DEMO',roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
+ pill:'ONE PANEL',roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  title:'Admin Panel',
- sub:'Everything in one place, with two sections inside — Orders and Products. <b>This is a testing demo: the products, photos and prices are from the real website; stock and orders are demo data, and changes do not go to the live website.</b>',
+ sub:'Everything in one place, with two sections inside — Orders and Products. <b>The products, photos and prices are from the real website; stock and orders are testing data, and changes do not go to the live website.</b>',
  tabOrders:'Orders',tabProducts:'Products',
  dateFilter:'DATE FILTER',today:'Today',last2:'Last 2 days',last7:'Last 7 days',last15:'Last 15 days',last30:'Last 30 days',custom:'Custom',
  from:'From',to:'To',apply:'Apply',
@@ -239,16 +244,16 @@ en:{
  grandTotal:'Grand total',advancePaid:'Advance paid',balanceOnDelivery:'Balance on delivery',
  changeStatus:'CHANGE STATUS:',
  advance:'Advance 20%',bank:'Bank transfer',
- toastShot:'Demo: the payment screenshot will open here',
- toastWa:'Demo: WhatsApp will open for the customer — ',
- toastStatus:' status is now: ',toastDemo:' (demo)',
+ toastShot:'The payment screenshot will open here',
+ toastWa:'WhatsApp will open for the customer — ',
+ toastStatus:' status is now: ',toastSuffix:'',
  toastTrackFirst:'First write the courier and tracking number, e.g. TCS 5550001112',
- toastTrackDone:'Tracking added (demo)',
- productsSub:'Products / Catalog — all <b>70 products</b> from the website, with real photos and prices. <b>Stock is demo data</b> (testing only, nothing changes on the live website).',
- newProduct:'+ New Product',newProductTitle:'Add a New Product (demo)',npName:'Product name',npPrice:'Price PKR',npStock:'Stock',npAdd:'Add',
+ toastTrackDone:'Tracking added',
+ productsSub:'Products / Catalog — all <b>70 products</b> from the website, with real photos and prices. <b>Stock is testing data</b> (nothing changes on the live website).',
+ newProduct:'+ New Product',newProductTitle:'Add a New Product',npName:'Product name',npPrice:'Price PKR',npStock:'Stock',npAdd:'Add',
  productSearch:'Search by name, SKU or category...',
  sortDefault:'Sort: Original order',sortPriceAsc:'Price: low to high',sortPriceDesc:'Price: high to low',sortName:'Name: A to Z',sortStock:'Stock: lowest first',
- bulkTitle:'Bulk discount (testing):',bulkPct:'% e.g. 10',bulkApply:'Apply % discount',bulkRemove:'Remove discount',demoReset:'Reset demo',
+ bulkTitle:'Bulk discount (testing):',bulkPct:'% e.g. 10',bulkApply:'Apply % discount',bulkRemove:'Remove discount',resetBtn:'Reset',
  bulkAll:'On all {n} products',bulkCat:'On {n} products in {c}',
  thPhoto:'PHOTO',thProdName:'NAME / SKU',thPrice:'PRICE',thCategory:'CATEGORY',thStock:'STOCK',thOnSite:'ON WEBSITE',
  productsEmpty:'No products found — try a different search or category.',
@@ -258,29 +263,29 @@ en:{
  countLine:'Showing {n} of {total} products',countCat:' — category: ',
  realPhoto:'real photo from the website',colour:'Colour: ',size:'Size: ',
  detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Regular price',salePrice:'Sale price',
- stockDemo:'Stock (demo)',stockStatus:'Stock status',onWebsite:'On website',showingFull:'Showing on website',hiddenFull:'Hidden from website',
- editH:'EDIT EASILY (demo)',eName:'Name',ePrice:'Regular price PKR',eSale:'Sale price PKR',eStock:'Stock',
+ stockLbl:'Stock',stockStatus:'Stock status',onWebsite:'On website',showingFull:'Showing on website',hiddenFull:'Hidden from website',
+ editH:'EDIT EASILY',eName:'Name',ePrice:'Regular price PKR',eSale:'Sale price PKR',eStock:'Stock',
  eCategory:'Category',eBadge:'Badge',noBadge:'No badge',eSku:'SKU',eColours:'Colours (separated by commas)',
  eSizes:'Sizes (separated by commas)',eDesc:'Description',showOnSite:'Show on website',
  save:'Save',off10:'10% off',removeDiscount:'Remove discount',
- saveNote:'Saving only happens in this demo; nothing goes to the live website.',
+ saveNote:'Saving only happens on this page; nothing goes to the live website.',
  badgeNew:'New',badgePopular:'Popular',
- toastVisible:'The product will show on the website (demo)',toastHidden:'The product is now hidden (demo)',
- toastSaved:'Saved (demo) — the list has updated',toastOff:'% off applied (demo)',toastOffRemoved:'Discount removed (demo)',
+ toastVisible:'The product will show on the website',toastHidden:'The product is now hidden',
+ toastSaved:'Saved — the list has updated',toastOff:'% off applied',toastOffRemoved:'Discount removed',
  toastPctFirst:'First enter a correct %, e.g. 10',
- toastBulk:'% discount applied to {n} products (demo)',toastBulkRemoved:'Discount removed from {n} products (demo)',
+ toastBulk:'% discount applied to {n} products',toastBulkRemoved:'Discount removed from {n} products',
  resetConfirm:'Reset for sure? Press again — all testing changes will be removed',
  toastResetPress:'Press the button again to reset',
- toastResetDone:'Demo reset — all 70 products are back to their original state',
+ toastResetDone:'Reset done — all 70 products are back to their original state',
  toastNameFirst:'First write the product name',toastPriceFirst:'Enter a correct price',
- newDesc:'New demo product — description to be written later.',
- note:'This is a testing demo — it is not connected to the live website. All 70 products are from the website, with their real photos and prices; stock is demo data and orders are demo data. Any change you make here stays on this page only; close the page and open it again and everything returns to its original state. Click any order or product to open its full detail. Try changing the role at the top: the Orders-only role cannot see Products, the Products-only role cannot see Orders, and the Owner sees both. In the real panel this same data will come from WooCommerce.',
+ newDesc:'New product — description to be written later.',
+ note:'All 70 products are from the website, with their real photos and prices; stock and orders are testing data. Any change you make here stays on this page only; close the page and open it again and everything returns to its original state. Click any order or product to open its full detail. Try changing the role at the top: the Orders-only role cannot see Products, the Products-only role cannot see Orders, and the Owner sees both. In the real panel this same data will come from WooCommerce.',
  toastDateBad:'Please pick a correct From and To date.'
 },
 ur:{
- pill:'EK PANEL · DEMO',roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
+ pill:'EK PANEL',roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  title:'Admin Panel',
- sub:'Ek hi jagah, andar do hisay — Orders aur Products. <b>Ye testing demo hai: products, tasveerein aur prices asal website walay hain; stock aur orders demo hain, aur changes live website par nahi jate.</b>',
+ sub:'Ek hi jagah, andar do hisay — Orders aur Products. <b>Products, tasveerein aur prices asal website walay hain; stock aur orders testing data hain, aur changes live website par nahi jate.</b>',
  tabOrders:'Orders',tabProducts:'Products',
  dateFilter:'DATE FILTER',today:'Aaj',last2:'Pichle 2 din',last7:'Pichle 7 din',last15:'Pichle 15 din',last30:'Pichle 30 din',custom:'Custom',
  from:'Se',to:'Tak',apply:'Lagao',
@@ -300,16 +305,16 @@ ur:{
  grandTotal:'Kul total',advancePaid:'Bayana diya',balanceOnDelivery:'Delivery par baqi',
  changeStatus:'STATUS BADLO:',
  advance:'Bayana 20%',bank:'Bank transfer',
- toastShot:'Demo: payment screenshot yahan khulega',
- toastWa:'Demo: customer ko WhatsApp khulega — ',
- toastStatus:' ka status: ',toastDemo:' (demo)',
+ toastShot:'Payment screenshot yahan khulega',
+ toastWa:'Customer ko WhatsApp khulega — ',
+ toastStatus:' ka status: ',toastSuffix:'',
  toastTrackFirst:'Pehle courier aur tracking number likho, masalan TCS 5550001112',
- toastTrackDone:'Tracking lag gaya (demo)',
- productsSub:'Products / Catalog — website ke saaray <b>70 products</b>, tasveerein aur price asal website walay, <b>stock demo hai</b> (demo testing, live website par change nahi jata).',
- newProduct:'+ Naya Product',newProductTitle:'Naya Product Jodo (demo)',npName:'Product ka naam',npPrice:'Price PKR',npStock:'Stock',npAdd:'Jod Do',
+ toastTrackDone:'Tracking lag gaya',
+ productsSub:'Products / Catalog — website ke saaray <b>70 products</b>, tasveerein aur price asal website walay, <b>stock testing data hai</b> (live website par change nahi jata).',
+ newProduct:'+ Naya Product',newProductTitle:'Naya Product Jodo',npName:'Product ka naam',npPrice:'Price PKR',npStock:'Stock',npAdd:'Jod Do',
  productSearch:'Naam, SKU ya category likh kar dhoondo...',
  sortDefault:'Sort: Asal order',sortPriceAsc:'Price: kam se zyada',sortPriceDesc:'Price: zyada se kam',sortName:'Naam: A se Z',sortStock:'Stock: kam pehle',
- bulkTitle:'Bulk discount (testing):',bulkPct:'% masalan 10',bulkApply:'% Discount lagao',bulkRemove:'Discount hatao',demoReset:'Demo reset karo',
+ bulkTitle:'Bulk discount (testing):',bulkPct:'% masalan 10',bulkApply:'% Discount lagao',bulkRemove:'Discount hatao',resetBtn:'Reset karo',
  bulkAll:'Sab {n} products par',bulkCat:'{c} ke {n} products par',
  thPhoto:'TASVEER',thProdName:'NAAM / SKU',thPrice:'PRICE',thCategory:'CATEGORY',thStock:'STOCK',thOnSite:'WEBSITE PAR',
  productsEmpty:'Koi product nahi mila — search ya category badal kar dekho.',
@@ -319,23 +324,23 @@ ur:{
  countLine:'{total} mein se {n} products dikh rahe hain',countCat:' — category: ',
  realPhoto:'website wali asal tasveer',colour:'Rang: ',size:'Size: ',
  detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Asal price',salePrice:'Sale price',
- stockDemo:'Stock (demo)',stockStatus:'Stock status',onWebsite:'Website par',showingFull:'Dikh raha hai',hiddenFull:'Chhupa hai',
- editH:'ASAANI SE BADLO (demo)',eName:'Naam',ePrice:'Asal price PKR',eSale:'Sale price PKR',eStock:'Stock',
+ stockLbl:'Stock',stockStatus:'Stock status',onWebsite:'Website par',showingFull:'Dikh raha hai',hiddenFull:'Chhupa hai',
+ editH:'ASAANI SE BADLO',eName:'Naam',ePrice:'Asal price PKR',eSale:'Sale price PKR',eStock:'Stock',
  eCategory:'Category',eBadge:'Badge',noBadge:'Koi badge nahi',eSku:'SKU',eColours:'Rang (comma se alag)',
  eSizes:'Size (comma se alag)',eDesc:'Description',showOnSite:'Website par dikhao',
  save:'Save karo',off10:'10% off',removeDiscount:'Discount hatao',
- saveNote:'Save sirf is demo mein hota hai, live website par kuch nahi jata.',
+ saveNote:'Save sirf is page par hota hai, live website par kuch nahi jata.',
  badgeNew:'Naya',badgePopular:'Mashhoor',
- toastVisible:'Product website par dikhega (demo)',toastHidden:'Product chhupa diya (demo)',
- toastSaved:'Save ho gaya (demo) — list mein foran badal gaya',toastOff:'% off lag gaya (demo)',toastOffRemoved:'Discount hat gaya (demo)',
+ toastVisible:'Product website par dikhega',toastHidden:'Product chhupa diya',
+ toastSaved:'Save ho gaya — list mein foran badal gaya',toastOff:'% off lag gaya',toastOffRemoved:'Discount hat gaya',
  toastPctFirst:'Pehle sahi % likho, masalan 10',
- toastBulk:'% discount {n} products par lag gaya (demo)',toastBulkRemoved:'{n} products ka discount hat gaya (demo)',
+ toastBulk:'% discount {n} products par lag gaya',toastBulkRemoved:'{n} products ka discount hat gaya',
  resetConfirm:'Pakka reset? Dobara dabao — saari testing changes hat jayengi',
  toastResetPress:'Reset ke liye button dobara dabao',
- toastResetDone:'Demo reset ho gaya — 70 products asal halat mein wapas',
+ toastResetDone:'Reset ho gaya — 70 products asal halat mein wapas',
  toastNameFirst:'Pehle product ka naam likho',toastPriceFirst:'Sahi price likho',
- newDesc:'Naya demo product — description baad mein likhi jayegi.',
- note:'Testing demo hai — live website par nahi lagaya. Products website walay saaray 70 hain, un ki tasveerein aur price asal website walay hain, stock demo hai, orders demo hain. Jo change yahan karo ge woh sirf is page par rahega, page band kar ke dobara kholo ge to asal halat wapas aa jayegi. Kisi order ya product par click karo, poori detail khul jayegi. Upar role badal kar dekho: Orders walay ko Products nazar nahi aayega, Products walay ko Orders nazar nahi aayega, Owner ko dono. Asal panel mein yehi data WooCommerce se aayega.',
+ newDesc:'Naya product — description baad mein likhi jayegi.',
+ note:'Products website walay saaray 70 hain, un ki tasveerein aur price asal website walay hain, stock aur orders testing data hain. Jo change yahan karo ge woh sirf is page par rahega, page band kar ke dobara kholo ge to asal halat wapas aa jayegi. Kisi order ya product par click karo, poori detail khul jayegi. Upar role badal kar dekho: Orders walay ko Products nazar nahi aayega, Products walay ko Orders nazar nahi aayega, Owner ko dono. Asal panel mein yehi data WooCommerce se aayega.',
  toastDateBad:'Sahi From aur To date chuno.'
 }};
 function t(k){return L[lang][k]||L.en[k]||k;}
@@ -345,7 +350,7 @@ function badgeLabel(b){if(b==='New')return t('badgeNew');if(b==='Popular')return
 
 /* ================= DATA ================= */
 /* daysAgo: 0 = today. Dates are worked out from the real today,
-   so every date-filter range always has demo orders in it. */
+   so every date-filter range always has orders in it. */
 var orders=[
  {id:1098,name:'Fatima Noor',phone:'0300 1234567',alt:'0321 5554433',house:'House 12, Street 4',area:'Madina Town',city:'Faisalabad',landmarkEn:'Near Madina Town clock tower',landmarkUr:'Madina Town clock tower ke paas',daysAgo:0,time:'6:42 PM',pay:'JazzCash',bayana:0,shot:true,payCheck:true,courier:'',track:'',status:'New',delivery:199,discount:0,
   items:[{name:'Two-Tone Slides',qty:1,price:4900,color:'#b07d5f'}]},
@@ -537,7 +542,7 @@ function renderOrders(){
 function toggleOrder(i){openOrder=(openOrder===i?null:i);renderOrders();}
 function setStatus(i,s){
  orders[i].status=s;if(s!=='New')orders[i].payCheck=false;
- renderOrders();showToast('Order #'+orders[i].id+t('toastStatus')+stLabel(s)+t('toastDemo'));
+ renderOrders();showToast('Order #'+orders[i].id+t('toastStatus')+stLabel(s)+t('toastSuffix'));
 }
 function addTrack(i){
  var el=document.getElementById('trackInput');
@@ -551,7 +556,7 @@ document.getElementById('orderSearch').addEventListener('input',renderOrders);
 /* ================= PRODUCTS ================= */
 function loadProducts(){products=JSON.parse(JSON.stringify(SITE_PRODUCTS));}
 loadProducts();
-var productFilter='All',openProduct=null;
+var productFilter='All',openProduct=null,stockFilter='all';
 function stockStatus(p){
  if(p.stock<=0)return '<span class="status st-New">'+t('outOfStock')+'</span>';
  if(p.stock<=8)return '<span class="status st-Processing">'+t('lowStock')+'</span>';
@@ -582,18 +587,26 @@ function renderProductCards(){
  var cats={};products.forEach(function(p){cats[p.cat]=1;});
  var avg=products.length?Math.round(products.reduce(function(a,p){return a+p.sale;},0)/products.length):0;
  var cards=[
-  [t('pCardTotal'),products.length],
-  [t('pCardCats'),Object.keys(cats).length],
-  [t('pCardVisible'),products.filter(function(p){return p.visible;}).length],
-  [t('pCardHidden'),products.filter(function(p){return !p.visible;}).length],
-  [t('pCardSale'),products.filter(function(p){return p.sale<p.price;}).length],
-  [t('pCardLow'),products.filter(function(p){return p.stock>0&&p.stock<=8;}).length],
-  [t('pCardOut'),products.filter(function(p){return p.stock<=0;}).length],
-  [t('pCardAvg'),fmt(avg)]
+  [t('pCardTotal'),products.length,'all'],
+  [t('pCardCats'),Object.keys(cats).length,null],
+  [t('pCardVisible'),products.filter(function(p){return p.visible;}).length,null],
+  [t('pCardHidden'),products.filter(function(p){return !p.visible;}).length,'hidden'],
+  [t('pCardSale'),products.filter(function(p){return p.sale<p.price;}).length,'sale'],
+  [t('pCardLow'),products.filter(function(p){return p.stock>0&&p.stock<=8;}).length,'low'],
+  [t('pCardOut'),products.filter(function(p){return p.stock<=0;}).length,'out'],
+  [t('pCardAvg'),fmt(avg),null]
  ];
  document.getElementById('productCards').innerHTML=cards.map(function(c){
+  if(c[2])return '<button type="button" class="card clickable'+(stockFilter===c[2]?' active':'')+'" data-stock-filter="'+c[2]+'" aria-pressed="'+(stockFilter===c[2])+'" onclick="setStockFilter(\''+c[2]+'\')"><small>'+c[0]+'</small><div>'+c[1]+'</div></button>';
   return '<div class="card"><small>'+c[0]+'</small><div>'+c[1]+'</div></div>';
  }).join('');
+}
+function setStockFilter(f){
+ stockFilter=f;productFilter='All';openProduct=null;
+ document.getElementById('productSearch').value='';
+ renderProducts();
+ var el=document.getElementById('productCount');
+ if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function chipsHtml(list,prefix){
  if(!list||!list.length)return '';
@@ -614,7 +627,7 @@ function productDetailHtml(p,i){
   +'<div class="kv"><span>'+t('badge')+'</span><b>'+(p.badge?esc(badgeLabel(p.badge)):'—')+'</b></div>'
   +'<div class="kv"><span>'+t('regularPrice')+'</span><b>'+fmt(p.price)+'</b></div>'
   +'<div class="kv"><span>'+t('salePrice')+'</span><b>'+fmt(p.sale)+'</b></div>'
-  +'<div class="kv"><span>'+t('stockDemo')+'</span><b>'+p.stock+'</b></div>'
+  +'<div class="kv"><span>'+t('stockLbl')+'</span><b>'+p.stock+'</b></div>'
   +'<div class="kv"><span>'+t('stockStatus')+'</span><b>'+stockStatus(p)+'</b></div>'
   +'<div class="kv"><span>'+t('onWebsite')+'</span><b>'+(p.visible?'<span class="vis vis-on">'+t('showingFull')+'</span>':'<span class="vis vis-off">'+t('hiddenFull')+'</span>')+'</b></div>'
   +'<p style="margin:14px 0 0;line-height:1.55">'+esc(p.desc)+'</p>'
@@ -642,6 +655,10 @@ function visibleProducts(){
  var q=document.getElementById('productSearch').value.trim().toLowerCase();
  var list=[];
  products.forEach(function(p,i){
+  if(stockFilter==='low'&&!(p.stock>0&&p.stock<=8))return;
+  if(stockFilter==='out'&&!(p.stock<=0))return;
+  if(stockFilter==='sale'&&!(p.sale<p.price))return;
+  if(stockFilter==='hidden'&&p.visible)return;
   if(productFilter!=='All'&&p.cat!==productFilter)return;
   if(q&&(p.name+' '+p.sku+' '+p.cat).toLowerCase().indexOf(q)===-1)return;
   list.push({p:p,i:i});
@@ -671,6 +688,10 @@ function renderProducts(){
  document.getElementById('productsEmpty').classList.toggle('hidden',list.length>0);
  document.getElementById('productCount').textContent=
   t('countLine').replace('{n}',list.length).replace('{total}',products.length)
+  +(stockFilter==='low'?' — '+t('pCardLow'):'')
+  +(stockFilter==='out'?' — '+t('pCardOut'):'')
+  +(stockFilter==='sale'?' — '+t('pCardSale'):'')
+  +(stockFilter==='hidden'?' — '+t('pCardHidden'):'')
   +(productFilter!=='All'?t('countCat')+productFilter:'');
 }
 function toggleProduct(i){openProduct=(openProduct===i?null:i);renderProducts();}
@@ -709,17 +730,17 @@ document.getElementById('bulkRemove').onclick=function(){
  renderProducts();showToast(t('toastBulkRemoved').replace('{n}',targets.length));
 };
 var resetArmed=false,resetTimer=null;
-document.getElementById('demoReset').onclick=function(){
- var btn=document.getElementById('demoReset');
+document.getElementById('resetBtn').onclick=function(){
+ var btn=document.getElementById('resetBtn');
  if(!resetArmed){
   resetArmed=true;btn.textContent=t('resetConfirm');
   showToast(t('toastResetPress'));
-  clearTimeout(resetTimer);resetTimer=setTimeout(function(){resetArmed=false;btn.textContent=t('demoReset');},4000);
+  clearTimeout(resetTimer);resetTimer=setTimeout(function(){resetArmed=false;btn.textContent=t('resetBtn');},4000);
   return;
  }
- resetArmed=false;btn.textContent=t('demoReset');
+ resetArmed=false;btn.textContent=t('resetBtn');
  loadProducts();
- productFilter='All';openProduct=null;
+ productFilter='All';stockFilter='all';openProduct=null;
  document.getElementById('productSearch').value='';
  renderProducts();showToast(t('toastResetDone'));
 };
@@ -740,7 +761,7 @@ document.getElementById('npAdd').onclick=function(){
   desc:t('newDesc'),colors:[],sizes:[]});
  document.getElementById('npName').value='';document.getElementById('npPrice').value='';document.getElementById('npStock').value='';
  document.getElementById('productForm').classList.add('hidden');
- productFilter='All';document.getElementById('productSearch').value='';openProduct=0;
+ productFilter='All';stockFilter='all';document.getElementById('productSearch').value='';openProduct=0;
  renderProducts();
 };
 
@@ -773,7 +794,7 @@ function applyLang(){
  document.querySelectorAll('#langSwitch button').forEach(function(b){
   b.classList.toggle('on',b.dataset.lang===lang);
  });
- setText('demoPill','pill');setText('roleOwner','roleOwner');setText('roleOrders','roleOrders');setText('roleProducts','roleProducts');
+ setText('panelPill','pill');setText('roleOwner','roleOwner');setText('roleOrders','roleOrders');setText('roleProducts','roleProducts');
  setText('pageTitle','title');
  document.getElementById('pageSub').innerHTML=t('sub');
  setText('tabOrders','tabOrders');setText('tabProducts','tabProducts');
@@ -800,11 +821,11 @@ function applyLang(){
  setText('bulkTitle','bulkTitle');
  document.getElementById('bulkPct').placeholder=t('bulkPct');
  setText('bulkApply','bulkApply');setText('bulkRemove','bulkRemove');
- if(!resetArmed)setText('demoReset','demoReset');
+ if(!resetArmed)setText('resetBtn','resetBtn');
  document.getElementById('productHead').innerHTML=
   '<th>'+t('thPhoto')+'</th><th>'+t('thProdName')+'</th><th>'+t('thPrice')+'</th><th>'+t('thCategory')+'</th><th>'+t('thStock')+'</th><th>'+t('thOnSite')+'</th><th></th>';
  setText('productsEmpty','productsEmpty');
- setText('demoNote','note');
+ setText('panelNote','note');
  renderOrders();renderProducts();
 }
 document.querySelectorAll('#langSwitch button').forEach(function(b){
