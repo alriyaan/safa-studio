@@ -140,14 +140,15 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 /* category + status filter lines: same left/right edges, same height, equal chips filling the line */
 #productFilters,#orderFilters{display:grid;gap:8px;width:100%}
 #productFilters{grid-template-columns:repeat(8,1fr)}
-#orderFilters{grid-template-columns:repeat(7,1fr)}
+#orderFilters{grid-template-columns:repeat(6,1fr)}
 #productFilters .chip,#orderFilters .chip{width:auto;min-width:0;flex:none;padding:10px 2px}
 #secOrders .toolbar{flex-direction:column;align-items:stretch}
 #secOrders .toolbar .search{width:100%;flex:none}
 @media(min-width:801px){
  .headwrap{padding-top:12px;padding-bottom:12px}
  #secOrders{padding-top:15px}
- #secOrders .toolbar{margin-bottom:78px}
+ #secOrders .toolbar{margin-bottom:78px;gap:20px}
+ #productFilters{margin-bottom:78px!important}
  main{padding-top:16px}
  .big{margin-bottom:18px}.big button{height:82px;padding:20px;font-size:24px}
  .datebar{padding:10px 20px 10px 22px;margin-bottom:12px}
@@ -161,7 +162,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #secOrders .toolbar .search{padding:11px 20px}
  #productCards{margin-top:28px!important;gap:22px}
  #productCards .card{height:104px}
- #secProducts .toolbar{margin-bottom:34px}
+ #secProducts .toolbar{margin-bottom:42px}
 }
 @media(max-width:900px){.dgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){
@@ -181,7 +182,8 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .search{width:100%;flex:1 1 100%}
  .chips{width:100%}
  .chip{flex:1 1 30%;width:auto;padding:10px 4px}
- #productFilters,#orderFilters{grid-template-columns:repeat(4,1fr)}
+ #productFilters{grid-template-columns:repeat(4,1fr)}
+ #orderFilters{grid-template-columns:repeat(3,1fr)}
  #productFilters .chip,#orderFilters .chip{font-size:11px;padding:10px 1px;letter-spacing:-.2px}
  .sortsel{width:100%}
  .bulkbar button{flex:1 1 42%}
