@@ -794,7 +794,7 @@ document.getElementById('dateApply').onclick=function(){
 /* ================= ORDERS ================= */
 var orderFilter='All',openOrder=null;
 var orderFilterList=['All','New','PayCheck','Processing','Shipped','Delivered','Cancelled'];
-var COURIERS=['TCS','Leopards','PostEx','Trax','CallCourier','M&P','BlueEx','Pakistan Post'];
+var COURIERS=['TCS','Leopards','PostEx','Pakistan Post'];
 var ORDERS_KEY='safa-admin-panel-orders-v1';
 function persistOrders(){try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders));}catch(e){}}
 function loadOrders(){
