@@ -52,6 +52,15 @@ tr.detail td{background:#fff;border:2px solid #f3e7de;border-radius:22px;padding
 .thumb.big{width:150px;height:150px;border-radius:24px;font-size:56px}
 img.thumb{object-fit:cover;background:#FAF7F4}
 .cat{background:#f3e7de;color:#3B0B14;padding:5px 12px;border-radius:14px;font-size:13px;font-weight:bold;white-space:nowrap}
+.inlinebtn{background:transparent;border:2px dashed #ecd9ca;border-radius:16px;padding:8px 10px;cursor:pointer;font-size:15px;color:#2b2b2b;text-align:left;min-height:44px;line-height:1.45}
+.inlinebtn:hover,.inlinebtn:focus-visible{border-color:#D89C7E;background:#fff8f4;outline:none}
+.editmark{color:#D89C7E;font-weight:bold}
+.inlineinput{width:118px;max-width:100%;padding:10px 12px;border:2px solid #D89C7E;border-radius:14px;font-size:16px;background:#fff;outline:none;min-height:44px;color:#2b2b2b}
+.inlinecat{background:#f3e7de;color:#3B0B14;border:2px dashed #D89C7E;padding:10px 8px;border-radius:14px;font-size:15px;font-weight:bold;cursor:pointer;min-height:44px;max-width:158px;outline:none}
+.inlinecat:focus-visible{border-style:solid}
+.pricecell{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.costbtn{font-size:13px;padding:6px 10px;min-height:36px;color:#7a5a4a}
+.marginline{font-size:13px;font-weight:bold}
 .note{margin-top:24px;border:1px dashed #D89C7E;border-radius:20px;padding:16px;color:#7a5a4a;background:#fff8f4;line-height:1.6}
 .toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:14px;flex-wrap:wrap}
 .hidden{display:none!important}
@@ -272,6 +281,11 @@ en:{
  badgeNew:'New',badgePopular:'Popular',
  toastVisible:'The product will show on the website',toastHidden:'The product is now hidden',
  toastSaved:'Saved — the list has updated',toastOff:'% off applied',toastOffRemoved:'Discount removed',
+ editStock:'Tap to change stock',editPrice:'Tap to change price',editCategory:'Change category',
+ toastBadStock:'Write a correct stock number (0 or more) — old stock kept',
+ toastBadPrice:'Write a correct price — old price kept',
+ costLbl:'Cost price',addCost:'Add cost',marginLbl:'Margin',editCost:'Tap to write cost price',
+ toastBadCost:'Write a correct cost (0 or more), or leave empty — old cost kept',
  toastPctFirst:'First enter a correct %, e.g. 10',
  toastBulk:'% discount applied to {n} products',toastBulkRemoved:'Discount removed from {n} products',
  resetConfirm:'Reset for sure? Press again — all testing changes will be removed',
@@ -279,7 +293,7 @@ en:{
  toastResetDone:'Reset done — all 70 products are back to their original state',
  toastNameFirst:'First write the product name',toastPriceFirst:'Enter a correct price',
  newDesc:'New product — description to be written later.',
- note:'All 70 products are from the website, with their real photos and prices; stock and orders are testing data. Any change you make here stays on this page only; close the page and open it again and everything returns to its original state. Click any order or product to open its full detail. Try changing the role at the top: the Orders-only role cannot see Products, the Products-only role cannot see Orders, and the Owner sees both. In the real panel this same data will come from WooCommerce.',
+ note:'All 70 products are from the website, with their real photos and prices; stock and orders are testing data. Any change you make here is saved in this browser only, so refreshing keeps it; press Reset to return to the original state. Nothing goes to the live website. Stock, price and category can be changed right in the list — tap them, write, and press Enter. Click any order or product to open its full detail. Try changing the role at the top: the Orders-only role cannot see Products, the Products-only role cannot see Orders, and the Owner sees both. In the real panel this same data will come from WooCommerce.',
  toastDateBad:'Please pick a correct From and To date.'
 },
 ur:{
@@ -333,6 +347,11 @@ ur:{
  badgeNew:'Naya',badgePopular:'Mashhoor',
  toastVisible:'Product website par dikhega',toastHidden:'Product chhupa diya',
  toastSaved:'Save ho gaya — list mein foran badal gaya',toastOff:'% off lag gaya',toastOffRemoved:'Discount hat gaya',
+ editStock:'Stock badalne ke liye dabao',editPrice:'Price badalne ke liye dabao',editCategory:'Category badlo',
+ toastBadStock:'Sahi stock number likho (0 ya zyada) — purana stock reh gaya',
+ toastBadPrice:'Sahi price likho — purani price reh gayi',
+ costLbl:'Cost price',addCost:'Cost likho',marginLbl:'Margin / bachat',editCost:'Cost price likhne ke liye dabao',
+ toastBadCost:'Sahi cost likho (0 ya zyada), ya khaali chhod do — purani cost reh gayi',
  toastPctFirst:'Pehle sahi % likho, masalan 10',
  toastBulk:'% discount {n} products par lag gaya',toastBulkRemoved:'{n} products ka discount hat gaya',
  resetConfirm:'Pakka reset? Dobara dabao — saari testing changes hat jayengi',
@@ -340,7 +359,7 @@ ur:{
  toastResetDone:'Reset ho gaya — 70 products asal halat mein wapas',
  toastNameFirst:'Pehle product ka naam likho',toastPriceFirst:'Sahi price likho',
  newDesc:'Naya product — description baad mein likhi jayegi.',
- note:'Products website walay saaray 70 hain, un ki tasveerein aur price asal website walay hain, stock aur orders testing data hain. Jo change yahan karo ge woh sirf is page par rahega, page band kar ke dobara kholo ge to asal halat wapas aa jayegi. Kisi order ya product par click karo, poori detail khul jayegi. Upar role badal kar dekho: Orders walay ko Products nazar nahi aayega, Products walay ko Orders nazar nahi aayega, Owner ko dono. Asal panel mein yehi data WooCommerce se aayega.',
+ note:'Products website walay saaray 70 hain, un ki tasveerein aur price asal website walay hain, stock aur orders testing data hain. Jo change yahan karo ge woh sirf is browser mein save rahega, refresh karne par bhi wohi dikhega; Reset dabao ge to asal halat wapas aa jayegi. Live website par kuch nahi jata. Stock, price aur category list mein hi badal sakte ho — dabao, likho, Enter maro. Kisi order ya product par click karo, poori detail khul jayegi. Upar role badal kar dekho: Orders walay ko Products nazar nahi aayega, Products walay ko Orders nazar nahi aayega, Owner ko dono. Asal panel mein yehi data WooCommerce se aayega.',
  toastDateBad:'Sahi From aur To date chuno.'
 }};
 function t(k){return L[lang][k]||L.en[k]||k;}
@@ -555,9 +574,20 @@ function addTrack(i){
 document.getElementById('orderSearch').addEventListener('input',renderOrders);
 
 /* ================= PRODUCTS ================= */
-function loadProducts(){products=JSON.parse(JSON.stringify(SITE_PRODUCTS));}
+var STORE_KEY='safa-admin-panel-products-v1';
+function persistProducts(){try{localStorage.setItem(STORE_KEY,JSON.stringify(products));}catch(e){}}
+function loadProducts(fresh){
+ if(!fresh){
+  try{
+   var stored=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
+   if(stored&&stored.length&&stored[0]&&stored[0].name){products=stored;return;}
+  }catch(e){}
+ }
+ products=JSON.parse(JSON.stringify(SITE_PRODUCTS));
+}
 loadProducts();
 var productFilter='All',openProduct=null,stockFilter='all';
+var PRODUCT_CATS=['Shoes','Handbags','Jewellery','Clothing','Beauty','Nails','Fashion'];
 function stockStatus(p){
  if(p.stock<=0)return '<span class="status st-New">'+t('outOfStock')+'</span>';
  if(p.stock<=8)return '<span class="status st-Processing">'+t('lowStock')+'</span>';
@@ -570,6 +600,78 @@ function priceHtml(p){
  }
  return '<b>'+fmt(p.sale)+'</b>';
 }
+function hasCost(p){return p.cost!==null&&p.cost!==undefined&&p.cost!==''&&isFinite(+p.cost);}
+function marginOf(p){
+ if(!hasCost(p))return null;
+ var sell=p.sale,m=sell-(+p.cost);
+ return {pkr:m,pct:(sell?m/sell*100:0)};
+}
+function marginHtml(p){
+ var m=marginOf(p);
+ if(!m)return '<span class="marginline" style="color:#a08b7d">'+t('marginLbl')+' —</span>';
+ var pct=(Math.round(m.pct*10)/10).toString().replace(/\.0$/,'');
+ return '<span class="marginline '+(m.pkr<0?'red':'green')+'">'+t('marginLbl')+' '+fmt(m.pkr)+' ('+pct+'%)</span>';
+}
+function costBtnHtml(p,i){
+ var label=hasCost(p)?(t('costLbl')+': <b>'+fmt(+p.cost)+'</b>'):t('addCost');
+ return '<button type="button" class="inlinebtn costbtn" title="'+t('editCost')+'" aria-label="'+t('editCost')+'" onclick="event.stopPropagation();startInlineCost('+i+',this)">'+label+' <span class="editmark">✎</span></button>';
+}
+function categorySelectHtml(p,i){
+ var cats=PRODUCT_CATS.slice();
+ if(cats.indexOf(p.cat)===-1)cats.push(p.cat);
+ return '<select class="inlinecat" title="'+t('editCategory')+'" aria-label="'+t('editCategory')+'" onclick="event.stopPropagation()" onchange="inlineCategory('+i+',this.value)">'
+  +cats.map(function(c){return '<option'+(c===p.cat?' selected':'')+'>'+esc(c)+'</option>';}).join('')
+  +'</select>';
+}
+function inlineCategory(i,v){
+ if(!v||products[i].cat===v){renderProducts();return;}
+ products[i].cat=v;renderProducts();showToast(t('toastSaved'));
+}
+function startInline(i,field,btn){
+ if(btn.dataset.editing)return;
+ btn.dataset.editing='1';
+ var p=products[i],td=btn.parentNode;
+ var wrap=document.createElement('div');
+ var label='';
+ if(field==='price'&&p.sale<p.price)label='<small style="color:#a08b7d;font-weight:bold">'+t('salePrice')+' PKR</small><br>';
+ if(field==='cost')label='<small style="color:#a08b7d;font-weight:bold">'+t('costLbl')+' PKR</small><br>';
+ var cur=(field==='price'?p.sale:(field==='cost'?(hasCost(p)?+p.cost:''):p.stock));
+ wrap.innerHTML=label+'<input class="inlineinput" type="number" inputmode="numeric" min="0" step="1" value="'+cur+'" aria-label="'
+  +(field==='price'?t('editPrice'):(field==='cost'?t('editCost'):t('editStock')))+'">';
+ td.innerHTML='';td.appendChild(wrap);
+ var input=wrap.querySelector('input');
+ input.focus();input.select();
+ var done=false;
+ function finish(save){
+  if(done)return;done=true;
+  if(!save){renderProducts();return;}
+  var raw=input.value.trim(),val=Number(raw);
+  if(field==='stock'){
+   if(raw===''||!isFinite(val)||val<0){renderProducts();showToast(t('toastBadStock'));return;}
+   products[i].stock=Math.round(val);
+  }else if(field==='cost'){
+   if(raw===''){products[i].cost=null;}
+   else if(!isFinite(val)||val<0){renderProducts();showToast(t('toastBadCost'));return;}
+   else products[i].cost=Math.round(val);
+  }else{
+   if(raw===''||!isFinite(val)||val<=0){renderProducts();showToast(t('toastBadPrice'));return;}
+   val=Math.round(val);
+   if(products[i].sale<products[i].price&&val<products[i].price)products[i].sale=val;
+   else{products[i].price=val;products[i].sale=val;}
+  }
+  renderProducts();showToast(t('toastSaved'));
+ }
+ input.addEventListener('keydown',function(e){
+  e.stopPropagation();
+  if(e.key==='Enter'){e.preventDefault();finish(true);}
+  else if(e.key==='Escape'){e.preventDefault();finish(false);}
+ });
+ input.addEventListener('click',function(e){e.stopPropagation();});
+ input.addEventListener('blur',function(){finish(true);});
+}
+function startInlineStock(i,btn){startInline(i,'stock',btn);}
+function startInlinePrice(i,btn){startInline(i,'price',btn);}
+function startInlineCost(i,btn){startInline(i,'cost',btn);}
 function renderProductFilters(){
  var cats=['All'],counts={};
  products.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1;if(cats.indexOf(p.cat)===-1)cats.push(p.cat);});
@@ -628,6 +730,8 @@ function productDetailHtml(p,i){
   +'<div class="kv"><span>'+t('badge')+'</span><b>'+(p.badge?esc(badgeLabel(p.badge)):'—')+'</b></div>'
   +'<div class="kv"><span>'+t('regularPrice')+'</span><b>'+fmt(p.price)+'</b></div>'
   +'<div class="kv"><span>'+t('salePrice')+'</span><b>'+fmt(p.sale)+'</b></div>'
+  +'<div class="kv"><span>'+t('costLbl')+'</span><b>'+(hasCost(p)?fmt(+p.cost):'—')+'</b></div>'
+  +'<div class="kv"><span>'+t('marginLbl')+'</span><b>'+marginHtml(p)+'</b></div>'
   +'<div class="kv"><span>'+t('stockLbl')+'</span><b>'+p.stock+'</b></div>'
   +'<div class="kv"><span>'+t('stockStatus')+'</span><b>'+stockStatus(p)+'</b></div>'
   +'<div class="kv"><span>'+t('onWebsite')+'</span><b>'+(p.visible?'<span class="vis vis-on">'+t('showingFull')+'</span>':'<span class="vis vis-off">'+t('hiddenFull')+'</span>')+'</b></div>'
@@ -637,6 +741,7 @@ function productDetailHtml(p,i){
   +'<label class="full">'+t('eName')+'<input id="eName" value="'+esc(p.name)+'"></label>'
   +'<label>'+t('ePrice')+'<input id="ePrice" type="number" value="'+p.price+'"></label>'
   +'<label>'+t('eSale')+'<input id="eSale" type="number" value="'+p.sale+'"></label>'
+  +'<label>'+t('costLbl')+' PKR<input id="eCost" type="number" min="0" value="'+(hasCost(p)?+p.cost:'')+'" placeholder="'+t('addCost')+'"></label>'
   +'<label>'+t('eStock')+'<input id="eStock" type="number" value="'+p.stock+'"></label>'
   +'<label>'+t('eCategory')+'<select id="eCat">'+catOpts+'</select></label>'
   +'<label>'+t('eBadge')+'<select id="eBadge">'+badgeOpts+'</select></label>'
@@ -678,9 +783,10 @@ function renderProducts(){
   var p=x.p,i=x.i;
   h+='<tr class="row" onclick="toggleProduct('+i+')"><td>'+(p.img?'<img class="thumb" src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="noimg">'+esc(p.name.charAt(0))+'</div>')+'</td>'
    +'<td><b>'+esc(p.name)+'</b>'+(p.badge?' <span class="cat">'+esc(badgeLabel(p.badge))+'</span>':'')+'<br><small style="color:#a08b7d">'+esc(p.sku)+'</small></td>'
-   +'<td>'+priceHtml(p)+'</td>'
-   +'<td><span class="cat">'+esc(p.cat)+'</span></td>'
-   +'<td>'+p.stock+'<br>'+stockStatus(p)+'</td>'
+   +'<td><div class="pricecell"><button type="button" class="inlinebtn" title="'+t('editPrice')+'" aria-label="'+t('editPrice')+'" onclick="event.stopPropagation();startInlinePrice('+i+',this)">'+priceHtml(p)+' <span class="editmark">✎</span></button>'
+   +costBtnHtml(p,i)+marginHtml(p)+'</div></td>'
+   +'<td>'+categorySelectHtml(p,i)+'</td>'
+   +'<td><button type="button" class="inlinebtn" title="'+t('editStock')+'" aria-label="'+t('editStock')+'" onclick="event.stopPropagation();startInlineStock('+i+',this)"><b>'+p.stock+'</b> <span class="editmark">✎</span><br>'+stockStatus(p)+'</button></td>'
    +'<td>'+(p.visible?'<span class="vis vis-on">'+t('showingSite')+'</span>':'<span class="vis vis-off">'+t('hiddenSite')+'</span>')+'</td>'
    +'<td><button class="btn small">'+(openProduct===i?t('close'):t('detail'))+'</button></td></tr>';
   if(openProduct===i)h+=productDetailHtml(p,i);
@@ -694,6 +800,7 @@ function renderProducts(){
   +(stockFilter==='sale'?' — '+t('pCardSale'):'')
   +(stockFilter==='hidden'?' — '+t('pCardHidden'):'')
   +(productFilter!=='All'?t('countCat')+productFilter:'');
+ persistProducts();
 }
 function toggleProduct(i){openProduct=(openProduct===i?null:i);renderProducts();}
 function toggleVisible(i,v){products[i].visible=v;renderProducts();showToast(v?t('toastVisible'):t('toastHidden'));}
@@ -702,6 +809,9 @@ function saveProduct(i){
  p.name=document.getElementById('eName').value.trim()||p.name;
  p.price=Math.max(0,+document.getElementById('ePrice').value||p.price);
  p.sale=Math.max(0,+document.getElementById('eSale').value||p.sale);
+ var costRaw=document.getElementById('eCost').value.trim();
+ if(costRaw==='')p.cost=null;
+ else if(isFinite(+costRaw)&&+costRaw>=0)p.cost=Math.round(+costRaw);
  p.stock=Math.max(0,+document.getElementById('eStock').value||0);
  p.cat=document.getElementById('eCat').value;
  p.badge=document.getElementById('eBadge').value;
@@ -740,7 +850,7 @@ document.getElementById('resetBtn').onclick=function(){
   return;
  }
  resetArmed=false;btn.textContent=t('resetBtn');
- loadProducts();
+ loadProducts(true);
  productFilter='All';stockFilter='all';openProduct=null;
  document.getElementById('productSearch').value='';
  renderProducts();showToast(t('toastResetDone'));
@@ -758,7 +868,7 @@ document.getElementById('npAdd').onclick=function(){
  if(!n){showToast(t('toastNameFirst'));return;}
  if(!price||price<=0){showToast(t('toastPriceFirst'));return;}
  products.unshift({id:'new-'+Date.now(),name:n,sku:'SAFA-NEW-'+(products.length+1),cat:cat,price:price,sale:price,
-  stock:(isNaN(stock)?0:stock),img:'',badge:'New',visible:true,
+  stock:(isNaN(stock)?0:stock),cost:null,img:'',badge:'New',visible:true,
   desc:t('newDesc'),colors:[],sizes:[]});
  document.getElementById('npName').value='';document.getElementById('npPrice').value='';document.getElementById('npStock').value='';
  document.getElementById('productForm').classList.add('hidden');
