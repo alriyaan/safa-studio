@@ -704,6 +704,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <label><span id="npStockLbl"></span><input id="npStock" type="number" min="0"></label>
 <label class="full"><span id="npColourLbl"></span><span id="npColour"></span></label>
 <label class="full"><span id="npSizesLbl"></span><input id="npSizes"></label>
+<label class="full"><span id="npPhotoLbl"></span><input id="npPhoto" type="file" accept="image/*"><span id="npPhotoInfo" style="display:block;font-size:12px;color:#8a6a5f;margin-top:4px"></span><img id="npPhotoPrev" alt="" style="display:none;width:72px;height:72px;object-fit:cover;border-radius:12px;margin-top:6px"></label>
 <label class="full"><span id="npDescLbl"></span><textarea id="npDesc" rows="4"></textarea></label>
 <button class="btn dark npadd" id="npAdd"></button>
 </div></div>
@@ -797,7 +798,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  toastStatus:' status is now: ',toastSuffix:'',
  toastTrackFirst:'First write the tracking number, e.g. 5550001112',toastCourierFirst:'First select a courier from the list',
  toastTrackDone:'Courier and tracking saved — order Shipped',
- newProduct:'+ New Product',newProductTitle:'Add a New Product',npName:'Product name',npPrice:'Regular price PKR',npSale:'Sale price PKR',npCost:'Cost price PKR',npStock:'Total stock',npSizesPh:'e.g. S, M, L or 36, 37, 38',npDescPh:'Write the product description here...',npAdd:'Add product',
+ newProduct:'+ New Product',newProductTitle:'Add a New Product',npName:'Product name',npPrice:'Regular price PKR',npSale:'Sale price PKR',npCost:'Cost price PKR',npStock:'Total stock',npSizesPh:'e.g. S, M, L or 36, 37, 38',npDescPh:'Write the product description here...',npPhoto:'Product picture (a big picture is made light automatically)',npAdd:'Add product',
  productSearch:'Search by name, SKU or category...',
  sortDefault:'Sort: Original order',sortPriceAsc:'Price: low to high',sortPriceDesc:'Price: high to low',sortName:'Name: A to Z',sortStock:'Stock: lowest first',
  bulkTitle:'Discount on whole category:',bulkPct:'% 10',bulkApply:'Apply discount',bulkRemove:'Remove',resetBtn:'Reset',
@@ -892,7 +893,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  toastStatus:' ka status: ',toastSuffix:'',
  toastTrackFirst:'Pehle tracking number likho, masalan 5550001112',toastCourierFirst:'Pehle list mein se courier chuno',
  toastTrackDone:'Courier aur tracking save ho gaya — order Shipped',
- newProduct:'+ Naya Product',newProductTitle:'Naya Product Jodo',npName:'Product ka naam',npPrice:'Asal price PKR',npSale:'Sale price PKR',npCost:'Cost price PKR',npStock:'Total stock',npSizesPh:'masalan S, M, L ya 36, 37, 38',npDescPh:'Product ki description yahan likho...',npAdd:'Product jod do',
+ newProduct:'+ Naya Product',newProductTitle:'Naya Product Jodo',npName:'Product ka naam',npPrice:'Asal price PKR',npSale:'Sale price PKR',npCost:'Cost price PKR',npStock:'Total stock',npSizesPh:'masalan S, M, L ya 36, 37, 38',npDescPh:'Product ki description yahan likho...',npPhoto:'Product ki tasveer (bari tasveer khud halki ho jayegi)',npAdd:'Product jod do',
  productSearch:'Naam, SKU ya category likh kar dhoondo...',
  sortDefault:'Sort: Asal order',sortPriceAsc:'Price: kam se zyada',sortPriceDesc:'Price: zyada se kam',sortName:'Naam: A se Z',sortStock:'Stock: kam pehle',
  bulkTitle:'Poori category par discount:',bulkPct:'% 10',bulkApply:'Discount lagao',bulkRemove:'Hatao',resetBtn:'Reset karo',
@@ -2303,6 +2304,48 @@ document.addEventListener('click',function(e){
  if(e.target.closest&&e.target.closest('#toggleForm'))return;
  form.classList.add('hidden');
 });
+/* Product tasveer auto-halki: banda 2-5 MB ki mobile tasveer de to
+   browser mein hi max 1200px, WebP, takreeban 200 KB se neeche ho
+   kar save hoti hai. Banday ko alag se kuch nahi karna. */
+var npPhotoData='';
+function safaLightenPicture(file,done){
+ var rd0=new FileReader();
+ rd0.onload=function(){
+ var img=new Image();
+ img.onload=function(){
+  var max=1200,w=img.naturalWidth,h=img.naturalHeight;
+  if(w>max||h>max){var r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r);}
+  var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  cv.getContext('2d').drawImage(img,0,0,w,h);
+  var qs=[0.82,0.76,0.7,0.64,0.58],i=0;
+  (function tryQ(){
+   cv.toBlob(function(blob){
+    if(!blob){done('');return;}
+    if(blob.size>200*1024&&i<qs.length-1){i++;tryQ();return;}
+    if(blob.size>200*1024&&w>600){w=Math.round(w*0.85);h=Math.round(h*0.85);cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);i=2;tryQ();return;}
+    var rd=new FileReader();
+    rd.onload=function(){done(rd.result,blob.size,w,h);};
+    rd.readAsDataURL(blob);
+   },'image/webp',qs[i]);
+  })();
+ };
+ img.onerror=function(){done('');};
+ img.src=rd0.result;
+ };
+ rd0.onerror=function(){done('');};
+ rd0.readAsDataURL(file);
+}
+document.getElementById('npPhoto').addEventListener('change',function(){
+ var f=this.files&&this.files[0],info=document.getElementById('npPhotoInfo'),prev=document.getElementById('npPhotoPrev');
+ npPhotoData='';prev.style.display='none';
+ if(!f){info.textContent='';return;}
+ info.textContent='...';
+ safaLightenPicture(f,function(data,size,w,h){
+  if(!data){info.textContent='';return;}
+  npPhotoData=data;prev.src=data;prev.style.display='block';
+  info.textContent=Math.round(f.size/1024)+' KB \u2192 '+Math.max(1,Math.round(size/1024))+' KB ('+w+'x'+h+')';
+ });
+});
 document.getElementById('npAdd').onclick=function(){
  var n=document.getElementById('npName').value.trim();
  var price=+document.getElementById('npPrice').value;
@@ -2320,11 +2363,11 @@ document.getElementById('npAdd').onclick=function(){
  var np={id:'new-'+Date.now(),name:n,sku:'SAFA-NEW-'+(products.length+1),cat:cat,price:price,sale:sale,
   stock:(isNaN(stock)||stock<0?0:Math.round(stock)),siteStock:(isNaN(stock)||stock<0?0:Math.round(stock)),
   cost:(costRaw!==''&&isFinite(+costRaw)&&+costRaw>=0)?Math.round(+costRaw):null,
-  img:'',badge:'New',visible:true,
+  img:npPhotoData,badge:'New',visible:true,
   desc:desc||t('newDesc'),colors:colour,sizes:sizes};
  products.unshift(np);
  writeColourOverride(np.id,colour);
- ['npName','npPrice','npSale','npCost','npStock','npSizes','npDesc'].forEach(function(id){document.getElementById(id).value='';});
+ ['npName','npPrice','npSale','npCost','npStock','npSizes','npDesc','npPhoto'].forEach(function(id){document.getElementById(id).value='';});npPhotoData='';document.getElementById('npPhotoInfo').textContent='';document.getElementById('npPhotoPrev').style.display='none';
  document.getElementById('productForm').classList.add('hidden');
  productFilter='All';stockFilter='all';document.getElementById('productSearch').value='';openProduct=isMobilePanel()?null:0;
  renderProducts();showToast(t('toastSaved'));
@@ -2465,7 +2508,7 @@ function applyLang(){
  setText('toggleForm','newProduct');setText('newProductTitle','newProductTitle');
  setText('npNameLbl','npName');setText('npPriceLbl','npPrice');setText('npSaleLbl','npSale');
  setText('npCostLbl','npCost');setText('npCatLbl','eCategory');setText('npStockLbl','npStock');
- setText('npColourLbl','eColours');setText('npSizesLbl','eSizes');setText('npDescLbl','eDesc');
+ setText('npColourLbl','eColours');setText('npSizesLbl','eSizes');setText('npDescLbl','eDesc');setText('npPhotoLbl','npPhoto');
  document.getElementById('npName').placeholder=t('npName');
  document.getElementById('npPrice').placeholder=t('npPrice');
  document.getElementById('npSale').placeholder=t('npSale');
