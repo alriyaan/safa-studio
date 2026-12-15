@@ -49,6 +49,7 @@ tr.detail td{background:#fff;border:2px solid #f3e7de;border-radius:22px;padding
 .btn.dark{background:#3B0B14;color:#fff}
 .btn.wa{background:#25D366;color:#fff}
 .btn.small{padding:8px 14px;font-size:13px}
+.btn.shotbtn{padding:6px 18px;min-height:38px;font-size:14px;line-height:1}
 .status{padding:6px 14px;border-radius:16px;font-weight:bold;font-size:13px;display:inline-block;white-space:nowrap}
 .st-New{background:#fde8e8;color:#a11}.st-Processing{background:#fff3d6;color:#8a6100}.st-Shipped{background:#e3ecfd;color:#1d4fa1}.st-Complete{background:#e2f5e6;color:#176b2e}.st-Cancelled{background:#eee;color:#666}
 .thumb{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:22px;flex:none}
@@ -76,7 +77,7 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .dgrid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:22px}
 .dbox{background:#FAF7F4;border-radius:20px;padding:20px}
 .dbox h3{margin:0 0 14px;color:#3B0B14;font-size:16px;letter-spacing:1px}
-.kv{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid #f3e7de;font-size:15px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:7px 0;border-bottom:1px solid #f3e7de;font-size:15px}
 .kv:last-child{border-bottom:0}.kv span{color:#a08b7d}.kv b{text-align:right;word-break:break-word}
 .item{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #f3e7de}
 .item:last-child{border-bottom:0}.item .thumb{width:46px;height:46px;font-size:19px;border-radius:12px}
@@ -100,7 +101,9 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .stbtn{border:2px solid #ecd9ca;background:#fff;color:#3B0B14;padding:9px 16px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:14px;min-height:44px}
 .stbtn.on{background:#3B0B14;color:#fff;border-color:#3B0B14}
 .stbtn:disabled{background:#eee;color:#999;border-color:#e3e3e3;cursor:not-allowed}
-.chkbox{margin-top:20px;background:#FAF7F4;border-radius:20px;padding:14px 20px}
+.chkbox{margin:0 0 16px;background:#FFF8F1;border:2px solid #D89C7E;border-radius:20px;padding:14px 20px}
+.paybadge{display:inline-block;margin-top:4px;background:#B3261E;color:#fff;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:999px}
+.card.clickable{cursor:pointer}
 .chkbox h3{margin:0 0 6px;color:#3B0B14;font-size:15px;letter-spacing:1px}
 .chkrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f0e2d4;cursor:pointer;font-size:15px;color:#3B0B14}
 .chkrow:last-of-type{border-bottom:0}
@@ -374,7 +377,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  chkConfirm:'Customer confirmed (call / WhatsApp)',
  chkTotal:'Total amount correct (items, discount, delivery)',
  chkLeft:'{n} check(s) left — tick all, then Processing will open',
- chkDone:'All checks done — ready for Processing',
+ chkDone:'All checks done — ready for Processing',amountToCheck:'Amount to check',tapToSee:'tap to see these orders',
  advance:'Advance 20%',bank:'Bank transfer',
  toastShot:'The payment screenshot will open here',
  toastWa:'WhatsApp will open for the customer — ',
@@ -453,7 +456,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  chkConfirm:'Customer ne confirm kar diya (call / WhatsApp)',
  chkTotal:'Total rakam sahi hai (items, discount, delivery)',
  chkLeft:'{n} tick baqi hain — sab tick karo, phir Processing khulega',
- chkDone:'Sab check ho gaye — Processing ke liye tayyar hai',
+ chkDone:'Sab check ho gaye — Processing ke liye tayyar hai',amountToCheck:'Check karne wali rakam',tapToSee:'ye orders dekhne ke liye dabao',
  advance:'Bayana 20%',bank:'Bank transfer',
  toastShot:'Payment screenshot yahan khulega',
  toastWa:'Customer ko WhatsApp khulega — ',
@@ -722,7 +725,7 @@ function renderOrderCards(){
  var cards=[
   [t('cardOrders'),list.length],
   [t('cardNew'),list.filter(function(o){return o.status==='New';}).length],
-  [t('cardPayCheck'),list.filter(function(o){return o.payCheck;}).length],
+  [t('cardPayCheck'),list.filter(function(o){return o.payCheck;}).length,t('tapToSee'),'clickable'],
   [t('cardProcessing'),list.filter(function(o){return o.status==='Processing';}).length],
   [t('cardComplete'),list.filter(function(o){return o.status==='Complete';}).length],
   [t('cardSales'),fmt(sales)],
@@ -730,8 +733,8 @@ function renderOrderCards(){
   [t('cardCod'),fmt(codPending)],
   [t('cardProfit'),profitValue,profitNote,'profitcard'+(prof.profit<0?' profitneg':'')]
  ];
- document.getElementById('orderCards').innerHTML=cards.map(function(c){
-  return '<div class="card'+(c[3]?' '+c[3]:'')+'"><small>'+c[0]+'</small><div>'+c[1]+'</div>'
+ document.getElementById('orderCards').innerHTML=cards.map(function(c,ci){
+  return '<div class="card'+(c[3]?' '+c[3]:'')+'"'+(ci===2?' onclick="setOrderFilter(\'PayCheck\')" title="'+t('tapToSee')+'"':'')+'><small>'+c[0]+'</small><div>'+c[1]+'</div>'
    +(c[2]?'<div class="profitnote">'+c[2]+'</div>':'')+'</div>';
  }).join('');
 }
@@ -755,7 +758,7 @@ function orderProfitHtml(o){
 var CHECK_KEYS=['pay','stock','address','confirm','total'];
 function checksOf(o){if(!o.checks||typeof o.checks!=='object')o.checks={};return o.checks;}
 function checksLeft(o){var c=checksOf(o);return CHECK_KEYS.filter(function(k){return !c[k];}).length;}
-function toggleCheck(i,k,v){checksOf(orders[i])[k]=!!v;persistOrders();renderOrders();}
+function toggleCheck(i,k,v){var o=orders[i];checksOf(o)[k]=!!v;if(k==='pay')o.payCheck=v?false:!!o.shot;persistOrders();renderOrders();}
 function checklistHtml(o,i){
  if(o.status!=='New')return '';
  var c=checksOf(o);
@@ -798,14 +801,15 @@ function orderDetailHtml(o,i){
   return '<button class="stbtn'+(s===o.status?' on':'')+'"'+(dis?' disabled':'')
    +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
  }).join('');
- return '<tr class="detail"><td colspan="7"><div class="dgrid">'
+ return '<tr class="detail"><td colspan="7">'+checklistHtml(o,i)+'<div class="dgrid">'
   +'<div class="dbox"><h3>'+t('customer')+'</h3>'
   +'<div class="kv"><span>'+t('name')+'</span><b>'+esc(o.name)+'</b></div>'
   +'<div class="kv"><span>'+t('phone')+'</span><b>'+esc(o.phone)+'</b></div>'
   +'<div class="kv"><span>'+t('altPhone')+'</span><b>'+(o.alt?esc(o.alt):'—')+'</b></div>'
   +'<div class="kv"><span>'+t('orderDate')+'</span><b>'+dateLabel(orderDate(o))+', '+o.time+'</b></div>'
-  +'<div class="kv"><span>'+t('payment')+'</span><b>'+esc(payLabel(o.pay))+'</b></div>'
-  +(o.shot?'<div class="kv"><span>'+t('screenshot')+'</span><b><button class="btn ghost small" onclick="showToast(t(\'toastShot\'))">'+t('view')+'</button></b></div>'
+  +'<div class="kv"><span>'+t('payment')+'</span><b>'+esc(payLabel(o.pay))+(o.payCheck?'<br><span class="paybadge">'+t('cardPayCheck')+'</span>':'')+'</b></div>'
+  +(o.payCheck?'<div class="kv"><span>'+t('amountToCheck')+'</span><b class="red">'+fmt(o.bayana>0?o.bayana:orderTotal(o))+'</b></div>':'')
+  +(o.shot?'<div class="kv"><span>'+t('screenshot')+'</span><b><button class="btn ghost shotbtn" onclick="showToast(t(\'toastShot\'))">'+t('view')+'</button></b></div>'
          :'<div class="kv"><span>'+t('screenshot')+'</span><b>—</b></div>')
   +courierHtml
   +'</div>'
@@ -824,7 +828,6 @@ function orderDetailHtml(o,i){
   +orderProfitHtml(o)
   +bayanaHtml
   +'</div></div>'
-  +checklistHtml(o,i)
   +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns+'</div>'
   +'</td></tr>';
 }
@@ -834,14 +837,15 @@ function renderOrders(){
  var h='',shown=0;
  orders.forEach(function(o,i){
   if(!inRange(o))return;
-  if(orderFilter!=='All'&&o.status!==orderFilter)return;
+  if(orderFilter==='PayCheck'){if(!o.payCheck)return;}
+  else if(orderFilter!=='All'&&o.status!==orderFilter)return;
   if(q){
    var hay=(o.id+' '+o.name+' '+o.phone+' '+o.alt).toLowerCase();
    if(hay.indexOf(q)===-1)return;
   }
   shown++;
   h+='<tr class="row" onclick="toggleOrder('+i+')"><td><b>#'+o.id+'</b><br><small style="color:#a08b7d">'+dateLabel(orderDate(o))+' · '+o.time+'</small></td>'
-   +'<td>'+esc(o.name)+'<br>'+esc(o.phone)+'</td><td>'+esc(o.city)+'</td><td><b>'+fmt(orderTotal(o))+'</b></td><td>'+esc(payLabel(o.pay))+'</td>'
+   +'<td>'+esc(o.name)+'<br>'+esc(o.phone)+'</td><td>'+esc(o.city)+'</td><td><b>'+fmt(orderTotal(o))+'</b></td><td>'+esc(payLabel(o.pay))+(o.payCheck?'<br><span class="paybadge">'+t('cardPayCheck')+'</span>':'')+'</td>'
    +'<td><span class="status st-'+o.status+'">'+stLabel(o.status)+'</span></td>'
    +'<td><button class="btn small">'+(openOrder===i?t('close'):t('detail'))+'</button></td></tr>';
   if(openOrder===i)h+=orderDetailHtml(o,i);
