@@ -103,6 +103,8 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .green{color:#176b2e;font-weight:bold}.red{color:#a11;font-weight:bold}
 .itemprofit{margin-top:4px;font-size:13px;line-height:1.45}
 .itemprofit .muted{color:#a08b7d;font-weight:bold}
+.itemprofit .profitpart{white-space:nowrap}
+@media(min-width:761px){.itemprofit.known{font-size:12.5px;letter-spacing:-.2px;white-space:nowrap}}
 .profitnote{font-size:12px;color:#a08b7d;margin-top:3px;line-height:1.35;font-weight:bold}
 #orderCards .card.profitcard div.profitnote{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card.profitcard div{font-size:24px}
@@ -643,7 +645,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  editStock:'Tap to change stock',editPrice:'Tap to change price',editCategory:'Change category',
  toastBadStock:'Write a correct stock number (0 or more) — old stock kept',
  toastBadPrice:'Write a correct price — old price kept',
- costLbl:'Cost price',addCost:'Add cost',marginLbl:'Profit',editCost:'Tap to write cost price',
+ costLbl:'Cost price',costShort:'Cost',addCost:'Add cost',marginLbl:'Profit',editCost:'Tap to write cost price',
  toastBadCost:'Write a correct cost (0 or more), or leave empty — old cost kept',
  toastPctFirst:'First enter a correct %, e.g. 10',
  selectAll:'Select all',selectedCount:'{n} selected',clearSel:'Clear',selectWord:'Select',
@@ -724,7 +726,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  editStock:'Stock badalne ke liye dabao',editPrice:'Price badalne ke liye dabao',editCategory:'Category badlo',
  toastBadStock:'Sahi stock number likho (0 ya zyada) — purana stock reh gaya',
  toastBadPrice:'Sahi price likho — purani price reh gayi',
- costLbl:'Cost price',addCost:'Cost likho',marginLbl:'Profit',editCost:'Cost price likhne ke liye dabao',
+ costLbl:'Cost price',costShort:'Cost',addCost:'Cost likho',marginLbl:'Profit',editCost:'Cost price likhne ke liye dabao',
  toastBadCost:'Sahi cost likho (0 ya zyada), ya khaali chhod do — purani cost reh gayi',
  toastPctFirst:'Pehle sahi % likho, masalan 10',
  selectAll:'Sab select',selectedCount:'{n} select huin',clearSel:'Saaf karo',selectWord:'Select karo',
@@ -1036,16 +1038,9 @@ function orderProfit(o){
 function pctText(v){return (Math.round(v*10)/10).toString().replace(/\.0$/,'')+'%';}
 var STATUS_FLOW=['New','Processing','Shipped','Delivered'];
 function reachedOf(o){
- if(o.status!=='Cancelled'){
-  var idx=STATUS_FLOW.indexOf(o.status);
-  return STATUS_FLOW.slice(0,(idx<0?0:idx)+1);
- }
- if(o.reached&&o.reached.indexOf('Cancelled')!==-1)return o.reached;
- var r=['New'];
- if(o.track)r=['New','Processing','Shipped'];
- else if(o.courier)r=['New','Processing'];
- r.push('Cancelled');
- return r;
+ if(o.status==='Cancelled')return ['Cancelled'];
+ var idx=STATUS_FLOW.indexOf(o.status);
+ return STATUS_FLOW.slice(0,(idx<0?0:idx)+1);
 }
 function itemStockHtml(it){
  var p=null,i;
@@ -1074,8 +1069,8 @@ function itemProfitHtml(it){
   return '<div class="itemprofit"><span class="muted">'+t('marginLbl')+': '+t('costNotSet')+'</span>'
    +' <span style="color:#a08b7d">— '+(r.inList?t('writeCostHint'):t('notInProducts'))+'</span></div>';
  }
- return '<div class="itemprofit"><span style="color:#a08b7d">'+t('costLbl')+': <b>'+fmt(r.cost)+'</b>'
-  +(it.qty>1?' × '+it.qty:'')+'</span> · <span class="'+(r.total<0?'red':'green')+'">'
+ return '<div class="itemprofit known"><span style="color:#a08b7d">'+t('costShort')+': <b>'+fmt(r.cost)+'</b>'
+  +(it.qty>1?' × '+it.qty:'')+'</span> · <span class="profitpart '+(r.total<0?'red':'green')+'">'
   +t('marginLbl')+': '+fmt(r.total)+' ('+pctText(r.pct)+')</span></div>';
 }
 function renderOrderCards(){
@@ -1268,8 +1263,7 @@ function setStatus(i,s){
  if(s==='Processing'&&orders[i].status==='New'&&checksLeft(orders[i])>0){
   showToast(t('chkLeft').replace('{n}',checksLeft(orders[i])));return;
  }
- var prevReached=reachedOf(orders[i]).filter(function(x){return x!=='Cancelled';});
- if(s==='Cancelled'){if(prevReached.indexOf('New')===-1)prevReached.unshift('New');orders[i].reached=prevReached.concat(['Cancelled']);}
+ if(s==='Cancelled')orders[i].reached=['Cancelled'];
  else orders[i].reached=STATUS_FLOW.slice(0,STATUS_FLOW.indexOf(s)+1);
  orders[i].status=s;if(s!=='New')orders[i].payCheck=false;
  persistOrders();
