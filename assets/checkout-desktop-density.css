@@ -517,8 +517,11 @@
    desktop view (pointer:coarse) bilkul nahi chhere. */
 @media(min-width:761px) and (pointer:fine){
   #paymentCard .payment-options>label{flex:0 0 56px!important;min-height:56px!important;height:56px!important;padding:6px 12px!important;box-sizing:border-box!important}
-  #paymentCard .wallet-squares{padding:4px 12px 4px 51px!important}
-  #paymentCard .wallet-choice{height:56px!important}
+  /* User 2026-12-15: card size yahi rahe, sirf paas paas kar do,
+     darmiyan gap bohat tha (visual ~68px). Ab column card jitna
+     104 aur gap sirf 10, cluster left se wahi 51 indent par. */
+  #paymentCard .wallet-squares{grid-template-columns:repeat(3,104px)!important;gap:10px!important;justify-content:start!important;justify-items:start!important;padding:4px 12px 4px 51px!important}
+  #paymentCard .wallet-choice{width:104px!important;min-width:104px!important;height:56px!important}
   #paymentCard .wallet-choice>span,
   #paymentCard .wallet-choice[data-wallet="easypaisa"]>span,
   #paymentCard .wallet-choice[data-wallet="upaisa"]>span{width:104px!important;max-width:100%!important;height:48px!important;padding:4px 6px!important;box-sizing:border-box!important}
