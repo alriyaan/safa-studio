@@ -809,7 +809,9 @@ function checklistHtml(o,i){
  }).join('');
  return '<div class="chkbox"><h3>'+t('checkTitle')+'</h3>'+rows
   +'<div class="chknote'+(left?'':' ok')+'">'
-  +(left?t('chkLeft').replace('{n}',left):t('chkDone'))+'</div></div>';
+  +(left?t('chkLeft').replace('{n}',left):t('chkDone'))+'</div>'
+  +'<div style="margin-top:12px"><button class="stbtn'+(left?'':' ready')+'"'+(left?' disabled':'')
+  +' onclick="setStatus('+i+',\'Processing\')">'+stLabel('Processing')+'</button></div></div>';
 }
 function waCustomer(i){
  var o=orders[i];
@@ -876,8 +878,8 @@ function renderOrders(){
  var h='',shown=0;
  orders.forEach(function(o,i){
   if(!inRange(o))return;
-  if(orderFilter==='PayCheck'){if(!o.payCheck)return;}
-  else if(orderFilter!=='All'&&o.status!==orderFilter)return;
+  if(orderFilter==='PayCheck'){if(!o.payCheck&&openOrder!==i)return;}
+  else if(orderFilter!=='All'&&o.status!==orderFilter&&openOrder!==i)return;
   if(q){
    var hay=(o.id+' '+o.name+' '+o.phone+' '+o.alt).toLowerCase();
    if(hay.indexOf(q)===-1)return;
