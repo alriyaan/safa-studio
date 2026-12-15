@@ -339,14 +339,14 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  thOrder:'ORDER / DATE',thName:'NAME / PHONE',thCity:'CITY',thTotal:'TOTAL',thPayment:'PAYMENT',thStatus:'STATUS',
  ordersEmpty:'No orders found in this date range — try a different date filter, search or status.',
  cardOrders:'Orders in this range',cardNew:'New orders',cardPayCheck:'Payment to check',cardProcessing:'Processing',
- cardComplete:'Complete',cardSales:'Sales in this range',cardAvg:'Average order',cardCod:'COD / balance pending',cardProfit:'Profit in this range',
+ cardComplete:'Complete',cardSales:'Sales in this range',cardAvg:'Average order',cardCod:'COD / balance pending',cardProfit:'Net profit in this range',
  detail:'View detail',close:'Close',
  customer:'CUSTOMER',name:'Name',phone:'Phone',altPhone:'Second phone',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'View',courier:'Courier',notShipped:'Not shipped yet',trackingNo:'Tracking number',
  trackPlaceholder:'Tracking number, e.g. 5550001112',addTrack:'Save tracking',selectCourier:'Select courier',
  address:'ADDRESS',house:'House',area:'Area',city:'City',landmark:'Nearest landmark',whatsapp:'WhatsApp the customer',
  itemsCalc:'ITEMS AND TOTAL',subtotal:'Items subtotal',deliveryFee:'Delivery fee',free:'FREE',discount:'Discount',
- costNotSet:'Cost not set',writeCostHint:'write cost in Products, profit will show here',itemsProfit:'Items profit',profitAfterDiscount:'Profit after discount',missingCostNote:'{n} item(s) cost not set',notInProducts:'item not in Products list',
+ costNotSet:'Cost not set',writeCostHint:'write cost in Products, profit will show here',itemsProfit:'Items profit',profitAfterDiscount:'Profit after discount',netProfit:'Net profit',missingCostNote:'{n} item(s) cost not set',notInProducts:'item not in Products list',
  grandTotal:'Grand total',advancePaid:'Advance paid',balanceOnDelivery:'Balance on delivery',
  changeStatus:'CHANGE STATUS:',
  advance:'Advance 20%',bank:'Bank transfer',
@@ -408,14 +408,14 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  thOrder:'ORDER / DATE',thName:'NAAM / PHONE',thCity:'CITY',thTotal:'TOTAL',thPayment:'PAYMENT',thStatus:'STATUS',
  ordersEmpty:'Is date range mein koi order nahi mila — date filter, search ya status badal kar dekho.',
  cardOrders:'Is range ke orders',cardNew:'Naye orders',cardPayCheck:'Payment check',cardProcessing:'Processing',
- cardComplete:'Complete',cardSales:'Is range ki sale',cardAvg:'Average order',cardCod:'COD / baqi amount',cardProfit:'Is range mein profit',
+ cardComplete:'Complete',cardSales:'Is range ki sale',cardAvg:'Average order',cardCod:'COD / baqi amount',cardProfit:'Is range mein net profit',
  detail:'Detail dekho',close:'Band karo',
  customer:'CUSTOMER',name:'Naam',phone:'Phone',altPhone:'Doosra phone',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'Dekho',courier:'Courier',notShipped:'Abhi nahi bheja',trackingNo:'Tracking number',
  trackPlaceholder:'Tracking number, masalan 5550001112',addTrack:'Tracking save karo',selectCourier:'Courier chuno',
  address:'ADDRESS',house:'Ghar',area:'Area',city:'City',landmark:'Qareebi nishani',whatsapp:'Customer ko WhatsApp',
  itemsCalc:'ITEMS AUR HISAAB',subtotal:'Items subtotal',deliveryFee:'Delivery fee',free:'FREE',discount:'Discount',
- costNotSet:'Cost nahi likhi',writeCostHint:'Products mein cost likho, profit yahan aa jayega',itemsProfit:'Items ka profit',profitAfterDiscount:'Discount ke baad profit',missingCostNote:'{n} item(s) ki cost nahi likhi',notInProducts:'item Products list mein nahi hai',
+ costNotSet:'Cost nahi likhi',writeCostHint:'Products mein cost likho, profit yahan aa jayega',itemsProfit:'Items ka profit',profitAfterDiscount:'Discount ke baad profit',netProfit:'Net profit',missingCostNote:'{n} item(s) ki cost nahi likhi',notInProducts:'item Products list mein nahi hai',
  grandTotal:'Kul total',advancePaid:'Bayana diya',balanceOnDelivery:'Delivery par baqi',
  changeStatus:'STATUS BADLO:',
  advance:'Bayana 20%',bank:'Bank transfer',
@@ -622,7 +622,8 @@ function renderOrderFilters(){
 }
 function setOrderFilter(f){orderFilter=f;renderOrders();}
 /* ================= PROFIT ================= */
-/* Profit = (order sale price - cost price) x qty.
+/* Net profit = items sale - cost - discount - delivery.
+   Item profit = (order sale price - cost price) x qty.
    Cost comes from Products (matched by SKU first, then exact name),
    else from the cost set on the order item itself.
    Current items were set once at cost = sale/1.2, so profit is
@@ -653,8 +654,10 @@ function orderProfit(o){
   else missing++;
  });
  var afterDiscount=(missing===0)?profit-(o.discount||0):profit;
- return {profit:profit,afterDiscount:afterDiscount,knownSale:knownSale,costTotal:costTotal,missing:missing,known:known,
-  pct:(costTotal?afterDiscount/costTotal*100:0)};
+ var net=(missing===0)?afterDiscount-(o.delivery||0):profit;
+ var totalSale=orderTotal(o);
+ return {profit:profit,afterDiscount:afterDiscount,net:net,knownSale:knownSale,costTotal:costTotal,missing:missing,known:known,
+  pct:(totalSale?net/totalSale*100:0)};
 }
 function pctText(v){return (Math.round(v*10)/10).toString().replace(/\.0$/,'')+'%';}
 function itemProfitHtml(it){
@@ -676,9 +679,9 @@ function renderOrderCards(){
  var prof={profit:0,knownSale:0,costTotal:0,missing:0,known:0};
  live.forEach(function(o){
   var r=orderProfit(o);
-  prof.profit+=r.afterDiscount;prof.knownSale+=r.knownSale;prof.costTotal+=r.costTotal;prof.missing+=r.missing;prof.known+=r.known;
+  prof.profit+=r.net;prof.knownSale+=r.knownSale;prof.costTotal+=r.costTotal;prof.missing+=r.missing;prof.known+=r.known;
  });
- var profitValue=prof.known?fmt(prof.profit)+' ('+pctText(prof.costTotal?prof.profit/prof.costTotal*100:0)+')':t('costNotSet');
+ var profitValue=prof.known?fmt(prof.profit)+' ('+pctText(sales?prof.profit/sales*100:0)+')':t('costNotSet');
  var profitNote=prof.missing?t('missingCostNote').replace('{n}',prof.missing):'';
  var cards=[
   [t('cardOrders'),list.length],
@@ -704,9 +707,11 @@ function orderProfitHtml(o){
  }
  var h='<div class="total-line"><span>'+t('itemsProfit')+'</span><b class="'+(r.profit<0?'red':'green')+'">'
   +fmt(r.profit)+' ('+pctText(r.costTotal?r.profit/r.costTotal*100:0)+')</b></div>';
- if(o.discount&&r.missing===0){
-  h+='<div class="total-line"><span>'+t('profitAfterDiscount')+'</span><b class="'+(r.afterDiscount<0?'red':'green')+'">'
-   +fmt(r.afterDiscount)+' ('+pctText(r.pct)+')</b></div>';
+ if(r.missing===0){
+  if(o.discount)h+='<div class="total-line"><span>'+t('discount')+'</span><b class="red">− '+fmt(o.discount)+'</b></div>';
+  if(o.delivery)h+='<div class="total-line"><span>'+t('deliveryFee')+'</span><b class="red">− '+fmt(o.delivery)+'</b></div>';
+  h+='<div class="total-line"><span>'+t('netProfit')+'</span><b class="'+(r.net<0?'red':'green')+'">'
+   +fmt(r.net)+' ('+pctText(r.pct)+')</b></div>';
  }
  if(r.missing)h+='<div class="profitnote">'+t('missingCostNote').replace('{n}',r.missing)+'</div>';
  return h;
