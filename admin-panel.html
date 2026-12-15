@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel v2026-12-15-cancel-reason --><title>Safa Studio Admin Panel</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel v2026-12-15-cancel-strip-email --><title>Safa Studio Admin Panel</title><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}body{margin:0;background:#ffffff;color:#2b2b2b}
 button,a,[role="button"],.card,.chip,.dchip,.row,.big button,label{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
@@ -463,6 +463,13 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .mdbody .shotimg{display:none}
  .mdbody .dactions{margin-top:14px}
  .mdend{text-align:center;color:#a08b7d;font-weight:bold;font-size:13px;padding:12px 10px 0}
+ /* cancelled detail: strip button row ke neeche end par hai, page ek
+    hi screen mein rahe, scroll na banay, sirf faaslay set hain */
+ .mdbody:has(.cancelreasonline){padding-top:12px;padding-bottom:12px}
+ .mdbody:has(.cancelreasonline) .chkbox{margin-bottom:10px;padding:8px 16px}
+ .mdbody:has(.cancelreasonline) .dbox{padding:13px 16px}
+ .mdbody:has(.cancelreasonline) .kv{padding:4px 0}
+ .mdbody:has(.cancelreasonline) .dactions{margin-top:10px}
 }
 /* status progression: jo stage reach ho jaye sirf usi button mein rang aata hai,
    baaki buttons simple white rehte hain taake safar saaf nazar aaye */
@@ -516,9 +523,9 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .custpreview{margin-top:14px;background:#fff;border:2px solid #D89C7E;border-radius:18px;padding:13px 15px}
 .custpreview .rlabel{color:#3B0B14}
 .custpreview textarea{border-color:#ecd9ca;background:#FFF8F1}
-.cancelreasonline .custmsg{margin-top:7px;color:#2b2b2b}
-.cancelreasonline .btn.wa{margin-top:11px}
-.cancelreasonline{margin-top:14px;background:#fee2e2;border:2px solid #fca5a5;color:#7f1d1d;border-radius:18px;padding:12px 16px;font-size:15px;line-height:1.5}
+.cancelreasonline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;background:#fff5f5;border:1.5px solid #f3c2c2;border-left:5px solid #dc2626;color:#7f1d1d;border-radius:14px;padding:7px 8px 7px 14px;font-size:14.5px;line-height:1.35}
+.cancelreasonline .crtext{flex:1 1 240px;min-width:0;overflow-wrap:break-word}
+.cancelreasonline .btn.wa{flex:none;margin-left:auto;padding:7px 14px;min-height:36px;font-size:13.5px;white-space:nowrap}
 .reasonlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:96;display:flex;align-items:center;justify-content:center;padding:18px}
 .reasonpanel{background:#FAF7F4;width:min(560px,100%);max-height:94vh;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(59,11,20,.35)}
 .reasonbody{overflow-y:auto;padding:16px 18px 18px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -544,7 +551,10 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .histnoterow{flex-direction:column}
  .histnoterow .btn{min-height:48px}
  .mdbody .dactions .histbtn{flex:1 1 100%;margin-left:0}
+ .cancelreasonline{gap:8px;padding:6px 8px 6px 12px}
+ .cancelreasonline .btn.wa{min-height:34px;padding:6px 12px;font-size:13px}
 }
+#mobileDetail:has(.cancelreasonline) .mdend{display:none}
 </style></head><body>
 <header><div class="headwrap"><img class="safaword" src="assets/safa-wordmark-panel.webp" alt="Safa">
 <div class="headright">
@@ -674,6 +684,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  crItemIssue:'Item issue',crCustomerRequest:'Customer request',custWillSee:'CUSTOMER WILL SEE THIS:',custMsgLbl:'MESSAGE FOR THE CUSTOMER (REQUIRED)',
  customerMessage:'Message for the customer',sendOnWhatsApp:'Send on WhatsApp',
  histCancelMsgReady:'Cancellation reason prepared for the customer: {x}',histCancelWa:'Cancellation message opened on WhatsApp',
+ histEmailReady:'Confirmation email ready: {x} \u2014 {email}',histEmailNoAddress:'Confirmation email cannot be sent: {x} \u2014 no email address for this order',emailNoAddressWarn:'No email address \u2014 confirmation email cannot be sent',
  checkTitle:'BEFORE PROCESSING — CHECKLIST',
  chkPay:'Payment checked (screenshot and amount match)',
  chkPayCod:'COD confirmed (cash on delivery)',
@@ -767,6 +778,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  crItemIssue:'Item mein masla hai',crCustomerRequest:'Customer ne cancel kaha',custWillSee:'CUSTOMER KO YE DIKHEGA:',custMsgLbl:'CUSTOMER KE LIYE MESSAGE (LAZMI)',
  customerMessage:'Customer ke liye message',sendOnWhatsApp:'WhatsApp par bhejo',
  histCancelMsgReady:'Customer ke liye cancel ki wajah tayyar ki gayi: {x}',histCancelWa:'Cancel wala message WhatsApp par khola gaya',
+ histEmailReady:'Confirmation email tayyar hai: {x} \u2014 {email}',histEmailNoAddress:'Confirmation email nahi ja sakegi: {x} \u2014 is order ka email address nahi hai',emailNoAddressWarn:'Email address nahi hai \u2014 confirmation email nahi ja sakegi',
  checkTitle:'PROCESSING SE PEHLE — CHECKLIST',
  chkPay:'Payment check ho gayi (screenshot aur rakam mil gayi)',
  chkPayCod:'COD confirm hai (cash delivery par milega)',
@@ -994,6 +1006,8 @@ function histText(o,e){
  if(e.kind==='tracking')return t('histTracking').replace('{c}','<b>'+esc(e.a||'')+'</b>').replace('{n}','<b>'+esc(e.b||'')+'</b>');
  if(e.kind==='cancelmsg')return t('histCancelMsgReady').replace('{x}','<b>'+esc(e.a||'')+'</b>');
  if(e.kind==='cancelwa')return t('histCancelWa');
+ if(e.kind==='emailready')return '<b>'+t('histEmailReady').replace('{x}',esc(stLabel(e.a))).replace('{email}',esc(e.b||''))+'</b>';
+ if(e.kind==='emailnoaddress')return '<b>'+t('histEmailNoAddress').replace('{x}',esc(stLabel(e.a)))+'</b>';
  if(e.kind==='moveback'){
   return '<b>'+t('histMovedBack').replace('{from}',esc(stLabel(e.a))).replace('{to}',esc(stLabel(e.b)))+'</b>'
    +(e.c?'<br>'+t('histReason').replace('{x}','<b>'+esc(e.c)+'</b>'):'');
@@ -1006,8 +1020,31 @@ function histText(o,e){
  }
  return esc(e.a||e.kind||'');
 }
-function ensureHistory(o){
- if(Array.isArray(o.history)&&o.history.length){backfillHistoryDates(o);return o.history;}
+function seedEmailEvent(o,st){
+ return {at:null,date:dateLabel(orderDate(o)),kind:(o.email?'emailready':'emailnoaddress'),a:st,b:o.email||''};
+}
+function backfillEmailEvents(o,includeCurrent){
+ /* purane orders ke har step ke liye confirmation email tayyar wala
+    record history mein aa jaye, asal email backend connection par jayegi.
+    Status badalne ke waqt current step ka event queueConfirmationEmail
+    khud lagata hai, is liye backfill usay doosri dafa nahi lagata. */
+ var flow=['New','Processing','Shipped','Delivered'];
+ var sts=(o.status==='Cancelled')?['New','Cancelled']:flow.slice(0,flow.indexOf(o.status)+1);
+ if(!includeCurrent&&sts.length&&sts[sts.length-1]===o.status)sts.pop();
+ sts.forEach(function(st){
+  var has=o.history.some(function(e){return (e.kind==='emailready'||e.kind==='emailnoaddress')&&e.a===st;});
+  if(has)return;
+  var ev=seedEmailEvent(o,st),pos=-1;
+  o.history.forEach(function(e,j){
+   if(st==='New'&&(e.kind==='placed'||e.kind==='paymethod'))pos=j;
+   if(e.kind==='status'&&e.a===st)pos=j;
+   if(st==='Cancelled'&&e.kind==='cancelmsg')pos=j;
+  });
+  if(pos===-1)o.history.push(ev);else o.history.splice(pos+1,0,ev);
+ });
+}
+function ensureHistory(o,forDisplay){
+ if(Array.isArray(o.history)&&o.history.length){backfillHistoryDates(o);backfillEmailEvents(o,forDisplay);return o.history;}
  /* purana order: jo maloomat pehle se hai sirf usi se shuruaati
     timeline, jahan waqt maloom nahi wahan waqt invent nahi hota */
  var h=[{at:null,date:dateLabel(orderDate(o)),when:dateLabel(orderDate(o))+' \u00b7 '+o.time,kind:'placed'},
@@ -1031,17 +1068,88 @@ function ensureHistory(o){
    h.push({at:null,date:dateLabel(orderDate(o)),kind:'tracking',a:o.courier||'',b:o.track});
  }
  o.history=h;
- return h;
+ backfillEmailEvents(o,forDisplay);
+ return o.history;
 }
 function addHist(o,kind,a,b,c){
  ensureHistory(o);
  o.history.push({at:new Date().toISOString(),kind:kind,a:a||'',b:b||'',c:c||''});
 }
+/* ============ CONFIRMATION EMAILS (panel side tayyar) ============
+   Har step par customer ko confirmation email: New, Processing,
+   Shipped, Delivered, Cancelled. Panel abhi backend se connected
+   nahi hai, is liye asal email abhi customer tak nahi jaati.
+   Yahan har step ka email text tayyar karke order ke emailQueue
+   mein rakha jata hai aur history mein "Confirmation email ready"
+   record hota hai, "sent" ka jhoota claim bilkul nahi.
+   Backend connect honay par EMAIL_BACKEND_ENDPOINT mein backend
+   ka address lagana hai, phir sendConfirmationEmail wohi tayyar
+   email backend ko bhejegi aur backend asal email bhejega. */
+var EMAIL_BACKEND_ENDPOINT='';
+function confirmationEmailFor(o,status){
+ var first=String(o.name||'').split(' ')[0];
+ var payEn=(o.pay==='Bank')?'Bank transfer':(o.pay==='Advance'?'Advance payment':(o.pay||''));
+ var subject='',lines=['Assalam-o-Alaikum '+first+',',''];
+ if(status==='New'){
+  subject='Safa Studio: Order #'+o.id+' received';
+  lines.push('Thank you for shopping with Safa Studio. We have received your order #'+o.id+'.');
+  lines.push('Order total: '+fmt(orderTotal(o)));
+  lines.push('Payment method: '+payEn);
+  lines.push('Next step: our team will confirm your order and start preparing it. We will email you again when your order is being processed.');
+ }else if(status==='Processing'){
+  subject='Safa Studio: Order #'+o.id+' is being processed';
+  lines.push('Good news, your order #'+o.id+' is now being processed and prepared for dispatch.');
+  lines.push('Estimated delivery time is 3 to 5 working days. We will email you again once your order is shipped.');
+ }else if(status==='Shipped'){
+  subject='Safa Studio: Order #'+o.id+' has been shipped';
+  lines.push('Your order #'+o.id+' has been shipped.');
+  lines.push('Courier: '+(o.courier||'To be confirmed'));
+  lines.push('Tracking number: '+(o.track||'To be confirmed'));
+  lines.push('Estimated delivery time is 3 to 5 working days.');
+ }else if(status==='Delivered'){
+  subject='Safa Studio: Order #'+o.id+' delivered';
+  lines.push('Your order #'+o.id+' has been delivered. Thank you for shopping with Safa Studio.');
+  lines.push('If there is any problem with your order, please contact us and we will help you.');
+ }else if(status==='Cancelled'){
+  subject='Safa Studio: Order #'+o.id+' cancelled';
+  lines.push('We are sorry, your order #'+o.id+' has been cancelled.');
+  if(o.cancelCustomerMsg)lines.push(o.cancelCustomerMsg);
+  lines.push('We apologise for the inconvenience.');
+  if(o.bayana>0||(o.shot&&o.pay!=='COD'))
+   lines.push('Our team will contact you about your payment.');
+  lines.push('Please contact us if you have any questions.');
+ }
+ lines.push('','Thank you,','Safa Studio');
+ return {status:status,to:o.email||'',subject:subject,body:lines.join('\n'),
+  orderId:o.id,customerName:o.name||'',total:orderTotal(o),paymentMethod:payEn,
+  courier:o.courier||'',tracking:o.track||'',
+  cancellationMessage:o.cancelCustomerMsg||'',
+  preparedAt:new Date().toISOString()};
+}
+function sendConfirmationEmail(mail){
+ /* backend connect honay par yahan se email trigger hoga.
+    Endpoint khaali hai to kuch nahi bheja jata, claim bhi nahi. */
+ if(!EMAIL_BACKEND_ENDPOINT||!mail.to)return false;
+ try{
+  fetch(EMAIL_BACKEND_ENDPOINT,{method:'POST',
+   headers:{'Content-Type':'application/json'},body:JSON.stringify(mail)});
+ }catch(e){}
+ return true;
+}
+function queueConfirmationEmail(o,status){
+ var mail=confirmationEmailFor(o,status);
+ if(!Array.isArray(o.emailQueue))o.emailQueue=[];
+ o.emailQueue.push(mail);
+ if(mail.to)addHist(o,'emailready',status,mail.to,mail.subject);
+ else addHist(o,'emailnoaddress',status);
+ sendConfirmationEmail(mail);
+ return mail;
+}
 function historyListHtml(o){
- var list=ensureHistory(o).slice().reverse();
+ var list=ensureHistory(o,true).slice().reverse();
  return '<ul class="histlist">'+list.map(function(e){
   var cls=(e.kind==='status'?' st-'+e.a:'')+(e.kind==='note'?' note':'')
-   +(e.kind==='check'?' check':'')+(e.kind==='uncheck'?' uncheck':'')+(e.kind==='moveback'?' moveback':'')+((e.kind==='cancelmsg'||e.kind==='cancelwa')?' note':'');
+   +(e.kind==='check'?' check':'')+(e.kind==='uncheck'?' uncheck':'')+(e.kind==='moveback'?' moveback':'')+((e.kind==='cancelmsg'||e.kind==='cancelwa')?' note':'')+(e.kind==='emailready'?' check':'')+(e.kind==='emailnoaddress'?' moveback':'');
   return '<li class="histitem'+cls+'"><span class="histdot"></span>'
    +'<div class="histtext">'+histText(o,e)+'</div>'
    +'<div class="histwhen">'+esc(histWhen(o,e))+'</div></li>';
@@ -1150,6 +1258,7 @@ function confirmCancel(i){
  o.cancelReason=reason;o.cancelCustomerMsg=custMsg;
  addHist(o,'status','Cancelled',reason);
  addHist(o,'cancelmsg',custMsg);
+ queueConfirmationEmail(o,'Cancelled');
  closeReason();
  persistOrders();renderOrders();
  showToast('Order #'+o.id+t('toastStatus')+stLabel('Cancelled')+t('toastSuffix'));
@@ -1195,6 +1304,7 @@ function confirmMoveBack(i,to){
  if(to==='New')o.payCheck=!!o.shot&&!checksOf(o).pay;else o.payCheck=false;
  if(from==='Cancelled'){o.cancelReason='';o.cancelCustomerMsg='';}
  addHist(o,'moveback',from,to,reason);
+ queueConfirmationEmail(o,to);
  closeReason();
  persistOrders();renderOrders();
  showToast('Order #'+o.id+t('toastStatus')+stLabel(to)+t('toastSuffix'));
@@ -1553,7 +1663,7 @@ function orderDetailInner(o,i){
   +'<div class="kv"><span>'+t('name')+'</span><b>'+esc(o.name)+'</b></div>'
   +'<div class="kv"><span>'+t('phone')+'</span><b>'+esc(o.phone)+'</b></div>'
   +'<div class="kv"><span>'+t('altPhone')+'</span><b>'+(o.alt?esc(o.alt):'—')+'</b></div>'
-  +'<div class="kv"><span>'+t('email')+'</span><b>'+(o.email?esc(o.email):t('notProvided'))+'</b></div>'
+  +'<div class="kv"><span>'+t('email')+'</span><b>'+(o.email?esc(o.email):'<span class="red">'+t('emailNoAddressWarn')+'</span>')+'</b></div>'
   +'<div class="kv"><span>'+t('orderDate')+'</span><b>'+dateLabel(orderDate(o))+', '+o.time+'</b></div>'
   +'<div class="kv"><span>'+t('payment')+'</span><b>'+esc(payLabel(o.pay))+payBadgeHtml(o)+'</b></div>'
   +(o.shot&&o.status==='New'?'<div class="kv"><span>'+t('amountToCheck')+'</span><b class="'+(o.payCheck?'red':'green')+'">'+fmt(o.bayana>0?o.bayana:orderTotal(o))+'</b></div>':'')
@@ -1577,13 +1687,12 @@ function orderDetailInner(o,i){
   +orderProfitHtml(o)
   +bayanaHtml
   +'</div></div>'
-  +(o.status==='Cancelled'?'<div class="cancelreasonline"><b>'+t('cancellationReason')+':</b> '
-    +esc(o.cancelReason||t('reasonNotRecorded'))
-    +(o.cancelCustomerMsg?'<div class="custmsg"><b>'+t('customerMessage')+':</b> '+esc(o.cancelCustomerMsg)+'</div>'
-      +'<button class="btn wa" onclick="waCancelMessage('+i+')">'+t('sendOnWhatsApp')+'</button>':'')
-    +'</div>':'')
   +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns
-  +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>';
+  +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
+  +(o.status==='Cancelled'?'<div class="cancelreasonline"><span class="crtext"><b>'+t('cancellationReason')+':</b> '
+    +esc(o.cancelReason||t('reasonNotRecorded'))+'</span>'
+    +(o.cancelCustomerMsg?'<button class="btn wa" onclick="waCancelMessage('+i+')">'+t('sendOnWhatsApp')+'</button>':'')
+    +'</div>':'');
 }
 function orderDetailHtml(o,i){
  return '<tr class="detail"><td colspan="7">'+orderDetailInner(o,i)+'</td></tr>';
@@ -1638,6 +1747,7 @@ function setStatus(i,s){
  o.reached=STATUS_FLOW.slice(0,toIdx+1);
  o.status=s;if(s!=='New')o.payCheck=false;
  addHist(o,'status',s,s==='Shipped'?o.courier||'':'',s==='Shipped'?o.track||'':'');
+ queueConfirmationEmail(o,s);
  persistOrders();
  renderOrders();showToast('Order #'+o.id+t('toastStatus')+stLabel(s)+t('toastSuffix'));
 }
@@ -1645,6 +1755,7 @@ function markDelivered(i){
  if(orders[i].status==='Delivered')return;
  orders[i].reached=STATUS_FLOW.slice();orders[i].status='Delivered';orders[i].payCheck=false;
  addHist(orders[i],'status','Delivered');
+ queueConfirmationEmail(orders[i],'Delivered');
  if(orderFilter==='Shipped')orderFilter='Delivered';
  persistOrders();
  renderOrders();showToast(t('toastDelivered'));
@@ -1667,6 +1778,7 @@ function addTrack(i){
  }else{
   addHist(orders[i],'tracking',courier,v);
  }
+ if(orders[i].status==='Shipped')queueConfirmationEmail(orders[i],'Shipped');
  persistOrders();
  renderOrders();showToast(t('toastTrackDone'));
 }
