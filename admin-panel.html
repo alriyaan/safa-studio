@@ -2,7 +2,7 @@
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#ffffff;color:#2b2b2b}
 header{border-bottom:1px solid #f3e7de}
 .headwrap{max-width:1280px;margin:0 auto;padding:16px 44px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
-.safaword{height:46px;width:auto;display:block;flex:none}
+.safaword{height:56px;width:auto;display:block;flex:none;margin-left:26px}
 .headright{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .roleswitch,.langswitch{display:flex;gap:6px;background:#FAF7F4;border:2px solid #ecd9ca;border-radius:24px;padding:4px}
 .roleswitch button,.langswitch button{border:0;background:transparent;padding:8px 4px;border-radius:20px;font-weight:bold;color:#3B0B14;cursor:pointer;font-size:13px;height:44px;white-space:nowrap;text-align:center}
@@ -64,8 +64,10 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .inlinecat{background:#f3e7de;color:#3B0B14;border:2px dashed #D89C7E;padding:10px 8px;border-radius:14px;font-size:15px;font-weight:bold;cursor:pointer;min-height:44px;max-width:158px;outline:none}
 .inlinecat:focus-visible{border-style:solid}
 .pricecell{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.costbtn{font-size:13px;padding:6px 10px;min-height:36px;color:#7a5a4a}
+.costbtn{font-size:14px;padding:8px 10px;min-height:44px;color:#7a5a4a}
 .marginline{font-size:13px;font-weight:bold}
+.pricecell>.inlinebtn,.pricecell>.marginline{margin-left:0;text-align:left}
+.pricecell>.marginline{padding:8px 10px;border:2px solid transparent;border-radius:16px;line-height:1.45;min-height:44px;display:flex;align-items:center}
 .note{margin-top:24px;border:1px dashed #D89C7E;border-radius:20px;padding:16px;color:#7a5a4a;background:#fff8f4;line-height:1.6}
 .toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:14px;flex-wrap:wrap}
 .hidden{display:none!important}
@@ -103,6 +105,22 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .bulkbar b{color:#3B0B14}
 .bulkbar input{width:110px;padding:11px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;outline:none;min-height:44px}
 .countline{color:#a08b7d;margin:0 0 14px;font-size:15px}
+.selbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#FAF7F4;border:2px solid #ecd9ca;border-radius:22px;padding:12px 18px;margin-bottom:14px}
+.selbar label{display:flex;gap:10px;align-items:center;font-weight:bold;color:#3B0B14;cursor:pointer;min-height:44px;font-size:15px}
+.selcheck{width:28px;height:28px;accent-color:#3B0B14;cursor:pointer;flex:none;margin:0}
+.selcount{color:#7a5a4a;font-weight:bold;font-size:15px}
+td.selcell{text-align:center;vertical-align:middle}
+td.selcell label{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer}
+.selword{display:none;font-weight:bold;color:#3B0B14}
+.bulkedit{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;background:#fff8f4;border:2px solid #D89C7E;border-radius:22px;padding:16px 18px;margin-bottom:18px}
+.bulkedit .betitle{display:flex;flex-direction:column;justify-content:center;gap:2px;margin-right:2px}
+.bulkedit .betitle b{color:#3B0B14;font-size:16px}
+.bulkedit .betitle span{color:#7a5a4a;font-weight:bold;font-size:14px}
+.bgroup{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #ecd9ca;border-radius:18px;padding:10px}
+.bgroup .blbl{font-weight:bold;color:#3B0B14;font-size:13px;letter-spacing:.5px;width:100%}
+.bgroup input{width:92px;padding:11px 12px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;outline:none;min-height:44px}
+.bgroup select{padding:11px 10px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;background:#fff;color:#3B0B14;font-weight:bold;outline:none;min-height:44px}
+.bgroup .btn{white-space:nowrap}
 .egrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .egrid label{font-size:13px;color:#a08b7d;font-weight:bold;letter-spacing:.5px;display:block}
 .egrid input,.egrid select,.egrid textarea{width:100%;margin-top:6px;padding:12px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;background:#fff;outline:none;font-family:Arial,sans-serif}
@@ -120,6 +138,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 @media(max-width:800px){
  main{padding:18px 16px 22px}.cards{grid-template-columns:1fr 1fr;gap:12px}.card{padding:16px;height:114px}.card div{font-size:20px}
  .headwrap{padding:14px 16px}h1{font-size:30px}
+ .safaword{height:54px;margin-left:22px}
  .headright{width:100%}
  .roleswitch,.langswitch{width:100%}
  .roleswitch button,.langswitch button{flex:1;padding:10px 4px;font-size:13px;min-height:44px}
@@ -135,6 +154,13 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .chip{flex:1 1 30%;width:auto;padding:10px 4px}
  .sortsel{width:100%}
  .bulkbar button{flex:1 1 42%}
+ .selword{display:inline}
+ tr.row td.selcell{justify-content:flex-start;gap:10px}
+ .bulkedit .betitle{width:100%}
+ .bgroup{flex:1 1 100%}
+ .bgroup input{flex:1 1 80px}
+ .bgroup select{flex:1 1 120px}
+ .bgroup .btn{flex:1 1 40%}
  .bulkbar input{flex:1 1 90px}
  #resetBtn{margin-left:0!important;flex:1 1 100%}
  .toprow .btn{width:100%}
@@ -211,6 +237,29 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <select class="sortsel" id="productSort"></select>
 </div>
 <div class="chips" id="productFilters" style="margin-bottom:16px"></div>
+<div class="selbar">
+<label><input type="checkbox" class="selcheck" id="selectAll" onchange="toggleSelectAll(this.checked)"><span id="selectAllLbl"></span></label>
+<span class="selcount" id="selCount"></span>
+<button class="btn ghost small hidden" id="clearSel" onclick="clearSelection()"></button>
+</div>
+<div class="bulkedit hidden" id="bulkEdit">
+<div class="betitle"><b id="bulkEditTitle"></b><span id="bulkEditCount"></span></div>
+<div class="bgroup"><span class="blbl" id="beStockLbl"></span>
+<input id="beStockNum" type="number" inputmode="numeric" min="0" step="1">
+<button class="btn" id="beStockAdd" onclick="bulkStock(true)"></button>
+<button class="btn ghost" id="beStockSet" onclick="bulkStock(false)"></button></div>
+<div class="bgroup"><span class="blbl" id="beCatLbl"></span>
+<select id="beCat"></select>
+<button class="btn" id="beCatApply" onclick="bulkCategory()"></button></div>
+<div class="bgroup"><span class="blbl" id="bePriceLbl"></span>
+<input id="bePriceNum" type="number" inputmode="numeric" min="1" step="1">
+<button class="btn" id="bePriceSet" onclick="bulkPriceSet()"></button>
+<input id="bePctNum" type="number" inputmode="numeric" min="1" max="90" step="1">
+<button class="btn ghost" id="bePctApply" onclick="bulkPricePct()"></button></div>
+<div class="bgroup"><span class="blbl" id="beCostLbl"></span>
+<input id="beCostNum" type="number" inputmode="numeric" min="0" step="1">
+<button class="btn" id="beCostSet" onclick="bulkCost()"></button></div>
+</div>
 <div class="bulkbar">
 <b id="bulkTitle"></b>
 <span id="bulkScope"></span>
@@ -286,6 +335,15 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  costLbl:'Cost price',addCost:'Add cost',marginLbl:'Margin',editCost:'Tap to write cost price',
  toastBadCost:'Write a correct cost (0 or more), or leave empty — old cost kept',
  toastPctFirst:'First enter a correct %, e.g. 10',
+ selectAll:'Select all shown',selectedCount:'{n} selected',clearSel:'Clear selection',selectWord:'Select',
+ bulkEditTitle:'Update selected items',beStock:'STOCK',beStockAdd:'Add stock',beStockSet:'Set stock',
+ beCatApply:'Set category',bePriceSet:'Set price',bePctApply:'Apply % off',beCostSet:'Set cost',
+ phStockNum:'e.g. 10',phPriceNum:'Price PKR',phPctNum:'% e.g. 10',phCostNum:'Cost PKR',
+ toastSelectFirst:'First select some items (tick the boxes)',
+ toastBadNum:'Write a correct number first',
+ toastBulkStockAdd:'Stock added to {n} items',toastBulkStockSet:'Stock set on {n} items',
+ toastBulkCat:'Category changed on {n} items',toastBulkPrice:'Price set on {n} items',
+ toastBulkPct:'% off applied to {n} selected items',toastBulkCost:'Cost set on {n} items',
  toastBulk:'% discount applied to {n} products',toastBulkRemoved:'Discount removed from {n} products',
  resetConfirm:'Reset for sure? Press again — all testing changes will be removed',
  toastResetPress:'Press the button again to reset',
@@ -350,6 +408,15 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  costLbl:'Cost price',addCost:'Cost likho',marginLbl:'Margin / bachat',editCost:'Cost price likhne ke liye dabao',
  toastBadCost:'Sahi cost likho (0 ya zyada), ya khaali chhod do — purani cost reh gayi',
  toastPctFirst:'Pehle sahi % likho, masalan 10',
+ selectAll:'Dikhne wali sab select karo',selectedCount:'{n} select huin',clearSel:'Selection saaf karo',selectWord:'Select karo',
+ bulkEditTitle:'Select ki hui items update karo',beStock:'STOCK',beStockAdd:'Stock jodo',beStockSet:'Stock set karo',
+ beCatApply:'Category set karo',bePriceSet:'Price set karo',bePctApply:'% off lagao',beCostSet:'Cost set karo',
+ phStockNum:'masalan 10',phPriceNum:'Price PKR',phPctNum:'% masalan 10',phCostNum:'Cost PKR',
+ toastSelectFirst:'Pehle kuch items select karo (dabbon par tick lagao)',
+ toastBadNum:'Pehle sahi number likho',
+ toastBulkStockAdd:'{n} items mein stock jud gaya',toastBulkStockSet:'{n} items ka stock set ho gaya',
+ toastBulkCat:'{n} items ki category badal gayi',toastBulkPrice:'{n} items ki price set ho gayi',
+ toastBulkPct:'Select ki hui {n} items par % off lag gaya',toastBulkCost:'{n} items ki cost set ho gayi',
  toastBulk:'% discount {n} products par lag gaya',toastBulkRemoved:'{n} products ka discount hat gaya',
  resetConfirm:'Pakka reset? Dobara dabao — saari testing changes hat jayengi',
  toastResetPress:'Reset ke liye button dobara dabao',
@@ -584,6 +651,77 @@ function loadProducts(fresh){
 }
 loadProducts();
 var productFilter='All',openProduct=null,stockFilter='all';
+var selectedKeys={};
+function pkey(p){return String(p.id||p.sku||p.name);}
+function selectedList(){return products.filter(function(p){return selectedKeys[pkey(p)];});}
+function toggleSelect(key,checked){
+ if(checked)selectedKeys[key]=1;else delete selectedKeys[key];
+ renderProducts();
+}
+function toggleSelectAll(checked){
+ visibleProducts().forEach(function(x){
+  if(checked)selectedKeys[pkey(x.p)]=1;else delete selectedKeys[pkey(x.p)];
+ });
+ renderProducts();
+}
+function clearSelection(){selectedKeys={};renderProducts();}
+function bulkNeed(){
+ var list=selectedList();
+ if(!list.length){showToast(t('toastSelectFirst'));return null;}
+ return list;
+}
+function bulkNum(id,min){
+ var raw=document.getElementById(id).value.trim(),val=Number(raw);
+ if(raw===''||!isFinite(val)||val<min){showToast(t('toastBadNum'));return null;}
+ return Math.round(val);
+}
+function bulkStock(addMode){
+ var list=bulkNeed();if(!list)return;
+ var val=bulkNum('beStockNum',0);if(val===null)return;
+ list.forEach(function(p){p.stock=addMode?(p.stock+val):val;});
+ renderProducts();
+ showToast(t(addMode?'toastBulkStockAdd':'toastBulkStockSet').replace('{n}',list.length));
+}
+function bulkCategory(){
+ var list=bulkNeed();if(!list)return;
+ var cat=document.getElementById('beCat').value;
+ list.forEach(function(p){p.cat=cat;});
+ renderProducts();
+ showToast(t('toastBulkCat').replace('{n}',list.length));
+}
+function bulkPriceSet(){
+ var list=bulkNeed();if(!list)return;
+ var val=bulkNum('bePriceNum',1);if(val===null)return;
+ list.forEach(function(p){p.price=val;p.sale=val;});
+ renderProducts();
+ showToast(t('toastBulkPrice').replace('{n}',list.length));
+}
+function bulkPricePct(){
+ var list=bulkNeed();if(!list)return;
+ var pct=bulkNum('bePctNum',1);if(pct===null)return;
+ if(pct>90){showToast(t('toastBadNum'));return;}
+ list.forEach(function(p){p.sale=Math.round(p.price*(100-pct)/100);});
+ renderProducts();
+ showToast(pct+t('toastBulkPct').replace('{n}',list.length));
+}
+function bulkCost(){
+ var list=bulkNeed();if(!list)return;
+ var val=bulkNum('beCostNum',0);if(val===null)return;
+ list.forEach(function(p){p.cost=val;});
+ renderProducts();
+ showToast(t('toastBulkCost').replace('{n}',list.length));
+}
+function renderSelectionBar(list){
+ var sel=selectedList().length;
+ var visSel=list.filter(function(x){return selectedKeys[pkey(x.p)];}).length;
+ var all=document.getElementById('selectAll');
+ all.checked=list.length>0&&visSel===list.length;
+ all.indeterminate=visSel>0&&visSel<list.length;
+ document.getElementById('selCount').textContent=sel?t('selectedCount').replace('{n}',sel):'';
+ document.getElementById('clearSel').classList.toggle('hidden',!sel);
+ document.getElementById('bulkEdit').classList.toggle('hidden',!sel);
+ document.getElementById('bulkEditCount').textContent=t('selectedCount').replace('{n}',sel);
+}
 var PRODUCT_CATS=['Shoes','Handbags','Jewellery','Clothing','Beauty','Nails','Fashion'];
 var PRODUCT_COLOURS=['Black','White','Red','Pink','Maroon','Burgundy','Brown','Beige','Golden','Gold','Rose Gold','Silver','Blue','Green','Purple','Grey','Rose','Ivory','Teal','Olive','Neon','Tortoise','Assorted','Multicolor'];
 function colourOptionsHtml(current){
@@ -610,9 +748,9 @@ function stockStatus(p){
 function priceHtml(p){
  if(p.sale<p.price){
   var off=Math.round((1-p.sale/p.price)*100);
-  return '<span class="strike">'+fmt(p.price)+'</span><br><b>'+fmt(p.sale)+'</b> <span class="green">−'+off+'%</span>';
+  return '<span class="strike">'+fmt(p.price)+'</span><br>'+t('salePrice')+': <b>'+fmt(p.sale)+'</b> <span class="green">−'+off+'%</span>';
  }
- return '<b>'+fmt(p.sale)+'</b>';
+ return t('salePrice')+': <b>'+fmt(p.sale)+'</b>';
 }
 function hasCost(p){return p.cost!==null&&p.cost!==undefined&&p.cost!==''&&isFinite(+p.cost);}
 function marginOf(p){
@@ -795,10 +933,12 @@ function renderProducts(){
  var list=visibleProducts(),h='';
  list.forEach(function(x){
   var p=x.p,i=x.i;
-  h+='<tr class="row" onclick="toggleProduct('+i+')"><td>'+(p.img?'<img class="thumb" src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="noimg">'+esc(p.name.charAt(0))+'</div>')+'</td>'
+  h+='<tr class="row" onclick="toggleProduct('+i+')"><td class="selcell"><label onclick="event.stopPropagation()"><input type="checkbox" class="selcheck" aria-label="'+t('selectWord')+' '+esc(p.name)+'" '+(selectedKeys[pkey(p)]?'checked ':'')+'onchange="toggleSelect(\''+pkey(p)+'\',this.checked)"><span class="selword">'+t('selectWord')+'</span></label></td>'
+   +'<td>'+(p.img?'<img class="thumb" src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="noimg">'+esc(p.name.charAt(0))+'</div>')+'</td>'
    +'<td><div><b>'+esc(p.name)+'</b>'+(p.badge?' <span class="cat">'+esc(badgeLabel(p.badge))+'</span>':'')+'<br><small style="color:#a08b7d">'+t('colour')+esc((p.colors||[]).join(', ')||'—')+' · '+esc(p.sku)+'</small>'+colourSelectHtml(p,i)+'</div></td>'
-   +'<td><div class="pricecell"><button type="button" class="inlinebtn" title="'+t('editPrice')+'" aria-label="'+t('editPrice')+'" onclick="event.stopPropagation();startInlinePrice('+i+',this)">'+priceHtml(p)+' <span class="editmark">✎</span></button>'
-   +costBtnHtml(p,i)+marginHtml(p)+'</div></td>'
+   +'<td><div class="pricecell">'+costBtnHtml(p,i)
+   +'<button type="button" class="inlinebtn" title="'+t('editPrice')+'" aria-label="'+t('editPrice')+'" onclick="event.stopPropagation();startInlinePrice('+i+',this)">'+priceHtml(p)+' <span class="editmark">✎</span></button>'
+   +marginHtml(p)+'</div></td>'
    +'<td>'+categorySelectHtml(p,i)+'</td>'
    +'<td><button type="button" class="inlinebtn" title="'+t('editStock')+'" aria-label="'+t('editStock')+'" onclick="event.stopPropagation();startInlineStock('+i+',this)"><b>'+p.stock+'</b> <span class="editmark">✎</span><br>'+stockStatus(p)+'</button></td>'
    +'<td>'+(p.visible?'<span class="vis vis-on">'+t('showingSite')+'</span>':'<span class="vis vis-off">'+t('hiddenSite')+'</span>')+'</td>'
@@ -814,6 +954,7 @@ function renderProducts(){
   +(stockFilter==='sale'?' — '+t('pCardSale'):'')
   +(stockFilter==='hidden'?' — '+t('pCardHidden'):'')
   +(productFilter!=='All'?t('countCat')+productFilter:'');
+ renderSelectionBar(list);
  persistProducts();
 }
 function toggleProduct(i){openProduct=(openProduct===i?null:i);renderProducts();}
@@ -865,6 +1006,7 @@ document.getElementById('resetBtn').onclick=function(){
  }
  resetArmed=false;btn.textContent=t('resetBtn');
  loadProducts(true);
+ selectedKeys={};
  productFilter='All';stockFilter='all';openProduct=null;
  document.getElementById('productSearch').value='';
  renderProducts();showToast(t('toastResetDone'));
@@ -941,12 +1083,24 @@ setText('roleOwner','roleOwner');setText('roleOrders','roleOrders');setText('rol
   +'<option value="nameAsc">'+t('sortName')+'</option>'
   +'<option value="stockAsc">'+t('sortStock')+'</option>';
  sortEl.value=sortVal;
+ setText('selectAllLbl','selectAll');setText('clearSel','clearSel');
+ setText('bulkEditTitle','bulkEditTitle');setText('beStockLbl','beStock');
+ setText('beStockAdd','beStockAdd');setText('beStockSet','beStockSet');
+ setText('beCatLbl','category');setText('beCatApply','beCatApply');
+ setText('bePriceLbl','thPrice');setText('bePriceSet','bePriceSet');setText('bePctApply','bePctApply');
+ setText('beCostLbl','costLbl');setText('beCostSet','beCostSet');
+ document.getElementById('beStockNum').placeholder=t('phStockNum');
+ document.getElementById('bePriceNum').placeholder=t('phPriceNum');
+ document.getElementById('bePctNum').placeholder=t('phPctNum');
+ document.getElementById('beCostNum').placeholder=t('phCostNum');
+ var beCatEl=document.getElementById('beCat'),beCatVal=beCatEl.value;
+ beCatEl.innerHTML=PRODUCT_CATS.map(function(c){return '<option'+(c===beCatVal?' selected':'')+'>'+c+'</option>';}).join('');
  setText('bulkTitle','bulkTitle');
  document.getElementById('bulkPct').placeholder=t('bulkPct');
  setText('bulkApply','bulkApply');setText('bulkRemove','bulkRemove');
  if(!resetArmed)setText('resetBtn','resetBtn');
  document.getElementById('productHead').innerHTML=
-  '<th>'+t('thPhoto')+'</th><th>'+t('thProdName')+'</th><th>'+t('thPrice')+'</th><th>'+t('thCategory')+'</th><th>'+t('thStock')+'</th><th>'+t('thOnSite')+'</th><th></th>';
+  '<th></th><th>'+t('thPhoto')+'</th><th>'+t('thProdName')+'</th><th>'+t('thPrice')+'</th><th>'+t('thCategory')+'</th><th>'+t('thStock')+'</th><th>'+t('thOnSite')+'</th><th></th>';
  setText('productsEmpty','productsEmpty');
  setText('panelNote','note');
  renderOrders();renderProducts();
