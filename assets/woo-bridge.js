@@ -85,6 +85,35 @@
     }).catch(function () {});
   }
 
+  // City list mein shehar soobay ke saath aata hai, misal
+  // "Faisalabad-Punjab". WooCommerce ko city aur state alag chahiye,
+  // state woh code jo WooCommerce Pakistan ke liye maanta hai
+  // (i18n/states.php: JK, BA, GB, IS, KP, PB, SD).
+  var PK_STATES = {
+    'punjab': 'PB',
+    'sindh': 'SD',
+    'khyber pakhtunkhawa': 'KP',
+    'khyber pakhtunkhwa': 'KP',
+    'balochistan': 'BA',
+    'azad kashmir': 'JK',
+    'gilgit baltistan': 'GB',
+    'islamabad': 'IS'
+  };
+  function splitCityState(rawCity, rawState) {
+    var city = String(rawCity || '').trim();
+    var state = String(rawState || '').trim();
+    if (state && PK_STATES[state.toLowerCase()]) state = PK_STATES[state.toLowerCase()];
+    var idx = city.lastIndexOf('-');
+    if (idx > 0) {
+      var suffix = city.slice(idx + 1).trim().toLowerCase();
+      if (PK_STATES[suffix]) {
+        if (!state) state = PK_STATES[suffix];
+        city = city.slice(0, idx).trim();
+      }
+    }
+    return { city: city, state: state };
+  }
+
   function splitName(full) {
     var parts = String(full || '').trim().split(/\s+/).filter(Boolean);
     return { first: parts[0] || 'Customer', last: parts.slice(1).join(' ') || '' };
@@ -169,12 +198,14 @@
       return chain;
     }).then(function () {
       var name = splitName(billing.name);
+      var place = splitCityState(billing.city, billing.state);
       var addr = {
         first_name: name.first,
         last_name: name.last,
         address_1: billing.address || '',
         address_2: billing.area || '',
-        city: billing.city || '',
+        city: place.city,
+        state: place.state,
         postcode: billing.postcode || '',
         country: 'PK',
         phone: billing.phone || ''
@@ -208,6 +239,8 @@
   function placeManualOrder(lines, billing, couponCode, method, partial) {
     var url = API.replace(/\/wc\/store\/v1$/, '') + '/safa/v1/manual-order';
     billing = voucherNote(couponCode, billing);
+    var manualPlace = splitCityState(billing.city, billing.state);
+    billing = Object.assign({}, billing, { city: manualPlace.city, state: manualPlace.state });
     return voucherGate(couponCode, billing).then(function () {
       return fetch(url, {
       method: 'POST',

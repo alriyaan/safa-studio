@@ -319,3 +319,6 @@
  .wallet-choice>span{width:54px!important;height:54px!important;box-sizing:border-box!important}
  .bayana-method-card{width:54px!important;height:54px!important;min-height:54px!important;box-sizing:border-box!important}
 }
+
+/* Order error: mobile aur desktop dono par saaf laal dikhe */
+.summary-note.is-error{display:block!important;background:#fdecec;border:1px solid #c0392b;color:#8f1d12;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.5;margin-top:14px;scroll-margin-top:90px}
