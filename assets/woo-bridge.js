@@ -210,7 +210,10 @@
         country: 'PK',
         phone: billing.phone || ''
       };
-      if (billing.email) addr.email = billing.email;
+      // Woo Store API email lazmi mangta hai; customer ne email na diya ho
+      // (form mein optional hai) to phone se guest email bana kar bhejo,
+      // warna COD order reject ho jata tha aur customer ko pata bhi nahi chalta tha.
+      addr.email = billing.email || ('guest-' + String(billing.phone || '').replace(/\D/g, '') + '@safastudio.pk');
       return api('/checkout', {
         method: 'POST',
         body: {
