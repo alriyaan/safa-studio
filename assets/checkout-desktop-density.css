@@ -507,3 +507,29 @@
   #paymentCard .wallet-main-icon img{transform:scale(1.15)}
   #paymentCard.bayana-open .bayana-method-card[data-method="jazzcash"] img{height:46px!important}
 }
+
+/* PC payment selection cards standard size (2026-12-15 user order,
+   sirf PC mouse pointer:fine): wallet logo box 140x68 bohat bare thay,
+   baqi checkout boxes ke muqable mein. Ab teeno wallet box barabar
+   104x48, poori selection line (JazzCash row, wallet row, Bank, COD)
+   ek standard 56 height, Bayana andar walay box bhi 56. JazzCash logo
+   square hai is liye halka scale balance ke liye. Mobile aur mobile
+   desktop view (pointer:coarse) bilkul nahi chhere. */
+@media(min-width:761px) and (pointer:fine){
+  #paymentCard .payment-options>label{flex:0 0 56px!important;min-height:56px!important;height:56px!important;padding:6px 12px!important;box-sizing:border-box!important}
+  #paymentCard .wallet-squares{padding:4px 12px 4px 51px!important}
+  #paymentCard .wallet-choice{height:56px!important}
+  #paymentCard .wallet-choice>span,
+  #paymentCard .wallet-choice[data-wallet="easypaisa"]>span,
+  #paymentCard .wallet-choice[data-wallet="upaisa"]>span{width:104px!important;max-width:100%!important;height:48px!important;padding:4px 6px!important;box-sizing:border-box!important}
+  #paymentCard .wallet-choice[data-wallet="jazzcash"] img{transform:scale(1.08)}
+  #paymentCard .bayana{margin-top:auto!important}
+  #paymentCard.bayana-open .bayana-method-card{min-height:56px!important;height:56px!important;padding:5px 4px!important;box-sizing:border-box!important}
+  #paymentCard.bayana-open .bayana-method-card.selected{padding:4px 3px!important}
+  #paymentCard.bayana-open .bayana-method-card img{height:24px!important;width:auto!important;max-width:92%!important;object-fit:contain!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="jazzcash"] img{height:30px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"] img{height:22px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"] img{height:24px!important}
+  #paymentCard.bayana-open .bayana-method-card.bank img{width:26px!important;height:26px!important}
+  #paymentCard.bayana-open .bayana-method-card small{font-size:11px!important;line-height:1.15}
+}
