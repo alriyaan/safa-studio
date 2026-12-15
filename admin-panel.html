@@ -46,7 +46,6 @@ tr.detail td{background:#fff;border:2px solid #f3e7de;border-radius:22px;padding
 .btn{background:#D89C7E;color:#3B0B14;border:0;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:14px;min-height:44px}
 .btn.ghost{background:#fff;border:2px solid #ecd9ca}
 #toggleForm{min-width:200px;text-align:center;white-space:nowrap}
-.bulkbar .btn{min-width:190px;text-align:center;white-space:nowrap}
 .btn.dark{background:#3B0B14;color:#fff}
 .btn.wa{background:#25D366;color:#fff}
 .btn.small{padding:8px 14px;font-size:13px}
@@ -103,11 +102,22 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:12px}
 .fgrid input,.fgrid select{padding:14px 16px;border:2px solid #ecd9ca;border-radius:18px;font-size:15px;background:#fff;outline:none;width:100%}
 .sortsel{padding:13px 16px;border:2px solid #ecd9ca;border-radius:24px;font-size:15px;background:#fff;color:#3B0B14;font-weight:bold;outline:none}
-.bulkpanel{background:#fff8f4;border:2px solid #D89C7E;border-radius:22px;padding:16px 18px;margin-bottom:18px}
-.bulkbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:2px dashed #ecd9ca;padding-top:14px;margin-top:14px}
-.bulkbar b{color:#3B0B14}
-.bulkbar .bulkscope{color:#7a5a4a;font-weight:bold}
-.bulkbar input{width:90px;padding:11px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;outline:none;min-height:44px}
+.bulkslim{border-top:2px solid #ecd9ca;border-bottom:2px solid #ecd9ca;padding:8px 0;margin-bottom:14px}
+.bulkline{display:grid;grid-template-columns:5.4% 7.4% minmax(0,1fr) 20.1% 13.4% 12.6% 10.9% 10.9%;align-items:center}
+.bulkline .bsel{grid-column:1/4;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
+.bulkline .bsel label{display:flex;gap:10px;align-items:center;font-weight:bold;color:#3B0B14;cursor:pointer;min-height:44px;font-size:15px}
+.bulkline .bstock{grid-column:6/9;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.bulkline .bstock input{width:72px;flex:none;padding:9px 10px;border:2px solid #ecd9ca;border-radius:14px;font-size:15px;outline:none;min-height:44px}
+.bulkline .btn{white-space:nowrap;padding:9px 14px}
+.bulkedit.off .bstock{opacity:.45}
+.bulkdiscount{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed #ecd9ca}
+.bulkdiscount b{color:#3B0B14}
+.bulkdiscount .bulkscope{color:#7a5a4a;font-weight:bold}
+.bulkdiscount input{width:90px;padding:9px 12px;border:2px solid #ecd9ca;border-radius:14px;font-size:15px;outline:none;min-height:44px}
+.bulkdiscount .btn{white-space:nowrap;padding:9px 14px}
+.prodtable{table-layout:fixed}
+.prodtable col.c-sel{width:5.4%}.prodtable col.c-photo{width:7.4%}.prodtable col.c-price{width:20.1%}
+.prodtable col.c-cat{width:13.4%}.prodtable col.c-stock{width:12.6%}.prodtable col.c-web{width:10.9%}.prodtable col.c-detail{width:10.9%}
 .countline{color:#a08b7d;margin:0 0 14px;font-size:15px}
 .selbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .selbar label{display:flex;gap:10px;align-items:center;font-weight:bold;color:#3B0B14;cursor:pointer;min-height:44px;font-size:15px}
@@ -117,16 +127,6 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 td.selcell{text-align:center;vertical-align:middle}
 td.selcell label{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer}
 .selword{display:none;font-weight:bold;color:#3B0B14}
-.bulkedit{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
-.bulkedit.off{opacity:.45}
-.bulkedit .betitle{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.bulkedit .betitle b{color:#3B0B14;font-size:16px}
-.bulkedit .betitle span{color:#7a5a4a;font-weight:bold;font-size:14px}
-.bgroup{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #ecd9ca;border-radius:18px;padding:10px}
-.bgroup .blbl{font-weight:bold;color:#3B0B14;font-size:13px;letter-spacing:.5px;width:100%}
-.bgroup input{width:84px;flex:none;padding:11px 12px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;outline:none;min-height:44px}
-.bgroup select{padding:11px 10px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;background:#fff;color:#3B0B14;font-weight:bold;outline:none;min-height:44px}
-.bgroup .btn{white-space:nowrap}
 .egrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .egrid label{font-size:13px;color:#a08b7d;font-weight:bold;letter-spacing:.5px;display:block}
 .egrid input,.egrid select,.egrid textarea{width:100%;margin-top:6px;padding:12px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;background:#fff;outline:none;font-family:Arial,sans-serif}
@@ -190,15 +190,13 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #orderFilters{grid-template-columns:repeat(3,1fr)}
  #productFilters .chip,#orderFilters .chip{font-size:11px;padding:10px 1px;letter-spacing:-.2px}
  .sortsel{width:100%}
- .bulkbar button{flex:1 1 42%}
+ .bulkline{display:flex;flex-wrap:wrap;gap:8px}
+ .bulkline .bsel,.bulkline .bstock{flex:1 1 100%}
+ .bulkdiscount .btn{flex:1 1 42%}
  .selword{display:inline}
  tr.row td.selcell{justify-content:flex-start;gap:10px}
- .bulkedit{grid-template-columns:1fr}
- .bulkpanel{padding:14px}
- .bgroup input{flex:1 1 80px}
- .bgroup select{flex:1 1 120px}
- .bgroup .btn{flex:1 1 40%}
- .bulkbar input{flex:1 1 90px}
+ .bulkdiscount input{flex:1 1 90px}
+ .prodtable{table-layout:auto}
  #resetBtn{margin-left:auto!important}
  .toprow .btn{width:100%}
  table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
@@ -269,32 +267,21 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <select class="sortsel" id="productSort"></select>
 </div>
 <div class="chips" id="productFilters" style="margin-bottom:16px"></div>
-<div class="bulkpanel">
-<div class="selbar">
+<div class="bulkslim">
+<div class="bulkline bulkedit off" id="bulkEdit">
+<div class="bsel">
 <label><input type="checkbox" class="selcheck" id="selectAll" onchange="toggleSelectAll(this.checked)"><span id="selectAllLbl"></span></label>
 <span class="selcount zero" id="selCount"></span>
 <button class="btn ghost small hidden" id="clearSel" onclick="clearSelection()"></button>
-<button class="btn ghost small" id="resetBtn" style="margin-left:auto"></button>
 </div>
-<div class="bulkedit off" id="bulkEdit">
-<div class="betitle"><b id="bulkEditTitle"></b><span id="bulkEditCount"></span></div>
-<div class="bgroup"><span class="blbl" id="beStockLbl"></span>
+<div class="bstock">
 <input id="beStockNum" type="number" inputmode="numeric" min="0" step="1">
 <button class="btn" id="beStockAdd" onclick="bulkStock(true)"></button>
-<button class="btn ghost" id="beStockSet" onclick="bulkStock(false)"></button></div>
-<div class="bgroup"><span class="blbl" id="beCatLbl"></span>
-<select id="beCat"></select>
-<button class="btn" id="beCatApply" onclick="bulkCategory()"></button></div>
-<div class="bgroup"><span class="blbl" id="bePriceLbl"></span>
-<input id="bePriceNum" type="number" inputmode="numeric" min="1" step="1">
-<button class="btn" id="bePriceSet" onclick="bulkPriceSet()"></button>
-<input id="bePctNum" type="number" inputmode="numeric" min="1" max="90" step="1">
-<button class="btn ghost" id="bePctApply" onclick="bulkPricePct()"></button></div>
-<div class="bgroup"><span class="blbl" id="beCostLbl"></span>
-<input id="beCostNum" type="number" inputmode="numeric" min="0" step="1">
-<button class="btn" id="beCostSet" onclick="bulkCost()"></button></div>
+<button class="btn ghost" id="beStockSet" onclick="bulkStock(false)"></button>
+<button class="btn ghost small" id="resetBtn"></button>
 </div>
-<div class="bulkbar">
+</div>
+<div class="bulkdiscount">
 <b id="bulkTitle"></b>
 <span class="bulkscope" id="bulkScope"></span>
 <input id="bulkPct" type="number" inputmode="numeric" min="1" max="90">
@@ -303,7 +290,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 </div>
 </div>
 <p class="countline" id="productCount"></p>
-<table><thead><tr id="productHead"></tr></thead>
+<table class="prodtable"><colgroup><col class="c-sel"><col class="c-photo"><col><col class="c-price"><col class="c-cat"><col class="c-stock"><col class="c-web"><col class="c-detail"></colgroup><thead><tr id="productHead"></tr></thead>
 <tbody id="productsBody"></tbody></table>
 <div class="empty hidden" id="productsEmpty"></div>
 </section>
@@ -367,17 +354,13 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  costLbl:'Cost price',addCost:'Add cost',marginLbl:'Profit',editCost:'Tap to write cost price',
  toastBadCost:'Write a correct cost (0 or more), or leave empty — old cost kept',
  toastPctFirst:'First enter a correct %, e.g. 10',
- selectAll:'Select all shown',selectedCount:'{n} selected',clearSel:'Clear selection',selectWord:'Select',
- bulkEditTitle:'Update selected items',beStock:'STOCK',beStockAdd:'Add stock',beStockSet:'Set stock',
- beCatApply:'Set category',bePriceSet:'Set price',bePctApply:'Apply % off',beCostSet:'Set cost',
- phStockNum:'10',phPriceNum:'Price',phPctNum:'%',phCostNum:'Cost',
- bulkHint0:'Tick items below first — then update them together here.',bulkHintN:'These buttons change only the {n} selected items.',
- toastSelectFirst:'First select some items (tick the boxes)',
+ selectAll:'Select all shown',selectedCount:'{n} selected',clearSel:'Clear',selectWord:'Select',
+ beStockAdd:'Add stock',beStockSet:'Set stock',
+  phStockNum:'10',
+  toastSelectFirst:'First select some items (tick the boxes)',
  toastBadNum:'Write a correct number first',
  toastBulkStockAdd:'Stock added to {n} items',toastBulkStockSet:'Stock set on {n} items',
- toastBulkCat:'Category changed on {n} items',toastBulkPrice:'Price set on {n} items',
- toastBulkPct:'% off applied to {n} selected items',toastBulkCost:'Cost set on {n} items',
- toastBulk:'% discount applied to {n} products',toastBulkRemoved:'Discount removed from {n} products',
+   toastBulk:'% discount applied to {n} products',toastBulkRemoved:'Discount removed from {n} products',
  resetConfirm:'Reset for sure? Press again — all changes will be removed',
  toastResetPress:'Press the button again to reset',
  toastResetDone:'Reset done — all 70 products are back to their original state',
@@ -439,17 +422,13 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  costLbl:'Cost price',addCost:'Cost likho',marginLbl:'Profit',editCost:'Cost price likhne ke liye dabao',
  toastBadCost:'Sahi cost likho (0 ya zyada), ya khaali chhod do — purani cost reh gayi',
  toastPctFirst:'Pehle sahi % likho, masalan 10',
- selectAll:'Dikhne wali sab select karo',selectedCount:'{n} select huin',clearSel:'Selection saaf karo',selectWord:'Select karo',
- bulkEditTitle:'Select ki hui items update karo',beStock:'STOCK',beStockAdd:'Stock jodo',beStockSet:'Stock set karo',
- beCatApply:'Category set karo',bePriceSet:'Price set karo',bePctApply:'% off lagao',beCostSet:'Cost set karo',
- phStockNum:'10',phPriceNum:'Price',phPctNum:'%',phCostNum:'Cost',
- bulkHint0:'Pehle neeche items par tick lagao — phir yahan se sab ek saath update karo.',bulkHintN:'Ye button sirf select ki hui {n} items ko badlenge.',
- toastSelectFirst:'Pehle kuch items select karo (dabbon par tick lagao)',
+ selectAll:'Dikhne wali sab select karo',selectedCount:'{n} select huin',clearSel:'Saaf karo',selectWord:'Select karo',
+ beStockAdd:'Stock jodo',beStockSet:'Stock set karo',
+  phStockNum:'10',
+  toastSelectFirst:'Pehle kuch items select karo (dabbon par tick lagao)',
  toastBadNum:'Pehle sahi number likho',
  toastBulkStockAdd:'{n} items mein stock jud gaya',toastBulkStockSet:'{n} items ka stock set ho gaya',
- toastBulkCat:'{n} items ki category badal gayi',toastBulkPrice:'{n} items ki price set ho gayi',
- toastBulkPct:'Select ki hui {n} items par % off lag gaya',toastBulkCost:'{n} items ki cost set ho gayi',
- toastBulk:'% discount {n} products par lag gaya',toastBulkRemoved:'{n} products ka discount hat gaya',
+   toastBulk:'% discount {n} products par lag gaya',toastBulkRemoved:'{n} products ka discount hat gaya',
  resetConfirm:'Pakka reset? Dobara dabao — saari changes hat jayengi',
  toastResetPress:'Reset ke liye button dobara dabao',
  toastResetDone:'Reset ho gaya — 70 products asal halat mein wapas',
@@ -714,35 +693,6 @@ function bulkStock(addMode){
  renderProducts();
  showToast(t(addMode?'toastBulkStockAdd':'toastBulkStockSet').replace('{n}',list.length));
 }
-function bulkCategory(){
- var list=bulkNeed();if(!list)return;
- var cat=document.getElementById('beCat').value;
- list.forEach(function(p){p.cat=cat;});
- renderProducts();
- showToast(t('toastBulkCat').replace('{n}',list.length));
-}
-function bulkPriceSet(){
- var list=bulkNeed();if(!list)return;
- var val=bulkNum('bePriceNum',1);if(val===null)return;
- list.forEach(function(p){p.price=val;p.sale=val;});
- renderProducts();
- showToast(t('toastBulkPrice').replace('{n}',list.length));
-}
-function bulkPricePct(){
- var list=bulkNeed();if(!list)return;
- var pct=bulkNum('bePctNum',1);if(pct===null)return;
- if(pct>90){showToast(t('toastBadNum'));return;}
- list.forEach(function(p){p.sale=Math.round(p.price*(100-pct)/100);});
- renderProducts();
- showToast(pct+t('toastBulkPct').replace('{n}',list.length));
-}
-function bulkCost(){
- var list=bulkNeed();if(!list)return;
- var val=bulkNum('beCostNum',0);if(val===null)return;
- list.forEach(function(p){p.cost=val;});
- renderProducts();
- showToast(t('toastBulkCost').replace('{n}',list.length));
-}
 function renderSelectionBar(list){
  var sel=selectedList().length;
  var visSel=list.filter(function(x){return selectedKeys[pkey(x.p)];}).length;
@@ -755,8 +705,7 @@ function renderSelectionBar(list){
  document.getElementById('clearSel').classList.toggle('hidden',!sel);
  var be=document.getElementById('bulkEdit');
  be.classList.toggle('off',!sel);
- be.querySelectorAll('input,select,button').forEach(function(el){el.disabled=!sel;});
- document.getElementById('bulkEditCount').textContent=sel?t('bulkHintN').replace('{n}',sel):t('bulkHint0');
+ ['beStockNum','beStockAdd','beStockSet'].forEach(function(id){document.getElementById(id).disabled=!sel;});
 }
 var PRODUCT_CATS=['Shoes','Handbags','Jewellery','Clothing','Beauty','Nails','Fashion'];
 var PRODUCT_COLOURS=['Black','White','Red','Pink','Maroon','Burgundy','Brown','Beige','Golden','Gold','Rose Gold','Silver','Blue','Green','Purple','Grey','Rose','Ivory','Teal','Olive','Neon','Tortoise','Assorted','Multicolor'];
@@ -1118,17 +1067,8 @@ function applyLang(){
   +'<option value="stockAsc">'+t('sortStock')+'</option>';
  sortEl.value=sortVal;
  setText('selectAllLbl','selectAll');setText('clearSel','clearSel');
- setText('bulkEditTitle','bulkEditTitle');setText('beStockLbl','beStock');
  setText('beStockAdd','beStockAdd');setText('beStockSet','beStockSet');
- setText('beCatLbl','category');setText('beCatApply','beCatApply');
- setText('bePriceLbl','thPrice');setText('bePriceSet','bePriceSet');setText('bePctApply','bePctApply');
- setText('beCostLbl','costLbl');setText('beCostSet','beCostSet');
  document.getElementById('beStockNum').placeholder=t('phStockNum');
- document.getElementById('bePriceNum').placeholder=t('phPriceNum');
- document.getElementById('bePctNum').placeholder=t('phPctNum');
- document.getElementById('beCostNum').placeholder=t('phCostNum');
- var beCatEl=document.getElementById('beCat'),beCatVal=beCatEl.value;
- beCatEl.innerHTML=PRODUCT_CATS.map(function(c){return '<option'+(c===beCatVal?' selected':'')+'>'+c+'</option>';}).join('');
  setText('bulkTitle','bulkTitle');
  document.getElementById('bulkPct').placeholder=t('bulkPct');
  setText('bulkApply','bulkApply');setText('bulkRemove','bulkRemove');
