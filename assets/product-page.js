@@ -19,7 +19,7 @@
  const images=[product.image,...(Array.isArray(product.images)?product.images:[])].filter((v,i,a)=>typeof v==='string'&&v&&a.indexOf(v)===i);let active=0;
  const main=$('#pdpMainImage'),thumbs=$('#pdpThumbnails');
  thumbs.innerHTML=images.map((url,i)=>`<button type="button" class="pdp-thumb" data-index="${i}" aria-label="Show product image ${i+1}" aria-pressed="${i===0}"><img src="${esc(url)}" alt=""></button>`).join('');
- function showImage(i){active=(i+images.length)%images.length;main.src=images[active];main.alt=product.name;$('#pdpImageCount').textContent=`${active+1} / ${images.length}`;thumbs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===active)))}
+ function showImage(i){active=(i+images.length)%images.length;main.onload=()=>{main.style.visibility='visible'};main.onerror=()=>{main.style.visibility='hidden'};main.src=images[active];main.alt=product.name;$('#pdpImageCount').textContent=`${active+1} / ${images.length}`;thumbs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===active)))}
  showImage(0);$('#pdpImagePrev').hidden=images.length<2;$('#pdpImageNext').hidden=images.length<2;thumbs.addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(b)showImage(Number(b.dataset.index))});$('#pdpImagePrev').addEventListener('click',()=>showImage(active-1));$('#pdpImageNext').addEventListener('click',()=>showImage(active+1));
  $('#pdpZoom').addEventListener('click',()=>{$('#pdpDialogImage').src=images[active];$('#pdpDialogImage').alt=product.name;$('#pdpImageDialog').showModal()});$('#pdpDialogClose').addEventListener('click',()=>$('#pdpImageDialog').close());
  let colourOverride=null;

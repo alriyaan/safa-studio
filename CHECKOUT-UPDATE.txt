@@ -1,1 +1,0 @@
-Checkout was redesigned in the Safa color theme. Address, three payment choices and confirmation are local previews. Orders, payment gateways, coupons and delivery rules are not connected.

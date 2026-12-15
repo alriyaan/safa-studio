@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin-panel.html
+Disallow: /checkout.html
+Disallow: /bag.html
+Disallow: /my-orders.html
+Disallow: /manual-payment.html
+Disallow: /payment-preview.html
+Disallow: /image-credits.html
+
+Sitemap: https://woolly-violet-ram-59.hostingersite.com/sitemap.xml
