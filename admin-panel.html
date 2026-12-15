@@ -292,6 +292,13 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .prodtable .detailbtns{transform:translateY(25px)}
 }
 .stockstatusline{display:block;text-align:center}
+.stocknum{display:block;text-align:center;color:#3B0B14;font-size:22px;font-weight:800;line-height:1.15}
+.stockcell{text-align:center}
+.stockcell{border:none!important;background:none!important;box-shadow:none!important}
+.thumbwrap{display:inline-block;cursor:pointer;border-radius:12px}
+.thumbwrap:hover .thumb,.thumbwrap:hover .noimg{outline:2px solid #D89C7E;outline-offset:2px;transform:scale(1.05)}
+.thumbwrap .thumb,.thumbwrap .noimg{transition:transform .15s}
+.stockplain{color:#7a5a4a;font-size:13px;font-weight:bold;background:none;border:none;padding:0}
 .detailbtns{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .detailbtns .btn{text-align:center;text-decoration:none;white-space:nowrap}
 @media(max-width:900px){.dgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
@@ -494,7 +501,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  productsEmpty:'No products found — try a different search or category.',
  pCardTotal:'Total products',pCardCats:'Categories',pCardVisible:'Site stock showing',pCardHidden:'Hidden',
  pCardSale:'On sale',pCardLow:'Low stock',pCardOut:'Out of stock',pCardAvg:'Average price',
- outOfStock:'Out of stock',lowStock:'Low',inStock:'In stock',showingSite:'Showing',hiddenSite:'Hidden',
+ outOfStock:'Out of stock',lowStock:'Low stock',inStock:'In stock',showingSite:'Showing',hiddenSite:'Hidden',
  countLine:'Showing {n} of {total} products',countCat:' — category: ',
  realPhoto:'Safa Studio',colour:'Colour: ',size:'Size: ',
  detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Regular price',salePrice:'Sale price',
@@ -1195,6 +1202,11 @@ function stockStatus(p){
  if(siteStock(p)<=8)return '<span class="status st-Processing">'+t('lowStock')+'</span>';
  return '<span class="status st-Delivered">'+t('inStock')+'</span>';
 }
+function stockStatusPlain(p){
+ if(siteStock(p)<=0)return t('outOfStock');
+ if(siteStock(p)<=8)return t('lowStock');
+ return t('inStock');
+}
 function priceHtml(p){
  if(p.sale<p.price){
   var off=Math.round((1-p.sale/p.price)*100);
@@ -1387,15 +1399,15 @@ function renderProducts(){
  list.forEach(function(x){
   var p=x.p,i=x.i;
   h+='<tr class="row" onclick="toggleProduct('+i+')"><td class="selcell"><label onclick="event.stopPropagation()"><input type="checkbox" class="selcheck" aria-label="'+t('selectWord')+' '+esc(p.name)+'" '+(selectedKeys[pkey(p)]?'checked ':'')+'onchange="toggleSelect(\''+pkey(p)+'\',this.checked)"><span class="selword">'+t('selectWord')+'</span></label></td>'
-   +'<td>'+(p.img?'<img class="thumb" src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="noimg">'+esc(p.name.charAt(0))+'</div>')+'</td>'
+   +'<td><a class="thumbwrap" href="product.html?id='+encodeURIComponent(p.id||p.sku.toLowerCase())+'" target="_blank" rel="noopener" title="'+t('viewSite')+'" aria-label="'+t('viewSite')+': '+esc(p.name)+'" onclick="event.stopPropagation()">'+(p.img?'<img class="thumb" src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="noimg">'+esc(p.name.charAt(0))+'</div>')+'</a></td>'
    +'<td><div><b>'+esc(p.name)+'</b>'+(p.badge?' <span class="cat">'+esc(badgeLabel(p.badge))+'</span>':'')+'<br><small style="color:#a08b7d">'+esc(p.sku)+'</small>'+colourChipsHtml(p.colors)+'</div></td>'
    +'<td><div class="pricecell">'+costBtnHtml(p,i)
    +'<button type="button" class="inlinebtn" title="'+t('editPrice')+'" aria-label="'+t('editPrice')+'" onclick="event.stopPropagation();startInlinePrice('+i+',this)">'+priceHtml(p)+' <span class="editmark">✎</span></button>'
    +marginHtml(p)+'</div></td>'
    +'<td class="catcell">'+categorySelectHtml(p,i)+'</td>'
-   +'<td class="stocktd"><button type="button" class="inlinebtn stockcell" title="'+t('editStock')+'" aria-label="'+t('editStock')+'" onclick="event.stopPropagation();startInlineStock('+i+',this)"><span class="stockline"><small>'+t('stockLbl')+'</small><b>'+p.stock+'</b></span><span class="stockstatusline">'+stockStatus(p)+'</span><span class="stockline"><small>'+t('siteStockLbl')+'</small><b>'+siteStock(p)+' <span class="editmark">✎</span></b></span></button></td>'
-   +'<td class="webcell">'+(p.visible?'<span class="vis vis-on">'+t('showingSite')+'</span>':'<span class="vis vis-off">'+t('hiddenSite')+'</span>')+'</td>'
-   +'<td><div class="detailbtns"><button class="btn small">'+(openProduct===i?t('close'):t('detail'))+'</button><a class="btn small ghost" href="product.html?id='+encodeURIComponent(p.id||p.sku.toLowerCase())+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+t('viewSite')+'</a></div></td></tr>';
+   +'<td class="stocktd"><button type="button" class="inlinebtn stockcell" title="'+t('editStock')+'" aria-label="'+t('editStock')+'" onclick="event.stopPropagation();startInlineStock('+i+',this)"><span class="stocknum">'+p.stock+'</span><span class="stockstatusline stockplain">'+stockStatusPlain(p)+'</span></button></td>'
+   +'<td class="webcell"><span class="stocknum">'+siteStock(p)+'</span><span class="stockstatusline stockplain">'+(p.visible?t('showingSite'):t('hiddenSite'))+'</span></td>'
+   +'<td><div class="detailbtns"><button class="btn small">'+(openProduct===i?t('close'):t('detail'))+'</button></div></td></tr>';
   if(openProduct===i)h+=productDetailHtml(p,i);
  });
  document.getElementById('productsBody').innerHTML=h;
