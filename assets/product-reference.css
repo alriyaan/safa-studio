@@ -25,3 +25,9 @@
 .pdp-stars{font-size:15px;letter-spacing:1px;line-height:1;color:var(--copper);white-space:nowrap}.pdp-empty-stars{color:#cbbab0}
 .pdp-proof-demo{border-radius:4px;background:#f0e2d9;color:#6f5347;padding:3px 6px;font-size:10px}
 .pdp-loved{display:flex;align-items:center;gap:5px;margin:10px 0 0;font-size:13px;color:#6c5d56}.pdp-loved strong{color:var(--wine)}.pdp-loved svg{width:16px;height:16px;fill:var(--copper);stroke:var(--copper);stroke-width:1.5}
+
+.pdp-color-choice{display:inline-flex;align-items:center;gap:7px}
+.pdp-color-dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #d9ccc4;flex:none}
+.pdp-choice[aria-pressed=true] .pdp-color-dot{border-color:#fff}
+.pdp-ask-colours{display:inline-flex;align-items:center;min-height:42px;margin-top:12px;padding:0 18px;border:2px solid #25D366;border-radius:22px;color:#128C4B;font:600 13px var(--sans);text-decoration:none;background:#fff}
+.pdp-ask-colours:hover{background:#e9f9ef}
