@@ -16,11 +16,10 @@ main{padding:22px 44px 34px;max-width:1280px;margin:0 auto}h1{margin:0 0 8px;col
 .big button{height:96px;padding:30px;border-radius:26px;text-align:center;font-size:26px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif}
 .big .on{background:#3B0B14;color:#fff;border:2px solid #3B0B14}.big .off{background:#FAF7F4;color:#3B0B14;border:2px solid #ecd9ca}
 .big.single{grid-template-columns:1fr}
-.datebar{background:#FAF7F4;border:2px solid transparent;border-radius:24px;padding:18px 20px 18px 0;margin-bottom:22px}
-.datebar .dlabel,.datebar .datechips,.datebar .customrow,.datebar .rangeline{margin-left:-2px}
+.datebar{background:#FAF7F4;border:2px solid transparent;border-radius:24px;padding:18px 24px;margin-bottom:22px}
 .datebar .dlabel{font-weight:bold;color:#3B0B14;font-size:14px;letter-spacing:1px;margin-bottom:12px}
-.datechips{display:flex;gap:8px;flex-wrap:wrap}
-.dchip{border:2px solid #ecd9ca;background:#fff;color:#3B0B14;padding:10px 6px;border-radius:22px;font-weight:bold;cursor:pointer;font-size:14px;height:48px;width:134px;flex:none;white-space:nowrap;text-align:center}
+.datechips{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}
+.dchip{border:2px solid #ecd9ca;background:#fff;color:#3B0B14;padding:10px 6px;border-radius:22px;font-weight:bold;cursor:pointer;font-size:14px;height:48px;width:auto;min-width:0;white-space:nowrap;text-align:center}
 .dchip.on{background:#3B0B14;color:#fff;border-color:#3B0B14}
 .customrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .customrow label{font-size:14px;color:#7a5a4a;font-weight:bold;display:flex;gap:8px;align-items:center}
@@ -174,7 +173,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #productFilters{margin-bottom:78px!important}
  main{padding-top:16px}
  .big{margin-bottom:18px}.big button{height:82px;padding:20px;font-size:24px}
- .datebar{padding:10px 20px 10px 0;margin-bottom:12px}
+ .datebar{padding:12px 24px;margin-bottom:12px}
  .datebar .dlabel{margin-bottom:4px}
  .dchip{height:42px}
  .rangeline{margin-top:4px}
@@ -202,8 +201,9 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .roleswitch button,.langswitch button{flex:1;padding:10px 4px;font-size:13px;min-height:44px}
  .big{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.big.single{grid-template-columns:minmax(0,1fr)}
  .big button{height:76px;padding:22px 6px;font-size:21px;border-radius:22px}
- .datebar{padding:16px 16px 16px 0}
- .dchip{flex:1 1 42%;padding:10px 6px}
+ .datebar{padding:16px}
+ .datechips{grid-template-columns:repeat(3,1fr)}
+ .dchip{padding:10px 2px;font-size:13px}
  .customrow label{flex:1 1 100%;justify-content:space-between}
  .customrow input[type=date]{flex:1}
  .customrow .btn{width:100%}
