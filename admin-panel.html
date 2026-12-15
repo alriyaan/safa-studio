@@ -254,6 +254,38 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #productCards .card small{font-size:13px;line-height:18px;height:36px;min-height:36px}
  #productCards .card div{font-size:20px;line-height:24px;height:24px;margin-top:5px}
 }
+/* selection line: small select controls left, big discount box, no button cut or hidden */
+@media(min-width:1251px){
+ .bulkline{display:grid;grid-template-columns:auto auto 76px minmax(118px,1fr) 152px 88px 126px 64px 110px 110px 84px;gap:6px;align-items:center}
+ .bulkline .bsel label{font-size:13px;gap:6px}
+ .bulkline .selcheck{width:24px;height:24px}
+ .bulkline .selcount{padding:0 10px;font-size:15px;justify-content:center}
+ .bulkslim .btn{flex:none;width:100%}
+ .bulkline input[type=number]{width:100%;flex:none;font-size:16px}
+ .bulkline .bcat{width:100%}
+}
+@media(max-width:1250px) and (min-width:801px){
+ .bulkline .bsel label{font-size:13px}
+ .bulkline .bdiscount input[type=number]{width:120px;flex:0 0 120px;font-size:16px}
+ .bulkline .bdiscount #bulkApply{flex:0 0 160px}
+ .bulkline .bdiscount #bulkRemove{flex:0 0 96px}
+ .bulkline .bsel #clearSel{flex:0 0 76px;min-width:76px}
+}
+@media(max-width:800px){
+ .bulkline .bsel label{font-size:13px}
+ .bulkline .bdiscount{flex-wrap:nowrap}
+ .bulkline .bdiscount #bulkPct{flex:0 0 92px;width:92px;font-size:16px}
+ .bulkline .bdiscount #bulkApply{flex:1 1 auto;font-size:14px;min-width:0}
+ .bulkline .bdiscount #bulkRemove{flex:none;width:84px;font-size:14px}
+ .bulkline .bsel #clearSel{flex:0 0 84px;width:84px}
+}
+/* product row: Shoes category, stock status and Showing badge on one straight line */
+@media(min-width:801px){
+ .prodtable td.catcell,.prodtable td.stocktd,.prodtable td.webcell{vertical-align:bottom}
+ .prodtable td.stocktd{padding-bottom:18px}
+ .prodtable td.catcell{padding-bottom:21.4px}
+ .prodtable td.webcell{padding-bottom:29.9px}
+}
 @media(max-width:900px){.dgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){
  main{padding:18px 16px 22px}.cards{grid-template-columns:1fr 1fr;gap:12px}.card{padding:16px;height:114px}.card div{font-size:20px}
@@ -473,7 +505,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  costLbl:'Cost price',addCost:'Add cost',marginLbl:'Profit',editCost:'Tap to write cost price',
  toastBadCost:'Write a correct cost (0 or more), or leave empty — old cost kept',
  toastPctFirst:'First enter a correct %, e.g. 10',
- selectAll:'Select all shown',selectedCount:'{n} selected',clearSel:'Clear',selectWord:'Select',
+ selectAll:'Select all',selectedCount:'{n} selected',clearSel:'Clear',selectWord:'Select',
  beStockAdd:'Add stock',beStockSet:'Set stock',beStockHint:'Add stock: Total stock mein jama hota hai aur Site par show bhi utna barh jata hai · Set stock: sirf Site par show wala number badalta hai',bulkCatPick:'Move to category',
   phStockNum:'10',
   toastSelectFirst:'First select some items (tick the boxes)',
@@ -553,7 +585,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  costLbl:'Cost price',addCost:'Cost likho',marginLbl:'Profit',editCost:'Cost price likhne ke liye dabao',
  toastBadCost:'Sahi cost likho (0 ya zyada), ya khaali chhod do — purani cost reh gayi',
  toastPctFirst:'Pehle sahi % likho, masalan 10',
- selectAll:'Dikhne wali sab select karo',selectedCount:'{n} select huin',clearSel:'Saaf karo',selectWord:'Select karo',
+ selectAll:'Sab select',selectedCount:'{n} select huin',clearSel:'Saaf karo',selectWord:'Select karo',
  beStockAdd:'Stock jodo',beStockSet:'Stock set karo',beStockHint:'Stock jodo: Total stock mein jama hota hai aur Site par show bhi utna barh jata hai · Stock set karo: sirf Site par show wala number badalta hai',bulkCatPick:'Category mein bhejo',
   phStockNum:'10',
   toastSelectFirst:'Pehle kuch items select karo (dabbon par tick lagao)',
@@ -1350,9 +1382,9 @@ function renderProducts(){
    +'<td><div class="pricecell">'+costBtnHtml(p,i)
    +'<button type="button" class="inlinebtn" title="'+t('editPrice')+'" aria-label="'+t('editPrice')+'" onclick="event.stopPropagation();startInlinePrice('+i+',this)">'+priceHtml(p)+' <span class="editmark">✎</span></button>'
    +marginHtml(p)+'</div></td>'
-   +'<td>'+categorySelectHtml(p,i)+'</td>'
-   +'<td><button type="button" class="inlinebtn stockcell" title="'+t('editStock')+'" aria-label="'+t('editStock')+'" onclick="event.stopPropagation();startInlineStock('+i+',this)"><span class="stockline"><small>'+t('stockLbl')+'</small><b>'+p.stock+'</b></span><span class="stockline"><small>'+t('siteStockLbl')+'</small><b>'+siteStock(p)+' <span class="editmark">✎</span></b></span>'+stockStatus(p)+'</button></td>'
-   +'<td>'+(p.visible?'<span class="vis vis-on">'+t('showingSite')+'</span>':'<span class="vis vis-off">'+t('hiddenSite')+'</span>')+'</td>'
+   +'<td class="catcell">'+categorySelectHtml(p,i)+'</td>'
+   +'<td class="stocktd"><button type="button" class="inlinebtn stockcell" title="'+t('editStock')+'" aria-label="'+t('editStock')+'" onclick="event.stopPropagation();startInlineStock('+i+',this)"><span class="stockline"><small>'+t('stockLbl')+'</small><b>'+p.stock+'</b></span><span class="stockline"><small>'+t('siteStockLbl')+'</small><b>'+siteStock(p)+' <span class="editmark">✎</span></b></span>'+stockStatus(p)+'</button></td>'
+   +'<td class="webcell">'+(p.visible?'<span class="vis vis-on">'+t('showingSite')+'</span>':'<span class="vis vis-off">'+t('hiddenSite')+'</span>')+'</td>'
    +'<td><button class="btn small">'+(openProduct===i?t('close'):t('detail'))+'</button></td></tr>';
   if(openProduct===i)h+=productDetailHtml(p,i);
  });
