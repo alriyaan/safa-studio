@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel v2026-12-15-order-history --><title>Safa Studio Admin Panel</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel v2026-12-15-cancel-reason --><title>Safa Studio Admin Panel</title><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}body{margin:0;background:#ffffff;color:#2b2b2b}
 button,a,[role="button"],.card,.chip,.dchip,.row,.big button,label{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
@@ -508,11 +508,37 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .histitem.st-New .histdot{background:#2563eb}.histitem.st-Processing .histdot{background:#d97706}
 .histitem.st-Shipped .histdot{background:#7c3aed}.histitem.st-Delivered .histdot{background:#16a34a}
 .histitem.st-Cancelled .histdot{background:#dc2626}.histitem.note .histdot{background:#3B0B14}
+.histitem.moveback .histdot{background:#b45309}
 .histitem.check .histdot{background:#176b2e}.histitem.uncheck .histdot{background:#a08b7d}
 .histtext{font-size:15.5px;line-height:1.45;color:#2b2b2b;word-break:break-word}
 .histtext b{color:#3B0B14}
 .histwhen{font-size:12.5px;color:#a08b7d;font-weight:bold;margin-top:2px}
+.custpreview{margin-top:14px;background:#fff;border:2px solid #D89C7E;border-radius:18px;padding:13px 15px}
+.custpreview .rlabel{color:#3B0B14}
+.custpreview textarea{border-color:#ecd9ca;background:#FFF8F1}
+.cancelreasonline .custmsg{margin-top:7px;color:#2b2b2b}
+.cancelreasonline .btn.wa{margin-top:11px}
+.cancelreasonline{margin-top:14px;background:#fee2e2;border:2px solid #fca5a5;color:#7f1d1d;border-radius:18px;padding:12px 16px;font-size:15px;line-height:1.5}
+.reasonlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:96;display:flex;align-items:center;justify-content:center;padding:18px}
+.reasonpanel{background:#FAF7F4;width:min(560px,100%);max-height:94vh;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(59,11,20,.35)}
+.reasonbody{overflow-y:auto;padding:16px 18px 18px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.reasonbody .rlead{font-size:15.5px;line-height:1.55;color:#2b2b2b;margin:0 0 14px}
+.reasonopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.reasonopts label{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid #ecd9ca;border-radius:16px;padding:10px 13px;font-size:14.5px;font-weight:bold;color:#3B0B14;cursor:pointer;min-height:46px;line-height:1.25}
+.reasonopts label.on{border-color:#dc2626;background:#fff1f2}
+.reasonopts input{width:21px;height:21px;flex:none;accent-color:#dc2626;cursor:pointer;margin:0}
+.reasonbody textarea{width:100%;min-height:64px;max-height:120px;resize:vertical;padding:12px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;background:#fff;outline:none;font-family:Arial,sans-serif;line-height:1.45}
+.reasonbody textarea:focus{border-color:#D89C7E}
+.reasonbody .rlabel{display:block;font-size:13px;color:#a08b7d;font-weight:bold;letter-spacing:1px;margin-bottom:7px}
+.reasonfoot{flex:none;display:flex;gap:10px;padding:14px 18px;border-top:2px solid #f3e7de;background:#fff}
+.reasonfoot .btn{flex:1;min-height:54px;font-size:15.5px}
+.reasonfoot .btn.confirmcancel{background:#dc2626;color:#fff}
+.reasonfoot .btn.confirmback{background:#3B0B14;color:#fff}
+.reasonfoot .btn:disabled{background:#e7ddd5!important;color:#a08b7d!important;cursor:not-allowed;box-shadow:none}
 @media(max-width:800px){
+ .reasonopts{grid-template-columns:1fr}
+ .reasonlight{padding:0}
+ .reasonpanel{width:100%;height:100%;max-height:none;border-radius:0}
  .histlight{padding:0}
  .histpanel{width:100%;height:100%;max-height:none;border-radius:0}
  .histnoterow{flex-direction:column}
@@ -638,6 +664,16 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  changeStatus:'CHANGE STATUS:',orderHistory:'Order history',addNote:'ADD NOTE',notePlaceholder:'Write a note, e.g. client se baat ho gayi, address confirm hai...',histNoteFirst:'First write the note',histNoteSaved:'Note saved in order history',
  histPlaced:'Order placed — New',histPayMethod:'Payment method: {x}',histShotReceived:'Payment screenshot received',histShotViewed:'Payment screenshot viewed',histWhatsApp:'WhatsApp opened for the customer',histNote:'Note: {x}',
  histCheckOn:'{x} checked',histStockChecked:'Stock checked',histAddressChecked:'Address checked',histCustomerConfirmed:'Customer confirmed',histCheckOff:'{x} check removed',histStatus:'Status: {x}',histTracking:'Courier: {c} · Tracking: {n}',histEarlier:'Earlier record',
+ cancelTitle:'Cancel this order?',cancelLead:'Cancellation reason is required. Select a reason, then confirm. The reason will show in the order and its history.',
+ crRefused:'Customer refused',crNoResponse:'Customer not responding',crWrongAddress:'Wrong or incomplete address',crOutOfStock:'Out of stock',crPayment:'Payment issue',crDuplicate:'Duplicate order',crOther:'Other',
+ cancelNoteLbl:'EXTRA NOTE (OPTIONAL, FOR OUR RECORD)',cancelNotePh:'Write the reason or extra detail here...',confirmCancel:'Confirm cancel',
+ cancellationReason:'Cancellation reason',reasonNotRecorded:'Not recorded',
+ moveBackTitle:'Move status back?',moveBackLead:'Status normally only moves forward. To move back from {from} to {to}, write the reason first. It will be saved in order history.',
+ moveBackReasonLbl:'REASON (REQUIRED)',moveBackPh:'e.g. Shipped was pressed by mistake, courier returned the parcel...',confirmMoveBack:'Confirm move back',
+ histMovedBack:'Moved back: {from} to {to}',histReason:'Reason: {x}',
+ crItemIssue:'Item issue',crCustomerRequest:'Customer request',custWillSee:'CUSTOMER WILL SEE THIS:',custMsgLbl:'MESSAGE FOR THE CUSTOMER (REQUIRED)',
+ customerMessage:'Message for the customer',sendOnWhatsApp:'Send on WhatsApp',
+ histCancelMsgReady:'Cancellation reason prepared for the customer: {x}',histCancelWa:'Cancellation message opened on WhatsApp',
  checkTitle:'BEFORE PROCESSING — CHECKLIST',
  chkPay:'Payment checked (screenshot and amount match)',
  chkPayCod:'COD confirmed (cash on delivery)',
@@ -721,6 +757,16 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  changeStatus:'STATUS BADLO:',orderHistory:'Order history',addNote:'NOTE LIKHO',notePlaceholder:'Note likho, masalan client se baat ho gayi, address confirm hai...',histNoteFirst:'Pehle note likho',histNoteSaved:'Note order history mein save ho gaya',
  histPlaced:'Order aa gaya — Naya',histPayMethod:'Payment ka tareeqa: {x}',histShotReceived:'Payment screenshot mil gaya',histShotViewed:'Payment screenshot dekha gaya',histWhatsApp:'Customer ke liye WhatsApp khola gaya',histNote:'Note: {x}',
  histCheckOn:'{x} check ho gaya',histStockChecked:'Stock check ho gaya',histAddressChecked:'Address check ho gaya',histCustomerConfirmed:'Customer ne confirm kar diya',histCheckOff:'{x} ka tick hat gaya',histStatus:'Status: {x}',histTracking:'Courier: {c} · Tracking: {n}',histEarlier:'Purana record',
+ cancelTitle:'Ye order cancel karen?',cancelLead:'Cancel ki wajah lazmi hai. Wajah chuno, phir confirm karo. Wajah order aur us ki history dono mein dikhegi.',
+ crRefused:'Customer ne mana kar diya',crNoResponse:'Customer jawab nahi de raha',crWrongAddress:'Address ghalat ya adhoora hai',crOutOfStock:'Stock khatam hai',crPayment:'Payment ka masla hai',crDuplicate:'Duplicate order hai',crOther:'Koi aur wajah',
+ cancelNoteLbl:'EXTRA NOTE (IKHTIYARI, HAMARE RECORD KE LIYE)',cancelNotePh:'Wajah ya extra tafseel yahan likho...',confirmCancel:'Cancel confirm karo',
+ cancellationReason:'Cancel ki wajah',reasonNotRecorded:'Record nahi hai',
+ moveBackTitle:'Status peeche le jayen?',moveBackLead:'Status aam taur par sirf aage badhta hai. {from} se {to} par wapas jaane ke liye pehle wajah likho. Wajah order history mein save hogi.',
+ moveBackReasonLbl:'WAJAH (LAZMI)',moveBackPh:'masalan galti se Shipped kar diya tha, courier ne parcel wapas kar diya...',confirmMoveBack:'Peeche le jana confirm karo',
+ histMovedBack:'Peeche le gaye: {from} se {to}',histReason:'Wajah: {x}',
+ crItemIssue:'Item mein masla hai',crCustomerRequest:'Customer ne cancel kaha',custWillSee:'CUSTOMER KO YE DIKHEGA:',custMsgLbl:'CUSTOMER KE LIYE MESSAGE (LAZMI)',
+ customerMessage:'Customer ke liye message',sendOnWhatsApp:'WhatsApp par bhejo',
+ histCancelMsgReady:'Customer ke liye cancel ki wajah tayyar ki gayi: {x}',histCancelWa:'Cancel wala message WhatsApp par khola gaya',
  checkTitle:'PROCESSING SE PEHLE — CHECKLIST',
  chkPay:'Payment check ho gayi (screenshot aur rakam mil gayi)',
  chkPayCod:'COD confirm hai (cash delivery par milega)',
@@ -781,7 +827,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  newDesc:'Naya product — description baad mein likhi jayegi.',
  toastDateBad:'Sahi From aur To date chuno.'
 }};
-function t(k){return L[lang][k]||L.en[k]||k;}
+function t(k){var v=L[lang][k];if(v===undefined)v=L.en[k];return v===undefined?k:v;}
 function stLabel(s){return t('st'+s);}
 function payLabel(p){if(p==='Advance')return t('advance');if(p==='Bank')return t('bank');return p;}
 function badgeLabel(b){if(b==='New')return t('badgeNew');if(b==='Popular')return t('badgePopular');return b;}
@@ -930,9 +976,16 @@ function histText(o,e){
  }
  if(e.kind==='uncheck')return t('histCheckOff').replace('{x}','<b>'+esc(checkHistLabel(o,e.a,e.c))+'</b>');
  if(e.kind==='tracking')return t('histTracking').replace('{c}','<b>'+esc(e.a||'')+'</b>').replace('{n}','<b>'+esc(e.b||'')+'</b>');
+ if(e.kind==='cancelmsg')return t('histCancelMsgReady').replace('{x}','<b>'+esc(e.a||'')+'</b>');
+ if(e.kind==='cancelwa')return t('histCancelWa');
+ if(e.kind==='moveback'){
+  return '<b>'+t('histMovedBack').replace('{from}',esc(stLabel(e.a))).replace('{to}',esc(stLabel(e.b)))+'</b>'
+   +(e.c?'<br>'+t('histReason').replace('{x}','<b>'+esc(e.c)+'</b>'):'');
+ }
  if(e.kind==='status'){
   var h=t('histStatus').replace('{x}','<b>'+esc(stLabel(e.a))+'</b>');
   if(e.a==='Shipped'&&(e.b||e.c))h+='<br>'+t('histTracking').replace('{c}','<b>'+esc(e.b||'')+'</b>').replace('{n}','<b>'+esc(e.c||'')+'</b>');
+  if(e.a==='Cancelled'&&e.b)h+='<br>'+t('histReason').replace('{x}','<b>'+esc(e.b)+'</b>');
   return h;
  }
  return esc(e.a||e.kind||'');
@@ -950,7 +1003,8 @@ function ensureHistory(o){
  });
  if(o.status==='Cancelled'){
   if(o.track)h.push({at:null,kind:'tracking',a:o.courier||'',b:o.track});
-  h.push({at:null,kind:'status',a:'Cancelled'});
+  h.push({at:null,kind:'status',a:'Cancelled',b:o.cancelReason||''});
+  if(o.cancelCustomerMsg)h.push({at:null,kind:'cancelmsg',a:o.cancelCustomerMsg});
  }else{
   var idx=['New','Processing','Shipped','Delivered'].indexOf(o.status);
   for(var j=1;j<=idx;j++){
@@ -971,7 +1025,7 @@ function historyListHtml(o){
  var list=ensureHistory(o).slice().reverse();
  return '<ul class="histlist">'+list.map(function(e){
   var cls=(e.kind==='status'?' st-'+e.a:'')+(e.kind==='note'?' note':'')
-   +(e.kind==='check'?' check':'')+(e.kind==='uncheck'?' uncheck':'');
+   +(e.kind==='check'?' check':'')+(e.kind==='uncheck'?' uncheck':'')+(e.kind==='moveback'?' moveback':'')+((e.kind==='cancelmsg'||e.kind==='cancelwa')?' note':'');
   return '<li class="histitem'+cls+'"><span class="histdot"></span>'
    +'<div class="histtext">'+histText(o,e)+'</div>'
    +'<div class="histwhen">'+esc(histWhen(e))+'</div></li>';
@@ -1006,6 +1060,128 @@ function addOrderNote(i){
  if(body){body.innerHTML=historyListHtml(orders[i]);body.scrollTop=0;}
  if(inp)inp.value='';
  showToast(t('histNoteSaved'));
+}
+/* Cancel reason aur status peeche le jaane ki wajah: dono lazmi,
+   baghair wajah confirm band rehta hai, cross se kuch nahi badalta. */
+/* andar wali wajah aur customer ko jaane wali wajah alag hain:
+   sakht internal wajah par customer ko polite generic message jata hai */
+var CANCEL_GENERIC='Your order has been cancelled. Please contact us if you have any questions.';
+var CANCEL_REASONS=[
+ ['crOutOfStock','Out of stock','The item is currently unavailable, so we could not dispatch your order.'],
+ ['crItemIssue','Item issue','We found a quality issue with the item, so we could not dispatch your order.'],
+ ['crWrongAddress','Wrong or incomplete address','We could not confirm your complete delivery address, so we could not dispatch your order.'],
+ ['crPayment','Payment issue','We could not confirm your payment, so we could not dispatch your order.'],
+ ['crCustomerRequest','Customer request','Your order has been cancelled as requested.'],
+ ['crDuplicate','Duplicate order','Your order was a duplicate order, so it has been cancelled.'],
+ ['crRefused','Customer refused',CANCEL_GENERIC],
+ ['crNoResponse','Customer not responding',CANCEL_GENERIC],
+ ['crOther','Other','']];
+function closeReason(){var d=document.getElementById('reasonLight');if(d)d.remove();}
+function reasonShell(title,sub,bodyHtml,footHtml){
+ closeReason();
+ var d=document.createElement('div');
+ d.className='reasonlight';d.id='reasonLight';
+ d.innerHTML='<div class="reasonpanel" role="dialog" aria-modal="true">'
+  +'<div class="histhead"><div class="htitle"><b>'+title+'</b><small>'+sub+'</small></div>'
+  +'<button type="button" class="histclose" aria-label="'+t('close')+'" title="'+t('close')+'" onclick="closeReason()">✕</button></div>'
+  +'<div class="reasonbody">'+bodyHtml+'</div>'
+  +'<div class="reasonfoot">'+footHtml+'</div></div>';
+ d.onclick=function(e){if(e.target===d)closeReason();};
+ document.body.appendChild(d);
+ return d;
+}
+function openCancelReason(i){
+ var o=orders[i];if(!o)return;
+ var opts=CANCEL_REASONS.map(function(r){
+  return '<label><input type="radio" name="cancelReason" value="'+esc(r[1])+'" data-cust="'+esc(r[2])+'" onchange="cancelReasonPicked(this)">'+t(r[0])+'</label>';
+ }).join('');
+ reasonShell(t('cancelTitle')+' · #'+o.id,esc(o.name)+' · '+stLabel(o.status)+' · '+fmt(orderTotal(o)),
+  '<p class="rlead">'+t('cancelLead')+'</p><div class="reasonopts">'+opts+'</div>'
+  +'<div class="custpreview" style="margin-top:0;margin-bottom:14px"><label class="rlabel" for="cancelCustInput">'+t('custWillSee')+'</label>'
+  +'<textarea id="cancelCustInput" placeholder="'+esc(t('custMsgLbl'))+'" oninput="cancelReasonChanged()"></textarea></div>'
+  +'<label class="rlabel" for="cancelNoteInput">'+t('cancelNoteLbl')+'</label>'
+  +'<textarea id="cancelNoteInput" placeholder="'+esc(t('cancelNotePh'))+'" oninput="cancelReasonChanged()"></textarea>',
+  '<button type="button" class="btn ghost" onclick="closeReason()">'+t('back')+'</button>'
+  +'<button type="button" class="btn confirmcancel" id="confirmCancelBtn" disabled onclick="confirmCancel('+i+')">'+t('confirmCancel')+'</button>');
+}
+function cancelReasonPicked(inp){
+ var cust=document.getElementById('cancelCustInput');
+ if(cust)cust.value=inp.getAttribute('data-cust')||'';
+ cancelReasonChanged();
+ if(cust&&inp.value==='Other')cust.focus();
+}
+function cancelReasonChanged(){
+ var sel=document.querySelector('input[name="cancelReason"]:checked');
+ document.querySelectorAll('.reasonopts label').forEach(function(l){
+  var inp=l.querySelector('input');l.classList.toggle('on',!!(inp&&inp.checked));
+ });
+ var cust=document.getElementById('cancelCustInput');
+ var ok=!!sel&&!!(cust&&cust.value.trim().length>0);
+ var btn=document.getElementById('confirmCancelBtn');
+ if(btn)btn.disabled=!ok;
+}
+function confirmCancel(i){
+ var sel=document.querySelector('input[name="cancelReason"]:checked');
+ if(!sel)return;
+ var noteEl=document.getElementById('cancelNoteInput');
+ var note=noteEl?noteEl.value.trim():'';
+ var custEl=document.getElementById('cancelCustInput');
+ var custMsg=custEl?custEl.value.trim():'';
+ if(!custMsg)return;
+ var reason=(sel.value==='Other')?(note||custMsg):(note?sel.value+' — '+note:sel.value);
+ var o=orders[i];
+ o.reached=['Cancelled'];o.status='Cancelled';o.payCheck=false;
+ o.cancelReason=reason;o.cancelCustomerMsg=custMsg;
+ addHist(o,'status','Cancelled',reason);
+ addHist(o,'cancelmsg',custMsg);
+ closeReason();
+ persistOrders();renderOrders();
+ showToast('Order #'+o.id+t('toastStatus')+stLabel('Cancelled')+t('toastSuffix'));
+}
+function waCancelMessage(i){
+ var o=orders[i];if(!o||!o.cancelCustomerMsg)return;
+ var num=String(o.phone||'').replace(/\D/g,'');
+ if(num.charAt(0)==='0')num='92'+num.slice(1);
+ var first=String(o.name||'').split(' ')[0];
+ var msg='Assalam-o-Alaikum '+first+', this is Safa Studio. We are sorry, your order #'+o.id
+  +' has been cancelled. '+o.cancelCustomerMsg
+  +' We apologise for the inconvenience.';
+ if(o.bayana>0||(o.shot&&o.pay!=='COD'))
+  msg+=' Our team will contact you about your payment.';
+ msg+=' Please contact us if you have any questions. Thank you.';
+ addHist(o,'cancelwa');persistOrders();
+ window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+ renderOrders();
+}
+function openMoveBack(i,to){
+ var o=orders[i];if(!o)return;
+ reasonShell(t('moveBackTitle')+' · #'+o.id,esc(o.name)+' · '+stLabel(o.status)+' → '+stLabel(to),
+  '<p class="rlead">'+t('moveBackLead').replace('{from}','<b>'+esc(stLabel(o.status))+'</b>').replace('{to}','<b>'+esc(stLabel(to))+'</b>')+'</p>'
+  +'<label class="rlabel" for="moveBackInput">'+t('moveBackReasonLbl')+'</label>'
+  +'<textarea id="moveBackInput" placeholder="'+esc(t('moveBackPh'))+'" oninput="moveBackChanged()"></textarea>',
+  '<button type="button" class="btn ghost" onclick="closeReason()">'+t('back')+'</button>'
+  +'<button type="button" class="btn confirmback" id="confirmMoveBackBtn" disabled onclick="confirmMoveBack('+i+',\''+to+'\')">'+t('confirmMoveBack')+'</button>');
+ var inp=document.getElementById('moveBackInput');
+ if(inp&&window.matchMedia('(min-width:801px)').matches)inp.focus();
+}
+function moveBackChanged(){
+ var inp=document.getElementById('moveBackInput');
+ var btn=document.getElementById('confirmMoveBackBtn');
+ if(btn)btn.disabled=!(inp&&inp.value.trim().length>0);
+}
+function confirmMoveBack(i,to){
+ var inp=document.getElementById('moveBackInput');
+ var reason=inp?inp.value.trim():'';
+ if(!reason)return;
+ var o=orders[i],from=o.status;
+ o.reached=STATUS_FLOW.slice(0,STATUS_FLOW.indexOf(to)+1);
+ o.status=to;
+ if(to==='New')o.payCheck=!!o.shot&&!checksOf(o).pay;else o.payCheck=false;
+ if(from==='Cancelled'){o.cancelReason='';o.cancelCustomerMsg='';}
+ addHist(o,'moveback',from,to,reason);
+ closeReason();
+ persistOrders();renderOrders();
+ showToast('Order #'+o.id+t('toastStatus')+stLabel(to)+t('toastSuffix'));
 }
 function loadOrders(){
  try{
@@ -1385,6 +1561,11 @@ function orderDetailInner(o,i){
   +orderProfitHtml(o)
   +bayanaHtml
   +'</div></div>'
+  +(o.status==='Cancelled'?'<div class="cancelreasonline"><b>'+t('cancellationReason')+':</b> '
+    +esc(o.cancelReason||t('reasonNotRecorded'))
+    +(o.cancelCustomerMsg?'<div class="custmsg"><b>'+t('customerMessage')+':</b> '+esc(o.cancelCustomerMsg)+'</div>'
+      +'<button class="btn wa" onclick="waCancelMessage('+i+')">'+t('sendOnWhatsApp')+'</button>':'')
+    +'</div>':'')
   +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns
   +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>';
 }
@@ -1427,16 +1608,22 @@ function renderOrders(){
 }
 function toggleOrder(i){openMobileDetail('order',i);}
 function setStatus(i,s){
- if(s==='Processing'&&orders[i].status==='New'&&checksLeft(orders[i])>0){
-  showToast(t('chkLeft').replace('{n}',checksLeft(orders[i])));return;
+ var o=orders[i];
+ if(o.status===s){showToast('Order #'+o.id+t('toastStatus')+stLabel(s)+t('toastSuffix'));return;}
+ if(s==='Cancelled'){openCancelReason(i);return;}
+ if(s==='Processing'&&o.status==='New'&&checksLeft(o)>0){
+  showToast(t('chkLeft').replace('{n}',checksLeft(o)));return;
  }
- if(orders[i].status===s){showToast('Order #'+orders[i].id+t('toastStatus')+stLabel(s)+t('toastSuffix'));return;}
- if(s==='Cancelled')orders[i].reached=['Cancelled'];
- else orders[i].reached=STATUS_FLOW.slice(0,STATUS_FLOW.indexOf(s)+1);
- orders[i].status=s;if(s!=='New')orders[i].payCheck=false;
- addHist(orders[i],'status',s,s==='Shipped'?orders[i].courier||'':'',s==='Shipped'?orders[i].track||'':'');
+ /* status aam taur par sirf aage badhta hai; peeche le jaana ho to
+    pehle wajah likhna lazmi hai, Cancelled se wapas aana bhi peeche hai */
+ var curIdx=(o.status==='Cancelled')?STATUS_FLOW.length:STATUS_FLOW.indexOf(o.status);
+ var toIdx=STATUS_FLOW.indexOf(s);
+ if(toIdx<curIdx){openMoveBack(i,s);return;}
+ o.reached=STATUS_FLOW.slice(0,toIdx+1);
+ o.status=s;if(s!=='New')o.payCheck=false;
+ addHist(o,'status',s,s==='Shipped'?o.courier||'':'',s==='Shipped'?o.track||'':'');
  persistOrders();
- renderOrders();showToast('Order #'+orders[i].id+t('toastStatus')+stLabel(s)+t('toastSuffix'));
+ renderOrders();showToast('Order #'+o.id+t('toastStatus')+stLabel(s)+t('toastSuffix'));
 }
 function markDelivered(i){
  if(orders[i].status==='Delivered')return;
@@ -1968,6 +2155,7 @@ window.addEventListener('popstate',function(){
 });
 document.addEventListener('keydown',function(e){
  if(e.key!=='Escape')return;
+ if(document.getElementById('reasonLight')){closeReason();return;}
  if(document.getElementById('histLight')){closeHistory();return;}
  if(mobileDetail)closeMobileDetail(false);
 });
@@ -2019,7 +2207,7 @@ document.querySelectorAll('#roleSwitch button').forEach(function(b){
 });
 function setText(id,key){document.getElementById(id).textContent=t(key);}
 function applyLang(){
- closeHistory();
+ closeHistory();closeReason();
  document.documentElement.lang=(lang==='ur'?'ur':'en');
  document.querySelectorAll('#langSwitch button').forEach(function(b){
   b.classList.toggle('on',b.dataset.lang===lang);
