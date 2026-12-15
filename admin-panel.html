@@ -112,30 +112,30 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .filternote{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#FFF8F1;border:2px solid #D89C7E;border-radius:18px;padding:10px 16px;margin:0 0 14px;font-weight:bold;color:#3B0B14}
 .filternote .btn{margin-left:auto}
 .empty .btn{margin-top:14px}
-.stbtn.ready{background:#176b2e;color:#fff;border-color:#176b2e;padding:14px 28px;font-size:16px;box-shadow:0 4px 14px rgba(23,107,46,.35)}
+.stbtn.ready{background:#176b2e;color:#fff;border-color:#176b2e;box-shadow:0 4px 14px rgba(23,107,46,.35)}
 .deliveredbtn{display:block;width:100%;margin-top:14px;background:#176b2e;color:#fff;border:2px solid #176b2e;padding:16px 20px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:17px;min-height:58px;box-shadow:0 4px 14px rgba(23,107,46,.35);text-align:center}
 .deliveredbtn:hover{background:#125c26;border-color:#125c26}
 .delivereddone{margin-top:14px;background:#e2f5e6;color:#176b2e;border:2px solid #176b2e;padding:14px 18px;border-radius:20px;font-weight:bold;font-size:16px;text-align:center}
-.chknote.ok{font-size:16px}
+.chknote.ok{font-size:15px}
 .chkbox h3{margin:0 0 6px;color:#3B0B14;font-size:15px;letter-spacing:1px}
 .chkrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f0e2d4;cursor:pointer;font-size:15px;color:#3B0B14}
 .chkrow:last-of-type{border-bottom:0}
 .chkrow input{width:22px;height:22px;flex:none;accent-color:#176b2e;cursor:pointer}
 .chkrow.done{color:#176b2e;font-weight:bold}
-.chknote{margin-top:8px;font-size:14px;color:#a08b7d;font-weight:bold}
+.chknote{margin-top:8px;font-size:14px;color:#a08b7d;font-weight:bold;min-height:22px;line-height:22px}
 .chknote.ok{color:#176b2e}
 .chkline{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
 .chkitem{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:bold;color:#3B0B14;cursor:pointer;white-space:nowrap;padding:9px 12px;border:2px solid #ecd9ca;border-radius:16px;background:#fff;min-height:46px}
 .chkitem.done{color:#176b2e;border-color:#176b2e;background:#e2f5e6}
 .chkitem input{width:20px;height:20px;flex:none;accent-color:#176b2e;cursor:pointer;margin:0}
 .chkitem.selectall{border-color:#D89C7E;background:#FFF8F1}
-.chkline .stbtn{margin-left:auto;flex:none}
+.chkline .stbtn{margin-left:auto;flex:none;padding:14px 28px;font-size:16px;min-height:54px;min-width:170px}
 @media(max-width:800px){
  .chkline{flex-wrap:wrap;gap:8px}
  .chkbox{padding:12px}
  .chkitem{flex:1 1 29%;font-size:12px;padding:7px 6px;min-height:44px;gap:5px}
  .chkitem input{width:18px;height:18px}
- .chkline .stbtn{flex:1 1 30%;margin-left:0;padding:12px 10px}
+ .chkline .stbtn{flex:1 1 30%;margin-left:0;padding:12px 10px;min-width:0;min-height:48px;font-size:14px}
 }
 .switch{position:relative;width:58px;height:32px;flex:none;cursor:pointer}
 .switch input{opacity:0;width:0;height:0}
@@ -172,6 +172,11 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .bulkdiscount .btn{width:160px;flex:none}
 .bulkslim .btn.ghost{background:#FAF7F4;border-color:#D89C7E}
 .bulkline{margin-top:8px;padding-top:8px;border-top:1px dashed #ecd9ca}
+.ordertable{table-layout:fixed}
+.ordertable col.o-order{width:15%}.ordertable col.o-name{width:21%}.ordertable col.o-city{width:12%}
+.ordertable col.o-total{width:12%}.ordertable col.o-pay{width:17%}.ordertable col.o-status{width:12%}.ordertable col.o-btn{width:11%}
+.ordertable tr.row td{height:92px;overflow:hidden}
+.paybadge.off{visibility:hidden}
 .prodtable{table-layout:fixed}
 .prodtable col.c-sel{width:5.4%}.prodtable col.c-photo{width:7.4%}.prodtable col.c-price{width:20.1%}
 .prodtable col.c-cat{width:13.4%}.prodtable col.c-stock{width:12.6%}.prodtable col.c-web{width:10.9%}.prodtable col.c-detail{width:10.9%}
@@ -269,7 +274,8 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .selword{display:inline}
  tr.row td.selcell{justify-content:flex-start;gap:10px}
  .bulkdiscount input{flex:1 1 90px}
- .prodtable{table-layout:auto}
+ .prodtable,.ordertable{table-layout:auto}
+ .ordertable tr.row td{height:auto}
  #resetBtn{margin-left:auto!important}
  .toprow .btn{width:100%}
  table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
@@ -317,7 +323,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <div class="chips" id="orderFilters"></div>
 </div>
 <div class="filternote hidden" id="ordersFilterNote"></div>
-<table><thead><tr id="orderHead"></tr></thead>
+<table class="ordertable"><colgroup><col class="o-order"><col class="o-name"><col class="o-city"><col class="o-total"><col class="o-pay"><col class="o-status"><col class="o-btn"></colgroup><thead><tr id="orderHead"></tr></thead>
 <tbody id="ordersBody"></tbody></table>
 <div class="empty hidden" id="ordersEmpty"></div>
 </section>
@@ -837,7 +843,7 @@ function orderProfitHtml(o){
  if(r.missing)h+='<div class="profitnote">'+t('missingCostNote').replace('{n}',r.missing)+'</div>';
  return h;
 }
-var CHECK_KEYS=['pay','stock','address','confirm','total'];
+var CHECK_KEYS=['pay','stock','address','confirm'];
 function checksOf(o){if(!o.checks||typeof o.checks!=='object')o.checks={};return o.checks;}
 function checksLeft(o){var c=checksOf(o);return CHECK_KEYS.filter(function(k){return !c[k];}).length;}
 function toggleCheck(i,k,v){var o=orders[i];checksOf(o)[k]=!!v;if(k==='pay')o.payCheck=v?false:!!o.shot;persistOrders();renderOrders();}
@@ -852,8 +858,8 @@ function checklistHtml(o,i){
  var c=checksOf(o);
  var payLbl=(o.pay==='COD'&&!(o.bayana>0))?t('chkPayCod'):(o.bayana>0?t('chkPayAdv'):t('chkPay'));
  var payShort=(o.pay==='COD'&&!(o.bayana>0))?t('chkShortCod'):(o.bayana>0?t('chkShortAdv'):t('chkShortPay'));
- var labels={pay:payLbl,stock:t('chkStock'),address:t('chkAddress'),confirm:t('chkConfirm'),total:t('chkTotal')};
- var shorts={pay:payShort,stock:t('chkShortStock'),address:t('chkShortAddress'),confirm:t('chkShortConfirm'),total:t('chkShortTotal')};
+ var labels={pay:payLbl,stock:t('chkStock'),address:t('chkAddress'),confirm:t('chkConfirm')};
+ var shorts={pay:payShort,stock:t('chkShortStock'),address:t('chkShortAddress'),confirm:t('chkShortConfirm')};
  var left=checksLeft(o);
  var items=CHECK_KEYS.map(function(k){
   return '<label class="chkitem'+(c[k]?' done':'')+'" title="'+esc(labels[k])+'"><input type="checkbox"'+(c[k]?' checked':'')
@@ -905,8 +911,8 @@ function orderDetailHtml(o,i){
   +'<div class="kv"><span>'+t('phone')+'</span><b>'+esc(o.phone)+'</b></div>'
   +'<div class="kv"><span>'+t('altPhone')+'</span><b>'+(o.alt?esc(o.alt):'—')+'</b></div>'
   +'<div class="kv"><span>'+t('orderDate')+'</span><b>'+dateLabel(orderDate(o))+', '+o.time+'</b></div>'
-  +'<div class="kv"><span>'+t('payment')+'</span><b>'+esc(payLabel(o.pay))+(o.payCheck?'<br><span class="paybadge">'+t('cardPayCheck')+'</span>':'')+'</b></div>'
-  +(o.payCheck?'<div class="kv"><span>'+t('amountToCheck')+'</span><b class="red">'+fmt(o.bayana>0?o.bayana:orderTotal(o))+'</b></div>':'')
+  +'<div class="kv"><span>'+t('payment')+'</span><b>'+esc(payLabel(o.pay))+(o.shot&&o.status==='New'?'<br><span class="paybadge'+(o.payCheck?'':' off')+'">'+t('cardPayCheck')+'</span>':'')+'</b></div>'
+  +(o.shot&&o.status==='New'?'<div class="kv"><span>'+t('amountToCheck')+'</span><b class="'+(o.payCheck?'red':'green')+'">'+fmt(o.bayana>0?o.bayana:orderTotal(o))+'</b></div>':'')
   +(o.shot?'<div class="kv"><span>'+t('screenshot')+'</span><b><button class="btn ghost shotbtn" onclick="showToast(t(\'toastShot\'))">'+t('view')+'</button></b></div>'
          :'<div class="kv"><span>'+t('screenshot')+'</span><b>—</b></div>')
   +courierHtml
@@ -943,7 +949,7 @@ function renderOrders(){
   }
   shown++;
   h+='<tr class="row" onclick="toggleOrder('+i+')"><td><b>#'+o.id+'</b><br><small style="color:#a08b7d">'+dateLabel(orderDate(o))+' · '+o.time+'</small></td>'
-   +'<td>'+esc(o.name)+'<br>'+esc(o.phone)+'</td><td>'+esc(o.city)+'</td><td><b>'+fmt(orderTotal(o))+'</b></td><td>'+esc(payLabel(o.pay))+(o.payCheck?'<br><span class="paybadge">'+t('cardPayCheck')+'</span>':'')+'</td>'
+   +'<td>'+esc(o.name)+'<br>'+esc(o.phone)+'</td><td>'+esc(o.city)+'</td><td><b>'+fmt(orderTotal(o))+'</b></td><td>'+esc(payLabel(o.pay))+(o.shot&&o.status==='New'?'<br><span class="paybadge'+(o.payCheck?'':' off')+'">'+t('cardPayCheck')+'</span>':'')+'</td>'
    +'<td><span class="status st-'+o.status+'">'+stLabel(o.status)+'</span></td>'
    +'<td><button class="btn small">'+(openOrder===i?t('close'):t('detail'))+'</button></td></tr>';
   if(openOrder===i)h+=orderDetailHtml(o,i);
