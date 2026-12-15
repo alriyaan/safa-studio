@@ -226,7 +226,7 @@ en:{
  title:'Admin Panel',
  sub:'Everything in one place, with two sections inside — Orders and Products. <b>The products, photos and prices are from the real website; stock and orders are testing data, and changes do not go to the live website.</b>',
  tabOrders:'Orders',tabProducts:'Products',
- dateFilter:'DATE FILTER',today:'Today',last2:'Last 2 days',last7:'Last 7 days',last15:'Last 15 days',last30:'Last 30 days',custom:'Custom',
+ dateFilter:'DATE FILTER',today:'Today',yesterday:'Yesterday',last7:'Last 7 days',last15:'Last 15 days',last30:'Last 30 days',custom:'Custom',
  from:'From',to:'To',apply:'Apply',
  showing:'Showing',ordersWord:'orders',salesWord:'sales',
  orderSearch:'Search by order number, phone or name...',
@@ -287,7 +287,7 @@ ur:{
  title:'Admin Panel',
  sub:'Ek hi jagah, andar do hisay — Orders aur Products. <b>Products, tasveerein aur prices asal website walay hain; stock aur orders testing data hain, aur changes live website par nahi jate.</b>',
  tabOrders:'Orders',tabProducts:'Products',
- dateFilter:'DATE FILTER',today:'Aaj',last2:'Pichle 2 din',last7:'Pichle 7 din',last15:'Pichle 15 din',last30:'Pichle 30 din',custom:'Custom',
+ dateFilter:'DATE FILTER',today:'Aaj',yesterday:'Kal',last7:'Pichle 7 din',last15:'Pichle 15 din',last30:'Pichle 30 din',custom:'Custom',
  from:'Se',to:'Tak',apply:'Lagao',
  showing:'Dikh rahe hain',ordersWord:'orders',salesWord:'sale',
  orderSearch:'Order number, phone ya naam likh kar dhoondo...',
@@ -398,12 +398,13 @@ function startOfDay(d){var x=new Date(d);x.setHours(0,0,0,0);return x;}
 function orderDate(o){var d=startOfDay(new Date());d.setDate(d.getDate()-o.daysAgo);return d;}
 function dateLabel(d){return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
 function isoDate(d){var m=('0'+(d.getMonth()+1)).slice(-2),day=('0'+d.getDate()).slice(-2);return d.getFullYear()+'-'+m+'-'+day;}
-var dateRange='last30'; /* today | last2 | last7 | last15 | last30 | custom */
+var dateRange='last30'; /* today | yesterday | last7 | last15 | last30 | custom */
 var customFrom=null,customTo=null;
 function rangeBounds(){
  var today=startOfDay(new Date());
  if(dateRange==='custom'&&customFrom&&customTo)return{from:customFrom,to:customTo};
- var back={today:0,last2:1,last7:6,last15:14,last30:29}[dateRange];
+ if(dateRange==='yesterday'){var y=new Date(today);y.setDate(y.getDate()-1);return{from:y,to:y};}
+ var back={today:0,last7:6,last15:14,last30:29}[dateRange];
  var from=new Date(today);from.setDate(from.getDate()-back);
  return{from:from,to:today};
 }
@@ -413,7 +414,7 @@ function inRange(o){
 }
 function rangeOrders(){return orders.filter(inRange);}
 function renderDateChips(){
- var opts=[['today','today'],['last2','last2'],['last7','last7'],['last15','last15'],['last30','last30'],['custom','custom']];
+ var opts=[['today','today'],['yesterday','yesterday'],['last7','last7'],['last15','last15'],['last30','last30'],['custom','custom']];
  document.getElementById('dateChips').innerHTML=opts.map(function(o){
   return '<button class="dchip'+(dateRange===o[0]?' on':'')+'" onclick="setDateRange(\''+o[0]+'\')">'+t(o[1])+'</button>';
  }).join('');
