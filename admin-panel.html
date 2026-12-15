@@ -134,6 +134,16 @@ td.selcell label{display:inline-flex;align-items:center;justify-content:center;m
 :root{color-scheme:light}
 html,body{overflow-x:hidden}
 button,input,select,textarea{font-family:Arial,sans-serif}
+@media(min-width:801px){
+ .headwrap{padding-top:12px;padding-bottom:12px}
+ main{padding-top:16px}
+ .big{margin-bottom:18px}.big button{height:82px;padding:20px;font-size:24px}
+ .datebar{padding:14px 20px;margin-bottom:16px}
+ .datebar .dlabel{margin-bottom:8px}
+ .rangeline{margin-top:8px}
+ .cards{gap:14px;margin-bottom:18px}
+ .card{height:118px;padding:18px 22px}
+}
 @media(max-width:900px){.dgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){
  main{padding:18px 16px 22px}.cards{grid-template-columns:1fr 1fr;gap:12px}.card{padding:16px;height:114px}.card div{font-size:20px}
