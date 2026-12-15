@@ -512,7 +512,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .histitem.check .histdot{background:#176b2e}.histitem.uncheck .histdot{background:#a08b7d}
 .histtext{font-size:15.5px;line-height:1.45;color:#2b2b2b;word-break:break-word}
 .histtext b{color:#3B0B14}
-.histwhen{font-size:12.5px;color:#a08b7d;font-weight:bold;margin-top:2px}
+.histwhen{display:inline-block;font-size:14px;color:#3B0B14;font-weight:bold;margin-top:6px;background:#f3e7de;border:1.5px solid #ecd9ca;border-radius:999px;padding:3px 11px;line-height:1.35;letter-spacing:.1px}
 .custpreview{margin-top:14px;background:#fff;border:2px solid #D89C7E;border-radius:18px;padding:13px 15px}
 .custpreview .rlabel{color:#3B0B14}
 .custpreview textarea{border-color:#ecd9ca;background:#FFF8F1}
@@ -663,7 +663,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  grandTotal:'Grand total',advancePaid:'Advance paid',balanceOnDelivery:'Balance on delivery',
  changeStatus:'CHANGE STATUS:',orderHistory:'Order history',addNote:'ADD NOTE',notePlaceholder:'Write a note, e.g. client se baat ho gayi, address confirm hai...',histNoteFirst:'First write the note',histNoteSaved:'Note saved in order history',
  histPlaced:'Order placed — New',histPayMethod:'Payment method: {x}',histShotReceived:'Payment screenshot received',histShotViewed:'Payment screenshot viewed',histWhatsApp:'WhatsApp opened for the customer',histNote:'Note: {x}',
- histCheckOn:'{x} checked',histStockChecked:'Stock checked',histAddressChecked:'Address checked',histCustomerConfirmed:'Customer confirmed',histCheckOff:'{x} check removed',histStatus:'Status: {x}',histTracking:'Courier: {c} · Tracking: {n}',histEarlier:'Earlier record',
+ histCheckOn:'{x} checked',histStockChecked:'Stock checked',histAddressChecked:'Address checked',histCustomerConfirmed:'Customer confirmed',histCheckOff:'{x} check removed',histStatus:'Status: {x}',histTracking:'Courier: {c} · Tracking: {n}',histTimeNotRecorded:'time not recorded',
  cancelTitle:'Cancel this order?',cancelLead:'Cancellation reason is required. Select a reason, then confirm. The reason will show in the order and its history.',
  crRefused:'Customer refused',crNoResponse:'Customer not responding',crWrongAddress:'Wrong or incomplete address',crOutOfStock:'Out of stock',crPayment:'Payment issue',crDuplicate:'Duplicate order',crOther:'Other',
  cancelNoteLbl:'EXTRA NOTE (OPTIONAL, FOR OUR RECORD)',cancelNotePh:'Write the reason or extra detail here...',confirmCancel:'Confirm cancel',
@@ -756,7 +756,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  grandTotal:'Kul total',advancePaid:'Bayana diya',balanceOnDelivery:'Delivery par baqi',
  changeStatus:'STATUS BADLO:',orderHistory:'Order history',addNote:'NOTE LIKHO',notePlaceholder:'Note likho, masalan client se baat ho gayi, address confirm hai...',histNoteFirst:'Pehle note likho',histNoteSaved:'Note order history mein save ho gaya',
  histPlaced:'Order aa gaya — Naya',histPayMethod:'Payment ka tareeqa: {x}',histShotReceived:'Payment screenshot mil gaya',histShotViewed:'Payment screenshot dekha gaya',histWhatsApp:'Customer ke liye WhatsApp khola gaya',histNote:'Note: {x}',
- histCheckOn:'{x} check ho gaya',histStockChecked:'Stock check ho gaya',histAddressChecked:'Address check ho gaya',histCustomerConfirmed:'Customer ne confirm kar diya',histCheckOff:'{x} ka tick hat gaya',histStatus:'Status: {x}',histTracking:'Courier: {c} · Tracking: {n}',histEarlier:'Purana record',
+ histCheckOn:'{x} check ho gaya',histStockChecked:'Stock check ho gaya',histAddressChecked:'Address check ho gaya',histCustomerConfirmed:'Customer ne confirm kar diya',histCheckOff:'{x} ka tick hat gaya',histStatus:'Status: {x}',histTracking:'Courier: {c} · Tracking: {n}',histTimeNotRecorded:'time record nahi hai',
  cancelTitle:'Ye order cancel karen?',cancelLead:'Cancel ki wajah lazmi hai. Wajah chuno, phir confirm karo. Wajah order aur us ki history dono mein dikhegi.',
  crRefused:'Customer ne mana kar diya',crNoResponse:'Customer jawab nahi de raha',crWrongAddress:'Address ghalat ya adhoora hai',crOutOfStock:'Stock khatam hai',crPayment:'Payment ka masla hai',crDuplicate:'Duplicate order hai',crOther:'Koi aur wajah',
  cancelNoteLbl:'EXTRA NOTE (IKHTIYARI, HAMARE RECORD KE LIYE)',cancelNotePh:'Wajah ya extra tafseel yahan likho...',confirmCancel:'Cancel confirm karo',
@@ -941,16 +941,32 @@ function persistOrders(){try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orde
    Har order ka poora record: kab kya hua, client se baat ka note,
    order kahan kahan tak gaya. Cancel honay par bhi history rehti hai,
    sirf buttons par Cancelled laal dikhta hai. */
-function histWhen(e){
+function histWhen(o,e){
  if(e.at){
   var d=new Date(e.at);
   if(!isNaN(d)){
-   var h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),ap=h>=12?'PM':'AM';
-   h=h%12;if(h===0)h=12;
-   return dateLabel(d)+', '+h+':'+m+' '+ap;
+   try{
+    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(d);
+    var v={};parts.forEach(function(x){v[x.type]=x.value;});
+    return v.day+' '+v.month+' '+v.year+' \u00b7 '+v.hour+':'+v.minute+' '+(v.dayPeriod||'').toUpperCase();
+   }catch(err){
+    var h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),ap=h>=12?'PM':'AM';
+    h=h%12;if(h===0)h=12;
+    return dateLabel(d)+' \u00b7 '+h+':'+m+' '+ap;
+   }
   }
  }
- return e.when||t('histEarlier');
+ if(e.when)return e.when.replace(', ',' \u00b7 ');
+ var date=e.date||dateLabel(orderDate(o));
+ if((e.kind==='placed'||e.kind==='paymethod')&&o.time)return date+' \u00b7 '+o.time;
+ return date+' \u00b7 '+t('histTimeNotRecorded');
+}
+function backfillHistoryDates(o){
+ if(!Array.isArray(o.history))return;
+ var date=dateLabel(orderDate(o));
+ o.history.forEach(function(e){
+  if(!e.at&&!e.when&&!e.date)e.date=date;
+ });
 }
 function payCheckKind(o){return (o.bayana>0)?'advance':((o.pay==='COD')?'cod':'pay');}
 function checkHistLabel(o,k,c){
@@ -991,28 +1007,28 @@ function histText(o,e){
  return esc(e.a||e.kind||'');
 }
 function ensureHistory(o){
- if(Array.isArray(o.history)&&o.history.length)return o.history;
+ if(Array.isArray(o.history)&&o.history.length){backfillHistoryDates(o);return o.history;}
  /* purana order: jo maloomat pehle se hai sirf usi se shuruaati
     timeline, jahan waqt maloom nahi wahan waqt invent nahi hota */
- var h=[{at:null,when:dateLabel(orderDate(o))+', '+o.time,kind:'placed'},
-        {at:null,kind:'paymethod',a:o.pay}];
- if(o.shot)h.push({at:null,kind:'shot'});
+ var h=[{at:null,date:dateLabel(orderDate(o)),when:dateLabel(orderDate(o))+' \u00b7 '+o.time,kind:'placed'},
+        {at:null,date:dateLabel(orderDate(o)),when:dateLabel(orderDate(o))+' \u00b7 '+o.time,kind:'paymethod',a:o.pay}];
+ if(o.shot)h.push({at:null,date:dateLabel(orderDate(o)),kind:'shot'});
  var c=(o.checks&&typeof o.checks==='object')?o.checks:{};
  ['pay','stock','address','confirm'].forEach(function(k){
-  if(c[k])h.push({at:null,kind:'check',a:k,c:(k==='pay'?payCheckKind(o):'')});
+  if(c[k])h.push({at:null,date:dateLabel(orderDate(o)),kind:'check',a:k,c:(k==='pay'?payCheckKind(o):'')});
  });
  if(o.status==='Cancelled'){
-  if(o.track)h.push({at:null,kind:'tracking',a:o.courier||'',b:o.track});
-  h.push({at:null,kind:'status',a:'Cancelled',b:o.cancelReason||''});
-  if(o.cancelCustomerMsg)h.push({at:null,kind:'cancelmsg',a:o.cancelCustomerMsg});
+  if(o.track)h.push({at:null,date:dateLabel(orderDate(o)),kind:'tracking',a:o.courier||'',b:o.track});
+  h.push({at:null,date:dateLabel(orderDate(o)),kind:'status',a:'Cancelled',b:o.cancelReason||''});
+  if(o.cancelCustomerMsg)h.push({at:null,date:dateLabel(orderDate(o)),kind:'cancelmsg',a:o.cancelCustomerMsg});
  }else{
   var idx=['New','Processing','Shipped','Delivered'].indexOf(o.status);
   for(var j=1;j<=idx;j++){
    var st=['New','Processing','Shipped','Delivered'][j];
-   h.push({at:null,kind:'status',a:st,b:(st==='Shipped'?o.courier||'':''),c:(st==='Shipped'?o.track||'':'')});
+   h.push({at:null,date:dateLabel(orderDate(o)),kind:'status',a:st,b:(st==='Shipped'?o.courier||'':''),c:(st==='Shipped'?o.track||'':'')});
   }
   if(o.track&&o.status!=='Shipped'&&o.status!=='Delivered')
-   h.push({at:null,kind:'tracking',a:o.courier||'',b:o.track});
+   h.push({at:null,date:dateLabel(orderDate(o)),kind:'tracking',a:o.courier||'',b:o.track});
  }
  o.history=h;
  return h;
@@ -1028,7 +1044,7 @@ function historyListHtml(o){
    +(e.kind==='check'?' check':'')+(e.kind==='uncheck'?' uncheck':'')+(e.kind==='moveback'?' moveback':'')+((e.kind==='cancelmsg'||e.kind==='cancelwa')?' note':'');
   return '<li class="histitem'+cls+'"><span class="histdot"></span>'
    +'<div class="histtext">'+histText(o,e)+'</div>'
-   +'<div class="histwhen">'+esc(histWhen(e))+'</div></li>';
+   +'<div class="histwhen">'+esc(histWhen(o,e))+'</div></li>';
  }).join('')+'</ul>';
 }
 function openHistory(i){
