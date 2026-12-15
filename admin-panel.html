@@ -51,7 +51,7 @@ tr.detail td{background:#fff;border:2px solid #f3e7de;border-radius:22px;padding
 .btn.small{padding:8px 14px;font-size:13px}
 .btn.shotbtn{padding:6px 18px;min-height:38px;font-size:14px;line-height:1}
 .status{padding:6px 14px;border-radius:16px;font-weight:bold;font-size:13px;display:inline-block;white-space:nowrap}
-.st-New{background:#fde8e8;color:#a11}.st-Processing{background:#fff3d6;color:#8a6100}.st-Shipped{background:#e3ecfd;color:#1d4fa1}.st-Delivered,.st-Complete{background:#e2f5e6;color:#176b2e}.st-Cancelled{background:#eee;color:#666}
+.st-New{background:#dbeafe;color:#1d4ed8}.st-Processing{background:#fef3c7;color:#b45309}.st-Shipped{background:#ede9fe;color:#6d28d9}.st-Delivered,.st-Complete{background:#dcfce7;color:#15803d}.st-Cancelled{background:#fee2e2;color:#b91c1c}
 .thumb{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:22px;flex:none}
 .thumb.big{width:150px;height:150px;border-radius:24px;font-size:56px}
 img.thumb{object-fit:cover;background:#FAF7F4}
@@ -395,9 +395,11 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #mobileDetail.hidden{display:none!important}
  .mdhead{position:sticky;top:0;z-index:2;background:#3B0B14;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(59,11,20,.25)}
  .mdback{flex:none;background:#fff;color:#3B0B14;border:0;border-radius:999px;padding:12px 20px;font-weight:bold;font-size:16px;min-height:48px;cursor:pointer}
+ .mdclose{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;color:#3B0B14;border:0;font-size:24px;font-weight:bold;line-height:1;cursor:pointer}
+ .mdend{text-align:center;color:#a08b7d;font-weight:bold;font-size:14px;padding:22px 10px 6px}
  .mdtitle{min-width:0;flex:1}
  .mdtitle b{display:block;font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .mdtitle small{display:block;color:#ecd9ca;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mdtitle small{display:block;color:#ecd9ca;font-size:12.5px;line-height:1.35;margin-top:2px}
  .mdbody{padding:16px 16px calc(30px + env(safe-area-inset-bottom,0px))}
  .mdbody .dgrid{grid-template-columns:1fr;gap:14px}
  .mdbody .dbox{padding:18px;background:#fff;border:2px solid #f3e7de}
@@ -409,6 +411,19 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  /* date range wali line mobile par nahi, PC par waisi hi */
  #secOrders .rangeline{display:none}
 }
+/* status buttons natural colors: New neela, Processing narangi, Shipped jamni, Delivered hara, Cancelled laal */
+.stbtn.stbtn-New{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
+.stbtn.stbtn-Processing{background:#fef3c7;color:#b45309;border-color:#fcd34d}
+.stbtn.stbtn-Shipped{background:#ede9fe;color:#6d28d9;border-color:#c4b5fd}
+.stbtn.stbtn-Delivered{background:#dcfce7;color:#15803d;border-color:#86efac}
+.stbtn.stbtn-Cancelled{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.stbtn.stbtn-New.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.stbtn.stbtn-Processing.on{background:#d97706;border-color:#d97706;color:#fff}
+.stbtn.stbtn-Shipped.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.stbtn.stbtn-Delivered.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.stbtn.stbtn-Cancelled.on{background:#dc2626;border-color:#dc2626;color:#fff}
+.stbtn.stbtn-Processing.ready{background:#d97706;border-color:#d97706;color:#fff;box-shadow:0 4px 14px rgba(217,119,6,.35)}
+.stbtn:disabled{background:#eee!important;color:#999!important;border-color:#e3e3e3!important;box-shadow:none!important}
 </style></head><body>
 <header><div class="headwrap"><img class="safaword" src="assets/safa-wordmark-panel.webp" alt="Safa">
 <div class="headright">
@@ -517,7 +532,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  ordersEmpty:'No orders in this filter.',showAllOrders:'Show all orders',filterShowing:'Showing only:',
  cardOrders:'All orders',cardNew:'New orders',cardPayCheck:'Payment to check',cardProcessing:'Processing',
  cardDelivered:'Delivered',cardSales:'Sales',cardAvg:'Average order',cardCod:'COD / balance pending',cardProfit:'Net profit',
- detail:'View detail',viewSite:'View on site',close:'Close',back:'Back',
+ detail:'View detail',viewSite:'View on site',close:'Close',back:'Back',detailEnd:'— End — press Back or ✕ to return to the list',
  customer:'CUSTOMER',name:'Name',phone:'Phone',altPhone:'Second phone',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'View',courier:'Courier',notShipped:'Not shipped yet',trackingNo:'Tracking number',
  trackPlaceholder:'Tracking number, e.g. 5550001112',addTrack:'Save tracking',selectCourier:'Select courier',markDelivered:'Mark Delivered',toastDelivered:'Delivered successfully',
@@ -597,7 +612,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  ordersEmpty:'Is filter mein koi order nahi hai.',showAllOrders:'Saaray orders dikhao',filterShowing:'Sirf ye dikh rahe hain:',
  cardOrders:'Saaray orders',cardNew:'Naye orders',cardPayCheck:'Payment check',cardProcessing:'Processing',
  cardDelivered:'Deliver ho gaya',cardSales:'Kul sale',cardAvg:'Average order',cardCod:'COD / baqi amount',cardProfit:'Net profit',
- detail:'Detail dekho',viewSite:'Site par dekho',close:'Band karo',back:'Wapas',
+ detail:'Detail dekho',viewSite:'Site par dekho',close:'Band karo',back:'Wapas',detailEnd:'— Khatam — list par wapas jaane ke liye Back ya ✕ dabao',
  customer:'CUSTOMER',name:'Naam',phone:'Phone',altPhone:'Doosra phone',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'Dekho',courier:'Courier',notShipped:'Abhi nahi bheja',trackingNo:'Tracking number',
  trackPlaceholder:'Tracking number, masalan 5550001112',addTrack:'Tracking save karo',selectCourier:'Courier chuno',markDelivered:'Deliver ho gaya',toastDelivered:'Kamyabi se deliver ho gaya',
@@ -1057,7 +1072,7 @@ function orderDetailInner(o,i){
  var statusBtns=['New','Processing','Shipped','Delivered','Cancelled'].map(function(s){
   var dis=(s==='Processing'&&procLocked);
   var ready=(s==='Processing'&&o.status==='New'&&!procLocked);
-  return '<button class="stbtn'+(s===o.status?' on':'')+(ready?' ready':'')+'"'+(dis?' disabled':'')
+  return '<button class="stbtn stbtn-'+s+(s===o.status?' on':'')+(ready?' ready':'')+'"'+(dis?' disabled':'')
    +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
  }).join('');
  return checklistHtml(o,i)+'<div class="dgrid">'
@@ -1610,7 +1625,8 @@ function mobileDetailHeadHtml(){
   sub=p.sku+' · '+p.cat+' · '+fmt(p.sale);
  }
  return '<div class="mdhead"><button type="button" class="mdback" onclick="closeMobileDetail(false)">← '+t('back')+'</button>'
-  +'<div class="mdtitle"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div></div>';
+  +'<div class="mdtitle"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div>'
+  +'<button type="button" class="mdclose" aria-label="'+t('close')+'" title="'+t('close')+'" onclick="closeMobileDetail(false)">✕</button></div>';
 }
 function syncMobileDetail(){
  var el=document.getElementById('mobileDetail');
@@ -1624,7 +1640,7 @@ function syncMobileDetail(){
  var inner=(mobileDetail.type==='order')
   ?orderDetailInner(orders[mobileDetail.i],mobileDetail.i)
   :productDetailInner(products[mobileDetail.i],mobileDetail.i);
- el.innerHTML=mobileDetailHeadHtml()+'<div class="mdbody">'+inner+'</div>';
+ el.innerHTML=mobileDetailHeadHtml()+'<div class="mdbody">'+inner+'<div class="mdend">'+t('detailEnd')+'</div></div>';
  el.classList.remove('hidden');
  document.body.classList.add('mdopen');
  el.scrollTop=st;
