@@ -651,7 +651,7 @@ body[data-page-category="all"] .hero-product-cta{
 @media(max-width:760px){.shop-section .sort-control-wrap{width:auto;max-width:100%}.shop-section .sort-select{width:auto;max-width:100%;gap:5px}.shop-section #sortLabel{width:auto;flex:none;min-width:0;white-space:nowrap}}
 
 /* Safa-inspired bag drawer, in Safa Studio colors. */
-.drawer{width:min(520px,100%);background:#f7f1eb}
+.drawer{width:min(440px,100vw);max-width:100vw;background:#f7f1eb}
 .drawer-head{flex:0 0 72px;justify-content:flex-start;gap:12px;padding:0 20px;background:#fff;border-bottom:1px solid #eee3dc}
 .drawer-head h2{font:600 18px/1.3 var(--sans);color:var(--wine);margin:0}
 .drawer-head #bagLabel{font-size:14px;font-weight:400;color:#6c5550}
