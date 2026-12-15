@@ -394,7 +394,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  toastWa:'WhatsApp will open for the customer — ',
  toastStatus:' status is now: ',toastSuffix:'',
  toastTrackFirst:'First write the tracking number, e.g. 5550001112',toastCourierFirst:'First select a courier from the list',
- toastTrackDone:'Courier and tracking saved',
+ toastTrackDone:'Courier and tracking saved — order Shipped',
  newProduct:'+ New Product',newProductTitle:'Add a New Product',npName:'Product name',npPrice:'Price PKR',npStock:'Stock',npAdd:'Add',
  productSearch:'Search by name, SKU or category...',
  sortDefault:'Sort: Original order',sortPriceAsc:'Price: low to high',sortPriceDesc:'Price: high to low',sortName:'Name: A to Z',sortStock:'Stock: lowest first',
@@ -473,7 +473,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  toastWa:'Customer ko WhatsApp khulega — ',
  toastStatus:' ka status: ',toastSuffix:'',
  toastTrackFirst:'Pehle tracking number likho, masalan 5550001112',toastCourierFirst:'Pehle list mein se courier chuno',
- toastTrackDone:'Courier aur tracking save ho gaya',
+ toastTrackDone:'Courier aur tracking save ho gaya — order Shipped',
  newProduct:'+ Naya Product',newProductTitle:'Naya Product Jodo',npName:'Product ka naam',npPrice:'Price PKR',npStock:'Stock',npAdd:'Jod Do',
  productSearch:'Naam, SKU ya category likh kar dhoondo...',
  sortDefault:'Sort: Asal order',sortPriceAsc:'Price: kam se zyada',sortPriceDesc:'Price: zyada se kam',sortName:'Naam: A se Z',sortStock:'Stock: kam pehle',
@@ -936,6 +936,11 @@ function addTrack(i){
  var v=el?el.value.trim():'';
  if(!v){showToast(t('toastTrackFirst'));return;}
  orders[i].courier=courier;orders[i].track=v;
+ /* Saving any tracking number means the parcel is with the courier,
+    so the order moves to Shipped straight away. */
+ if(orders[i].status==='Processing'||orders[i].status==='New'){
+  orders[i].status='Shipped';orders[i].payCheck=false;
+ }
  persistOrders();
  renderOrders();showToast(t('toastTrackDone'));
 }
