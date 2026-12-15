@@ -99,6 +99,15 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .dactions .lbl{color:#a08b7d;font-weight:bold;font-size:13px;letter-spacing:1px;margin-right:2px}
 .stbtn{border:2px solid #ecd9ca;background:#fff;color:#3B0B14;padding:9px 16px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:14px;min-height:44px}
 .stbtn.on{background:#3B0B14;color:#fff;border-color:#3B0B14}
+.stbtn:disabled{background:#eee;color:#999;border-color:#e3e3e3;cursor:not-allowed}
+.chkbox{margin-top:20px;background:#FAF7F4;border-radius:20px;padding:14px 20px}
+.chkbox h3{margin:0 0 6px;color:#3B0B14;font-size:15px;letter-spacing:1px}
+.chkrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f0e2d4;cursor:pointer;font-size:15px;color:#3B0B14}
+.chkrow:last-of-type{border-bottom:0}
+.chkrow input{width:22px;height:22px;flex:none;accent-color:#176b2e;cursor:pointer}
+.chkrow.done{color:#176b2e;font-weight:bold}
+.chknote{margin-top:8px;font-size:14px;color:#a08b7d;font-weight:bold}
+.chknote.ok{color:#176b2e}
 .switch{position:relative;width:58px;height:32px;flex:none;cursor:pointer}
 .switch input{opacity:0;width:0;height:0}
 .slider{position:absolute;inset:0;background:#ddd;border-radius:20px;transition:.2s}
@@ -356,6 +365,16 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  costNotSet:'Cost not set',writeCostHint:'write cost in Products, profit will show here',itemsProfit:'Items profit',profitAfterDiscount:'Profit after discount',netProfit:'Net profit',missingCostNote:'{n} item(s) cost not set',notInProducts:'item not in Products list',
  grandTotal:'Grand total',advancePaid:'Advance paid',balanceOnDelivery:'Balance on delivery',
  changeStatus:'CHANGE STATUS:',
+ checkTitle:'BEFORE PROCESSING — CHECKLIST',
+ chkPay:'Payment checked (screenshot and amount match)',
+ chkPayCod:'COD confirmed (cash on delivery)',
+ chkPayAdv:'Advance checked (screenshot and amount match)',
+ chkStock:'Stock available (item, colour, size)',
+ chkAddress:'Address complete (name, phone, city, area, house)',
+ chkConfirm:'Customer confirmed (call / WhatsApp)',
+ chkTotal:'Total amount correct (items, discount, delivery)',
+ chkLeft:'{n} check(s) left — tick all, then Processing will open',
+ chkDone:'All checks done — ready for Processing',
  advance:'Advance 20%',bank:'Bank transfer',
  toastShot:'The payment screenshot will open here',
  toastWa:'WhatsApp will open for the customer — ',
@@ -425,6 +444,16 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  costNotSet:'Cost nahi likhi',writeCostHint:'Products mein cost likho, profit yahan aa jayega',itemsProfit:'Items ka profit',profitAfterDiscount:'Discount ke baad profit',netProfit:'Net profit',missingCostNote:'{n} item(s) ki cost nahi likhi',notInProducts:'item Products list mein nahi hai',
  grandTotal:'Kul total',advancePaid:'Bayana diya',balanceOnDelivery:'Delivery par baqi',
  changeStatus:'STATUS BADLO:',
+ checkTitle:'PROCESSING SE PEHLE — CHECKLIST',
+ chkPay:'Payment check ho gayi (screenshot aur rakam mil gayi)',
+ chkPayCod:'COD confirm hai (cash delivery par milega)',
+ chkPayAdv:'Bayana check ho gaya (screenshot aur rakam mil gayi)',
+ chkStock:'Stock maujood hai (item, rang, size)',
+ chkAddress:'Address poora hai (naam, phone, sheher, area, ghar)',
+ chkConfirm:'Customer ne confirm kar diya (call / WhatsApp)',
+ chkTotal:'Total rakam sahi hai (items, discount, delivery)',
+ chkLeft:'{n} tick baqi hain — sab tick karo, phir Processing khulega',
+ chkDone:'Sab check ho gaye — Processing ke liye tayyar hai',
  advance:'Bayana 20%',bank:'Bank transfer',
  toastShot:'Payment screenshot yahan khulega',
  toastWa:'Customer ko WhatsApp khulega — ',
@@ -723,6 +752,34 @@ function orderProfitHtml(o){
  if(r.missing)h+='<div class="profitnote">'+t('missingCostNote').replace('{n}',r.missing)+'</div>';
  return h;
 }
+var CHECK_KEYS=['pay','stock','address','confirm','total'];
+function checksOf(o){if(!o.checks||typeof o.checks!=='object')o.checks={};return o.checks;}
+function checksLeft(o){var c=checksOf(o);return CHECK_KEYS.filter(function(k){return !c[k];}).length;}
+function toggleCheck(i,k,v){checksOf(orders[i])[k]=!!v;persistOrders();renderOrders();}
+function checklistHtml(o,i){
+ if(o.status!=='New')return '';
+ var c=checksOf(o);
+ var payLbl=(o.pay==='COD'&&!(o.bayana>0))?t('chkPayCod'):(o.bayana>0?t('chkPayAdv'):t('chkPay'));
+ var labels={pay:payLbl,stock:t('chkStock'),address:t('chkAddress'),confirm:t('chkConfirm'),total:t('chkTotal')};
+ var left=checksLeft(o);
+ var rows=CHECK_KEYS.map(function(k){
+  return '<label class="chkrow'+(c[k]?' done':'')+'"><input type="checkbox"'+(c[k]?' checked':'')
+   +' onchange="toggleCheck('+i+',\''+k+'\',this.checked)"><span>'+labels[k]+'</span></label>';
+ }).join('');
+ return '<div class="chkbox"><h3>'+t('checkTitle')+'</h3>'+rows
+  +'<div class="chknote'+(left?'':' ok')+'">'
+  +(left?t('chkLeft').replace('{n}',left):t('chkDone'))+'</div></div>';
+}
+function waCustomer(i){
+ var o=orders[i];
+ var num=String(o.phone||'').replace(/\D/g,'');
+ if(num.charAt(0)==='0')num='92'+num.slice(1);
+ var first=String(o.name||'').split(' ')[0];
+ var msg=(lang==='ur'
+  ?'Assalam-o-Alaikum '+first+', Safa Studio se baat kar rahe hain. Aapka order #'+o.id+' mil gaya hai, total '+fmt(orderTotal(o))+' hai. Meharbani karke confirm kar dein, shukriya.'
+  :'Assalam-o-Alaikum '+first+', this is Safa Studio. We have received your order #'+o.id+', total '+fmt(orderTotal(o))+'. Please confirm your order. Thank you.');
+ window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+}
 function orderDetailHtml(o,i){
  var items=o.items.map(function(it){
   return '<div class="item"><div class="thumb" style="background:'+it.color+'">'+esc(it.name.charAt(0))+'</div>'
@@ -735,8 +792,11 @@ function orderDetailHtml(o,i){
    +'<div class="kv"><span>'+t('balanceOnDelivery')+'</span><b class="red">'+fmt(orderBaqi(o))+'</b></div>'
   :'';
  var courierHtml=courierHtmlFor(o,i);
+ var procLocked=(o.status==='New'&&checksLeft(o)>0);
  var statusBtns=['New','Processing','Shipped','Complete','Cancelled'].map(function(s){
-  return '<button class="stbtn'+(s===o.status?' on':'')+'" onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
+  var dis=(s==='Processing'&&procLocked);
+  return '<button class="stbtn'+(s===o.status?' on':'')+'"'+(dis?' disabled':'')
+   +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
  }).join('');
  return '<tr class="detail"><td colspan="7"><div class="dgrid">'
   +'<div class="dbox"><h3>'+t('customer')+'</h3>'
@@ -754,7 +814,7 @@ function orderDetailHtml(o,i){
   +'<div class="kv"><span>'+t('area')+'</span><b>'+esc(o.area)+'</b></div>'
   +'<div class="kv"><span>'+t('city')+'</span><b>'+esc(o.city)+'</b></div>'
   +'<div class="kv"><span>'+t('landmark')+'</span><b>'+esc(lang==='ur'?o.landmarkUr:o.landmarkEn)+'</b></div>'
-  +'<div style="margin-top:14px"><button class="btn wa" onclick="showToast(t(\'toastWa\')+\''+esc(o.phone)+'\')">'+t('whatsapp')+'</button></div>'
+  +'<div style="margin-top:14px"><button class="btn wa" onclick="waCustomer('+i+')">'+t('whatsapp')+'</button></div>'
   +'</div>'
   +'<div class="dbox"><h3>'+t('itemsCalc')+'</h3>'+items
   +'<div class="total-line"><span>'+t('subtotal')+'</span><b>'+fmt(orderItemsTotal(o))+'</b></div>'
@@ -764,6 +824,7 @@ function orderDetailHtml(o,i){
   +orderProfitHtml(o)
   +bayanaHtml
   +'</div></div>'
+  +checklistHtml(o,i)
   +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns+'</div>'
   +'</td></tr>';
 }
@@ -790,6 +851,9 @@ function renderOrders(){
 }
 function toggleOrder(i){openOrder=(openOrder===i?null:i);renderOrders();}
 function setStatus(i,s){
+ if(s==='Processing'&&orders[i].status==='New'&&checksLeft(orders[i])>0){
+  showToast(t('chkLeft').replace('{n}',checksLeft(orders[i])));return;
+ }
  orders[i].status=s;if(s!=='New')orders[i].payCheck=false;
  persistOrders();
  renderOrders();showToast('Order #'+orders[i].id+t('toastStatus')+stLabel(s)+t('toastSuffix'));
