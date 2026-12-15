@@ -197,11 +197,6 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <button data-lang="en" class="on">English</button>
 <button data-lang="ur">Roman Urdu</button>
 </div>
-<div class="roleswitch" id="roleSwitch">
-<button data-role="owner" class="on" id="roleOwner">Owner</button>
-<button data-role="orders" id="roleOrders">Orders only</button>
-<button data-role="products" id="roleProducts">Products only</button>
-</div>
 </div></div></header>
 <main>
 
@@ -1076,7 +1071,6 @@ function applyLang(){
  document.querySelectorAll('#langSwitch button').forEach(function(b){
   b.classList.toggle('on',b.dataset.lang===lang);
  });
-setText('roleOwner','roleOwner');setText('roleOrders','roleOrders');setText('roleProducts','roleProducts');
  setText('tabOrders','tabOrders');setText('tabProducts','tabProducts');
  setText('dateFilterLabel','dateFilter');setText('fromLabel','from');setText('toLabel','to');setText('dateApply','apply');
  document.getElementById('orderSearch').placeholder=t('orderSearch');
