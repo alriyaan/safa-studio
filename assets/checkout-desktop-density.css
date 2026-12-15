@@ -564,7 +564,11 @@
   .bottom-amount span{transform:translateY(7px)!important}
 
   #orderProcessing h2{font-size:27px}
-  #orderProcessing .op-ringwrap{width:172px;height:172px;margin-bottom:30px}
+  /* User 2026-12-15: bag Safa par charh gaya tha. Wajah PC ring
+     150 reh gaya tha (mobile 172), is liye Safa/bag/STUDIO sikud
+     gaye. Ring mobile jitna 172 lock, to bag Safa se 8px neeche
+     aur bag ka bottom STUDIO ke S ke top ke barabar, mobile jaisa. */
+  #orderProcessing .op-ringwrap{width:172px!important;height:172px!important;flex:0 0 auto!important;margin-bottom:30px}
   #orderProcessing::before{content:"";position:absolute;top:48px;bottom:48px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 48px));background:#fffdf9;border:1px solid #ecd9cc;border-radius:28px;box-shadow:0 18px 0 rgba(59,11,20,.10),0 24px 50px rgba(59,11,20,.14)}
   #orderProcessing>*{position:relative;z-index:1}
   #orderProcessing .op-brand,#orderProcessing .op-bag{display:none!important}
