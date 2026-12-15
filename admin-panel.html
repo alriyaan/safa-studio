@@ -529,14 +529,14 @@ var orders=[
   items:[{name:'Two-Tone Slides',qty:1,price:4900,cost:4083,color:'#b07d5f'}]},
  {id:1097,name:'Hira Shahid',phone:'0312 4567890',alt:'',house:'Flat 8-B, Block C',area:'Gulberg III',city:'Lahore',landmarkEn:'Opposite Liberty Market',landmarkUr:'Liberty Market ke saamne',daysAgo:0,time:'5:15 PM',pay:'Easypaisa',bayana:0,shot:true,payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
   items:[{name:'Rose Nail Polish Set',qty:1,price:1850,cost:1542,color:'#c47a8a'},{name:'Pearl Hair Clip Set',qty:2,price:900,cost:750,color:'#a08b7d'}]},
- {id:1096,name:'Ayesha Khan',phone:'0321 7654321',alt:'0300 1112233',house:'House 45, Lane 2',area:'DHA Phase 5',city:'Karachi',landmarkEn:'DHA library street',landmarkUr:'DHA library wali gali',daysAgo:0,time:'2:03 PM',pay:'Advance',bayana:2500,shot:true,payCheck:false,courier:'TCS',track:'1234567890',status:'Processing',delivery:0,discount:0,
+ {id:1096,name:'Ayesha Khan',phone:'0321 7654321',alt:'0300 1112233',house:'House 45, Lane 2',area:'DHA Phase 5',city:'Karachi',landmarkEn:'DHA library street',landmarkUr:'DHA library wali gali',daysAgo:0,time:'2:03 PM',pay:'COD',bayana:2500,shot:true,payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
   items:[{name:'Blue City Handbag',sku:'HANDBAGS-01',qty:1,price:12500,cost:10417,color:'#8a5a6b'}]},
+ {id:1093,name:'Zainab Tariq',phone:'0345 9998887',alt:'0311 7776655',house:'House 3, Block R',area:'Johar Town',city:'Lahore',landmarkEn:'Behind Emporium Mall',landmarkUr:'Emporium Mall ke peeche',daysAgo:0,time:'12:40 PM',pay:'Bank',bayana:0,shot:true,payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
+  items:[{name:'Blue City Handbag',sku:'HANDBAGS-01',qty:1,price:12500,cost:10417,color:'#8a5a6b'},{name:'Green Crystal Earrings',sku:'JEWELLERY-01',qty:1,price:2450,cost:2042,color:'#5f7d5a'}]},
  {id:1095,name:'Maryam Ali',phone:'0333 1112223',alt:'0345 2223344',house:'House 7, Mohalla Islam Nagar',area:'Satiana Road',city:'Faisalabad',landmarkEn:'Behind Satiana Road petrol pump',landmarkUr:'Satiana Road petrol pump ke peeche',daysAgo:1,time:'11:27 AM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'',track:'',status:'Processing',delivery:199,discount:0,
   items:[{name:'Green Crystal Earrings',sku:'JEWELLERY-01',qty:1,price:2450,cost:2042,color:'#5f7d5a'},{name:'Pearl Hair Clip Set',qty:1,price:900,cost:750,color:'#a08b7d'}]},
  {id:1094,name:'Noor Fatima',phone:'0301 9876543',alt:'',house:'House 21, Street 9',area:'F-10 Markaz',city:'Islamabad',landmarkEn:'Near F-10 park',landmarkUr:'F-10 park ke qareeb',daysAgo:1,time:'9:50 AM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'Leopards',track:'LPD 778899001',status:'Shipped',delivery:0,discount:500,
   items:[{name:'Silver Dial Dress Watch',sku:'FASHION-06',qty:1,price:13800,cost:11500,color:'#6b6f7d'}]},
- {id:1093,name:'Zainab Tariq',phone:'0345 9998887',alt:'0311 7776655',house:'House 3, Block R',area:'Johar Town',city:'Lahore',landmarkEn:'Behind Emporium Mall',landmarkUr:'Emporium Mall ke peeche',daysAgo:3,time:'8:14 PM',pay:'Bank',bayana:0,shot:true,payCheck:false,courier:'TCS',track:'0987654321',status:'Complete',delivery:0,discount:0,
-  items:[{name:'Blue City Handbag',sku:'HANDBAGS-01',qty:1,price:12500,cost:10417,color:'#8a5a6b'},{name:'Green Crystal Earrings',sku:'JEWELLERY-01',qty:1,price:2450,cost:2042,color:'#5f7d5a'}]},
  {id:1092,name:'Amna Riaz',phone:'0322 3344556',alt:'',house:'House 18, Street 1',area:'Cantt',city:'Multan',landmarkEn:'Near Cantt gate',landmarkUr:'Cantt gate ke paas',daysAgo:5,time:'4:36 PM',pay:'Advance',bayana:1960,shot:true,payCheck:false,courier:'TCS',track:'1122334455',status:'Shipped',delivery:0,discount:0,
   items:[{name:'Two-Tone Slides',qty:2,price:4900,cost:4083,color:'#b07d5f'}]},
  {id:1091,name:'Sana Iqbal',phone:'0305 6677889',alt:'0334 9988776',house:'House 9, Mohalla Farooqabad',area:'Susan Road',city:'Faisalabad',landmarkEn:'Opposite Susan Road bank',landmarkUr:'Susan Road bank ke saamne',daysAgo:6,time:'1:22 PM',pay:'COD',bayana:0,shot:false,payCheck:false,courier:'',track:'',status:'Cancelled',delivery:199,discount:0,
@@ -632,6 +632,21 @@ function loadOrders(){
    stored.forEach(function(o){(o.items||[]).forEach(function(it){
     if(!it.costSeeded20){if(!(it.cost!==null&&it.cost!==undefined&&isFinite(+it.cost)))it.cost=Math.round(it.price/1.2);it.costSeeded20=1;}
    });});
+   /* one-time: Payment to check shows 4 orders - JazzCash, Easypaisa,
+      Bank and a Bayana advance COD order over PKR 10,000. Screenshot
+      payments (JazzCash/Easypaisa/U Paisa/Bank) and Bayana advances
+      are always checked before Processing. */
+   if(!localStorage.getItem('safa-admin-panel-paycheck4-v1')){
+    var pc4={1098:{pay:'JazzCash',bayana:0},1097:{pay:'Easypaisa',bayana:0},
+             1096:{pay:'COD',bayana:2500},1093:{pay:'Bank',bayana:0}};
+    stored.forEach(function(o){
+     var c=pc4[o.id];
+     if(c){o.pay=c.pay;o.bayana=c.bayana;o.daysAgo=0;o.shot=true;o.payCheck=true;
+      o.status='New';o.courier='';o.track='';if(o.checks)o.checks.pay=false;}
+     else o.payCheck=false;
+    });
+    localStorage.setItem('safa-admin-panel-paycheck4-v1','1');
+   }
    orders=stored;persistOrders();
   }
  }catch(e){}
