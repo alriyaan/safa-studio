@@ -471,9 +471,9 @@
   #orderProcessing .op-studio tspan:nth-child(4){animation-delay:.471s}
   #orderProcessing .op-studio tspan:nth-child(5){animation-delay:.629s}
   #orderProcessing .op-studio tspan:nth-child(6){animation-delay:.786s}
-  #orderProcessing .op-dots i{animation-duration:.55s}
-  #orderProcessing .op-dots i:nth-child(2){animation-delay:.157s}
-  #orderProcessing .op-dots i:nth-child(3){animation-delay:.314s}
+  #orderProcessing .op-dots i{animation-duration:.55s!important}
+  #orderProcessing .op-dots i:nth-child(2){animation-delay:.157s!important}
+  #orderProcessing .op-dots i:nth-child(3){animation-delay:.314s!important}
 }
 
 /* Desktop view wallet box gap aik box jitna (2026-12-14 user order):
@@ -562,6 +562,10 @@
      sirf FREE line apni asal jagah se 4px neeche: asal translateY(3px)
      tha, ab 7px. Baqi area mein kuch nahi badla. */
   .bottom-amount span{transform:translateY(7px)!important}
+  /* User 2026-12-15: sirf amount (PKR wali raqam) theek 5px neeche,
+     + FREE delivery line, button aur bottom card bilkul waisay hi.
+     Sirf PC pointer:fine, mobile nahi chhera. */
+  #bottomSubtotal{transform:translateY(5px)}
 
   #orderProcessing h2{font-size:27px}
   /* User 2026-12-15: bag Safa par charh gaya tha. Wajah PC ring
@@ -583,7 +587,18 @@
   #orderProcessing .op-studio tspan:nth-child(4){animation-delay:.471s}
   #orderProcessing .op-studio tspan:nth-child(5){animation-delay:.629s}
   #orderProcessing .op-studio tspan:nth-child(6){animation-delay:.786s}
-  #orderProcessing .op-dots i{animation-duration:.55s}
-  #orderProcessing .op-dots i:nth-child(2){animation-delay:.157s}
-  #orderProcessing .op-dots i:nth-child(3){animation-delay:.314s}
+  #orderProcessing .op-dots i{animation-duration:.55s!important}
+  #orderProcessing .op-dots i:nth-child(2){animation-delay:.157s!important}
+  #orderProcessing .op-dots i:nth-child(3){animation-delay:.314s!important}
 }
+
+/* Processing blink keyframes har screen par (2026-12-15 user shikayat):
+   ye keyframes pehle sirf checkout.html ki max-width:1100 media query
+   ke andar thay, is liye bari PC screen aur 1280 desktop view par
+   animation-name to tha lekin keyframes nahi thay, STUDIO ke harf aur
+   bag static rehte thay, blink chalti hi nahi thi. Mobile par theek thi.
+   Ab keyframes global hain: S T U D I O phir bag, ek waqt mein ek roshan,
+   poora chakkar 1.1s, neeche walay dots .55s alternate yani poora
+   chakkar bhi 1.1s, dono ki speed matched hai. */
+@keyframes opBlink{0%,14.2%{fill:#D89C7E}14.3%,100%{fill:#3B0B14}}
+@keyframes opBlinkCart{0%,14.2%{stroke:#D89C7E;filter:drop-shadow(0 0 4px rgba(216,156,126,.95))}14.3%,100%{stroke:#3B0B14;filter:none}}
