@@ -462,19 +462,27 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .mdbody .dactions{margin-top:14px}
  .mdend{text-align:center;color:#a08b7d;font-weight:bold;font-size:13px;padding:12px 10px 0}
 }
-/* status buttons natural colors: New neela, Processing narangi, Shipped jamni, Delivered hara, Cancelled laal */
-.stbtn.stbtn-New{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
-.stbtn.stbtn-Processing{background:#fef3c7;color:#b45309;border-color:#fcd34d}
-.stbtn.stbtn-Shipped{background:#ede9fe;color:#6d28d9;border-color:#c4b5fd}
-.stbtn.stbtn-Delivered{background:#dcfce7;color:#15803d;border-color:#86efac}
-.stbtn.stbtn-Cancelled{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
-.stbtn.stbtn-New.on{background:#2563eb;border-color:#2563eb;color:#fff}
-.stbtn.stbtn-Processing.on{background:#d97706;border-color:#d97706;color:#fff}
-.stbtn.stbtn-Shipped.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
-.stbtn.stbtn-Delivered.on{background:#16a34a;border-color:#16a34a;color:#fff}
-.stbtn.stbtn-Cancelled.on{background:#dc2626;border-color:#dc2626;color:#fff}
-.stbtn.stbtn-Processing.ready{background:#d97706;border-color:#d97706;color:#fff;box-shadow:0 4px 14px rgba(217,119,6,.35)}
-.stbtn:disabled{background:#eee!important;color:#999!important;border-color:#e3e3e3!important;box-shadow:none!important}
+/* status progression: jo stage reach ho jaye sirf usi button mein rang aata hai,
+   baaki buttons simple white rehte hain taake safar saaf nazar aaye */
+.dactions .stbtn{background:#fff;color:#3B0B14;border-color:#e5d5c8;box-shadow:none}
+.dactions .stbtn.reached.stbtn-New{background:#2563eb;border-color:#2563eb;color:#fff}
+.dactions .stbtn.reached.stbtn-Processing{background:#d97706;border-color:#d97706;color:#fff}
+.dactions .stbtn.reached.stbtn-Shipped{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.dactions .stbtn.reached.stbtn-Delivered{background:#16a34a;border-color:#16a34a;color:#fff}
+.dactions .stbtn.reached.stbtn-Cancelled{background:#dc2626;border-color:#dc2626;color:#fff}
+.dactions .stbtn.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 10px rgba(59,11,20,.28)}
+/* checklist poori ho to Processing press ho sakta hai, lekin us ka rang tabhi
+   aayega jab order asal mein Processing mein chala jaye; ready sirf gehri
+   border aur halki shadow se samajh aata hai */
+.dactions .stbtn.ready{background:#fff;color:#3B0B14;border-color:#3B0B14;box-shadow:0 3px 10px rgba(59,11,20,.22)}
+.dactions .stbtn:disabled{background:#fff!important;color:#a08b7d!important;border-color:#eadfd4!important;box-shadow:none!important;cursor:not-allowed}
+.stbtn:disabled{background:#eee;color:#999;border-color:#e3e3e3;cursor:not-allowed}
+/* order item stock badge: isi page se pata chal jaye stock hai ya nahi */
+.stockbadge{display:inline-block;margin-top:5px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:bold;line-height:1.35;border:1.5px solid}
+.stockbadge.ok{background:#dcfce7;color:#14532d;border-color:#86efac}
+.stockbadge.low{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.stockbadge.bad{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.stockbadge.miss{background:#f3f4f6;color:#4b5563;border-color:#d1d5db}
 </style></head><body>
 <header><div class="headwrap"><img class="safaword" src="assets/safa-wordmark-panel.webp" alt="Safa">
 <div class="headright">
@@ -619,6 +627,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  pCardTotal:'Total products',pCardCats:'Categories',pCardVisible:'Site stock showing',pCardHidden:'Hidden',
  pCardSale:'On sale',pCardLow:'Low stock',pCardOut:'Out of stock',pCardAvg:'Average price',
  outOfStock:'Out of stock',lowStock:'Low stock',inStock:'In stock',showingSite:'Showing',hiddenSite:'Hidden',
+ stockIn:'In stock',stockLow:'Low stock',stockOut:'Out of stock',stockNotEnough:'Not enough stock',stockCounts:'Stock: {n} available \u00b7 Ordered: {q}',stockNotFound:'Stock: not found \u00b7 Ordered: {q}',
  countLine:'Showing {n} of {total} products',countCat:' — category: ',
  realPhoto:'Safa Studio',colour:'Colour: ',size:'Size: ',
  detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Regular price',salePrice:'Sale price',
@@ -699,6 +708,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  pCardTotal:'Kul products',pCardCats:'Categories',pCardVisible:'Site par show stock',pCardHidden:'Chhupe hue',
  pCardSale:'Sale walay',pCardLow:'Stock kam walay',pCardOut:'Khatam stock',pCardAvg:'Average price',
  outOfStock:'Khatam',lowStock:'Kam',inStock:'In stock',showingSite:'Dikh raha',hiddenSite:'Chhupa hai',
+ stockIn:'Stock mein hai',stockLow:'Stock kam hai',stockOut:'Stock khatam hai',stockNotEnough:'Stock poora nahi hai',stockCounts:'Stock: {n} maujood \u00b7 Order: {q}',stockNotFound:'Stock: nahi mila \u00b7 Order: {q}',
  countLine:'{total} mein se {n} products dikh rahe hain',countCat:' — category: ',
  realPhoto:'Safa Studio',colour:'Rang: ',size:'Size: ',
  detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Asal price',salePrice:'Sale price',
@@ -744,7 +754,7 @@ var orders=[
   items:[{name:'Two-Tone Slides',qty:1,price:4900,cost:4083,color:'#b07d5f'}]},
  {id:1097,name:'Hira Shahid',phone:'0312 4567890',alt:'',email:'hira.shahid@example.com',house:'Flat 8-B, Block C',area:'Gulberg III',city:'Lahore',landmarkEn:'Opposite Liberty Market',landmarkUr:'Liberty Market ke saamne',daysAgo:0,time:'5:15 PM',pay:'Easypaisa',bayana:0,shot:true,shotImg:'payment-shot-1097.png',payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
   items:[{name:'Rose Nail Polish Set',qty:1,price:1850,cost:1542,color:'#c47a8a'},{name:'Pearl Hair Clip Set',qty:2,price:900,cost:750,color:'#a08b7d'}]},
- {id:1096,name:'Ayesha Khan',phone:'0321 7654321',alt:'0300 1112233',email:'ayesha.khan@example.com',house:'House 45, Lane 2',area:'DHA Phase 5',city:'Karachi',landmarkEn:'DHA library street',landmarkUr:'DHA library wali gali',daysAgo:0,time:'2:03 PM',pay:'COD',bayana:2500,shot:true,shotImg:'payment-shot-1096.png',payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
+ {id:1096,name:'Ayesha Khan',phone:'0321 7654321',alt:'0300 1112233',email:'ayesha.khan@example.com',house:'House 45, Street 12, Block C, Lane 2, Phase 5 Extension, near the main boulevard service road',area:'DHA Phase 5, near Khayaban-e-Ittehad',city:'Karachi',landmarkEn:'DHA library street, opposite the community park main gate, near the water tank and the main masjid',landmarkUr:'DHA library wali gali, community park ke main gate ke saamne, paani wali tanki aur bari masjid ke paas',daysAgo:0,time:'2:03 PM',pay:'COD',bayana:2500,shot:true,shotImg:'payment-shot-1096.png',payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
   items:[{name:'Blue City Handbag',sku:'HANDBAGS-01',qty:1,price:12500,cost:10417,color:'#8a5a6b'}]},
  {id:1093,name:'Zainab Tariq',phone:'0345 9998887',alt:'0311 7776655',email:'zainab.tariq@example.com',house:'House 3, Block R',area:'Johar Town',city:'Lahore',landmarkEn:'Behind Emporium Mall',landmarkUr:'Emporium Mall ke peeche',daysAgo:0,time:'12:40 PM',pay:'Bank',bayana:0,shot:true,shotImg:'payment-shot-1093.png',payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
   items:[{name:'Blue City Handbag',sku:'HANDBAGS-01',qty:1,price:12500,cost:10417,color:'#8a5a6b'},{name:'Green Crystal Earrings',sku:'JEWELLERY-01',qty:1,price:2450,cost:2042,color:'#5f7d5a'}]},
@@ -862,7 +872,7 @@ function loadOrders(){
     stored.forEach(function(o){
      var c=pc5[o.id];
      if(c){o.pay=c.pay;o.bayana=c.bayana;o.daysAgo=0;o.shot=true;o.payCheck=true;
-      o.status='New';o.courier='';o.track='';if(o.checks)o.checks.pay=false;}
+      o.status='New';o.reached=['New'];o.courier='';o.track='';if(o.checks)o.checks.pay=false;}
      else o.payCheck=false;
     });
     /* the 5 Payment to check orders first, newest time first */
@@ -894,9 +904,24 @@ function loadOrders(){
       Payment to check / checklist logic nahi badalti) */
    var shotIds=[1098,1097,1096,1093,1087,1095,1094,1092,1091,1090,1089,1088,1086];
    stored.forEach(function(o){if(!o.shotImg&&shotIds.indexOf(o.id)!==-1)o.shotImg='payment-shot-'+o.id+'.png';});
+   /* lamba address: sirf tab update ho jab purani known short value ho,
+      user ki apni badli hui value aur baaki saved changes mehfooz rahen */
+   stored.forEach(function(o){
+    if(o.id===1096&&o.house==='House 45, Lane 2'){
+     o.house='House 45, Street 12, Block C, Lane 2, Phase 5 Extension, near the main boulevard service road';
+     o.area='DHA Phase 5, near Khayaban-e-Ittehad';
+     o.landmarkEn='DHA library street, opposite the community park main gate, near the water tank and the main masjid';
+     o.landmarkUr='DHA library wali gali, community park ke main gate ke saamne, paani wali tanki aur bari masjid ke paas';
+    }
+   });
    var emailSeed={1098:'fatima.noor@example.com',1097:'hira.shahid@example.com',1096:'ayesha.khan@example.com',1093:'zainab.tariq@example.com',1087:'rabia.aslam@example.com',1095:'maryam.ali@example.com',1094:'noor.fatima@example.com',1092:'amna.riaz@example.com',1091:'sana.iqbal@example.com',1090:'iqra.bibi@example.com',1089:'mahnoor.fatima@example.com',1088:'kiran.shahzadi@example.com',1086:'shazia.parveen@example.com'};
    stored.forEach(function(o){if(!o.email&&emailSeed[o.id])o.email=emailSeed[o.id];});
    orders=stored;persistOrders();
+  }else{
+   /* seed data pehle se nayi state mein hai, purani one-time migrations
+      refresh par status/ticks reset na karein */
+   localStorage.setItem('safa-admin-panel-paycheck5-v1','1');
+   localStorage.setItem('safa-admin-panel-checkclear-v1','1');
   }
  }catch(e){}
 }
@@ -1009,6 +1034,40 @@ function orderProfit(o){
   pct:(totalSale?net/totalSale*100:0)};
 }
 function pctText(v){return (Math.round(v*10)/10).toString().replace(/\.0$/,'')+'%';}
+var STATUS_FLOW=['New','Processing','Shipped','Delivered'];
+function reachedOf(o){
+ if(o.status!=='Cancelled'){
+  var idx=STATUS_FLOW.indexOf(o.status);
+  return STATUS_FLOW.slice(0,(idx<0?0:idx)+1);
+ }
+ if(o.reached&&o.reached.indexOf('Cancelled')!==-1)return o.reached;
+ var r=['New'];
+ if(o.track)r=['New','Processing','Shipped'];
+ else if(o.courier)r=['New','Processing'];
+ r.push('Cancelled');
+ return r;
+}
+function itemStockHtml(it){
+ var p=null,i;
+ if(it.sku||it.id){
+  for(i=0;i<products.length;i++){
+   if((it.sku&&(products[i].sku===it.sku||products[i].id===it.sku))||(it.id&&(products[i].id===it.id||products[i].sku===it.id))){p=products[i];break;}
+  }
+ }
+ if(!p){
+  for(i=0;i<products.length;i++){if(products[i].name===it.name){p=products[i];break;}}
+ }
+ var qty=+it.qty||1;
+ if(!p)return '<br><span class="stockbadge miss">'+t('stockNotFound').replace('{q}',qty)+'</span>';
+ var stock=Math.max(0,Math.round(+p.stock||0));
+ var cls,label;
+ if(stock<=0){cls='bad';label=t('stockOut');}
+ else if(stock<qty){cls='bad';label=t('stockNotEnough');}
+ else if(stock<=8){cls='low';label=t('stockLow');}
+ else{cls='ok';label=t('stockIn');}
+ return '<br><span class="stockbadge '+cls+'">'+label+' \u00b7 '
+  +t('stockCounts').replace('{n}',stock).replace('{q}',qty)+'</span>';
+}
 function itemProfitHtml(it){
  var r=itemProfit(it);
  if(!r.known){
@@ -1120,7 +1179,7 @@ function orderDetailInner(o,i){
  var items=o.items.map(function(it){
   return '<div class="item"><div class="thumb" style="background:'+it.color+'">'+esc(it.name.charAt(0))+'</div>'
    +'<div class="grow"><b>'+esc(it.name)+'</b><br><small>'+fmt(it.price)+' × '+it.qty+'</small>'
-   +itemProfitHtml(it)+'</div>'
+   +itemStockHtml(it)+itemProfitHtml(it)+'</div>'
    +'<b>'+fmt(it.qty*it.price)+'</b></div>';
  }).join('');
  var bayanaHtml=o.bayana>0
@@ -1129,10 +1188,11 @@ function orderDetailInner(o,i){
   :'';
  var courierHtml=courierHtmlFor(o,i);
  var procLocked=(o.status==='New'&&checksLeft(o)>0);
+ var reached=reachedOf(o);
  var statusBtns=['New','Processing','Shipped','Delivered','Cancelled'].map(function(s){
   var dis=(s==='Processing'&&procLocked);
   var ready=(s==='Processing'&&o.status==='New'&&!procLocked);
-  return '<button class="stbtn stbtn-'+s+(s===o.status?' on':'')+(ready?' ready':'')+'"'+(dis?' disabled':'')
+  return '<button class="stbtn stbtn-'+s+(reached.indexOf(s)!==-1?' reached':'')+(s===o.status?' on':'')+(ready?' ready':'')+'"'+(dis?' disabled':'')
    +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
  }).join('');
  return checklistHtml(o,i)+'<div class="dgrid">'
@@ -1208,12 +1268,15 @@ function setStatus(i,s){
  if(s==='Processing'&&orders[i].status==='New'&&checksLeft(orders[i])>0){
   showToast(t('chkLeft').replace('{n}',checksLeft(orders[i])));return;
  }
+ var prevReached=reachedOf(orders[i]).filter(function(x){return x!=='Cancelled';});
+ if(s==='Cancelled'){if(prevReached.indexOf('New')===-1)prevReached.unshift('New');orders[i].reached=prevReached.concat(['Cancelled']);}
+ else orders[i].reached=STATUS_FLOW.slice(0,STATUS_FLOW.indexOf(s)+1);
  orders[i].status=s;if(s!=='New')orders[i].payCheck=false;
  persistOrders();
  renderOrders();showToast('Order #'+orders[i].id+t('toastStatus')+stLabel(s)+t('toastSuffix'));
 }
 function markDelivered(i){
- orders[i].status='Delivered';orders[i].payCheck=false;
+ orders[i].reached=STATUS_FLOW.slice();orders[i].status='Delivered';orders[i].payCheck=false;
  if(orderFilter==='Shipped')orderFilter='Delivered';
  persistOrders();
  renderOrders();showToast(t('toastDelivered'));
@@ -1229,7 +1292,7 @@ function addTrack(i){
  /* Saving any tracking number means the parcel is with the courier,
     so the order moves to Shipped straight away. */
  if(orders[i].status==='Processing'||orders[i].status==='New'){
-  orders[i].status='Shipped';orders[i].payCheck=false;
+  orders[i].reached=STATUS_FLOW.slice(0,3);orders[i].status='Shipped';orders[i].payCheck=false;
   if(orderFilter==='Processing')orderFilter='Shipped';
  }
  persistOrders();
