@@ -322,3 +322,16 @@
 
 /* Order error: mobile aur desktop dono par saaf laal dikhe */
 .summary-note.is-error{display:block!important;background:#fdecec;border:1px solid #c0392b;color:#8f1d12;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.5;margin-top:14px;scroll-margin-top:90px}
+
+
+/* Neeche wali patti sab pages par ek jaisi (2026-12-16 user order):
+   Pay Now text chota tha, button ki jagah page badalne par badal jati thi.
+   Mobile standard: button 140x48, text 13px, right kinara 14px. */
+@media(max-width:760px){
+ body .bottom-bar #bottomAction{flex:0 0 140px!important;width:140px!important;min-width:140px!important;max-width:140px!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 8px!important;font-size:13px!important;font-weight:600!important;border-radius:999px!important;white-space:nowrap!important;box-sizing:border-box!important}
+ .bayana-amounts small{font-size:13px!important;font-weight:600!important;letter-spacing:.04em!important}
+ .bayana-amounts strong{font-size:18px!important}
+}
+@media(min-width:761px){
+ .bayana-amounts small{font-size:13px;font-weight:600;letter-spacing:.04em}
+}

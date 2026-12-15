@@ -1120,3 +1120,10 @@ img,video,svg{max-width:100%}
  body .bag-checkout-bar #originalSubtotal{position:absolute!important;grid-column:auto!important;grid-row:auto!important;left:79.43px;top:4.5px;margin:0!important}
  body .bag-checkout-bar .checkout-bar-main .subtotal-old-row small{margin-left:-3px!important}
 }
+
+
+/* Neeche wali patti sab pages par ek jaisi (2026-12-16 user order):
+   bag ka Checkout button checkout/final page ke button jitna hi. */
+@media(max-width:760px){
+ body .bag-checkout-bar .checkout-bar-main #fullBagCheckout{flex:0 0 140px!important;width:140px!important;min-width:140px!important;max-width:140px!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 8px!important;font-size:13px!important;font-weight:600!important;border-radius:999px!important;white-space:nowrap!important;box-sizing:border-box!important}
+}
