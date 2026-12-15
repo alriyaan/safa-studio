@@ -256,13 +256,14 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 }
 /* selection line: small select controls left, big discount box, no button cut or hidden */
 @media(min-width:1251px){
- .bulkline{display:grid;grid-template-columns:auto auto 76px minmax(118px,1fr) 152px 88px 126px 64px 110px 110px 84px;gap:6px;align-items:center}
+ .bulkline{display:grid;grid-template-columns:auto auto 76px minmax(112px,1fr) 146px 84px 140px 64px 110px 110px 84px;gap:6px;align-items:center}
  .bulkline .bsel label{font-size:13px;gap:6px}
  .bulkline .selcheck{width:24px;height:24px}
  .bulkline .selcount{padding:0 10px;font-size:15px;justify-content:center}
  .bulkslim .btn{flex:none;width:100%}
  .bulkline input[type=number]{width:100%;flex:none;font-size:16px}
  .bulkline .bcat{width:100%}
+ .bulkline .bcat select{font-size:12.5px}
 }
 @media(max-width:1250px) and (min-width:801px){
  .bulkline .bsel label{font-size:13px}
@@ -274,10 +275,10 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 @media(max-width:800px){
  .bulkline .bsel label{font-size:13px}
  .bulkline .bdiscount{flex-wrap:nowrap}
- .bulkline .bdiscount #bulkPct{flex:0 0 92px;width:92px;font-size:16px}
- .bulkline .bdiscount #bulkApply{flex:1 1 auto;font-size:14px;min-width:0}
- .bulkline .bdiscount #bulkRemove{flex:none;width:84px;font-size:14px}
- .bulkline .bsel #clearSel{flex:0 0 84px;width:84px}
+ .bulkline .bdiscount input#bulkPct{flex:0 0 92px;width:92px;font-size:16px}
+ .bulkline .bdiscount button#bulkApply{flex:1 1 auto;font-size:14px;min-width:0}
+ .bulkline .bdiscount button#bulkRemove{flex:none;width:84px;font-size:14px}
+ .bulkline .bsel button#clearSel{flex:0 0 84px;width:84px}
 }
 /* product row: Shoes category, stock status and Showing badge on one straight line */
 @media(min-width:801px){
