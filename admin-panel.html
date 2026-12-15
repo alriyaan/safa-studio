@@ -104,17 +104,22 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .sortsel{padding:13px 16px;border:2px solid #ecd9ca;border-radius:24px;font-size:15px;background:#fff;color:#3B0B14;font-weight:bold;outline:none}
 .bulkslim{border-top:2px solid #ecd9ca;border-bottom:2px solid #ecd9ca;padding:8px 0;margin-bottom:14px}
 .bulkline{display:grid;grid-template-columns:5.4% 7.4% minmax(0,1fr) 20.1% 13.4% 12.6% 10.9% 10.9%;align-items:center}
-.bulkline .bsel{grid-column:1/4;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
+.bulkline .bsel{grid-column:1/5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
 .bulkline .bsel label{display:flex;gap:10px;align-items:center;font-weight:bold;color:#3B0B14;cursor:pointer;min-height:44px;font-size:15px}
-.bulkline .bstock{grid-column:6/9;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
-.bulkline .bstock input{width:72px;flex:none;padding:9px 10px;border:2px solid #ecd9ca;border-radius:14px;font-size:15px;outline:none;min-height:44px}
-.bulkline .btn{white-space:nowrap;padding:9px 14px}
+.bulkline .bstock{grid-column:6/9;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;min-width:0}
+.bulkline .bstock input{width:72px;flex:none;padding:0 10px;border:2px solid #ecd9ca;border-radius:14px;font-size:15px;outline:none;height:44px;text-align:center}
+.bulkslim .btn{border:2px solid transparent;white-space:nowrap;padding:0 8px;height:44px;min-height:44px;font-size:13px;text-align:center}
+.bulkline .bstock .btn{flex:1 1 0;min-width:0}
+.bulkline .bsel .btn{width:104px;flex:none}
+.bulkline .selcount{height:44px;display:inline-flex;align-items:center;padding:0 16px}
 .bulkedit.off .bstock{opacity:.45}
-.bulkdiscount{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed #ecd9ca}
+.bulkdiscount{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .bulkdiscount b{color:#3B0B14}
 .bulkdiscount .bulkscope{color:#7a5a4a;font-weight:bold}
-.bulkdiscount input{width:90px;padding:9px 12px;border:2px solid #ecd9ca;border-radius:14px;font-size:15px;outline:none;min-height:44px}
-.bulkdiscount .btn{white-space:nowrap;padding:9px 14px}
+.bulkdiscount input{width:72px;flex:none;padding:0 10px;border:2px solid #ecd9ca;border-radius:14px;font-size:15px;outline:none;height:44px;text-align:center}
+.bulkdiscount .btn{width:160px;flex:none}
+.bulkslim .btn.ghost{background:#FAF7F4;border-color:#D89C7E}
+.bulkline{margin-top:8px;padding-top:8px;border-top:1px dashed #ecd9ca}
 .prodtable{table-layout:fixed}
 .prodtable col.c-sel{width:5.4%}.prodtable col.c-photo{width:7.4%}.prodtable col.c-price{width:20.1%}
 .prodtable col.c-cat{width:13.4%}.prodtable col.c-stock{width:12.6%}.prodtable col.c-web{width:10.9%}.prodtable col.c-detail{width:10.9%}
@@ -192,7 +197,8 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .sortsel{width:100%}
  .bulkline{display:flex;flex-wrap:wrap;gap:8px}
  .bulkline .bsel,.bulkline .bstock{flex:1 1 100%}
- .bulkdiscount .btn{flex:1 1 42%}
+ .bulkdiscount .btn{flex:1 1 42%;width:auto}
+ .bulkline .bsel .btn{width:104px}
  .selword{display:inline}
  tr.row td.selcell{justify-content:flex-start;gap:10px}
  .bulkdiscount input{flex:1 1 90px}
@@ -268,6 +274,13 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 </div>
 <div class="chips" id="productFilters" style="margin-bottom:16px"></div>
 <div class="bulkslim">
+<div class="bulkdiscount">
+<b id="bulkTitle"></b>
+<span class="bulkscope" id="bulkScope"></span>
+<input id="bulkPct" type="number" inputmode="numeric" min="1" max="90">
+<button class="btn" id="bulkApply"></button>
+<button class="btn ghost" id="bulkRemove"></button>
+</div>
 <div class="bulkline bulkedit off" id="bulkEdit">
 <div class="bsel">
 <label><input type="checkbox" class="selcheck" id="selectAll" onchange="toggleSelectAll(this.checked)"><span id="selectAllLbl"></span></label>
@@ -280,13 +293,6 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <button class="btn ghost" id="beStockSet" onclick="bulkStock(false)"></button>
 <button class="btn ghost small" id="resetBtn"></button>
 </div>
-</div>
-<div class="bulkdiscount">
-<b id="bulkTitle"></b>
-<span class="bulkscope" id="bulkScope"></span>
-<input id="bulkPct" type="number" inputmode="numeric" min="1" max="90">
-<button class="btn" id="bulkApply"></button>
-<button class="btn ghost" id="bulkRemove"></button>
 </div>
 </div>
 <p class="countline" id="productCount"></p>
@@ -329,7 +335,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  newProduct:'+ New Product',newProductTitle:'Add a New Product',npName:'Product name',npPrice:'Price PKR',npStock:'Stock',npAdd:'Add',
  productSearch:'Search by name, SKU or category...',
  sortDefault:'Sort: Original order',sortPriceAsc:'Price: low to high',sortPriceDesc:'Price: high to low',sortName:'Name: A to Z',sortStock:'Stock: lowest first',
- bulkTitle:'Discount on whole category:',bulkPct:'% e.g. 10',bulkApply:'Apply % discount',bulkRemove:'Remove discount',resetBtn:'Reset',
+ bulkTitle:'Discount on whole category:',bulkPct:'% 10',bulkApply:'Apply % discount',bulkRemove:'Remove discount',resetBtn:'Reset',
  bulkAll:'All {n} products (selection not needed)',bulkCat:'{n} products in {c} (selection not needed)',
  thPhoto:'PHOTO',thProdName:'NAME / SKU',thPrice:'PRICE',thCategory:'CATEGORY',thStock:'STOCK',thOnSite:'ON WEBSITE',
  productsEmpty:'No products found — try a different search or category.',
@@ -397,7 +403,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  newProduct:'+ Naya Product',newProductTitle:'Naya Product Jodo',npName:'Product ka naam',npPrice:'Price PKR',npStock:'Stock',npAdd:'Jod Do',
  productSearch:'Naam, SKU ya category likh kar dhoondo...',
  sortDefault:'Sort: Asal order',sortPriceAsc:'Price: kam se zyada',sortPriceDesc:'Price: zyada se kam',sortName:'Naam: A se Z',sortStock:'Stock: kam pehle',
- bulkTitle:'Poori category par discount:',bulkPct:'% masalan 10',bulkApply:'% Discount lagao',bulkRemove:'Discount hatao',resetBtn:'Reset karo',
+ bulkTitle:'Poori category par discount:',bulkPct:'% 10',bulkApply:'% Discount lagao',bulkRemove:'Discount hatao',resetBtn:'Reset karo',
  bulkAll:'Sab {n} products (selection zaroori nahi)',bulkCat:'{c} ke {n} products (selection zaroori nahi)',
  thPhoto:'TASVEER',thProdName:'NAAM / SKU',thPrice:'PRICE',thCategory:'CATEGORY',thStock:'STOCK',thOnSite:'WEBSITE PAR',
  productsEmpty:'Koi product nahi mila — search ya category badal kar dekho.',
