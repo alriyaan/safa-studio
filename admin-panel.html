@@ -245,6 +245,15 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #productCards .card{height:104px}
  #secProducts .toolbar{margin-bottom:42px}
 }
+/* products summary: all 8 boxes same size, label and number on same level in every box */
+#productCards .card{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;height:116px;padding:16px 22px}
+#productCards .card small{font-size:14px;line-height:19px;height:38px;min-height:38px;margin:0}
+#productCards .card div{font-size:26px;line-height:32px;height:32px;margin-top:6px;white-space:nowrap}
+@media(max-width:800px){
+ #productCards .card{height:112px;padding:14px 16px}
+ #productCards .card small{font-size:13px;line-height:18px;height:36px;min-height:36px}
+ #productCards .card div{font-size:20px;line-height:24px;height:24px;margin-top:5px}
+}
 @media(max-width:900px){.dgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){
  main{padding:18px 16px 22px}.cards{grid-template-columns:1fr 1fr;gap:12px}.card{padding:16px;height:114px}.card div{font-size:20px}
