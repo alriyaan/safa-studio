@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Safa Studio Admin Panel</title><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#ffffff;color:#2b2b2b}
-header{padding:22px 44px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f3e7de;flex-wrap:wrap;gap:14px}
-header b{letter-spacing:3px;color:#3B0B14;font-size:20px}
+header{border-bottom:1px solid #f3e7de}
+.headwrap{max-width:1280px;margin:0 auto;padding:16px 44px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.safaword{height:46px;width:auto;display:block;flex:none}
 .headright{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.pill{background:#FAF7F4;color:#3B0B14;border:2px solid #D89C7E;padding:7px 8px;border-radius:24px;font-weight:bold;font-size:13px;width:122px;text-align:center;white-space:nowrap;flex:none}
 .roleswitch,.langswitch{display:flex;gap:6px;background:#FAF7F4;border:2px solid #ecd9ca;border-radius:24px;padding:4px}
 .roleswitch button,.langswitch button{border:0;background:transparent;padding:8px 4px;border-radius:20px;font-weight:bold;color:#3B0B14;cursor:pointer;font-size:13px;height:44px;white-space:nowrap;text-align:center}
 .langswitch button{width:118px;flex:none}
@@ -119,11 +119,10 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 @media(max-width:900px){.dgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){
  main{padding:18px 16px 22px}.cards{grid-template-columns:1fr 1fr;gap:12px}.card{padding:16px;height:114px}.card div{font-size:20px}
- header{padding:16px}h1{font-size:30px}
+ .headwrap{padding:14px 16px}h1{font-size:30px}
  .headright{width:100%}
  .roleswitch,.langswitch{width:100%}
  .roleswitch button,.langswitch button{flex:1;padding:10px 4px;font-size:13px;min-height:44px}
- .pill{width:100%;text-align:center}
  .big{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.big.single{grid-template-columns:minmax(0,1fr)}
  .big button{height:76px;padding:22px 6px;font-size:21px;border-radius:22px}
  .datebar{padding:16px}
@@ -152,7 +151,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 }
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style></head><body>
-<header><b>SAFA STUDIO</b>
+<header><div class="headwrap"><img class="safaword" src="assets/safa-wordmark-panel.webp" alt="Safa">
 <div class="headright">
 <div class="langswitch" id="langSwitch" role="group" aria-label="Language">
 <button data-lang="en" class="on">English</button>
@@ -163,8 +162,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <button data-role="orders" id="roleOrders">Orders only</button>
 <button data-role="products" id="roleProducts">Products only</button>
 </div>
-<span class="pill" id="panelPill">ONE PANEL</span>
-</div></header>
+</div></div></header>
 <main>
 
 <div class="big" id="bigTabs">
@@ -234,7 +232,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 var lang='en';
 var L={
 en:{
- pill:'ONE PANEL',roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
+roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  tabOrders:'Orders',tabProducts:'Products',
  dateFilter:'DATE FILTER',today:'Today',yesterday:'Yesterday',last7:'Last 7 days',last15:'Last 15 days',last30:'Last 30 days',custom:'Custom',
  from:'From',to:'To',apply:'Apply',
@@ -298,7 +296,7 @@ en:{
  toastDateBad:'Please pick a correct From and To date.'
 },
 ur:{
- pill:'EK PANEL',roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
+roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  tabOrders:'Orders',tabProducts:'Products',
  dateFilter:'DATE FILTER',today:'Aaj',yesterday:'Kal',last7:'Pichle 7 din',last15:'Pichle 15 din',last30:'Pichle 30 din',custom:'Custom',
  from:'Se',to:'Tak',apply:'Lagao',
@@ -921,7 +919,7 @@ function applyLang(){
  document.querySelectorAll('#langSwitch button').forEach(function(b){
   b.classList.toggle('on',b.dataset.lang===lang);
  });
- setText('panelPill','pill');setText('roleOwner','roleOwner');setText('roleOrders','roleOrders');setText('roleProducts','roleProducts');
+setText('roleOwner','roleOwner');setText('roleOrders','roleOrders');setText('roleProducts','roleProducts');
  setText('tabOrders','tabOrders');setText('tabProducts','tabProducts');
  setText('dateFilterLabel','dateFilter');setText('fromLabel','from');setText('toLabel','to');setText('dateApply','apply');
  document.getElementById('orderSearch').placeholder=t('orderSearch');
