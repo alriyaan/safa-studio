@@ -1,4 +1,4 @@
-Safa Studio — Markaz-inspired product page
+Safa Studio — Safa-inspired product page
 - Product page redesigned with Safa's original colours, logo and navigation.
 - Includes the image gallery and zoom, wishlist, size and color choices, quantity, Add to bag, Buy now, delivery/returns information, product overview, reviews area and related products.
 - Mobile has a product action bar only; no Home/Categories app navigation bar was added.

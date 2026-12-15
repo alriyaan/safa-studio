@@ -1,4 +1,4 @@
-/* Markaz-inspired product layout, using Safa Studio's existing colours. */
+/* Safa-inspired product layout, using Safa Studio's existing colours. */
 .pdp-shell{background:#f7f1ec;padding-bottom:60px}.pdp-shell>.wrap{width:min(1520px,calc(100% - 48px))}
 .pdp-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:20px 0;font-size:12px}.pdp-breadcrumb a{color:#886d60}
 .pdp-layout{display:grid;grid-template-columns:minmax(360px,1.05fr) minmax(340px,1fr) minmax(210px,.58fr);gap:30px;align-items:start}

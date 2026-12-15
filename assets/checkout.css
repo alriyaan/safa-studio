@@ -420,7 +420,7 @@
 /* Keep the caption legible and directly below the centre quantity. */
 .orbit-art-caption { bottom:24px; font-size:9px; }
 @media(max-width:760px) { .orbit-art-caption { bottom:2px; font-size:9px; } }
-/* Compact Markaz-inspired checkout in Safa's existing colour palette. */
+/* Compact Safa-inspired checkout in Safa's existing colour palette. */
 .checkout-orbit{background:#f8f3ee}
 .checkout-masthead{position:relative}
 .orbit-hero{min-height:0!important;display:block;padding:28px 0 8px;background:transparent;overflow:visible}
