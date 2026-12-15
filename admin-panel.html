@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel v2026-12-15-shot-fullonly --><title>Safa Studio Admin Panel</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel v2026-12-15-cards-level --><title>Safa Studio Admin Panel</title><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}body{margin:0;background:#ffffff;color:#2b2b2b}
 button,a,[role="button"],.card,.chip,.dchip,.row,.big button,label{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
@@ -257,6 +257,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #orderCards .card{padding:12px 18px}
  #orderCards .card div{font-size:24px}
  #orderCards .card.profitcard div{font-size:22px}
+ #orderCards .card:not(.clickable):not(.profitcard)>div{margin-top:14px}
  #productCards{margin-top:28px!important;gap:22px}
  #productCards .card{height:104px}
  #secProducts .toolbar{margin-bottom:42px}
@@ -377,6 +378,8 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #orderCards .card div{margin-top:2px;line-height:1.2}
  #orderCards .card div.profitnote{white-space:normal;overflow:visible;text-overflow:clip;font-size:11.5px;line-height:1.3;margin-top:4px}
  #orderCards .card.profitcard{min-height:0}
+ #orderCards .card:not(.clickable):not(.profitcard){min-height:111px}
+ #orderCards .card:not(.clickable):not(.profitcard)>div{margin-top:12px}
  #orderFilters{display:flex;flex-wrap:wrap;gap:8px}
  #orderFilters .chip{flex:1 1 21%;width:auto;min-width:0;height:46px;font-size:11.5px;padding:6px 2px}
  .ordertable tr.row{display:block;padding:0;margin-bottom:8px;border-radius:16px}
