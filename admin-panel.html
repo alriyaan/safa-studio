@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel v2026-12-15-buyer-email-optional --><title>Safa Studio Admin Panel</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel v2026-12-15-order-history --><title>Safa Studio Admin Panel</title><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}body{margin:0;background:#ffffff;color:#2b2b2b}
 button,a,[role="button"],.card,.chip,.dchip,.row,.big button,label{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
@@ -485,6 +485,40 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .stockbadge.low{background:#fef3c7;color:#92400e;border-color:#fcd34d}
 .stockbadge.bad{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
 .stockbadge.miss{background:#f3f4f6;color:#4b5563;border-color:#d1d5db}
+/* order history: detail ke upar full-screen overlay, cross se wapas usi order par */
+.dactions .histbtn{margin-left:auto;flex:none}
+.histlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:95;display:flex;align-items:center;justify-content:center;padding:18px}
+.histpanel{background:#FAF7F4;width:min(760px,100%);max-height:94vh;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(59,11,20,.35)}
+.histhead{background:#3B0B14;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex:none}
+.histhead .htitle{min-width:0;flex:1}
+.histhead .htitle b{display:block;font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.histhead .htitle small{display:block;color:#ecd9ca;font-size:12.5px;margin-top:2px}
+.histclose{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#3B0B14;font-size:23px;font-weight:bold;line-height:1;cursor:pointer}
+.histnote{flex:none;padding:14px 18px 6px}
+.histnote label{display:block;font-size:13px;color:#a08b7d;font-weight:bold;letter-spacing:1px;margin-bottom:7px}
+.histnoterow{display:flex;gap:10px;align-items:stretch}
+.histnoterow textarea{flex:1;min-width:0;min-height:52px;max-height:96px;resize:vertical;padding:12px 14px;border:2px solid #ecd9ca;border-radius:16px;font-size:15px;background:#fff;outline:none;font-family:Arial,sans-serif;line-height:1.45}
+.histnoterow textarea:focus{border-color:#D89C7E}
+.histnoterow .btn{flex:none;align-self:stretch;min-width:104px}
+.histbody{overflow-y:auto;padding:12px 18px 20px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.histlist{position:relative;margin:6px 0 0;padding:0;list-style:none}
+.histlist:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#ecd9ca}
+.histitem{position:relative;padding:9px 0 9px 34px}
+.histdot{position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:50%;background:#D89C7E;border:3px solid #FAF7F4;box-shadow:0 0 0 2px #ecd9ca}
+.histitem.st-New .histdot{background:#2563eb}.histitem.st-Processing .histdot{background:#d97706}
+.histitem.st-Shipped .histdot{background:#7c3aed}.histitem.st-Delivered .histdot{background:#16a34a}
+.histitem.st-Cancelled .histdot{background:#dc2626}.histitem.note .histdot{background:#3B0B14}
+.histitem.check .histdot{background:#176b2e}.histitem.uncheck .histdot{background:#a08b7d}
+.histtext{font-size:15.5px;line-height:1.45;color:#2b2b2b;word-break:break-word}
+.histtext b{color:#3B0B14}
+.histwhen{font-size:12.5px;color:#a08b7d;font-weight:bold;margin-top:2px}
+@media(max-width:800px){
+ .histlight{padding:0}
+ .histpanel{width:100%;height:100%;max-height:none;border-radius:0}
+ .histnoterow{flex-direction:column}
+ .histnoterow .btn{min-height:48px}
+ .mdbody .dactions .histbtn{flex:1 1 100%;margin-left:0}
+}
 </style></head><body>
 <header><div class="headwrap"><img class="safaword" src="assets/safa-wordmark-panel.webp" alt="Safa">
 <div class="headright">
@@ -601,7 +635,9 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  itemsCalc:'ITEMS AND TOTAL',subtotal:'Items subtotal',deliveryFee:'Delivery fee',free:'FREE',discount:'Discount',
  costNotSet:'Cost not set',writeCostHint:'write cost in Products, profit will show here',itemsProfit:'Items profit',profitAfterDiscount:'Profit after discount',netProfit:'Net profit',missingCostNote:'{n} item(s) cost not set',notInProducts:'item not in Products list',
  grandTotal:'Grand total',advancePaid:'Advance paid',balanceOnDelivery:'Balance on delivery',
- changeStatus:'CHANGE STATUS:',
+ changeStatus:'CHANGE STATUS:',orderHistory:'Order history',addNote:'ADD NOTE',notePlaceholder:'Write a note, e.g. client se baat ho gayi, address confirm hai...',histNoteFirst:'First write the note',histNoteSaved:'Note saved in order history',
+ histPlaced:'Order placed — New',histPayMethod:'Payment method: {x}',histShotReceived:'Payment screenshot received',histShotViewed:'Payment screenshot viewed',histWhatsApp:'WhatsApp opened for the customer',histNote:'Note: {x}',
+ histCheckOn:'{x} checked',histStockChecked:'Stock checked',histAddressChecked:'Address checked',histCustomerConfirmed:'Customer confirmed',histCheckOff:'{x} check removed',histStatus:'Status: {x}',histTracking:'Courier: {c} · Tracking: {n}',histEarlier:'Earlier record',
  checkTitle:'BEFORE PROCESSING — CHECKLIST',
  chkPay:'Payment checked (screenshot and amount match)',
  chkPayCod:'COD confirmed (cash on delivery)',
@@ -682,7 +718,9 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  itemsCalc:'ITEMS AUR HISAAB',subtotal:'Items subtotal',deliveryFee:'Delivery fee',free:'FREE',discount:'Discount',
  costNotSet:'Cost nahi likhi',writeCostHint:'Products mein cost likho, profit yahan aa jayega',itemsProfit:'Items ka profit',profitAfterDiscount:'Discount ke baad profit',netProfit:'Net profit',missingCostNote:'{n} item(s) ki cost nahi likhi',notInProducts:'item Products list mein nahi hai',
  grandTotal:'Kul total',advancePaid:'Bayana diya',balanceOnDelivery:'Delivery par baqi',
- changeStatus:'STATUS BADLO:',
+ changeStatus:'STATUS BADLO:',orderHistory:'Order history',addNote:'NOTE LIKHO',notePlaceholder:'Note likho, masalan client se baat ho gayi, address confirm hai...',histNoteFirst:'Pehle note likho',histNoteSaved:'Note order history mein save ho gaya',
+ histPlaced:'Order aa gaya — Naya',histPayMethod:'Payment ka tareeqa: {x}',histShotReceived:'Payment screenshot mil gaya',histShotViewed:'Payment screenshot dekha gaya',histWhatsApp:'Customer ke liye WhatsApp khola gaya',histNote:'Note: {x}',
+ histCheckOn:'{x} check ho gaya',histStockChecked:'Stock check ho gaya',histAddressChecked:'Address check ho gaya',histCustomerConfirmed:'Customer ne confirm kar diya',histCheckOff:'{x} ka tick hat gaya',histStatus:'Status: {x}',histTracking:'Courier: {c} · Tracking: {n}',histEarlier:'Purana record',
  checkTitle:'PROCESSING SE PEHLE — CHECKLIST',
  chkPay:'Payment check ho gayi (screenshot aur rakam mil gayi)',
  chkPayCod:'COD confirm hai (cash delivery par milega)',
@@ -788,7 +826,7 @@ function orderItemsTotal(o){return o.items.reduce(function(a,it){return a+it.qty
 function orderTotal(o){return orderItemsTotal(o)+o.delivery-o.discount;}
 function orderBaqi(o){return orderTotal(o)-o.bayana;}
 var toastTimer=null;
-function openShot(src){var d=document.createElement('div');d.className='shotlight';d.id='shotLight';d.innerHTML='<button class="shotclose" aria-label="Close" onclick="closeShot()">✕</button><img src="'+src+'" alt="">';d.onclick=function(e){if(e.target===d)closeShot();};document.body.appendChild(d);}
+function openShot(src,i){if(i!==undefined&&i!==null&&orders[i]){addHist(orders[i],'shotview');persistOrders();}var d=document.createElement('div');d.className='shotlight';d.id='shotLight';d.innerHTML='<button class="shotclose" aria-label="Close" onclick="closeShot()">✕</button><img src="'+src+'" alt="">';d.onclick=function(e){if(e.target===d)closeShot();};document.body.appendChild(d);}
 function closeShot(){var d=document.getElementById('shotLight');if(d)d.remove();}
 function showToast(msg){
  var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
@@ -853,6 +891,122 @@ var orderFilterList=['All','New','PayCheck','Processing','Shipped','Delivered','
 var COURIERS=['TCS','Leopards','PostEx','Pakistan Post'];
 var ORDERS_KEY='safa-admin-panel-orders-v1';
 function persistOrders(){try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders));}catch(e){}}
+/* ================= ORDER HISTORY =================
+   Har order ka poora record: kab kya hua, client se baat ka note,
+   order kahan kahan tak gaya. Cancel honay par bhi history rehti hai,
+   sirf buttons par Cancelled laal dikhta hai. */
+function histWhen(e){
+ if(e.at){
+  var d=new Date(e.at);
+  if(!isNaN(d)){
+   var h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),ap=h>=12?'PM':'AM';
+   h=h%12;if(h===0)h=12;
+   return dateLabel(d)+', '+h+':'+m+' '+ap;
+  }
+ }
+ return e.when||t('histEarlier');
+}
+function payCheckKind(o){return (o.bayana>0)?'advance':((o.pay==='COD')?'cod':'pay');}
+function checkHistLabel(o,k,c){
+ if(k==='pay'){
+  var kind=c||payCheckKind(o);
+  return kind==='advance'?t('advanceConfirmed'):(kind==='cod'?t('codConfirmed'):t('payConfirmed'));
+ }
+ if(k==='stock')return t('chkShortStock');
+ if(k==='address')return t('chkShortAddress');
+ return t('chkShortConfirm');
+}
+function histText(o,e){
+ if(e.kind==='placed')return '<b>'+t('histPlaced')+'</b>';
+ if(e.kind==='paymethod')return t('histPayMethod').replace('{x}','<b>'+esc(payLabel(e.a||o.pay))+'</b>');
+ if(e.kind==='shot')return t('histShotReceived');
+ if(e.kind==='shotview')return t('histShotViewed');
+ if(e.kind==='whatsapp')return t('histWhatsApp');
+ if(e.kind==='note')return t('histNote').replace('{x}','<b>'+esc(e.a||'')+'</b>');
+ if(e.kind==='check'){
+  var full=(e.a==='stock')?t('histStockChecked'):(e.a==='address')?t('histAddressChecked')
+   :(e.a==='confirm')?t('histCustomerConfirmed'):checkHistLabel(o,e.a,e.c);
+  return '<b>'+esc(full)+'</b>';
+ }
+ if(e.kind==='uncheck')return t('histCheckOff').replace('{x}','<b>'+esc(checkHistLabel(o,e.a,e.c))+'</b>');
+ if(e.kind==='tracking')return t('histTracking').replace('{c}','<b>'+esc(e.a||'')+'</b>').replace('{n}','<b>'+esc(e.b||'')+'</b>');
+ if(e.kind==='status'){
+  var h=t('histStatus').replace('{x}','<b>'+esc(stLabel(e.a))+'</b>');
+  if(e.a==='Shipped'&&(e.b||e.c))h+='<br>'+t('histTracking').replace('{c}','<b>'+esc(e.b||'')+'</b>').replace('{n}','<b>'+esc(e.c||'')+'</b>');
+  return h;
+ }
+ return esc(e.a||e.kind||'');
+}
+function ensureHistory(o){
+ if(Array.isArray(o.history)&&o.history.length)return o.history;
+ /* purana order: jo maloomat pehle se hai sirf usi se shuruaati
+    timeline, jahan waqt maloom nahi wahan waqt invent nahi hota */
+ var h=[{at:null,when:dateLabel(orderDate(o))+', '+o.time,kind:'placed'},
+        {at:null,kind:'paymethod',a:o.pay}];
+ if(o.shot)h.push({at:null,kind:'shot'});
+ var c=(o.checks&&typeof o.checks==='object')?o.checks:{};
+ ['pay','stock','address','confirm'].forEach(function(k){
+  if(c[k])h.push({at:null,kind:'check',a:k,c:(k==='pay'?payCheckKind(o):'')});
+ });
+ if(o.status==='Cancelled'){
+  if(o.track)h.push({at:null,kind:'tracking',a:o.courier||'',b:o.track});
+  h.push({at:null,kind:'status',a:'Cancelled'});
+ }else{
+  var idx=['New','Processing','Shipped','Delivered'].indexOf(o.status);
+  for(var j=1;j<=idx;j++){
+   var st=['New','Processing','Shipped','Delivered'][j];
+   h.push({at:null,kind:'status',a:st,b:(st==='Shipped'?o.courier||'':''),c:(st==='Shipped'?o.track||'':'')});
+  }
+  if(o.track&&o.status!=='Shipped'&&o.status!=='Delivered')
+   h.push({at:null,kind:'tracking',a:o.courier||'',b:o.track});
+ }
+ o.history=h;
+ return h;
+}
+function addHist(o,kind,a,b,c){
+ ensureHistory(o);
+ o.history.push({at:new Date().toISOString(),kind:kind,a:a||'',b:b||'',c:c||''});
+}
+function historyListHtml(o){
+ var list=ensureHistory(o).slice().reverse();
+ return '<ul class="histlist">'+list.map(function(e){
+  var cls=(e.kind==='status'?' st-'+e.a:'')+(e.kind==='note'?' note':'')
+   +(e.kind==='check'?' check':'')+(e.kind==='uncheck'?' uncheck':'');
+  return '<li class="histitem'+cls+'"><span class="histdot"></span>'
+   +'<div class="histtext">'+histText(o,e)+'</div>'
+   +'<div class="histwhen">'+esc(histWhen(e))+'</div></li>';
+ }).join('')+'</ul>';
+}
+function openHistory(i){
+ var o=orders[i];if(!o)return;
+ closeHistory();
+ var d=document.createElement('div');
+ d.className='histlight';d.id='histLight';
+ d.innerHTML='<div class="histpanel" role="dialog" aria-modal="true">'
+  +'<div class="histhead"><div class="htitle"><b>'+t('orderHistory')+' · #'+o.id+' · '+esc(o.name)+'</b>'
+  +'<small>'+stLabel(o.status)+' · '+fmt(orderTotal(o))+'</small></div>'
+  +'<button type="button" class="histclose" aria-label="'+t('close')+'" title="'+t('close')+'" onclick="closeHistory()">✕</button></div>'
+  +'<div class="histnote"><label for="histNoteInput">'+t('addNote')+'</label>'
+  +'<div class="histnoterow"><textarea id="histNoteInput" placeholder="'+esc(t('notePlaceholder'))+'"></textarea>'
+  +'<button type="button" class="btn dark" onclick="addOrderNote('+i+')">'+t('save')+'</button></div></div>'
+  +'<div class="histbody" id="histBody">'+historyListHtml(o)+'</div></div>';
+ d.onclick=function(e){if(e.target===d)closeHistory();};
+ document.body.appendChild(d);
+ var inp=document.getElementById('histNoteInput');
+ if(inp&&window.matchMedia('(min-width:801px)').matches)inp.focus();
+}
+function closeHistory(){var d=document.getElementById('histLight');if(d)d.remove();}
+function addOrderNote(i){
+ var inp=document.getElementById('histNoteInput');
+ var v=inp?inp.value.trim():'';
+ if(!v){showToast(t('histNoteFirst'));if(inp)inp.focus();return;}
+ addHist(orders[i],'note',v);
+ persistOrders();
+ var body=document.getElementById('histBody');
+ if(body){body.innerHTML=historyListHtml(orders[i]);body.scrollTop=0;}
+ if(inp)inp.value='';
+ showToast(t('histNoteSaved'));
+}
 function loadOrders(){
  try{
   var stored=JSON.parse(localStorage.getItem(ORDERS_KEY)||'null');
@@ -918,6 +1072,7 @@ function loadOrders(){
    });
    var emailSeed={1098:'fatima.noor@example.com',1097:'hira.shahid@example.com',1096:'ayesha.khan@example.com',1093:'zainab.tariq@example.com',1087:'rabia.aslam@example.com',1095:'maryam.ali@example.com',1094:'noor.fatima@example.com',1092:'amna.riaz@example.com',1091:'sana.iqbal@example.com',1090:'iqra.bibi@example.com',1089:'mahnoor.fatima@example.com',1088:'kiran.shahzadi@example.com',1086:'shazia.parveen@example.com'};
    stored.forEach(function(o){if(!o.email&&emailSeed[o.id])o.email=emailSeed[o.id];});
+   stored.forEach(function(o){ensureHistory(o);});
    orders=stored;persistOrders();
   }else{
    /* seed data pehle se nayi state mein hai, purani one-time migrations
@@ -928,6 +1083,7 @@ function loadOrders(){
  }catch(e){}
 }
 loadOrders();
+orders.forEach(function(o){ensureHistory(o);});
 function courierHtmlFor(o,i){
  /* Tracking is added when the parcel is handed to the courier,
     so New orders do not show it. Saved tracking always shows. */
@@ -1122,10 +1278,18 @@ function orderProfitHtml(o){
 var CHECK_KEYS=['pay','stock','address','confirm'];
 function checksOf(o){if(!o.checks||typeof o.checks!=='object')o.checks={};return o.checks;}
 function checksLeft(o){var c=checksOf(o);return CHECK_KEYS.filter(function(k){return !c[k];}).length;}
-function toggleCheck(i,k,v){var o=orders[i];checksOf(o)[k]=!!v;if(k==='pay')o.payCheck=v?false:!!o.shot;persistOrders();renderOrders();}
+function toggleCheck(i,k,v){
+ var o=orders[i],c=checksOf(o);
+ if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'',k==='pay'?payCheckKind(o):'');
+ c[k]=!!v;if(k==='pay')o.payCheck=v?false:!!o.shot;
+ persistOrders();renderOrders();
+}
 function toggleAllChecks(i,v){
  var o=orders[i],c=checksOf(o);
- CHECK_KEYS.forEach(function(k){c[k]=!!v;});
+ CHECK_KEYS.forEach(function(k){
+  if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'',k==='pay'?payCheckKind(o):'');
+  c[k]=!!v;
+ });
  o.payCheck=v?false:!!o.shot;
  persistOrders();renderOrders();
 }
@@ -1168,7 +1332,9 @@ function waCustomer(i){
  var msg=(lang==='ur'
   ?'Assalam-o-Alaikum '+first+', Safa Studio se baat kar rahe hain. Aapka order #'+o.id+' mil gaya hai, total '+fmt(orderTotal(o))+' hai. Meharbani karke confirm kar dein, shukriya.'
   :'Assalam-o-Alaikum '+first+', this is Safa Studio. We have received your order #'+o.id+', total '+fmt(orderTotal(o))+'. Please confirm your order. Thank you.');
+ addHist(o,'whatsapp');persistOrders();
  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+ renderOrders();
 }
 function orderDetailInner(o,i){
  var items=o.items.map(function(it){
@@ -1199,8 +1365,8 @@ function orderDetailInner(o,i){
   +'<div class="kv"><span>'+t('orderDate')+'</span><b>'+dateLabel(orderDate(o))+', '+o.time+'</b></div>'
   +'<div class="kv"><span>'+t('payment')+'</span><b>'+esc(payLabel(o.pay))+payBadgeHtml(o)+'</b></div>'
   +(o.shot&&o.status==='New'?'<div class="kv"><span>'+t('amountToCheck')+'</span><b class="'+(o.payCheck?'red':'green')+'">'+fmt(o.bayana>0?o.bayana:orderTotal(o))+'</b></div>':'')
-  +(o.shot||o.shotImg?'<div class="kv"><span>'+t('screenshot')+'</span><b><button class="btn ghost shotbtn" onclick="'+(o.shotImg?'openShot(\''+o.shotImg+'\')':'showToast(t(\'toastShot\'))')+'">'+t('view')+'</button></b></div>'
-        +(o.shotImg?'<img class="shotimg" src="'+o.shotImg+'" alt="'+t('screenshot')+'" onclick="openShot(\''+o.shotImg+'\')">':'')
+  +(o.shot||o.shotImg?'<div class="kv"><span>'+t('screenshot')+'</span><b><button class="btn ghost shotbtn" onclick="'+(o.shotImg?'openShot(\''+o.shotImg+'\','+i+')':'showToast(t(\'toastShot\'))')+'">'+t('view')+'</button></b></div>'
+        +(o.shotImg?'<img class="shotimg" src="'+o.shotImg+'" alt="'+t('screenshot')+'" onclick="openShot(\''+o.shotImg+'\','+i+')">':'')
          :'<div class="kv"><span>'+t('screenshot')+'</span><b>—</b></div>')
   +courierHtml
   +'</div>'
@@ -1219,7 +1385,8 @@ function orderDetailInner(o,i){
   +orderProfitHtml(o)
   +bayanaHtml
   +'</div></div>'
-  +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns+'</div>';
+  +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns
+  +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>';
 }
 function orderDetailHtml(o,i){
  return '<tr class="detail"><td colspan="7">'+orderDetailInner(o,i)+'</td></tr>';
@@ -1263,14 +1430,18 @@ function setStatus(i,s){
  if(s==='Processing'&&orders[i].status==='New'&&checksLeft(orders[i])>0){
   showToast(t('chkLeft').replace('{n}',checksLeft(orders[i])));return;
  }
+ if(orders[i].status===s){showToast('Order #'+orders[i].id+t('toastStatus')+stLabel(s)+t('toastSuffix'));return;}
  if(s==='Cancelled')orders[i].reached=['Cancelled'];
  else orders[i].reached=STATUS_FLOW.slice(0,STATUS_FLOW.indexOf(s)+1);
  orders[i].status=s;if(s!=='New')orders[i].payCheck=false;
+ addHist(orders[i],'status',s,s==='Shipped'?orders[i].courier||'':'',s==='Shipped'?orders[i].track||'':'');
  persistOrders();
  renderOrders();showToast('Order #'+orders[i].id+t('toastStatus')+stLabel(s)+t('toastSuffix'));
 }
 function markDelivered(i){
+ if(orders[i].status==='Delivered')return;
  orders[i].reached=STATUS_FLOW.slice();orders[i].status='Delivered';orders[i].payCheck=false;
+ addHist(orders[i],'status','Delivered');
  if(orderFilter==='Shipped')orderFilter='Delivered';
  persistOrders();
  renderOrders();showToast(t('toastDelivered'));
@@ -1282,12 +1453,16 @@ function addTrack(i){
  var el=document.getElementById('trackInput');
  var v=el?el.value.trim():'';
  if(!v){showToast(t('toastTrackFirst'));return;}
+ var prevStatus=orders[i].status;
  orders[i].courier=courier;orders[i].track=v;
  /* Saving any tracking number means the parcel is with the courier,
     so the order moves to Shipped straight away. */
- if(orders[i].status==='Processing'||orders[i].status==='New'){
+ if(prevStatus==='Processing'||prevStatus==='New'){
   orders[i].reached=STATUS_FLOW.slice(0,3);orders[i].status='Shipped';orders[i].payCheck=false;
   if(orderFilter==='Processing')orderFilter='Shipped';
+  addHist(orders[i],'status','Shipped',courier,v);
+ }else{
+  addHist(orders[i],'tracking',courier,v);
  }
  persistOrders();
  renderOrders();showToast(t('toastTrackDone'));
@@ -1792,7 +1967,9 @@ window.addEventListener('popstate',function(){
  if(mobileDetail)closeMobileDetail(true);
 });
 document.addEventListener('keydown',function(e){
- if(e.key==='Escape'&&mobileDetail)closeMobileDetail(false);
+ if(e.key!=='Escape')return;
+ if(document.getElementById('histLight')){closeHistory();return;}
+ if(mobileDetail)closeMobileDetail(false);
 });
 var mobileWasMobile=isMobilePanel(),mobileResizeTimer=null;
 window.addEventListener('resize',function(){
@@ -1842,6 +2019,7 @@ document.querySelectorAll('#roleSwitch button').forEach(function(b){
 });
 function setText(id,key){document.getElementById(id).textContent=t(key);}
 function applyLang(){
+ closeHistory();
  document.documentElement.lang=(lang==='ur'?'ur':'en');
  document.querySelectorAll('#langSwitch button').forEach(function(b){
   b.classList.toggle('on',b.dataset.lang===lang);
