@@ -554,10 +554,11 @@
   #paymentCard.bayana-open .bayana-amounts{padding:8px 12px!important}
   #paymentCard.bayana-open .bayana-body .bayana-note:last-of-type{margin-top:6px!important}
 
-  .bottom-amount{display:block!important;transform:none!important}
-  .bottom-amount small{position:static!important;display:block!important;transform:none!important;margin:0!important;font-size:11px!important;line-height:14px!important}
-  #bottomSubtotal{display:block!important;font-size:19px!important;line-height:21px!important}
-  .bottom-amount span{display:block!important;transform:none!important;margin:0 0 0 16px!important;font-size:11px!important;line-height:14px!important;white-space:nowrap!important}
+  /* User verdict 2026-12-15: FREE line neeche wali tabdeeli wapas.
+     Subtotal/PKR/FREE bilkul pichli update jaisay (FREE PKR ke saath),
+     sirf FREE line apni asal jagah se 4px neeche: asal translateY(3px)
+     tha, ab 7px. Baqi area mein kuch nahi badla. */
+  .bottom-amount span{transform:translateY(7px)!important}
 
   #orderProcessing h2{font-size:27px}
   #orderProcessing .op-ringwrap{width:172px;height:172px;margin-bottom:30px}
