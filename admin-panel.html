@@ -280,13 +280,14 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .bulkline .bdiscount button#bulkRemove{flex:none;width:84px;font-size:14px}
  .bulkline .bsel button#clearSel{flex:0 0 84px;width:84px}
 }
-/* product row: Shoes category, stock status and Showing badge on one straight line */
+/* product row: category, stock status, Showing and View detail centred on one straight line */
 @media(min-width:801px){
- .prodtable td.catcell,.prodtable td.stocktd,.prodtable td.webcell{vertical-align:bottom}
- .prodtable td.stocktd{padding-bottom:18px}
- .prodtable td.catcell{padding-bottom:21.4px}
- .prodtable td.webcell{padding-bottom:29.9px}
+ .prodtable td.catcell,.prodtable td.stocktd,.prodtable td.webcell{vertical-align:middle}
+ .prodtable .detailbtns{transform:translateY(25px)}
 }
+.stockstatusline{display:block;text-align:center}
+.detailbtns{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.detailbtns .btn{text-align:center;text-decoration:none;white-space:nowrap}
 @media(max-width:900px){.dgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){
  main{padding:18px 16px 22px}.cards{grid-template-columns:1fr 1fr;gap:12px}.card{padding:16px;height:114px}.card div{font-size:20px}
@@ -452,7 +453,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  ordersEmpty:'No orders in this filter.',showAllOrders:'Show all orders',filterShowing:'Showing only:',
  cardOrders:'Orders in this range',cardNew:'New orders',cardPayCheck:'Payment to check',cardProcessing:'Processing',
  cardDelivered:'Delivered',cardSales:'Sales in this range',cardAvg:'Average order',cardCod:'COD / balance pending',cardProfit:'Net profit in this range',
- detail:'View detail',close:'Close',
+ detail:'View detail',viewSite:'View on site',close:'Close',
  customer:'CUSTOMER',name:'Name',phone:'Phone',altPhone:'Second phone',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'View',courier:'Courier',notShipped:'Not shipped yet',trackingNo:'Tracking number',
  trackPlaceholder:'Tracking number, e.g. 5550001112',addTrack:'Save tracking',selectCourier:'Select courier',markDelivered:'Mark Delivered',toastDelivered:'Delivered successfully',
@@ -532,7 +533,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  ordersEmpty:'Is filter mein koi order nahi hai.',showAllOrders:'Saaray orders dikhao',filterShowing:'Sirf ye dikh rahe hain:',
  cardOrders:'Is range ke orders',cardNew:'Naye orders',cardPayCheck:'Payment check',cardProcessing:'Processing',
  cardDelivered:'Deliver ho gaya',cardSales:'Is range ki sale',cardAvg:'Average order',cardCod:'COD / baqi amount',cardProfit:'Is range mein net profit',
- detail:'Detail dekho',close:'Band karo',
+ detail:'Detail dekho',viewSite:'Site par dekho',close:'Band karo',
  customer:'CUSTOMER',name:'Naam',phone:'Phone',altPhone:'Doosra phone',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'Dekho',courier:'Courier',notShipped:'Abhi nahi bheja',trackingNo:'Tracking number',
  trackPlaceholder:'Tracking number, masalan 5550001112',addTrack:'Tracking save karo',selectCourier:'Courier chuno',markDelivered:'Deliver ho gaya',toastDelivered:'Kamyabi se deliver ho gaya',
@@ -1384,9 +1385,9 @@ function renderProducts(){
    +'<button type="button" class="inlinebtn" title="'+t('editPrice')+'" aria-label="'+t('editPrice')+'" onclick="event.stopPropagation();startInlinePrice('+i+',this)">'+priceHtml(p)+' <span class="editmark">✎</span></button>'
    +marginHtml(p)+'</div></td>'
    +'<td class="catcell">'+categorySelectHtml(p,i)+'</td>'
-   +'<td class="stocktd"><button type="button" class="inlinebtn stockcell" title="'+t('editStock')+'" aria-label="'+t('editStock')+'" onclick="event.stopPropagation();startInlineStock('+i+',this)"><span class="stockline"><small>'+t('stockLbl')+'</small><b>'+p.stock+'</b></span><span class="stockline"><small>'+t('siteStockLbl')+'</small><b>'+siteStock(p)+' <span class="editmark">✎</span></b></span>'+stockStatus(p)+'</button></td>'
+   +'<td class="stocktd"><button type="button" class="inlinebtn stockcell" title="'+t('editStock')+'" aria-label="'+t('editStock')+'" onclick="event.stopPropagation();startInlineStock('+i+',this)"><span class="stockline"><small>'+t('stockLbl')+'</small><b>'+p.stock+'</b></span><span class="stockstatusline">'+stockStatus(p)+'</span><span class="stockline"><small>'+t('siteStockLbl')+'</small><b>'+siteStock(p)+' <span class="editmark">✎</span></b></span></button></td>'
    +'<td class="webcell">'+(p.visible?'<span class="vis vis-on">'+t('showingSite')+'</span>':'<span class="vis vis-off">'+t('hiddenSite')+'</span>')+'</td>'
-   +'<td><button class="btn small">'+(openProduct===i?t('close'):t('detail'))+'</button></td></tr>';
+   +'<td><div class="detailbtns"><button class="btn small">'+(openProduct===i?t('close'):t('detail'))+'</button><a class="btn small ghost" href="product.html?id='+encodeURIComponent(p.id||p.sku.toLowerCase())+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+t('viewSite')+'</a></div></td></tr>';
   if(openProduct===i)h+=productDetailHtml(p,i);
  });
  document.getElementById('productsBody').innerHTML=h;
