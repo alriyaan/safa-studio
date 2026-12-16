@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-city-optional10 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-no-condition11 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
@@ -135,7 +135,7 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 @media(min-width:761px){.itemprofit.known{font-size:12.5px;letter-spacing:-.2px;white-space:nowrap}}
 .profitnote{font-size:12px;color:#a08b7d;margin-top:3px;line-height:1.35;font-weight:bold}
 #orderCards .card.profitcard div.profitnote{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card.profitcard div{font-size:24px}
+.card.profitcard div{font-size:24px}.card.profitcard>div{white-space:nowrap;word-break:normal}
 .card.profitcard small{color:#176b2e;font-weight:bold}
 .card.profitcard>div{color:#176b2e}
 .card.profitcard.profitneg small,.card.profitcard.profitneg>div{color:#a11}
@@ -286,7 +286,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #orderCards{grid-template-columns:repeat(5,1fr)}
  #orderCards .card{padding:12px 18px}
  #orderCards .card div{font-size:24px}
- #orderCards .card.profitcard div{font-size:22px}
+ #orderCards .card.profitcard div{font-size:19px}
  #orderCards .card:not(.clickable):not(.profitcard)>div{margin-top:14px}
  #productCards{margin-top:28px!important;gap:22px}
  #productCards .card{height:104px}
@@ -3029,7 +3029,12 @@ function loadBackendOrders(){
    var fresh=d&&!isNaN(d)&&(hasTime?d.getTime()>=cutoff
      :(startOfDay(d)>=new Date(2026,11,17)
        ||(startOfDay(d)>=new Date(2026,11,16)&&(+o.id||0)>=1188)));
-   o._oldBackend=(badName||badCity||!fresh);
+   /* User ka saaf qanoon: koi shart nahi. Banda form bhar kar
+      Place Order kar de to us ki information har haal mein
+      panel mein aaye, chahe naam/city/email ghalat ho.
+      Verify hum khud karenge, na ho to cancel hum karenge.
+      Panel ka kaam order rokna nahi hai. */
+   o._oldBackend=false;
    if(!d||isNaN(d))d=new Date();
    o._sortTime=d.getTime();
    o.daysAgo=(o.daysAgo!==undefined&&o.daysAgo!==null&&isFinite(+o.daysAgo)&&rawDate==='')
@@ -3094,7 +3099,11 @@ function loadBackendOrders(){
   });
   var seedPanel=(panelOrders&&panelOrders.length>=SEED_ORDERS.length)?panelOrders:JSON.parse(JSON.stringify(SEED_ORDERS));
   seedPanel.forEach(function(o){ensureHistory(o);});
-  orders=backendUniq.concat(seedPanel.filter(function(o){return !(o.wcId&&seen['wc'+o.wcId]);}));
+  /* Sirf seed orders ke duplicate na juden: backend order ka
+     number seed order jaisa ho to seed wali copy rehti hai. */
+  var seedIds={};seedPanel.forEach(function(o){seedIds[o.id]=1;});
+  orders=backendUniq.filter(function(o){return !seedIds[o.id];}).concat(seedPanel);
+  orders.sort(function(a,b){return (+b.id||0)-(+a.id||0);});
   snapshotOrders();
   renderOrders();
  }).catch(function(err){
