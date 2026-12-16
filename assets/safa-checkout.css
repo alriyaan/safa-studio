@@ -282,14 +282,15 @@
  .bayana-body .bayana-note:last-of-type{margin-bottom:0}
 }
 
-/* Steps line top se judi hui (2026-12-14 user order, sirf mobile):
-   Address/Payment/Confirm wali line header ke bilkul neeche,
-   beech/peeche koi gap nahi, jaise bottom bar neeche juda hai.
-   Upar ke corners square, poori chaudai, sticky top header ke
-   neeche chipka hua. PC bilkul nahi chhera. */
+/* Steps/address bar boxes ke mutabiq (2026-12-17 user order, sirf
+   mobile): upar wali Address/Payment/Confirm bar centre wale
+   boxes se bari (poori chaudai) thi. Ab wahi chaudai, wahi
+   kinare, wahi gol corners (22px) jo boxes ke hain, ek line
+   mein sab barabar. Sticky jagah waisi hi. PC bilkul nahi chhera
+   (PC par bar pehle hi container ke barabar hai). */
 @media(max-width:760px){
  .checkout-container{padding-top:0}
- .steps{top:72px;margin-left:-16px;margin-right:-16px;border-radius:0 0 17px 17px}
+ .steps{top:72px;margin-left:0;margin-right:0;border-radius:22px}
 }
 
 /* Checkout bottom teen lines straight box ke andar (2026-12-14
