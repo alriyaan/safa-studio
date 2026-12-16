@@ -99,3 +99,17 @@ body.reference-checkout .bottom-inner{justify-content:space-between}
 body.reference-checkout .bottom-controls{margin-left:auto}
 body.reference-checkout .bottom-wrap{padding-top:8px!important;padding-bottom:8px!important}
 body.reference-checkout .bottom-inner{min-height:0!important;height:auto!important}
+.mkz-secure{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e3e8e6;border-radius:12px;padding:12px 16px;font-weight:700;color:#0b2239;margin-bottom:10px}
+.mkz-secure a{color:#15803d;text-decoration:none;font-size:13px}
+.mkz-heading{font-size:28px;margin:6px 2px 12px;color:#0b2239}
+.mkz-courier{display:flex;gap:12px;align-items:center;border:1px solid #e3e8e6;border-radius:12px;padding:12px 14px;margin-top:14px;background:#fbfdfc}
+.mkz-courier img{width:64px;height:28px;object-fit:contain}
+.mkz-courier small{display:block;color:#6b7a85;margin-top:2px}
+.mkz-courier span{margin-left:auto;font-weight:800;color:#0b2239;white-space:nowrap}
+.mkz-courier-mini{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#33424e}
+.mkz-courier-mini img{width:46px;height:20px;object-fit:contain}
+.mkz-info p{color:#5b6b76;line-height:1.6;margin:6px 0}
+.mkz-bnpl{color:#5b6b76;font-size:13px;margin:10px 2px 0}
+.mkz-guarantees{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;color:#33424e;padding-bottom:8px}
+body.reference-checkout .steps{display:flex!important;align-items:center;gap:10px}
+body.reference-checkout .steps span{flex:1;height:2px;background:#dbe4df}
