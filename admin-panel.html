@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-data-seed4 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-profit-guard5 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-17-data-seed4';
+ var VER='2026-12-17-profit-guard5';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -1130,8 +1130,17 @@ var products=[];
 function fmt(n){return 'PKR '+n.toLocaleString('en-US');}
 function num(n){return (+n).toLocaleString('en-US');}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-function orderItemsTotal(o){return o.items.reduce(function(a,it){return a+it.qty*it.price;},0);}
-function orderTotal(o){return orderItemsTotal(o)+o.delivery-o.discount;}
+function orderItemsTotal(o){return (o.items||[]).reduce(function(a,it){
+ var q=+it.qty,p=+it.price;
+ if(!isFinite(q)||q<=0||!isFinite(p)||p<0)return a;
+ return a+Math.min(q,1000)*p;},0);}
+function orderTotal(o){
+ /* buri discount/delivery sales ko minus mein na le jaye */
+ var items=orderItemsTotal(o);
+ var del=Math.max(0,isFinite(+o.delivery)?+o.delivery:0);
+ var disc=Math.min(Math.max(0,isFinite(+o.discount)?+o.discount:0),items+del);
+ return items+del-disc;
+}
 function orderBaqi(o){return orderTotal(o)-o.bayana;}
 var toastTimer=null;
 function openShot(src,i){if(i!==undefined&&i!==null&&orders[i]){addHist(orders[i],'shotview');persistOrders();}var d=document.createElement('div');d.className='shotlight';d.id='shotLight';d.innerHTML='<button class="shotclose" aria-label="Close" onclick="closeShot()">✕</button><img src="'+src+'" alt="">';d.onclick=function(e){if(e.target===d)closeShot();};document.body.appendChild(d);}
@@ -1768,13 +1777,24 @@ function productForItem(it){
 }
 function itemProfit(it){
  var p=productForItem(it);
+ /* Sakht guard (2026-12-17): backend order item ki price zero ya
+    ghalat aaye aur product cost minus ho jaye to lakhon ka jhoota
+    loss ban jata tha (sales 90 hazar, loss -434,446). Qanoon:
+    price asal aur zero se bari ho, cost asal maujood ho aur price
+    ke dugne se bari na ho, tabhi profit gino. Warna profit zero,
+    item missing gina jaye, minus lakhon kabhi nahi. */
+ var price=+it.price,qty=+it.qty;
+ if(!isFinite(price)||price<=0||!isFinite(qty)||qty<=0)
+  return {known:false,inList:!!p,product:p};
+ qty=Math.min(qty,1000);
  var cost=null;
  if(p&&hasCost(p))cost=+p.cost;
- else if(it.cost!==null&&it.cost!==undefined&&isFinite(+it.cost))cost=+it.cost;
- if(cost===null)return {known:false,inList:!!p,product:p};
- var unit=it.price-cost;
- return {known:true,inList:!!p,product:p,cost:cost,unit:unit,total:unit*it.qty,
-  sale:it.price*it.qty,costTotal:cost*it.qty,pct:(cost?unit/cost*100:0)};
+ else if(it.cost!==null&&it.cost!==undefined&&it.cost!==''&&isFinite(+it.cost))cost=+it.cost;
+ if(cost===null||!isFinite(cost)||cost<0||cost>price*2)
+  return {known:false,inList:!!p,product:p};
+ var unit=price-cost;
+ return {known:true,inList:!!p,product:p,cost:cost,unit:unit,total:unit*qty,
+  sale:price*qty,costTotal:cost*qty,pct:(cost?unit/cost*100:0)};
 }
 function orderProfit(o){
  var profit=0,knownSale=0,costTotal=0,missing=0,known=0;
@@ -1783,9 +1803,17 @@ function orderProfit(o){
   if(r.known){profit+=r.total;knownSale+=r.sale;costTotal+=r.costTotal;known++;}
   else missing++;
  });
- var afterDiscount=(missing===0)?profit-(o.discount||0):profit;
- var net=(missing===0)?afterDiscount-(o.delivery||0):profit;
+ /* discount/delivery buri value aaye to hisaab na bigre:
+    dono zero se kam nahi, discount kul sale se bari nahi,
+    aur net loss kabhi order ki kul sale se bara nahi. */
+ var disc=Math.max(0,isFinite(+o.discount)?+o.discount:0);
+ var del=Math.max(0,isFinite(+o.delivery)?+o.delivery:0);
  var totalSale=orderTotal(o);
+ disc=Math.min(disc,Math.max(0,totalSale));
+ del=Math.min(del,Math.max(0,totalSale));
+ var afterDiscount=(missing===0)?profit-disc:profit;
+ var net=(missing===0)?afterDiscount-del:profit;
+ if(net<0)net=Math.max(net,-Math.max(0,totalSale));
  return {profit:profit,afterDiscount:afterDiscount,net:net,knownSale:knownSale,costTotal:costTotal,missing:missing,known:known,
   pct:(totalSale?net/totalSale*100:0)};
 }
@@ -2929,11 +2957,27 @@ function loadBackendOrders(){
     ?Math.max(0,+o.daysAgo)
     :Math.max(0,Math.round((startOfDay(new Date())-startOfDay(d))/86400000));
    o.items=(o.items||[]).map(function(it){
-    it.qty=+it.qty||1;it.price=+it.price||0;
-    if(it.cost===undefined||it.cost===null||!isFinite(+it.cost))it.cost=Math.round(it.price/1.2);
+    it=it||{};
+    it.qty=+it.qty||+it.quantity||1;
+    if(!isFinite(it.qty)||it.qty<=0)it.qty=1;
+    it.qty=Math.min(it.qty,1000);
+    /* price kabhi line total/subtotal ke naam se aati hai.
+       Price na mile to zero rahegi aur itemProfit us ka profit
+       zero ginega, cost minus karke jhoota loss nahi banega.
+       Cost khud se invent nahi karte: sirf backend ki bheji
+       asal cost, warna Products list ki cost. */
+    it.price=+it.price||0;
+    if(!(it.price>0)){
+     var line=+it.total||+it.subtotal||+it.lineTotal||0;
+     if(line>0)it.price=line/it.qty;
+    }
+    if(it.cost===undefined||it.cost===null||it.cost===''||!isFinite(+it.cost))it.cost=null;
+    else it.cost=+it.cost;
     return it;
    });
-   o.delivery=+o.delivery||0;o.discount=+o.discount||0;o.bayana=+o.bayana||0;
+   o.delivery=Math.max(0,+o.delivery||0);
+   o.discount=Math.max(0,+o.discount||0);
+   o.bayana=Math.max(0,+o.bayana||0);
    if(!o.status)o.status='New';
    if(!o.pay)o.pay=o.paymentMethod||o.payment_method||'COD';
    ensureHistory(o);
@@ -2946,12 +2990,14 @@ function loadBackendOrders(){
   /* backend ke asal orders upar, panel ke orders neeche waisay ke waisay */
   var seen={},backendUniq=[];
   backend.forEach(function(o){
-   if(o.wcId){if(seen[o.wcId])return;seen[o.wcId]=1;}
+   /* duplicate backend order kabhi na jude, wcId ho ya sirf id */
+   var key=o.wcId?('wc'+o.wcId):(o.id!==undefined&&o.id!==null?('id'+o.id):null);
+   if(key){if(seen[key])return;seen[key]=1;}
    backendUniq.push(o);
   });
   var seedPanel=(panelOrders&&panelOrders.length>=SEED_ORDERS.length)?panelOrders:JSON.parse(JSON.stringify(SEED_ORDERS));
   seedPanel.forEach(function(o){ensureHistory(o);});
-  orders=backendUniq.concat(seedPanel.filter(function(o){return !(o.wcId&&seen[o.wcId]);}));
+  orders=backendUniq.concat(seedPanel.filter(function(o){return !(o.wcId&&seen['wc'+o.wcId]);}));
   snapshotOrders();
   renderOrders();
  }).catch(function(err){
