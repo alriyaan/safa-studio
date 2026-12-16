@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-data-restore3 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-data-seed4 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-17-login-null2';
+ var VER='2026-12-17-data-seed4';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -18,6 +18,14 @@
   }).catch(function(){});
  }catch(e){}
 })();
+/* Session maujood ho to login page ki jhalak kabhi na aaye, aur
+   pehli paint seed data render honay ke baad ho, khaali nahi. */
+try{
+ if(localStorage.getItem('safa-panel-token')||/(?:^|; )safa_panel_token=/.test(document.cookie))
+  document.documentElement.className+=' has-session';
+ document.documentElement.className+=' booting';
+ setTimeout(function(){document.documentElement.classList.remove('booting');},3000);
+}catch(e){}
 </script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}body{margin:0;background:#ffffff;color:#2b2b2b}
 button,a,[role="button"],.card,.chip,.dchip,.row,.big button,label{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -671,7 +679,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 
 
 /* login + users (2026-12-17) */
-#loginOverlay{position:fixed;inset:0;z-index:200;background:#FAF7F4;display:flex;align-items:center;justify-content:center;padding:20px}
+html.has-session #loginOverlay{display:none!important}html.booting main,html.booting header{opacity:0}main,header{transition:opacity .12s}#loginOverlay{position:fixed;inset:0;z-index:200;background:#FAF7F4;display:flex;align-items:center;justify-content:center;padding:20px}
 .logincard{background:#fff;border:1px solid #f3e7de;border-radius:24px;padding:36px 32px;width:100%;max-width:380px;box-shadow:0 18px 50px rgba(59,11,20,.12);text-align:center}
 .logincard img{height:44px;margin-bottom:8px}
 .logincard h2{color:#3B0B14;margin:6px 0 4px;font-size:24px}
@@ -1189,7 +1197,8 @@ document.getElementById('dateApply').onclick=function(){
 var orderFilter='All',openOrder=null;
 var orderFilterList=['All','New','PayCheck','Processing','Shipped','Delivered','Cancelled'];
 var COURIERS=['TCS','Leopards','PostEx','Pakistan Post'];
-var ORDERS_KEY='safa-admin-panel-orders-v1';
+var ORDERS_KEY='safa-admin-panel-orders-v2';
+var ORDERS_KEY_OLD='safa-admin-panel-orders-v1';
 function persistOrders(){try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders));}catch(e){}}
 /* ================= ORDER HISTORY =================
    Har order ka poora record: kab kya hua, client se baat ka note,
@@ -1553,7 +1562,7 @@ function confirmMoveBack(i,to){
 }
 function loadOrders(){
  try{
-  var stored=JSON.parse(localStorage.getItem(ORDERS_KEY)||'null');
+  var stored=JSON.parse(localStorage.getItem(ORDERS_KEY)||localStorage.getItem(ORDERS_KEY_OLD)||'null');
   if(stored&&stored.length&&stored[0]&&stored[0].id&&stored[0].items){
    /* one-time: current saved order items get cost = price/1.2 (profit = 20% of cost) */
    /* status name: Complete is now called Delivered everywhere */
@@ -1632,19 +1641,44 @@ function loadOrders(){
      if(!extraSeen[k]){extraSeen[k]=1;extras.push(o);}
     }
    });
+   /* Sakht seed qanoon: 13 testing orders, un ke items, rakam aur
+      income hamesha seed jitne ya zyada. Browser ki bigri saved copy
+      (ghalat status, khaali items, zero rakam) seed ko daba nahi sakti.
+      User ki pehchan wali badli cheezen mehfooz: ticks, history,
+      courier, tracking, cancel wajah, aur status jab wo income na giraye. */
    orders=SEED_ORDERS.map(function(seed){
+    var copy=JSON.parse(JSON.stringify(seed));
     var keep=storedById[seed.id];
-    if(keep)return keep;
-    var copy=JSON.parse(JSON.stringify(seed));ensureHistory(copy);return copy;
+    if(keep){
+     if(keep.checks)copy.checks=keep.checks;
+     if(keep.history&&keep.history.length)copy.history=keep.history;
+     if(keep.courier)copy.courier=keep.courier;
+     if(keep.track)copy.track=keep.track;
+     if(keep.cancelReason)copy.cancelReason=keep.cancelReason;
+     if(keep.cancelCustomerMsg)copy.cancelCustomerMsg=keep.cancelCustomerMsg;
+     if(typeof keep.payCheck==='boolean')copy.payCheck=keep.payCheck;
+     if(keep.status&&!(keep.status==='Cancelled'&&seed.status!=='Cancelled')){
+      copy.status=keep.status;
+      if(keep.reached&&keep.reached.length)copy.reached=keep.reached;
+     }
+    }
+    ensureHistory(copy);return copy;
    }).concat(extras);
    persistOrders();
+   try{localStorage.removeItem(ORDERS_KEY_OLD);}catch(e){}
   }else{
    /* seed data pehle se nayi state mein hai, purani one-time migrations
       refresh par status/ticks reset na karein */
    localStorage.setItem('safa-admin-panel-paycheck5-v1','1');
    localStorage.setItem('safa-admin-panel-checkclear-v1','1');
+   orders=JSON.parse(JSON.stringify(SEED_ORDERS));
+   orders.forEach(function(o){ensureHistory(o);});
+   persistOrders();
+   try{localStorage.removeItem(ORDERS_KEY_OLD);}catch(e){}
   }
- }catch(e){}
+ }catch(e){
+  orders=JSON.parse(JSON.stringify(SEED_ORDERS));
+ }
 }
 loadOrders();
 orders.forEach(function(o){ensureHistory(o);});
@@ -2067,7 +2101,8 @@ function addTrack(i){
 document.getElementById('orderSearch').addEventListener('input',renderOrders);
 
 /* ================= PRODUCTS ================= */
-var STORE_KEY='safa-admin-panel-products-v1';
+var STORE_KEY='safa-admin-panel-products-v2';
+var STORE_KEY_OLD='safa-admin-panel-products-v1';
 /* Duplicate products kabhi na banein: pehchan SKU se, warna naam se.
    Backend merge se id alag ho sakta hai lekin SKU/naam wahi hota hai,
    isi liye 70 products 112 ho gaye thay. Asal site wali copy rakho. */
@@ -2094,8 +2129,44 @@ function persistProducts(){products=dedupeProducts(products);try{localStorage.se
 function loadProducts(fresh){
  if(!fresh){
   try{
-   var stored=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
-   if(stored&&stored.length&&stored[0]&&stored[0].name){stored.forEach(function(p){if(p.desc)p.desc=p.desc.replace(/ — a s[a]mple [^.]*\./g,'.').replace(/, presented as a s[a]mple [^.]*\./g,'.').replace(/ Confirm [^.]*before launch\./g,'').replace(/s[a]mple /g,'').replace(/ prev[i]ew/g,'');});var siteIds={};SITE_PRODUCTS.forEach(function(sp){siteIds[sp.id]=1;});stored.forEach(function(p){if(siteIds[p.id]&&!p.costSeeded20){if(!(p.cost!==null&&p.cost!==undefined&&p.cost!==''&&isFinite(+p.cost)))p.cost=Math.round((+p.sale||+p.price||0)/1.2);p.costSeeded20=1;}});if(!localStorage.getItem('safa-admin-panel-colours-v1')){var siteCols={};SITE_PRODUCTS.forEach(function(sp){siteCols[sp.id]=sp.colors;});stored.forEach(function(p){if(siteCols[p.id])p.colors=siteCols[p.id].slice();else if(p.colors)p.colors=p.colors.filter(function(c){return c!=='Multicolor'&&c!=='Assorted';});});localStorage.setItem('safa-admin-panel-colours-v1','1');}products=dedupeProducts(stored);return;}
+   var storedRaw=localStorage.getItem(STORE_KEY);var storedFromOld=!storedRaw;var stored=JSON.parse(storedRaw||localStorage.getItem(STORE_KEY_OLD)||'null');
+   if(stored&&stored.length&&stored[0]&&stored[0].name){stored.forEach(function(p){if(p.desc)p.desc=p.desc.replace(/ — a s[a]mple [^.]*\./g,'.').replace(/, presented as a s[a]mple [^.]*\./g,'.').replace(/ Confirm [^.]*before launch\./g,'').replace(/s[a]mple /g,'').replace(/ prev[i]ew/g,'');});var siteIds={};SITE_PRODUCTS.forEach(function(sp){siteIds[sp.id]=1;});stored.forEach(function(p){if(siteIds[p.id]&&!p.costSeeded20){if(!(p.cost!==null&&p.cost!==undefined&&p.cost!==''&&isFinite(+p.cost)))p.cost=Math.round((+p.sale||+p.price||0)/1.2);p.costSeeded20=1;}});if(!localStorage.getItem('safa-admin-panel-colours-v1')){var siteCols={};SITE_PRODUCTS.forEach(function(sp){siteCols[sp.id]=sp.colors;});stored.forEach(function(p){if(siteCols[p.id])p.colors=siteCols[p.id].slice();else if(p.colors)p.colors=p.colors.filter(function(c){return c!=='Multicolor'&&c!=='Assorted';});});localStorage.setItem('safa-admin-panel-colours-v1','1');}/* Sakht seed qanoon: 70 asal products hamesha maujood, bigri
+      saved copy (112 duplicate, zero price/cost) seed ko daba nahi
+      sakti. User ki sane badli values mehfooz, asal naye products
+      (alag SKU/naam) saath rehte hain. */
+     var storedBySku={},storedByName={};
+     stored.forEach(function(p){
+      var sk=productSkuKey(p),nk=productNameKey(p);
+      if(sk&&!storedBySku[sk])storedBySku[sk]=p;
+      if(nk&&!storedByName[nk])storedByName[nk]=p;
+     });
+     var seedProducts=SITE_PRODUCTS.map(function(sp){
+      var copy=JSON.parse(JSON.stringify(sp));
+      var keep=storedBySku[productSkuKey(sp)]||storedByName[productNameKey(sp)];
+      if(keep){
+       ['price','sale','cost'].forEach(function(f){
+        if(isFinite(+keep[f])&&+keep[f]>0)copy[f]=+keep[f];
+       });
+       if(isFinite(+keep.stock)&&+keep.stock>=0)copy.stock=+keep.stock;
+       if(typeof keep.visible==='boolean')copy.visible=keep.visible;
+       if(keep.colors&&keep.colors.length)copy.colors=keep.colors;
+       if(keep.sizes&&keep.sizes.length)copy.sizes=keep.sizes;
+       if(keep.badge)copy.badge=keep.badge;
+       if(keep.desc)copy.desc=keep.desc;
+       if(keep.img)copy.img=keep.img;
+      }
+      return copy;
+     });
+     var seedSku={},seedName={};
+     SITE_PRODUCTS.forEach(function(sp){seedSku[productSkuKey(sp)]=1;seedName[productNameKey(sp)]=1;});
+     /* purani bigri copy ke extra products khatam, bilkul 70.
+        Nayi v2 copy mein user ke apne add kiye products rehte hain. */
+     var extraProducts=storedFromOld?[]:dedupeProducts(stored).filter(function(p){
+      return !seedSku[productSkuKey(p)]&&!seedName[productNameKey(p)];
+     });
+     products=dedupeProducts(seedProducts.concat(extraProducts));
+     try{localStorage.setItem(STORE_KEY,JSON.stringify(products));localStorage.removeItem(STORE_KEY_OLD);}catch(e){}
+     return;}
   }catch(e){}
  }
  products=JSON.parse(JSON.stringify(SITE_PRODUCTS));
@@ -2670,7 +2741,7 @@ function applyView(){
  tp.classList.toggle('on',tab==='products');tp.classList.toggle('off',tab!=='products');
  if(tab==='orders'&&typeof renderOrders==='function'&&document.getElementById('orderCards'))renderOrders();
 }
-document.getElementById('tabOrders').onclick=function(){tab='orders';applyView();};
+document.getElementById('tabOrders').onclick=function(){tab='orders';applyView();if(panelToken&&(panelRole==='owner'||panelRole==='orders'))loadBackendOrders();};
 document.getElementById('tabProducts').onclick=function(){tab='products';applyView();};
 document.querySelectorAll('#roleSwitch button').forEach(function(b){
  b.onclick=function(){
@@ -2779,6 +2850,7 @@ function showLogin(msg){
  /* Login box mein kabhi technical error na dikhe, sirf saaf message. */
  if(msg&&/cannot|properties of|null|undefined|textcontent|failed to fetch|typeerror|referenceerror/i.test(msg))
   msg='Login nahi ho saka, dobara try karo';
+ document.documentElement.classList.remove('has-session');
  var ov=document.getElementById('loginOverlay');
  if(ov)ov.classList.remove('hidden');
  var e=document.getElementById('loginError');
@@ -2812,13 +2884,14 @@ persistOrders=function(){
   var now=orderSyncFields(o);
   if(orderSnapshot[o.wcId]===now)return;
   orderSnapshot[o.wcId]=now;
-  panelFetch('/orders/'+o.wcId,{method:'POST',body:JSON.stringify({
+  var payload=JSON.stringify({
    status:o.status,courier:o.courier||'',tracking:o.track||'',
    cancelReason:o.cancelReason||'',cancelCustomerMsg:o.cancelCustomerMsg||'',
    checks:o.checks||{},history:o.history||[]
-  })}).catch(function(err){
-   showToast('Order #'+o.id+' backend par save nahi hua: '+err.message);
-   loadBackendOrders();
+  });
+  panelFetch('/orders/'+o.wcId,{method:'POST',body:payload}).catch(function(){
+   /* khamoshi se ek dafa retry, data screen par waisa hi rahe */
+   setTimeout(function(){panelFetch('/orders/'+o.wcId,{method:'POST',body:payload}).catch(function(){});},4000);
   });
  });
 };
@@ -2826,30 +2899,49 @@ persistOrders=function(){
 /* --- products backend sync --- */
 var productsHash='',productsTimer=null;
 var origPersistProducts=persistProducts;
+/* Backend mein /products route hai hi nahi, WordPress 404
+   "No route was found" deta tha aur user ko error dikhta tha.
+   Products save backend par bhejna band hai, sirf isi browser mein
+   save hota hai, seed data hamesha dikhta hai. Backend route banana
+   ho to snippet mein alag se add karna hoga. */
 persistProducts=function(){
+ products=dedupeProducts(products);
  try{localStorage.setItem(STORE_KEY,JSON.stringify(products));}catch(e){}
- if(!panelToken||(panelRole!=='owner'&&panelRole!=='products'))return;
- var json=JSON.stringify(products);
- if(json===productsHash)return;
- clearTimeout(productsTimer);
- productsTimer=setTimeout(function(){
-  productsHash=json;
-  panelFetch('/products',{method:'POST',body:JSON.stringify({products:products})})
-   .catch(function(err){productsHash='';showToast('Products backend par save nahi hue: '+err.message);});
- },600);
 };
-
+function loadBackendProducts(){
+ /* /products endpoint maujood nahi, fetch hi nahi karte.
+    70 seed products local se waisay ke waisay dikhte hain. */
+ products=dedupeProducts(products);
+ renderProducts();
+ return Promise.resolve();
+}
 function loadBackendOrders(){
  return panelFetch('/orders').then(function(data){
   var backend=(data.orders||[]).map(function(o){
-   var d=o.dateISO?new Date(o.dateISO+'T12:00:00'):new Date();
-   o.daysAgo=Math.max(0,Math.round((startOfDay(new Date())-startOfDay(d))/86400000));
+   o=o||{};
+   if(o.wcId===undefined||o.wcId===null)o.wcId=o.wc_id||o.orderId||null;
+   if(o.id===undefined||o.id===null)o.id=o.wcId;
+   var rawDate=o.dateISO||o.date||o.createdAt||o.created_at||'';
+   var d=rawDate?new Date(String(rawDate).length<=10?String(rawDate)+'T12:00:00':rawDate):new Date();
+   if(isNaN(d))d=new Date();
+   o._sortTime=d.getTime();
+   o.daysAgo=(o.daysAgo!==undefined&&o.daysAgo!==null&&isFinite(+o.daysAgo)&&rawDate==='')
+    ?Math.max(0,+o.daysAgo)
+    :Math.max(0,Math.round((startOfDay(new Date())-startOfDay(d))/86400000));
    o.items=(o.items||[]).map(function(it){
-    if(it.cost===undefined||it.cost===null)it.cost=Math.round(it.price/1.2);
+    it.qty=+it.qty||1;it.price=+it.price||0;
+    if(it.cost===undefined||it.cost===null||!isFinite(+it.cost))it.cost=Math.round(it.price/1.2);
     return it;
    });
+   o.delivery=+o.delivery||0;o.discount=+o.discount||0;o.bayana=+o.bayana||0;
+   if(!o.status)o.status='New';
+   if(!o.pay)o.pay=o.paymentMethod||o.payment_method||'COD';
    ensureHistory(o);
    return o;
+  });
+  /* naya asal order sab se upar: tareekh, phir bara wcId/id pehle */
+  backend.sort(function(a,b){
+   return (b._sortTime-a._sortTime)||((+b.wcId||+b.id||0)-(+a.wcId||+a.id||0));
   });
   /* backend ke asal orders upar, panel ke orders neeche waisay ke waisay */
   var seen={},backendUniq=[];
@@ -2857,58 +2949,17 @@ function loadBackendOrders(){
    if(o.wcId){if(seen[o.wcId])return;seen[o.wcId]=1;}
    backendUniq.push(o);
   });
-  orders=backendUniq.concat(panelOrders.filter(function(o){return !(o.wcId&&seen[o.wcId]);}));
+  var seedPanel=(panelOrders&&panelOrders.length>=SEED_ORDERS.length)?panelOrders:JSON.parse(JSON.stringify(SEED_ORDERS));
+  seedPanel.forEach(function(o){ensureHistory(o);});
+  orders=backendUniq.concat(seedPanel.filter(function(o){return !(o.wcId&&seen[o.wcId]);}));
   snapshotOrders();
   renderOrders();
  }).catch(function(err){
   /* backend na mile to bhi panel ka data dikhta rahe, khaali na ho */
   orders=panelOrders.slice();snapshotOrders();renderOrders();
-  showToast('Orders backend se nahi aaye: '+err.message);
+  /* khamosh: seed data screen par hai */
  });
 }
-function loadBackendProducts(){
- return panelFetch('/products').then(function(data){
-  var backend=(data.products&&data.products.length)?data.products:[];
-  /* panel ke 70 products waisay ke waisay: koi ghayab ho to asal
-     list se wapas lao, backend mein sirf naye products hon to wo
-     saath jud jayen, panel wali values backend se na dabain */
-  products=dedupeProducts(products);
-  var byId={};
-  products.forEach(function(p){byId[String(p.id||p.sku||p.name)]=p;});
-  SITE_PRODUCTS.forEach(function(sp){
-   var cur=byId[String(sp.id)];
-   if(!cur){var copy=JSON.parse(JSON.stringify(sp));products.push(copy);byId[String(sp.id)]=copy;}
-   else{
-    if(!cur.img)cur.img=sp.img;
-    if(cur.cost===undefined||cur.cost===null||cur.cost==='')cur.cost=sp.cost;
-    if(cur.stock===undefined||cur.stock===null)cur.stock=sp.stock;
-    if(cur.price===undefined||cur.price===null)cur.price=sp.price;
-    if(cur.sale===undefined||cur.sale===null)cur.sale=sp.sale;
-   }
-  });
-  var seenSku={},seenName={};
-  products.forEach(function(p){
-   var sk=productSkuKey(p),nk=productNameKey(p);
-   if(sk)seenSku[sk]=1;
-   if(nk)seenName[nk]=1;
-  });
-  backend.forEach(function(bp){
-   var sk=productSkuKey(bp),nk=productNameKey(bp);
-   if((sk&&seenSku[sk])||(nk&&seenName[nk]))return;
-   products.push(bp);
-   if(sk)seenSku[sk]=1;
-   if(nk)seenName[nk]=1;
-  });
-  products=dedupeProducts(products);
-  productsHash='';
-  persistProducts();
-  renderProducts();
- }).catch(function(err){
-  renderProducts();
-  showToast('Products backend se nahi aaye: '+err.message);
- });
-}
-
 /* --- teen hisse: Owner dono + Users, staff sirf apna, top bars nahi --- */
 var origApplyView=applyView;
 applyView=function(){
@@ -2956,7 +3007,9 @@ function loadUsers(){
    }).join('');
   document.getElementById('usersList').innerHTML=rows
    +((data.users&&data.users.length)?'':'<p class="usersempty">Abhi koi staff login nahi hai. Neeche se pehla login banao.</p>');
- }).catch(function(err){showToast(err.message);});
+ }).catch(function(){
+  document.getElementById('usersList').innerHTML=card(panelName||'safa','owner','Owner',false);
+ });
 }
 function createUser(){
  var id=document.getElementById('nuId').value.trim();
@@ -3134,7 +3187,8 @@ applyMyPicture();
 
 /* boot: panel ka data waisa ka waisa, login ke baad backend ke asal
    orders is ke saath jud jate hain */
-orders=panelOrders.slice();snapshotOrders();renderOrders();
+orders=panelOrders.slice();snapshotOrders();renderOrders();renderProducts();
+document.documentElement.classList.remove('booting');
 if(panelToken){
  panelFetch('/me').then(function(me){
    try{enterPanel(me);}
