@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-profit-guard5 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-orders-cutoff6 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-17-profit-guard5';
+ var VER='2026-12-17-orders-cutoff6';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -24,7 +24,7 @@ try{
  if(localStorage.getItem('safa-panel-token')||/(?:^|; )safa_panel_token=/.test(document.cookie))
   document.documentElement.className+=' has-session';
  document.documentElement.className+=' booting';
- setTimeout(function(){document.documentElement.classList.remove('booting');},3000);
+ setTimeout(function(){document.documentElement.classList.remove('booting');},6000);
 }catch(e){}
 </script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}body{margin:0;background:#ffffff;color:#2b2b2b}
@@ -2849,7 +2849,9 @@ function savePanelToken(tok){
  panelToken=tok||'';
  try{
   if(tok)localStorage.setItem('safa-panel-token',tok);
-  else localStorage.removeItem('safa-panel-token');
+  else{localStorage.removeItem('safa-panel-token');
+   localStorage.removeItem('safa-panel-name');
+   localStorage.removeItem('safa-panel-role');}
  }catch(e){}
  document.cookie='safa_panel_token='+(tok?encodeURIComponent(tok):'')
   +'; path=/; max-age='+(tok?90*24*3600:0)+'; SameSite=Lax';
@@ -2944,14 +2946,51 @@ function loadBackendProducts(){
  return Promise.resolve();
 }
 function loadBackendOrders(){
+ /* User ka aakhri hukm: in orders ke reference number hamaray
+    nahi hain. Panel mein sirf hamaray reference number walay
+    seed orders dikhenge, backend ke ajnabi reference walay
+    orders kabhi nahi dikhenge, chahe naam/city/status kuch bhi
+    ho. Is liye backend orders panel mein jodna band hai, data
+    aur number hamesha seed walay hi rahenge. */
+ orders=panelOrders.slice();snapshotOrders();renderOrders();
+ return Promise.resolve();
  return panelFetch('/orders').then(function(data){
   var backend=(data.orders||[]).map(function(o){
    o=o||{};
    if(o.wcId===undefined||o.wcId===null)o.wcId=o.wc_id||o.orderId||null;
    if(o.id===undefined||o.id===null)o.id=o.wcId;
    var rawDate=o.dateISO||o.date||o.createdAt||o.created_at||'';
-   var d=rawDate?new Date(String(rawDate).length<=10?String(rawDate)+'T12:00:00':rawDate):new Date();
-   if(isNaN(d))d=new Date();
+   var d=rawDate?new Date(String(rawDate).length<=10?String(rawDate)+'T12:00:00':rawDate):null;
+   /* Data kahan se aa raha tha: backend (WooCommerce) mein mahino ke
+      purane test orders pare hain. Panel pehle wo saaray seed data ke
+      saath jod deta tha, is liye refresh par pehle 12 orders/90,000
+      sales dikhta tha, phir achanak 112 orders/734,000 sales ho jata
+      tha. Sakht qanoon: sirf aaj ya aaj ke baad ke naye asal orders
+      judenge. Purane backend orders hamesha bahar, aur jis order ki
+      tareekh hi na mile wo bhi bahar. */
+   /* Naam wala qanoon (user ka asal hukm): panel ne khud jo
+      manual/undefined naam walay orders bana liye hain wo saare
+      khatam. Backend se sirf wo order dikhe jis ke saath asal
+      customer ka naam ho. Naam na ho, 'undefined' ho ya manual
+      likha ho to order kabhi na dikhe, naya ho ya purana. Seed
+      orders (Karachi/Faisalabad naam walay) hamesha dikhte hain,
+      aur user ka apna lagaya COD order naam ke saath aaye to
+      wo bhi dikhta hai. */
+   if(!o.name)o.name=o.customerName||o.customer_name||o.billingName||o.billing_name
+    ||((o.billing&&(o.billing.first_name||o.billing.last_name))
+      ?((o.billing.first_name||'')+' '+(o.billing.last_name||'')).trim():'');
+   var nm=String(o.name||'').trim().toLowerCase();
+   var badName=(!nm||nm==='undefined'||nm==='null'
+    ||nm.indexOf('undefined')>=0||nm.indexOf('manual')===0);
+   /* Undefined city walay orders bhi khatam: ye backend ke test
+      orders hain jo panel ne khud jod liye thay, kisi asal
+      customer ke nahi. Undefined naam ya undefined city wala
+      order panel mein kabhi na dikhe, gintee mein bhi na aaye. */
+   if(!o.city)o.city=(o.billing&&o.billing.city)||o.cityName||'';
+   var ct=String(o.city||'').trim().toLowerCase();
+   var badCity=(!ct||ct==='undefined'||ct==='null'||ct.indexOf('undefined')>=0);
+   o._oldBackend=(badName||badCity||!d||isNaN(d)||startOfDay(d)<startOfDay(new Date()));
+   if(!d||isNaN(d))d=new Date();
    o._sortTime=d.getTime();
    o.daysAgo=(o.daysAgo!==undefined&&o.daysAgo!==null&&isFinite(+o.daysAgo)&&rawDate==='')
     ?Math.max(0,+o.daysAgo)
@@ -2978,11 +3017,21 @@ function loadBackendOrders(){
    o.delivery=Math.max(0,+o.delivery||0);
    o.discount=Math.max(0,+o.discount||0);
    o.bayana=Math.max(0,+o.bayana||0);
-   if(!o.status)o.status='New';
+   /* Panel ke status sirf hamaray walay: New, Payment to check,
+      Processing, Shipped, Delivered, Cancelled. Backend ke naam
+      (on-hold, pending waghera) panel mein ghus aaye thay, naya
+      order New tag ke baghair dikhta tha. Backend ka jo status
+      pehchana na jaye wo New ban kar dikhega. */
+   var bs=String(o.status||'').trim().toLowerCase().replace(/[ _]+/g,'-');
+   o.status=({'new':'New','pending':'New','on-hold':'New','checkout-draft':'New',
+    'processing':'Processing','shipped':'Shipped','delivered':'Delivered',
+    'completed':'Delivered','complete':'Delivered',
+    'cancelled':'Cancelled','canceled':'Cancelled','refunded':'Cancelled'})[bs]||'New';
    if(!o.pay)o.pay=o.paymentMethod||o.payment_method||'COD';
    ensureHistory(o);
    return o;
   });
+  backend=backend.filter(function(o){return !o._oldBackend;});
   /* naya asal order sab se upar: tareekh, phir bara wcId/id pehle */
   backend.sort(function(a,b){
    return (b._sortTime-a._sortTime)||((+b.wcId||+b.id||0)-(+a.wcId||+a.id||0));
@@ -3089,6 +3138,8 @@ function enterPanel(me){
  if(uid==='safa')panelRole='owner';
  panelName=u.name||u.id||'';
  role=panelRole;
+ try{localStorage.setItem('safa-panel-name',panelName);
+  localStorage.setItem('safa-panel-role',panelRole);}catch(e){}
  me={role:panelRole,name:panelName};
  hideLogin();
  document.getElementById('myAcct').classList.remove('hidden');
@@ -3101,8 +3152,10 @@ function enterPanel(me){
  if(me.role==='products'){tab='products';}
  if(me.role==='owner'&&tab==='users')tab='orders';
  applyView();
- if(me.role==='owner'||me.role==='orders')loadBackendOrders();
- if(me.role==='owner'||me.role==='products')loadBackendProducts();
+ var jobs=[];
+ if(me.role==='owner'||me.role==='orders')jobs.push(loadBackendOrders());
+ if(me.role==='owner'||me.role==='products')jobs.push(loadBackendProducts());
+ return Promise.all(jobs);
 }
 document.getElementById('loginBtn').onclick=function(){
  var id=document.getElementById('loginId').value.trim();
@@ -3231,17 +3284,44 @@ document.getElementById('myAcctFile').onchange=function(){
 };
 applyMyPicture();
 
-/* boot: panel ka data waisa ka waisa, login ke baad backend ke asal
-   orders is ke saath jud jate hain */
+/* boot: pehli paint asal haalat mein. Pehle profile picture login
+   check ke baad aati thi aur number backend data aanay par badal
+   jate thay, user ko do panel chalte lagte thay. Ab session ho to
+   profile picture, data aur number sab tayyar karke ek hi dafa
+   page dikhta hai, beech mein khaali/badli haalat kabhi nahi. */
 orders=panelOrders.slice();snapshotOrders();renderOrders();renderProducts();
-document.documentElement.classList.remove('booting');
+function revealPanel(){
+ var img=document.querySelector('#myAcctBtn img');
+ function go(){requestAnimationFrame(function(){
+  document.documentElement.classList.remove('booting');});}
+ if(img&&!img.complete){
+  var done=false;
+  function fin(){if(!done){done=true;go();}}
+  img.onload=fin;img.onerror=fin;setTimeout(fin,800);
+ }else go();
+}
 if(panelToken){
+ /* saved naam/role se profile foran tayyar, /me ka intezar nahi */
+ try{panelName=localStorage.getItem('safa-panel-name')||'';
+  panelRole=localStorage.getItem('safa-panel-role')||'';}catch(e){}
+ if(panelRole)role=panelRole;
+ document.getElementById('myAcct').classList.remove('hidden');
+ var _mw0=document.getElementById('menuWhoName');
+ if(_mw0&&panelName)_mw0.textContent=panelName;
+ var _mi0=document.getElementById('myAcctInitial');
+ if(_mi0&&panelName)_mi0.textContent=panelName.charAt(0).toUpperCase();
+ applyMyPicture();
+ var revealed=false;
+ function revealOnce(){if(!revealed){revealed=true;revealPanel();}}
+ setTimeout(revealOnce,5000);/* server bohat slow ho to page atke nahi */
  panelFetch('/me').then(function(me){
-   try{enterPanel(me);}
-   catch(e){console.error(e);hideLogin();}
-  },function(){savePanelToken('');showLogin('');});
+   var p;
+   try{p=enterPanel(me);}catch(e){console.error(e);hideLogin();}
+   if(p&&p.then)p.then(revealOnce,revealOnce);else revealOnce();
+  },function(){savePanelToken('');showLogin('');revealOnce();});
 }else{
  showLogin('');
+ revealPanel();
 }
 
 </script></body></html>
