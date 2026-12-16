@@ -186,3 +186,19 @@ main.checkout-container .bayana-head{background:linear-gradient(90deg,#065f46,#1
  .bottom-bar #bottomAction{min-width:158px!important;width:158px!important}
 }
 main.checkout-container .steps{box-shadow:none!important;background:transparent!important}
+
+/* v5 khud muqabla fix: mobile box tarteeb, steps saaf, wallet ek box */
+main.checkout-container .steps{background:transparent!important;border:0!important;box-shadow:none!important}
+main.checkout-container .wallet-squares{border:0!important;background:transparent!important;padding:2px 14px 6px!important;margin-top:-6px!important}
+main.checkout-container .mkz-delivery p:last-child{display:flex!important;align-items:center;gap:6px;flex-wrap:wrap}
+main.checkout-container .coupon-card .voucher-safety{margin-top:6px!important}
+@media(max-width:760px){
+ main.checkout-container .checkout-layout{display:flex!important;flex-direction:column!important}
+ main.checkout-container .checkout-left,main.checkout-container .checkout-right{display:contents!important}
+ main.checkout-container #addressCard{order:1}
+ main.checkout-container #paymentCard{order:2}
+ main.checkout-container .coupon-card{order:3}
+ main.checkout-container .order-card{order:4}
+ main.checkout-container .mkz-delivery{order:5}
+ main.checkout-container .mkz-return{order:6}
+}
