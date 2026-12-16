@@ -752,3 +752,15 @@
   #paymentCard .cod-hand-icon{transform:translate(-0.5px,0.5px)!important}
   .bottom-bar{width:min(1220px,calc(100% - 48px - var(--safa-sbw,0px)))!important;left:50%!important;right:auto!important;transform:translateX(calc(-50% - var(--safa-sbw,0px) / 2))!important}
 }
+
+/* Upar wali bar JazzCash logo asal centre (2026-12-17 user: pehla
+   scale wala fix screen par theek nahi laga). Wajah scale+overflow
+   clipping thi. Ab top-bar ke liye khaali jagah kati hui tasveer
+   jazz-topbar.png hai, koi scale nahi, teeno wallet logo upar wali
+   bar mein ek jitni chauraai 32px, dabbe ke bilkul centre, chaaron
+   taraf barabar jagah. Neeche teen selection wali line ko haath
+   nahi lagaya. Sirf desktop min-width:761px (PC + desktop-view). */
+@media(min-width:761px){
+  #paymentCard .wallet-main-icon{overflow:hidden!important}
+  #paymentCard .payment-options>label .wallet-main-icon img{width:32px!important;height:auto!important;max-width:32px!important;max-height:32px!important;object-fit:contain!important;object-position:center!important;transform:none!important;margin:auto!important;display:block!important}
+}
