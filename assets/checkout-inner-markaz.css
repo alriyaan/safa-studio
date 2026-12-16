@@ -156,3 +156,33 @@ main.checkout-container .coupon-card{align-self:start!important;height:fit-conte
 main.checkout-container #paymentCard{width:100%!important;box-sizing:border-box!important}
 main.checkout-container .coupon-card{min-height:0!important}
 main.checkout-container .coupon-card .voucher-safety{margin-top:8px!important}
+
+/* v4 100% Markaz boxes location: container, columns, har box apni jagah */
+main.checkout-container{max-width:1240px!important;margin:0 auto!important;padding:16px 24px 24px!important}
+main.checkout-container .mkz-heading{font-size:24px!important;margin:4px 0 12px!important}
+main.checkout-container .steps{background:transparent!important;border:0!important;padding:4px 2px 14px!important;margin:0!important}
+main.checkout-container .checkout-card{border-radius:12px!important;padding:18px!important;margin-bottom:16px!important;box-shadow:0 1px 4px rgba(8,28,51,.06)!important}
+main.checkout-container .checkout-card h2{font-size:16px!important;text-transform:none!important;letter-spacing:0!important;color:#0b2239!important}
+main.checkout-container .card-label,main.checkout-container .coupon-title,main.checkout-container .order-card .card-top h2{font-size:12px!important;color:#15803d!important}
+main.checkout-container .mkz-courier{border:0!important;background:#f8faf9!important;padding:10px 12px!important}
+main.checkout-container .payment-options{border:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:10px!important}
+main.checkout-container .payment-options>label{border:1px solid #dfe7e2!important;border-radius:10px!important;min-height:62px!important;padding:12px 14px!important}
+main.checkout-container .wallet-squares{border:1px solid #dfe7e2!important;border-radius:10px!important;padding:10px!important}
+main.checkout-container .package-card{border-radius:10px!important;padding:16px!important}
+main.checkout-container .coupon-row input{border-radius:10px!important;padding:12px 14px!important}
+main.checkout-container #couponApply{border-radius:10px!important;background:#3B0B14!important}
+.bottom-bar .bottom-wrap{width:min(1240px,calc(100% - 48px))!important;margin:auto!important}
+.bottom-bar #bottomAction{background:#3B0B14!important;min-width:300px!important;border-radius:999px!important}
+main.checkout-container .bayana-head{background:linear-gradient(90deg,#065f46,#16a34a)!important}
+@media(min-width:761px){
+ main.checkout-container .checkout-layout{grid-template-columns:minmax(0,7fr) minmax(360px,5fr)!important;gap:0 24px!important}
+ main.checkout-container .mkz-delivery{grid-column:1;grid-row:3}
+ main.checkout-container .mkz-return{grid-column:1;grid-row:4}
+}
+@media(max-width:760px){
+ main.checkout-container{padding:12px 12px 18px!important}
+ main.checkout-container .checkout-card{padding:14px!important;margin-bottom:12px!important}
+ .bottom-bar .bottom-wrap{width:calc(100% - 24px)!important}
+ .bottom-bar #bottomAction{min-width:158px!important;width:158px!important}
+}
+main.checkout-container .steps{box-shadow:none!important;background:transparent!important}
