@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-orders-cutoff6 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-seed-only7 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
@@ -1639,16 +1639,13 @@ function loadOrders(){
       panel ke asal orders ghayab ho gaye hon to seed se wapas lao.
       User ki apni badli hui copy (status, ticks, history) mehfooz rahe,
       sirf ghayab order wapas aaye, duplicate kabhi na bane. */
-   var seedIds={},storedById={},extras=[],extraSeen={};
+   var seedIds={},storedById={};
    SEED_ORDERS.forEach(function(o){seedIds[o.id]=1;});
    stored.forEach(function(o){
-    if(o.wcId){/* backend order saved copy mein reh gaya ho to chhoro,
-       asal order backend se taaza jud jayega, duplicate/hisaab na bigre */}
-    else if(seedIds[o.id]){if(!storedById[o.id])storedById[o.id]=o;}
-    else{
-     var k=o.wcId?('wc'+o.wcId):('id'+o.id);
-     if(!extraSeen[k]){extraSeen[k]=1;extras.push(o);}
-    }
+    /* Sirf seed orders: backend/manual/undefined extra orders saved
+       copy mein reh gaye hon to yahin khatam, list ke neeche bhi
+       kabhi na dikhen. persistOrders saaf copy save kar dega. */
+    if(!o.wcId&&seedIds[o.id]&&!storedById[o.id])storedById[o.id]=o;
    });
    /* Sakht seed qanoon: 13 testing orders, un ke items, rakam aur
       income hamesha seed jitne ya zyada. Browser ki bigri saved copy
@@ -1672,7 +1669,7 @@ function loadOrders(){
      }
     }
     ensureHistory(copy);return copy;
-   }).concat(extras);
+   });
    persistOrders();
    try{localStorage.removeItem(ORDERS_KEY_OLD);}catch(e){}
   }else{
@@ -2893,7 +2890,10 @@ function hideLogin(){var ov=document.getElementById('loginOverlay');if(ov)ov.cla
    waisa rehta hai. Sirf password laga hai, data nahi badla. Backend se
    asal order aaye to wo panel orders ke saath jud jata hai, panel ka
    data mit-ta nahi. */
-var panelOrders=orders.slice();
+var panelOrders=orders.filter(function(o){
+ var seedIds={};SEED_ORDERS.forEach(function(s){seedIds[s.id]=1;});
+ return !o.wcId&&seedIds[o.id];
+});
 var orderSnapshot={};
 function orderSyncFields(o){
  return JSON.stringify({s:o.status,c:o.courier||'',tr:o.track||'',
