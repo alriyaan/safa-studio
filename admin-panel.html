@@ -649,9 +649,50 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .statusstrip .btn.wa{min-height:34px;padding:6px 12px;font-size:13px}
 }
 
+
+/* login + users (2026-12-17) */
+#loginOverlay{position:fixed;inset:0;z-index:200;background:#FAF7F4;display:flex;align-items:center;justify-content:center;padding:20px}
+.logincard{background:#fff;border:1px solid #f3e7de;border-radius:24px;padding:36px 32px;width:100%;max-width:380px;box-shadow:0 18px 50px rgba(59,11,20,.12);text-align:center}
+.logincard img{height:44px;margin-bottom:8px}
+.logincard h2{color:#3B0B14;margin:6px 0 4px;font-size:24px}
+.logincard p{color:#8a6a5f;margin:0 0 20px;font-size:14px}
+.logincard label{display:block;text-align:left;font-size:13px;font-weight:700;color:#3B0B14;margin-bottom:14px}
+.logincard input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:13px 14px;border:1.5px solid #e8d5c8;border-radius:12px;font-size:16px;background:#FAF7F4}
+.logincard input:focus{outline:none;border-color:#D89C7E}
+#loginBtn{width:100%;padding:15px;border:none;border-radius:999px;background:#3B0B14;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+#loginBtn:disabled{opacity:.6}
+#loginError{background:#fdecec;color:#a11;border-radius:12px;padding:11px 14px;font-size:14px;margin-bottom:14px}
+.headright{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#panelWho{font-size:13px;color:#8a6a5f;font-weight:700}
+#logoutBtn{padding:9px 18px;border:1.5px solid #3B0B14;border-radius:999px;background:#fff;color:#3B0B14;font-weight:700;cursor:pointer}
+.big{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:640px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}}
+.usersbox{background:#fff;border:1px solid #f3e7de;border-radius:20px;padding:24px;margin-bottom:20px}
+.usersbox h3{color:#3B0B14;margin:0 0 6px}
+.usersbox p{color:#8a6a5f;font-size:14px;margin:0 0 16px}
+.userrow{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid #f3e7de}
+.userrow b{color:#3B0B14;font-size:16px}
+.userrole{flex:1;color:#8a6a5f;font-size:14px}
+.usersempty{color:#8a6a5f}
+.nuform{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end}
+.nuform label{font-size:13px;font-weight:700;color:#3B0B14}
+.nuform input,.nuform select{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1.5px solid #e8d5c8;border-radius:12px;font-size:15px;background:#FAF7F4}
+@media(max-width:760px){.nuform{grid-template-columns:1fr}}
 </style></head><body>
+<div id="loginOverlay">
+<div class="logincard">
+<img src="assets/safa-wordmark-panel.webp" alt="Safa">
+<h2>Admin Panel</h2>
+<p>Apni ID aur password se login karein</p>
+<div id="loginError" class="hidden"></div>
+<label>ID<input id="loginId" autocomplete="username" placeholder="ID likhein"></label>
+<label>Password<input id="loginPass" type="password" autocomplete="current-password" placeholder="Password likhein"></label>
+<button id="loginBtn">Login</button>
+</div>
+</div>
+
 <header><div class="headwrap"><img class="safaword" src="assets/safa-wordmark-panel.webp" alt="Safa">
-<div class="headright">
+<div class="headright"><span id="panelWho"></span><button id="logoutBtn" class="hidden">Logout</button>
 <div class="langswitch" id="langSwitch" role="group" aria-label="Language">
 <button data-lang="en" class="on">English</button>
 <button data-lang="ur">Roman Urdu</button>
@@ -662,6 +703,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <div class="big" id="bigTabs">
 <button id="tabOrders" class="on">Orders</button>
 <button id="tabProducts" class="off">Products</button>
+<button id="tabUsers" class="off hidden">Users</button>
 </div>
 
 <!-- ORDERS -->
@@ -741,6 +783,25 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 <div class="empty hidden" id="productsEmpty"></div>
 </section>
 
+
+<!-- USERS (sirf owner) -->
+<section id="secUsers" class="hidden">
+<div class="usersbox">
+<h3>Staff logins</h3>
+<p>Jis ko sirf Orders ka login doge, us ke paas seedha Orders khulega, Products nazar hi nahi aayega. Products wale ke paas seedha Products khulega.</p>
+<div id="usersList"></div>
+</div>
+<div class="usersbox">
+<h3>Naya login banao</h3>
+<p>ID aur password us bande ko khud batao. Password yahan dobara nazar nahi aayega.</p>
+<div class="nuform">
+<label>ID<input id="nuId" placeholder="maslan orders1"></label>
+<label>Password<input id="nuPass" type="text" placeholder="kam az kam 6 harf"></label>
+<label>Hissa<select id="nuRole"><option value="orders">Orders only</option><option value="products">Products only</option></select></label>
+<button class="btn dark" id="nuAdd">Login banao</button>
+</div>
+</div>
+</section>
 </main><div id="mobileDetail" class="hidden" role="dialog" aria-modal="true"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* ================= LANGUAGE ================= */
@@ -2545,4 +2606,238 @@ document.querySelectorAll('#langSwitch button').forEach(function(b){
  b.onclick=function(){lang=b.dataset.lang;applyLang();};
 });
 applyLang();applyView();
+
+/* ================= LOGIN + BACKEND (2026-12-17) =================
+   Panel ab backend se juda hai:
+   - Owner apni WordPress ID (safastudio) aur usi password se login.
+   - Orders / Products staff login owner Users hisse se banata hai.
+   - Token 90 din cookie + localStorage mein save, baar baar login nahi.
+   - Orders asal WooCommerce orders, status backend par badalta hai.
+   - Products data backend mein save, har computer par wahi. */
+var PANEL_API='https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/panel';
+var panelToken='',panelRole='',panelName='';
+try{panelToken=localStorage.getItem('safa-panel-token')||'';}catch(e){}
+if(!panelToken){
+ var cm=document.cookie.match(/(?:^|; )safa_panel_token=([^;]*)/);
+ if(cm)panelToken=decodeURIComponent(cm[1]);
+}
+function savePanelToken(tok){
+ panelToken=tok||'';
+ try{
+  if(tok)localStorage.setItem('safa-panel-token',tok);
+  else localStorage.removeItem('safa-panel-token');
+ }catch(e){}
+ document.cookie='safa_panel_token='+(tok?encodeURIComponent(tok):'')
+  +'; path=/; max-age='+(tok?90*24*3600:0)+'; SameSite=Lax';
+}
+function panelFetch(path,opts){
+ opts=opts||{};
+ opts.headers=Object.assign({'Content-Type':'application/json'},opts.headers||{});
+ if(panelToken)opts.headers['X-Safa-Token']=panelToken;
+ return fetch(PANEL_API+path,opts).then(function(r){
+  return r.json().catch(function(){return {};}).then(function(data){
+   if(!r.ok){
+    var err=new Error((data&&data.message)||('Error '+r.status));
+    err.status=r.status;throw err;
+   }
+   return data;
+  });
+ });
+}
+function showLogin(msg){
+ document.getElementById('loginOverlay').classList.remove('hidden');
+ var e=document.getElementById('loginError');
+ e.textContent=msg||'';
+ e.classList.toggle('hidden',!msg);
+}
+function hideLogin(){document.getElementById('loginOverlay').classList.add('hidden');}
+
+/* --- orders backend sync: persistOrders ab backend ko bhejta hai --- */
+var orderSnapshot={};
+function orderSyncFields(o){
+ return JSON.stringify({s:o.status,c:o.courier||'',tr:o.track||'',
+  cr:o.cancelReason||'',cm:o.cancelCustomerMsg||'',
+  checks:o.checks||{},history:o.history||[]});
+}
+function snapshotOrders(){
+ orderSnapshot={};
+ orders.forEach(function(o){if(o.wcId)orderSnapshot[o.wcId]=orderSyncFields(o);});
+}
+var origPersistOrders=persistOrders;
+persistOrders=function(){
+ if(!panelToken||!panelRole)return;
+ orders.forEach(function(o){
+  if(!o.wcId)return;
+  var now=orderSyncFields(o);
+  if(orderSnapshot[o.wcId]===now)return;
+  orderSnapshot[o.wcId]=now;
+  panelFetch('/orders/'+o.wcId,{method:'POST',body:JSON.stringify({
+   status:o.status,courier:o.courier||'',tracking:o.track||'',
+   cancelReason:o.cancelReason||'',cancelCustomerMsg:o.cancelCustomerMsg||'',
+   checks:o.checks||{},history:o.history||[]
+  })}).catch(function(err){
+   showToast('Order #'+o.id+' backend par save nahi hua: '+err.message);
+   loadBackendOrders();
+  });
+ });
+};
+
+/* --- products backend sync --- */
+var productsHash='',productsTimer=null;
+var origPersistProducts=persistProducts;
+persistProducts=function(){
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(products));}catch(e){}
+ if(!panelToken||(panelRole!=='owner'&&panelRole!=='products'))return;
+ var json=JSON.stringify(products);
+ if(json===productsHash)return;
+ clearTimeout(productsTimer);
+ productsTimer=setTimeout(function(){
+  productsHash=json;
+  panelFetch('/products',{method:'POST',body:JSON.stringify({products:products})})
+   .catch(function(err){productsHash='';showToast('Products backend par save nahi hue: '+err.message);});
+ },600);
+};
+
+function loadBackendOrders(){
+ return panelFetch('/orders').then(function(data){
+  orders=(data.orders||[]).map(function(o){
+   var d=o.dateISO?new Date(o.dateISO+'T12:00:00'):new Date();
+   o.daysAgo=Math.max(0,Math.round((startOfDay(new Date())-startOfDay(d))/86400000));
+   o.items=(o.items||[]).map(function(it){
+    if(it.cost===undefined||it.cost===null)it.cost=Math.round(it.price/1.2);
+    return it;
+   });
+   ensureHistory(o);
+   return o;
+  });
+  snapshotOrders();
+  renderOrders();
+ }).catch(function(err){
+  orders=[];snapshotOrders();renderOrders();
+  showToast('Orders backend se nahi aaye: '+err.message);
+ });
+}
+function loadBackendProducts(){
+ return panelFetch('/products').then(function(data){
+  if(data.products&&data.products.length){
+   products=data.products;
+   productsHash=JSON.stringify(products);
+  }else{
+   /* pehli dafa: maujooda panel data backend mein seed kar do */
+   productsHash='';
+   persistProducts();
+  }
+  renderProducts();
+ }).catch(function(err){
+  showToast('Products backend se nahi aaye: '+err.message);
+ });
+}
+
+/* --- teen hisse: Owner dono + Users, staff sirf apna, top bars nahi --- */
+var origApplyView=applyView;
+applyView=function(){
+ origApplyView();
+ var isOwner=(panelRole==='owner');
+ document.getElementById('bigTabs').classList.toggle('hidden',!isOwner);
+ document.getElementById('tabUsers').classList.toggle('hidden',!isOwner);
+ if(tab==='users'&&isOwner){
+  document.getElementById('secOrders').classList.add('hidden');
+  document.getElementById('secProducts').classList.add('hidden');
+  document.getElementById('secUsers').classList.remove('hidden');
+  document.getElementById('tabOrders').classList.remove('on');
+  document.getElementById('tabOrders').classList.add('off');
+  document.getElementById('tabProducts').classList.remove('on');
+  document.getElementById('tabProducts').classList.add('off');
+  document.getElementById('tabUsers').classList.add('on');
+  document.getElementById('tabUsers').classList.remove('off');
+ }else{
+  document.getElementById('secUsers').classList.add('hidden');
+  document.getElementById('tabUsers').classList.remove('on');
+  document.getElementById('tabUsers').classList.add('off');
+ }
+};
+document.getElementById('tabUsers').onclick=function(){tab='users';applyView();loadUsers();};
+
+function loadUsers(){
+ panelFetch('/users').then(function(data){
+  var rows=(data.users||[]).map(function(u){
+   return '<div class="userrow"><b>'+esc(u.id)+'</b>'
+    +'<span class="userrole">'+(u.role==='orders'?'Orders only':'Products only')+'</span>'
+    +'<button class="btn ghost" onclick="deleteUser(\''+esc(u.id)+'\')">Delete</button></div>';
+  }).join('');
+  document.getElementById('usersList').innerHTML=rows||'<p class="usersempty">Abhi koi staff login nahi hai. Neeche se pehla login banao.</p>';
+ }).catch(function(err){showToast(err.message);});
+}
+function createUser(){
+ var id=document.getElementById('nuId').value.trim();
+ var pass=document.getElementById('nuPass').value;
+ var roleSel=document.getElementById('nuRole').value;
+ if(!id||!pass){showToast('ID aur password likho');return;}
+ panelFetch('/users',{method:'POST',body:JSON.stringify({id:id,password:pass,role:roleSel})})
+  .then(function(){
+   document.getElementById('nuId').value='';
+   document.getElementById('nuPass').value='';
+   showToast('Login ban gaya: '+id);
+   loadUsers();
+  }).catch(function(err){showToast(err.message);});
+}
+function deleteUser(id){
+ if(!confirm('Login "'+id+'" delete kar dein? Wo phir panel nahi khol sakega.'))return;
+ panelFetch('/users/delete',{method:'POST',body:JSON.stringify({id:id})})
+  .then(function(){showToast('Login delete ho gaya: '+id);loadUsers();})
+  .catch(function(err){showToast(err.message);});
+}
+document.getElementById('nuAdd').onclick=createUser;
+
+function enterPanel(me){
+ panelRole=me.role;panelName=me.name||'';
+ role=me.role;
+ hideLogin();
+ document.getElementById('logoutBtn').classList.remove('hidden');
+ document.getElementById('panelWho').textContent=panelName
+  +(me.role==='owner'?' · Owner':(me.role==='orders'?' · Orders only':' · Products only'));
+ if(me.role==='orders'){tab='orders';dateRange='today';}
+ if(me.role==='products'){tab='products';}
+ if(me.role==='owner'&&tab==='users')tab='orders';
+ applyView();
+ if(me.role==='owner'||me.role==='orders')loadBackendOrders();
+ if(me.role==='owner'||me.role==='products')loadBackendProducts();
+}
+document.getElementById('loginBtn').onclick=function(){
+ var id=document.getElementById('loginId').value.trim();
+ var pass=document.getElementById('loginPass').value;
+ if(!id||!pass){showLogin('ID aur password likhein');return;}
+ var btn=document.getElementById('loginBtn');
+ btn.disabled=true;btn.textContent='Login ho raha hai...';
+ panelFetch('/login',{method:'POST',body:JSON.stringify({id:id,password:pass})})
+  .then(function(data){
+   savePanelToken(data.token);
+   document.getElementById('loginPass').value='';
+   enterPanel(data);
+  }).catch(function(err){
+   showLogin(err.message||'Login nahi hua, dobara koshish karein');
+  }).then(function(){btn.disabled=false;btn.textContent='Login';});
+};
+document.getElementById('loginPass').addEventListener('keydown',function(e){
+ if(e.key==='Enter')document.getElementById('loginBtn').click();
+});
+document.getElementById('logoutBtn').onclick=function(){
+ panelFetch('/logout',{method:'POST',body:'{}'}).catch(function(){});
+ savePanelToken('');
+ panelRole='';panelName='';
+ orders=[];snapshotOrders();renderOrders();
+ document.getElementById('logoutBtn').classList.add('hidden');
+ document.getElementById('panelWho').textContent='';
+ showLogin('');
+};
+
+/* boot: purane panel-working orders asal list mein na aayen */
+orders=[];snapshotOrders();renderOrders();
+if(panelToken){
+ panelFetch('/me').then(function(me){enterPanel(me);})
+  .catch(function(){savePanelToken('');showLogin('');});
+}else{
+ showLogin('');
+}
+
 </script></body></html>
