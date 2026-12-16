@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-new-order8 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-new-order9 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
@@ -2967,9 +2967,15 @@ function loadBackendOrders(){
  return panelFetch('/orders').then(function(data){
   var backend=(data.orders||[]).map(function(o){
    o=o||{};
-   if(o.wcId===undefined||o.wcId===null)o.wcId=o.wc_id||o.orderId||null;
+   /* Asal backend jawab ki shakal tayyar snippet se alag hai: live
+      snippet ke field naam mukhtalif hain, is liye pehle naam/city
+      undefined aa rahe thay aur asal order bhi ruk gaya. Har mumkin
+      asal field naam yahan parha jata hai. */
+   if(o.wcId===undefined||o.wcId===null)o.wcId=o.wc_id||o.orderId||o.order_id||o.id||null;
+   var num=o.number||o.order_number||o.orderNumber||o.reference||o.ref||null;
+   if(num!==null&&isFinite(+num))o.id=+num;
    if(o.id===undefined||o.id===null)o.id=o.wcId;
-   var rawDate=o.dateISO||o.date||o.createdAt||o.created_at||'';
+   var rawDate=o.dateISO||o.date_created||o.dateCreated||o.date||o.createdAt||o.created_at||o.created||'';
    var d=rawDate?new Date(String(rawDate).length<=10?String(rawDate)+'T12:00:00':rawDate):null;
    /* Data kahan se aa raha tha: backend (WooCommerce) mein mahino ke
       purane test orders pare hain. Panel pehle wo saaray seed data ke
@@ -2986,9 +2992,14 @@ function loadBackendOrders(){
       orders (Karachi/Faisalabad naam walay) hamesha dikhte hain,
       aur user ka apna lagaya COD order naam ke saath aaye to
       wo bhi dikhta hai. */
-   if(!o.name)o.name=o.customerName||o.customer_name||o.billingName||o.billing_name
-    ||((o.billing&&(o.billing.first_name||o.billing.last_name))
-      ?((o.billing.first_name||'')+' '+(o.billing.last_name||'')).trim():'');
+   if(!o.name||String(o.name).trim().toLowerCase()==='undefined'){
+    var nb=o.billing||o.shipping||o.customer||o.address||{};
+    o.name=o.customerName||o.customer_name||o.billingName||o.billing_name
+     ||o.full_name||o.fullName||o.buyer_name||o.buyerName
+     ||(((o.first_name||o.firstName||nb.first_name||nb.firstName||'')+' '
+        +(o.last_name||o.lastName||nb.last_name||nb.lastName||'')).trim())
+     ||o.billing_first_name||o.shipping_first_name||nb.name||'';
+   }
    var nm=String(o.name||'').trim().toLowerCase();
    var badName=(!nm||nm==='undefined'||nm==='null'
     ||nm.indexOf('undefined')>=0||nm.indexOf('manual')===0);
@@ -2996,10 +3007,24 @@ function loadBackendOrders(){
       orders hain jo panel ne khud jod liye thay, kisi asal
       customer ke nahi. Undefined naam ya undefined city wala
       order panel mein kabhi na dikhe, gintee mein bhi na aaye. */
-   if(!o.city)o.city=(o.billing&&o.billing.city)||o.cityName||'';
+   if(!o.city||String(o.city).trim().toLowerCase()==='undefined'){
+    var cb=o.billing||o.shipping||o.address||o.customer||{};
+    o.city=cb.city||o.billing_city||o.shipping_city||o.cityName||o.city_name||'';
+   }
    var ct=String(o.city||'').trim().toLowerCase();
    var badCity=(!ct||ct==='undefined'||ct==='null'||ct.indexOf('undefined')>=0);
-   o._oldBackend=(badName||badCity||!d||isNaN(d)||startOfDay(d)<new Date(2026,11,17));
+   /* Tareekh ki shart Pakistan waqt se: 17 Dec 2026 raat 12 baje PKT
+      = 16 Dec 19:00 UTC. Backend tareekh UTC mein bheje to user ka
+      17 Dec subah wala order 16 Dec dikhta tha aur ruk jata tha.
+      Sirf tareekh aaye, waqt na aaye, to 16 Dec wala order sirf tab
+      jude jab number 1188 ya bara ho (user ka order 1190), purane
+      test orders bahar rahen. */
+   var cutoff=Date.UTC(2026,11,16,19,0,0);
+   var hasTime=String(rawDate).length>10;
+   var fresh=d&&!isNaN(d)&&(hasTime?d.getTime()>=cutoff
+     :(startOfDay(d)>=new Date(2026,11,17)
+       ||(startOfDay(d)>=new Date(2026,11,16)&&(+o.id||0)>=1188)));
+   o._oldBackend=(badName||badCity||!fresh);
    if(!d||isNaN(d))d=new Date();
    o._sortTime=d.getTime();
    o.daysAgo=(o.daysAgo!==undefined&&o.daysAgo!==null&&isFinite(+o.daysAgo)&&rawDate==='')
