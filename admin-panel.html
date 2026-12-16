@@ -678,15 +678,16 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .nuform label{font-size:13px;font-weight:700;color:#3B0B14}
 .nuform input,.nuform select{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1.5px solid #e8d5c8;border-radius:12px;font-size:15px;background:#FAF7F4}
 @media(max-width:760px){.nuform{grid-template-columns:1fr}}
+header,header *:not(button):not(input),.logincard h2,.logincard p,.logincard img{user-select:none;-webkit-user-select:none;cursor:default}
 </style></head><body>
 <div id="loginOverlay">
 <div class="logincard">
 <img src="assets/safa-wordmark-panel.webp" alt="Safa">
 <h2>Admin Panel</h2>
-<p>Apni ID aur password se login karein</p>
+<p>Sign in with your email and password</p>
 <div id="loginError" class="hidden"></div>
-<label>ID<input id="loginId" autocomplete="username" placeholder="ID likhein"></label>
-<label>Password<input id="loginPass" type="password" autocomplete="current-password" placeholder="Password likhein"></label>
+<label>Email<input id="loginId" autocomplete="username" placeholder="Email"></label>
+<label>Password<input id="loginPass" type="password" autocomplete="current-password" placeholder="Password"></label>
 <button id="loginBtn">Login</button>
 </div>
 </div>
@@ -2806,16 +2807,16 @@ function enterPanel(me){
 document.getElementById('loginBtn').onclick=function(){
  var id=document.getElementById('loginId').value.trim();
  var pass=document.getElementById('loginPass').value;
- if(!id||!pass){showLogin('ID aur password likhein');return;}
+ if(!id||!pass){showLogin('Enter your email and password');return;}
  var btn=document.getElementById('loginBtn');
- btn.disabled=true;btn.textContent='Login ho raha hai...';
+ btn.disabled=true;btn.textContent='Signing in...';
  panelFetch('/login',{method:'POST',body:JSON.stringify({id:id,password:pass})})
   .then(function(data){
    savePanelToken(data.token);
    document.getElementById('loginPass').value='';
    enterPanel(data);
   }).catch(function(err){
-   showLogin(err.message||'Login nahi hua, dobara koshish karein');
+   showLogin(err.message||'Login failed, please try again');
   }).then(function(){btn.disabled=false;btn.textContent='Login';});
 };
 document.getElementById('loginPass').addEventListener('keydown',function(e){

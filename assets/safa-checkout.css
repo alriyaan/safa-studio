@@ -346,3 +346,10 @@
 .use-location-msg{margin:6px 0 0;font-size:12px;font-weight:600;line-height:1.45}
 .use-location-msg.is-ok{color:#087553}
 .use-location-msg.is-error{color:#b3261e}
+
+/* Use my location sirf mobile (2026-12-17 user order): desktop/PC ki
+   location nahi hoti, PC pointer:fine par button hide. Mobile aur
+   Chrome mobile desktop-view (pointer:coarse, phone hai) par show. */
+@media(min-width:761px) and (pointer:fine){
+ .use-location-row{display:none!important}
+}
