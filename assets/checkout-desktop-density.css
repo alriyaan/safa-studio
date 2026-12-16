@@ -620,3 +620,34 @@
   #paymentCard .wallet-choice[data-wallet="easypaisa"] img{width:38px!important;height:38px!important;max-width:38px!important;max-height:38px!important;object-fit:contain!important}
   #paymentCard .wallet-main-icon img[src*="easy.png"]{width:38px!important;height:38px!important;object-fit:contain!important;transform:none!important}
 }
+
+/* Bayana + payment logos SQUARE PC par bhi (2026-12-17 user narazgi:
+   pichli fix sirf touch desktop-view par thi, PC mouse par wallet dabbe
+   104x48 lambe aur Bayana logos Easypaisa 79x22 / U Paisa 78x24 lambe
+   thay, user ko square nazar nahi aaya). Ab PC pointer:fine par bhi:
+   wallet dabbe 56x56 square sab barabar, logo andar 44x44 square
+   contain, Bayana chaaron logos 34x34 square, upar walay label icon
+   (JazzCash/Bank/COD) 40x40 square. Touch desktop-view par wallet
+   teeno logo 38x38 square barabar. Normal mobile nahi chhera. */
+@media(min-width:761px) and (pointer:fine){
+  #paymentCard .wallet-squares{grid-template-columns:repeat(3,56px)!important;gap:14px!important}
+  #paymentCard .wallet-choice{width:56px!important;min-width:56px!important;height:auto!important}
+  #paymentCard .wallet-choice>span,
+  #paymentCard .wallet-choice[data-wallet="easypaisa"]>span,
+  #paymentCard .wallet-choice[data-wallet="upaisa"]>span{width:56px!important;height:56px!important;padding:5px!important;box-sizing:border-box!important}
+  #paymentCard .wallet-choice img{width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important;object-fit:contain!important;transform:none!important}
+  #paymentCard .payment-options>label img{width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important;object-fit:contain!important}
+  #paymentCard.bayana-open .bayana-method-card img,
+  #paymentCard.bayana-open .bayana-method-card[data-method="jazzcash"] img,
+  #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"] img,
+  #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"] img,
+  #paymentCard.bayana-open .bayana-method-card.bank img{width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important;object-fit:contain!important}
+}
+@media(min-width:761px) and (pointer:coarse){
+  #paymentCard .wallet-choice img{width:38px!important;height:38px!important;max-width:38px!important;max-height:38px!important;object-fit:contain!important}
+}
+@media(min-width:761px) and (pointer:fine){
+  #paymentCard.bayana-open .bayana-method-card{min-height:84px!important;height:84px!important}
+  #paymentCard.bayana-open .bayana-method-card img,#paymentCard.bayana-open .bayana-method-card[data-method] img,#paymentCard.bayana-open .bayana-method-card.bank img{flex:0 0 44px!important;width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important}
+  #paymentCard .payment-options>label img{min-height:40px!important}
+}
