@@ -651,3 +651,24 @@
   #paymentCard.bayana-open .bayana-method-card img,#paymentCard.bayana-open .bayana-method-card[data-method] img,#paymentCard.bayana-open .bayana-method-card.bank img{flex:0 0 44px!important;width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important}
   #paymentCard .payment-options>label img{min-height:40px!important}
 }
+
+/* Bayana logo style bahar wala + start aage (2026-12-17 user order,
+   sirf PC/desktop, mobile nahi chhera): square zabardasti se Easypaisa
+   logo 44x44 dabbe mein chhota dab raha tha, bura lag raha tha. Ab
+   andar ke logos bahar payment option walay andaaz mein natural size:
+   Easypaisa/U Paisa chaura logo poori chaudai mein saaf, JazzCash/Bank
+   apnay square andaaz mein. Bayana andar wali row left kinare se thora
+   aage (38px) se start, jahan bahar walay wallet square start hotay
+   hain usi line se. Bahar wallet squares bhi JazzCash icon ke bilkul
+   neeche se nahi, thora aage se start. */
+@media(min-width:761px){
+  #paymentCard.bayana-open .bayana-method-cards{margin-left:38px!important}
+  #paymentCard.bayana-open .bayana-method-card img{flex:0 0 auto!important;object-fit:contain!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="jazzcash"] img{width:46px!important;height:46px!important;max-width:46px!important;max-height:46px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"] img{width:96px!important;height:auto!important;max-width:92%!important;max-height:34px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"] img{width:84px!important;height:auto!important;max-width:92%!important;max-height:34px!important}
+  #paymentCard.bayana-open .bayana-method-card.bank img{width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important}
+}
+@media(min-width:761px) and (pointer:fine){
+  #paymentCard .wallet-squares{padding-left:100px!important}
+}
