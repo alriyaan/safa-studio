@@ -280,3 +280,68 @@
   body .upload.uploading .upload-icon svg{width:20px!important;height:20px!important}
   body .upload.uploading::after{height:7px!important;bottom:7px!important}
 }
+
+/* Upload box size fixed (2026-12-17 user order): picture upload karne
+   par box bara ho jata tha (desktop 77->90->94, mobile 112->120->116)
+   kyunke percentage wali line baad mein judti thi. Ab box ki height
+   pehle se reserve hai, percentage line ki jagah khaali haalat mein bhi
+   maujood hai, teeno haalaton (pehle/uploading/green) mein size bilkul
+   wahi, sirf rang green hota hai. Line percentage se neeche 7px gap,
+   7px moti, waisi hi. */
+body .upload{box-sizing:border-box!important}
+body #proofFilename{min-height:15px!important;line-height:15px!important}
+@media(min-width:761px){
+  body .upload{height:94px!important;min-height:94px!important;max-height:94px!important;flex:0 0 auto!important;padding:5px 14px 18px!important;gap:1px!important}
+  body .upload.uploading{padding:5px 14px 18px!important;gap:1px!important}
+  body .upload.uploading::after{height:7px!important;bottom:6px!important}
+  body .upload::after{content:'';position:absolute;left:16px;bottom:6px;height:7px;width:0;border-radius:99px}
+}
+/* Final page standard window fit (2026-12-17 user order): 1280x720 par
+   page scroll mein aa raha tha (724-741px). Chhoti height wali window
+   par gaps/padding standard compact, content kata nahi, button/bottom
+   strip apni jagah, taake ek screen mein fit ho. */
+@media(min-width:761px) and (max-height:760px){
+  body{padding-bottom:112px!important}
+  body header{height:50px!important;min-height:50px!important}
+  body .header-inner{height:50px!important}
+  body .wrap{padding-top:8px!important;padding-bottom:6px!important}
+  body .heading{margin-bottom:7px!important}
+  body .heading h1{font-size:19px!important}
+  body .heading p{font-size:12px!important}
+  body .column{gap:8px!important}
+  body .card{padding-top:9px!important;padding-bottom:9px!important}
+  body .jazz-mark{width:34px!important;height:34px!important}
+  body .jazz-mark img{width:27px!important;height:27px!important}
+  body .demo-note{margin:4px 0!important;padding:3px 10px!important}
+  body .account-row{padding:2px 0!important}
+  body .instruction{margin-top:4px!important;line-height:1.32!important}
+  body .otp-inside{margin-top:4px!important;padding:3px 8px!important;font-size:12px!important}
+  body .steps-title{margin-bottom:5px!important}
+  body .proof-link{margin-top:4px!important;padding:3px 10px!important}
+  body .steps-description{margin-top:4px!important}
+  body .steps-description .line{margin-top:2px!important}
+  body .product{margin-top:6px!important;padding:6px 10px!important}
+  body .product img{width:40px!important;height:40px!important}
+  body .summary-lines div{padding:2px 0!important}
+  body .preview-info{padding:5px 9px!important;margin-top:4px!important}
+  body #finalTotal{margin-top:4px!important}
+  body #finalTotal>div{padding-top:6px!important}
+}
+@media(max-width:760px){
+  body .upload{height:120px!important;min-height:120px!important;max-height:120px!important;padding:8px 16px 18px!important;gap:3px!important}
+  body .upload.uploading{padding:8px 16px 18px!important}
+  body .upload.uploading::after{height:7px!important;bottom:6px!important}
+  /* Mobile final page compact: gaps/padding kam, content kata nahi,
+     bottom strip apni jagah. */
+  body .wrap{padding-top:6px!important}
+  body .heading{margin-bottom:8px!important}
+  body .layout{gap:10px!important}
+  body .layout .card{padding:12px 14px!important}
+  body .demo-note{margin:8px 0!important;padding:7px 10px!important}
+  body .account-row{padding:7px 0!important}
+  body .instruction{margin-top:8px!important}
+  body .proof-link{margin-top:8px!important;padding:7px 10px!important}
+  body .steps-description{margin-top:8px!important}
+  body .product{margin-top:8px!important;padding:8px!important}
+  body .summary-lines div{padding:3px 0!important}
+}
