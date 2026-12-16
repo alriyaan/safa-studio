@@ -602,3 +602,21 @@
    chakkar bhi 1.1s, dono ki speed matched hai. */
 @keyframes opBlink{0%,14.2%{fill:#D89C7E}14.3%,100%{fill:#3B0B14}}
 @keyframes opBlinkCart{0%,14.2%{stroke:#D89C7E;filter:drop-shadow(0 0 4px rgba(216,156,126,.95))}14.3%,100%{stroke:#3B0B14;filter:none}}
+
+/* Desktop view payment logos square/chhote (2026-12-17 user order,
+   sirf Chrome mobile desktop view pointer:coarse; PC mouse aur normal
+   mobile waisay hi): Bayana ke andar Easypaisa logo 108x30 lamba tha,
+   U Paisa 104x32, JazzCash 61x46, Bank 36x36, sab bare aur alag alag.
+   Ab saare Bayana logos ek hi chhote square dabbe 44x44 mein hain,
+   utna jitna JazzCash ka square wallet box banta hai, logo andar
+   contain fit, kata nahi, lamba phaila nahi. Easypaisa wallet logo
+   aur upar wala main Easypaisa icon bhi square dabbe mein. */
+@media(min-width:761px) and (pointer:coarse){
+  #paymentCard.bayana-open .bayana-method-card img,
+  #paymentCard.bayana-open .bayana-method-card[data-method="jazzcash"] img,
+  #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"] img,
+  #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"] img,
+  #paymentCard.bayana-open .bayana-method-card.bank img{width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important;object-fit:contain!important}
+  #paymentCard .wallet-choice[data-wallet="easypaisa"] img{width:38px!important;height:38px!important;max-width:38px!important;max-height:38px!important;object-fit:contain!important}
+  #paymentCard .wallet-main-icon img[src*="easy.png"]{width:38px!important;height:38px!important;object-fit:contain!important;transform:none!important}
+}
