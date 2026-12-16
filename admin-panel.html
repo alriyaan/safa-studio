@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-clean-count12 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-bottom-delete13 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
@@ -738,6 +738,15 @@ html.has-session #loginOverlay{display:none!important}html.booting main,html.boo
 .nuform label{font-size:13px;font-weight:700;color:#3B0B14}
 .nuform input,.nuform select{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1.5px solid #e8d5c8;border-radius:12px;font-size:15px;background:#FAF7F4}
 @media(max-width:760px){.nuform{grid-template-columns:1fr}}
+/* neeche wali line ke boxes: Sales, Average, COD, Profit ka text box ke bottom par */
+#orderCards .card.bottomcard{display:flex;flex-direction:column;justify-content:flex-end}
+#orderCards .card.bottomcard small{min-height:0}
+#orderCards .card.bottomcard>div{margin-top:4px!important}
+.ordcheck{width:24px;height:24px;accent-color:#3B0B14;cursor:pointer;flex:none;margin:0;vertical-align:middle}
+.deskcell .ordcheck{margin-right:8px}
+.btn.deleteorders{background:#dc2626;color:#fff;margin-left:auto}
+.filternote .btn.deleteorders{margin-left:auto}
+.reasonfoot .btn.confirmdelete{background:#dc2626;color:#fff}
 /* poori panel page cursor qanoon (2026-12-17): kahin typing cursor nahi, sirf asal likhne walay khano mein */
 html,body,body *{cursor:default;user-select:none;-webkit-user-select:none}
 body img{-webkit-user-drag:none}
@@ -1652,7 +1661,7 @@ function loadOrders(){
       (ghalat status, khaali items, zero rakam) seed ko daba nahi sakti.
       User ki pehchan wali badli cheezen mehfooz: ticks, history,
       courier, tracking, cancel wajah, aur status jab wo income na giraye. */
-   orders=SEED_ORDERS.map(function(seed){
+   orders=SEED_ORDERS.filter(function(seed){return deletedSeedIds().indexOf(seed.id)===-1;}).map(function(seed){
     var copy=JSON.parse(JSON.stringify(seed));
     var keep=storedById[seed.id];
     if(keep){
@@ -1677,13 +1686,13 @@ function loadOrders(){
       refresh par status/ticks reset na karein */
    localStorage.setItem('safa-admin-panel-paycheck5-v1','1');
    localStorage.setItem('safa-admin-panel-checkclear-v1','1');
-   orders=JSON.parse(JSON.stringify(SEED_ORDERS));
+   orders=JSON.parse(JSON.stringify(SEED_ORDERS)).filter(function(o){return deletedSeedIds().indexOf(o.id)===-1;});
    orders.forEach(function(o){ensureHistory(o);});
    persistOrders();
    try{localStorage.removeItem(ORDERS_KEY_OLD);}catch(e){}
   }
  }catch(e){
-  orders=JSON.parse(JSON.stringify(SEED_ORDERS));
+  orders=JSON.parse(JSON.stringify(SEED_ORDERS)).filter(function(o){return deletedSeedIds().indexOf(o.id)===-1;});
  }
 }
 loadOrders();
@@ -1871,10 +1880,10 @@ function renderOrderCards(){
   [t('cardPayCheck'),list.filter(function(o){return o.payCheck;}).length,t('tapToSee'),'clickable'+(orderFilter==='PayCheck'?' active':''),'PayCheck'],
   [t('cardProcessing'),list.filter(function(o){return o.status==='Processing';}).length,t('tapToSee'),'clickable'+(orderFilter==='Processing'?' active':''),'Processing'],
   [t('cardDelivered'),list.filter(function(o){return o.status==='Delivered';}).length,t('tapToSee'),'clickable'+(orderFilter==='Delivered'?' active':''),'Delivered'],
-  [t('cardSales'),fmt(sales)],
-  [t('cardAvg'),fmt(live.length?Math.round(sales/live.length):0)],
-  [t('cardCod'),fmt(codPending)],
-  [t('cardProfit'),profitValue,profitNote,'profitcard'+(prof.profit<0?' profitneg':'')]
+  [t('cardSales'),fmt(sales),'','bottomcard'],
+  [t('cardAvg'),fmt(live.length?Math.round(sales/live.length):0),'','bottomcard'],
+  [t('cardCod'),fmt(codPending),'','bottomcard'],
+  [t('cardProfit'),profitValue,profitNote,'bottomcard profitcard'+(prof.profit<0?' profitneg':'')]
  ];
  document.getElementById('orderCards').innerHTML=cards.map(function(c,ci){
   return '<div class="card'+(c[3]?' '+c[3]:'')+'"'+(c[4]?' onclick="cardClicked(\''+c[4]+'\')" title="'+t('tapToSee')+'"':'')+'><small>'+c[0]+'</small><div>'+c[1]+'</div>'
@@ -2045,6 +2054,61 @@ function sortOrdersByNumber(){
    ||((+b.wcId||0)-(+a.wcId||0));
  });
 }
+/* Order selection: tick karo to Delete button aaye, selection na
+   ho to button ghayab. Detail mein alag button nahi. */
+var selectedOrderKeys={};
+function orderKey(o){return o.wcId?('wc'+o.wcId):('seed'+o.id);}
+function selectedOrders(){return orders.filter(function(o){return selectedOrderKeys[orderKey(o)];});}
+function toggleOrderSelect(key,checked){
+ if(checked)selectedOrderKeys[key]=1;else delete selectedOrderKeys[key];
+ renderOrders();
+}
+function deletedSeedIds(){
+ try{return JSON.parse(localStorage.getItem('safa-panel-deleted-seeds-v1')||'[]');}catch(e){return [];}
+}
+function rememberDeletedSeed(id){
+ var ids=deletedSeedIds();
+ if(ids.indexOf(id)===-1)ids.push(id);
+ try{localStorage.setItem('safa-panel-deleted-seeds-v1',JSON.stringify(ids));}catch(e){}
+}
+function askDeleteSelected(){
+ var list=selectedOrders();
+ if(!list.length)return;
+ var nums=list.map(function(o){return '#'+o.id;}).join(', ');
+ reasonShell('Delete orders','Selected: '+list.length,
+  '<p class="rlead">Pakka delete karna hai? Ye orders hamesha ke liye delete ho jayenge: <b>'+esc(nums)+'</b></p>',
+  '<button type="button" class="btn ghost" onclick="closeReason()">'+t('back')+'</button>'
+  +'<button type="button" class="btn confirmdelete" id="confirmDeleteBtn" onclick="confirmDeleteSelected()">Delete</button>');
+}
+function confirmDeleteSelected(){
+ var list=selectedOrders();
+ if(!list.length){closeReason();return;}
+ var btn=document.getElementById('confirmDeleteBtn');
+ if(btn){btn.disabled=true;btn.textContent='Deleting...';}
+ var jobs=list.map(function(o){
+  if(o.wcId){
+   return panelFetch('/orders/'+o.wcId,{method:'DELETE'}).then(function(){return {o:o,ok:true};},function(e){return {o:o,ok:false,err:e};});
+  }
+  rememberDeletedSeed(o.id);
+  return Promise.resolve({o:o,ok:true});
+ });
+ Promise.all(jobs).then(function(results){
+  var done=results.filter(function(r){return r.ok;});
+  var failed=results.filter(function(r){return !r.ok;});
+  var doneKeys={};
+  done.forEach(function(r){doneKeys[orderKey(r.o)]=1;delete selectedOrderKeys[orderKey(r.o)];});
+  orders=orders.filter(function(o){return !doneKeys[orderKey(o)];});
+  panelOrders=panelOrders.filter(function(o){return !doneKeys[orderKey(o)];});
+  openOrder=null;
+  if(typeof mobileDetail!=='undefined')mobileDetail=null;
+  snapshotOrders();
+  persistOrders();
+  closeReason();
+  renderOrders();
+  if(failed.length)showToast(done.length+' delete ho gaye, '+failed.length+' nahi hue');
+  else showToast(done.length+' order delete ho gaye');
+ });
+}
 function renderOrders(){
  sortOrdersByNumber();
  renderDateChips();renderOrderFilters();renderOrderCards();
@@ -2060,8 +2124,10 @@ function renderOrders(){
    if(hay.indexOf(q)===-1)return;
   }
   shown++;
-  h+='<tr class="row'+(openOrder===i?' open':'')+'" onclick="toggleOrder('+i+')"><td><span class="deskcell"><b>#'+o.id+'</b><br><small style="color:#a08b7d">'+dateLabel(orderDate(o))+' · '+o.time+'</small></span>'
-   +'<span class="msum"><span class="mid">#'+o.id+'</span><span class="mname">'+esc(o.name)+'</span><span class="mamt">'+fmt(orderTotal(o))+'</span>'+(o.payCheck?'<span class="mpay" title="'+t('cardPayCheck')+'"></span>':'')+'<span class="status st-'+o.status+'">'+stLabel(o.status)+'</span><span class="mchev">›</span></span></td>'
+  var okey=orderKey(o);
+  var chk='<input type="checkbox" class="ordcheck" aria-label="Select order #'+o.id+'" '+(selectedOrderKeys[okey]?'checked ':'')+'onclick="event.stopPropagation()" onchange="toggleOrderSelect(\''+okey+'\',this.checked)">';
+  h+='<tr class="row'+(openOrder===i?' open':'')+'" onclick="toggleOrder('+i+')"><td><span class="deskcell">'+chk+'<b>#'+o.id+'</b><br><small style="color:#a08b7d">'+dateLabel(orderDate(o))+' · '+o.time+'</small></span>'
+   +'<span class="msum">'+chk+'<span class="mid">#'+o.id+'</span><span class="mname">'+esc(o.name)+'</span><span class="mamt">'+fmt(orderTotal(o))+'</span>'+(o.payCheck?'<span class="mpay" title="'+t('cardPayCheck')+'"></span>':'')+'<span class="status st-'+o.status+'">'+stLabel(o.status)+'</span><span class="mchev">›</span></span></td>'
    +'<td>'+esc(o.name)+'<br>'+esc(o.phone)+'</td><td>'+esc(o.city)+'</td><td><b>'+fmt(orderTotal(o))+'</b></td><td>'+esc(payLabel(o.pay))+payBadgeHtml(o)+'</td>'
    +'<td><span class="status st-'+o.status+'">'+stLabel(o.status)+'</span></td>'
    +'<td><button class="btn small">'+(openOrder===i?t('close'):t('detail'))+'</button></td></tr>';
@@ -2072,13 +2138,15 @@ function renderOrders(){
     mein, taake mark karke check ho sake. Is filter mein kitne
     dikh rahe hain aur kul kitne hain, dono number saath. */
  var kulOrders=rangeOrders().length;
+ var selCount=selectedOrders().length;
+ var deleteHtml=selCount?'<button class="btn deleteorders" onclick="askDeleteSelected()">Delete ('+selCount+')</button>':'';
  var counterHtml='<span><b>'+shown+'</b> / <b>'+kulOrders+'</b> orders</span>';
  if(orderFilter!=='All'){
   var flabel=(orderFilter==='PayCheck')?t('cardPayCheck'):stLabel(orderFilter);
   note.innerHTML='<span>'+t('filterShowing')+' '+flabel+'</span>'+counterHtml
-   +'<button class="btn" onclick="clearOrderFilters()">'+t('showAllOrders')+'</button>';
+   +deleteHtml+'<button class="btn" onclick="clearOrderFilters()">'+t('showAllOrders')+'</button>';
  }else{
-  note.innerHTML='<span>'+t('all')+' orders</span>'+counterHtml;
+  note.innerHTML='<span>'+t('all')+' orders</span>'+counterHtml+deleteHtml;
  }
  note.classList.remove('hidden');
  var emptyEl=document.getElementById('ordersEmpty');
@@ -3145,7 +3213,7 @@ function loadBackendOrdersOnce(){
    if(nk)seenNum[nk]=1;
    backendUniq.push(o);
   });
-  var seedPanel=JSON.parse(JSON.stringify(SEED_ORDERS));
+  var seedPanel=JSON.parse(JSON.stringify(SEED_ORDERS)).filter(function(o){return deletedSeedIds().indexOf(o.id)===-1;});
   /* User ki seed par ki hui tabdeeli (ticks, status, history)
      panelOrders wali copy se wapas lao, lekin ginti seed 13 hi
      rahegi, ek bhi extra nahi judega. */
