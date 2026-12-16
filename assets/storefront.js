@@ -569,7 +569,10 @@
     const product = allProducts.find(item => item.id === id);
     if (!product) return false;
     const sizes = Array.isArray(product.size) ? product.size : [];
-    const colors = Array.isArray(product.color) ? product.color : [];
+    let colors = Array.isArray(product.color) ? product.color : [];
+    // Panel se set kiye hue colour bhi qabool karo: product page wohi dikhata
+    // hai, pehle add yahan chup chaap ruk jata tha aur bag mein kuch nahi jata tha.
+    try { const saved = JSON.parse(localStorage.getItem('safa-product-colours-v1') || 'null'); if (saved && Array.isArray(saved[product.id])) colors = [...new Set([...colors, ...saved[product.id].filter(c => typeof c === 'string' && c)])]; } catch {}
     const color = String(variant.color || '');
     const size = String(variant.size || '');
     if ((size && !sizes.includes(size)) || (color && !colors.includes(color))) {
