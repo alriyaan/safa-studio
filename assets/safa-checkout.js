@@ -90,11 +90,19 @@ function renderPicker(){const q=$('#pickerSearch').value.trim().toLowerCase(),li
     return '';
   }
   function normAreaName(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'')}
+  function gpsLocalNames(city,addr){
+    /* Reverse-geocode ke saare locality fields, qareeb se door tak.
+       City/province jaisay naam area nahi bante. */
+    const skip=new Set([cityShort(city).toLowerCase(),String(addr.state||'').toLowerCase(),String(addr.country||'').toLowerCase()]);
+    const out=[];
+    [addr.neighbourhood,addr.suburb,addr.quarter,addr.residential,addr.hamlet,addr.village,addr.town,addr.city_district,addr.borough,addr.allotments,addr.locality,addr.municipality]
+      .forEach(v=>{const c=cleanPlaceName(v);if(c&&!skip.has(c.toLowerCase())&&!out.some(x=>x.toLowerCase()===c.toLowerCase()))out.push(c)});
+    return out;
+  }
   function matchGpsArea(city,addr){
     const areas=(window.SAFA_AREAS||{})[city]||[];
     if(!areas.length)return null;
-    const locals=[addr.neighbourhood,addr.suburb,addr.quarter,addr.residential,addr.hamlet,addr.village]
-      .filter(v=>v&&cleanPlaceName(v).toLowerCase()!==cityShort(city).toLowerCase());
+    const locals=gpsLocalNames(city,addr);
     let best=null,bestScore=0;
     for(const local of locals){
       const ln=normAreaName(local);if(ln.length<3)continue;
@@ -140,12 +148,25 @@ function renderPicker(){const q=$('#pickerSearch').value.trim().toLowerCase(),li
         setCityUI(city);
         $('#customerMissingCity').value='';
         let areaNote='';
+        /* Area list mein na mile to GPS wala locality naam hi custom
+           area ban kar bhar jaye (Add area wala maujooda tareeka),
+           area khaali na rahe. Customer badal sakta hai, lock nahi. */
+        const fillCustomArea=()=>{
+          const name=gpsLocalNames(city,addr).map(validPlaceName).find(Boolean);
+          if(!name)return false;
+          rememberCustomArea(city,name);
+          setAreaUI(name+' - '+cityShort(city));
+          $('#customerMissingArea').value=name;
+          reportMissingPlace('area',name,city);
+          areaNote=' Area selected: '+name+' - '+cityShort(city)+' — you can change it.';
+          return true;
+        };
         try{
           await loadAreas();
           const area=matchGpsArea(city,addr);
           if(area){setAreaUI(area[1],area[0]);$('#customerMissingArea').value='';areaNote=' Area suggested: '+area[1]+' — you can change it.'}
-          else if(prevCity!==city){setAreaUI('');$('#customerMissingArea').value='';areaNote=' Please select your area.'}
-        }catch(e){if(prevCity!==city){setAreaUI('');$('#customerMissingArea').value=''}areaNote=' Please select your area.'}
+          else if(!fillCustomArea()&&prevCity!==city){setAreaUI('');$('#customerMissingArea').value='';areaNote=' Please select your area.'}
+        }catch(e){if(!fillCustomArea()){if(prevCity!==city){setAreaUI('');$('#customerMissingArea').value=''}areaNote=' Please select your area.'}}
         done();
         locMsg('City selected: '+city+'.'+areaNote,true);
       }catch(e){
