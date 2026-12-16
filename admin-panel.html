@@ -2665,8 +2665,14 @@ function savePanelToken(tok){
 function panelFetch(path,opts){
  opts=opts||{};
  opts.headers=Object.assign({'Content-Type':'application/json'},opts.headers||{});
- if(panelToken)opts.headers['X-Safa-Token']=panelToken;
- return fetch(PANEL_API+path,opts).then(function(r){
+ /* Token Authorization header mein bhejo. Pehle X-Safa-Token custom header
+    jata tha, backend ki CORS allow-list mein wo header nahi hai, is liye
+    browser preflight par hi rok deta tha aur "Failed to fetch" aa jata tha.
+    Login par purana token bilkul na bhejo. */
+ if(panelToken&&path!=='/login')opts.headers['Authorization']='Bearer '+panelToken;
+ return fetch(PANEL_API+path,opts).catch(function(){
+  throw new Error('Server se rabta nahi ho raha, internet check karke dobara try karo');
+ }).then(function(r){
   return r.json().catch(function(){return {};}).then(function(data){
    if(!r.ok){
     var err=new Error((data&&data.message)||('Error '+r.status));
@@ -2774,6 +2780,8 @@ applyView=function(){
  document.getElementById('tabUsers').classList.add('hidden');
  document.getElementById('menuSettings').classList.toggle('hidden',!isOwner);
  document.getElementById('menuUsers').classList.toggle('hidden',!isOwner);
+ document.getElementById('menuPicture').classList.remove('hidden');
+ document.getElementById('logoutBtn').classList.remove('hidden');
  document.getElementById('secSettings').classList.toggle('hidden',!(tab==='settings'&&isOwner));
  if(tab==='settings'&&isOwner){document.getElementById('secOrders').classList.add('hidden');document.getElementById('secProducts').classList.add('hidden');}
  if(tab==='users'&&isOwner){
@@ -2826,8 +2834,17 @@ function deleteUser(id){
 document.getElementById('nuAdd').onclick=createUser;
 
 function enterPanel(me){
- panelRole=me.role;panelName=me.name||'';
- role=me.role;
+ /* backend role ko user khane ke andar bhejta hai: {user:{id,role}}.
+    Pehle panel me.role bahar dhoondhta tha, role khaali parh jata tha aur
+    owner ko bhi "Products only" likh kar Orders/Products pattiyan aur
+    dropdown ke Settings/User permissions chhupa deta tha. */
+ var u=(me&&me.user)?me.user:(me||{});
+ var uid=String(u.id||u.name||'').trim().toLowerCase();
+ panelRole=u.role||'';
+ if(uid==='safa')panelRole='owner';
+ panelName=u.name||u.id||'';
+ role=panelRole;
+ me={role:panelRole,name:panelName};
  hideLogin();
  document.getElementById('myAcct').classList.remove('hidden');
  document.getElementById('menuWhoName').textContent=panelName||'My Account';
@@ -2848,9 +2865,10 @@ document.getElementById('loginBtn').onclick=function(){
  if(!id||!pass){showLogin('Enter your email and password');return;}
  var btn=document.getElementById('loginBtn');
  btn.disabled=true;btn.textContent='Signing in...';
+ savePanelToken('');
  panelFetch('/login',{method:'POST',body:JSON.stringify({id:id,password:pass})})
   .then(function(data){
-   savePanelToken(data.token);
+   savePanelToken(data.token||(data.user&&data.user.token)||'');
    document.getElementById('loginPass').value='';
    enterPanel(data);
   }).catch(function(err){
