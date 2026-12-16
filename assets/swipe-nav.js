@@ -360,32 +360,7 @@
   go(dx<0?1:-1);
  },{passive:true});
  document.addEventListener('touchcancel',function(){blocked=true;locked=false;},{passive:true});
- /* Start wala swipe text (user order 2026-12-17): lamba haath
-    wala demo khatam. Mobile homepage khultay hi sirf bara sa
-    text beech mein aata hai, 3 second rehta hai taake user
-    parh le, phir khud gayab. Tap karne par foran band.
-    Page ka kaam nahi rukta (pointer-events sirf overlay par,
-    band hotay hi hat jata hai). Sirf mobile (upar wali
-    max-width check), PC par bilkul nahi. Asal swipe page
-    badalna bilkul waisa hi hai. */
- function swipeStartText(){
-  if(!/(^|\/)(index\.html)?$/.test(location.pathname))return;
-  var ov=document.createElement('div');
-  ov.setAttribute('aria-hidden','true');
-  ov.style.cssText='position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(59,11,20,.45);opacity:0;transition:opacity .3s ease';
-  ov.innerHTML='<div style="background:#3B0B14;color:#FAF7F4;border:1px solid rgba(216,156,126,.7);border-radius:20px;padding:26px 28px;text-align:center;font:700 28px/1.35 system-ui,sans-serif;letter-spacing:.01em;max-width:320px;box-shadow:0 18px 44px rgba(59,11,20,.45)">Swipe left or right to move between pages</div>';
-  document.documentElement.appendChild(ov);
-  requestAnimationFrame(function(){ov.style.opacity='1';});
-  var gone=false;
-  function hide(){
-   if(gone)return;gone=true;
-   ov.style.opacity='0';
-   setTimeout(function(){ov.remove();},320);
-  }
-  ov.addEventListener('touchstart',hide,{passive:true});
-  ov.addEventListener('click',hide);
-  setTimeout(hide,3000);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',swipeStartText);
- else swipeStartText();
+ /* Homepage bara swipe text user verdict 2026-12-17 par khatam:
+    koi bara overlay nahi, haath wala demo bhi wapas nahi.
+    Pages ke darmiyan neeche wala chhota hint waisa hi hai. */
 })();
