@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-seed-only7 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-new-order8 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
@@ -2038,7 +2038,19 @@ function statusStripHtml(o,i){
 function orderDetailHtml(o,i){
  return '<tr class="detail"><td colspan="7">'+orderDetailInner(o,i)+'</td></tr>';
 }
+function sortOrdersByNumber(){
+ /* Tartib hamesha number ke hisaab se seedhi: sab se bara number
+    sab se upar, phir us se chhota, aakhir tak. Har filter mein
+    yehi tartib. Ek jaisa number ho to backend wala asal order
+    pehle. */
+ orders.sort(function(a,b){
+  return ((+b.id||0)-(+a.id||0))
+   ||((b.wcId?1:0)-(a.wcId?1:0))
+   ||((+b.wcId||0)-(+a.wcId||0));
+ });
+}
 function renderOrders(){
+ sortOrdersByNumber();
  renderDateChips();renderOrderFilters();renderOrderCards();
  var q=document.getElementById('orderSearch').value.trim().toLowerCase();
  var h='',shown=0;
@@ -2946,14 +2958,12 @@ function loadBackendProducts(){
  return Promise.resolve();
 }
 function loadBackendOrders(){
- /* User ka aakhri hukm: in orders ke reference number hamaray
-    nahi hain. Panel mein sirf hamaray reference number walay
-    seed orders dikhenge, backend ke ajnabi reference walay
-    orders kabhi nahi dikhenge, chahe naam/city/status kuch bhi
-    ho. Is liye backend orders panel mein jodna band hai, data
-    aur number hamesha seed walay hi rahenge. */
- orders=panelOrders.slice();snapshotOrders();renderOrders();
- return Promise.resolve();
+ /* Naya qanoon (2026-12-17): seed 13 orders hamesha, aur backend
+    se sirf wo naye asal orders juden jin ka naam aur city asal ho
+    aur jo 17 December 2026 ya us ke baad ke hon. User ka abhi
+    lagaya COD order (naam Chaudhary, number 1190) New tag ke
+    saath sab se upar dikhega. Manual/undefined aur purane test
+    orders kabhi nahi judenge. */
  return panelFetch('/orders').then(function(data){
   var backend=(data.orders||[]).map(function(o){
    o=o||{};
@@ -2965,7 +2975,7 @@ function loadBackendOrders(){
       purane test orders pare hain. Panel pehle wo saaray seed data ke
       saath jod deta tha, is liye refresh par pehle 12 orders/90,000
       sales dikhta tha, phir achanak 112 orders/734,000 sales ho jata
-      tha. Sakht qanoon: sirf aaj ya aaj ke baad ke naye asal orders
+      tha. Sakht qanoon: sirf 17 December 2026 ya us ke baad ke naye asal orders
       judenge. Purane backend orders hamesha bahar, aur jis order ki
       tareekh hi na mile wo bhi bahar. */
    /* Naam wala qanoon (user ka asal hukm): panel ne khud jo
@@ -2989,7 +2999,7 @@ function loadBackendOrders(){
    if(!o.city)o.city=(o.billing&&o.billing.city)||o.cityName||'';
    var ct=String(o.city||'').trim().toLowerCase();
    var badCity=(!ct||ct==='undefined'||ct==='null'||ct.indexOf('undefined')>=0);
-   o._oldBackend=(badName||badCity||!d||isNaN(d)||startOfDay(d)<startOfDay(new Date()));
+   o._oldBackend=(badName||badCity||!d||isNaN(d)||startOfDay(d)<new Date(2026,11,17));
    if(!d||isNaN(d))d=new Date();
    o._sortTime=d.getTime();
    o.daysAgo=(o.daysAgo!==undefined&&o.daysAgo!==null&&isFinite(+o.daysAgo)&&rawDate==='')
