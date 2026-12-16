@@ -38,7 +38,7 @@
   #paymentCard.bayana-open .bayana-body{padding:10px 14px!important}
   .bayana-method-card{min-height:54px!important}
   .bayana-method-card img{height:22px!important}
-  #paymentCard.bayana-open .bayana-amounts{padding:8px 12px!important}
+  #paymentCard.bayana-open .bayana-amounts{padding:6px 12px!important}
 }
 
 /* Chhoti height wali laptop window (browser patti ke baad ~600px):
@@ -690,4 +690,25 @@
   #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"] img{width:64px!important;height:auto!important;max-width:64px!important;max-height:24px!important}
   #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"] img{width:56px!important;height:auto!important;max-width:56px!important;max-height:24px!important}
   #paymentCard.bayana-open .bayana-method-card.bank img{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important}
+}
+
+/* JazzCash box Bank/COD picture jitna + Bayana card bahar walay card
+   ke barabar (2026-12-17 user order, sirf PC pointer:fine, mobile
+   nahi chhera): upar JazzCash selection box 56x56 tha, neeche Bank
+   aur COD pictures 40x40 hain, ab box bhi 40x40, logo andar bilkul
+   centre. Bayana khulne par card 600x456 ho jata tha jabke bahar
+   wala (band) payment card 600x426 hai; andar compact karke Bayana
+   wala card bhi utna hi, barabar, na bara na chhota. */
+@media(min-width:761px) and (pointer:fine){
+  #paymentCard .wallet-main-icon{width:40px!important;height:40px!important;flex:0 0 40px!important;padding:0!important;box-sizing:border-box!important;display:grid!important;place-items:center!important}
+  #paymentCard .payment-options>label .wallet-main-icon img{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;min-height:0!important;object-fit:contain!important;object-position:center!important;transform:none!important;margin:0!important}
+  #paymentCard.bayana-open .bayana-head{padding:4px 14px!important}
+  #paymentCard.bayana-open .bayana-body{padding:6px 14px!important}
+  #paymentCard.bayana-open .bayana-method-cards{margin-top:6px!important}
+  #paymentCard.bayana-open .bayana-method-card{min-height:58px!important;height:58px!important;padding:5px 4px!important;gap:2px!important}
+  #paymentCard.bayana-open .bayana-method-card img{flex:0 0 auto!important}
+  #paymentCard.bayana-open .bayana-percentage{margin:4px 0 0!important}
+  #paymentCard.bayana-open .bayana-range{margin:4px 0 6px!important}
+  #paymentCard.bayana-open .bayana-body p{margin:2px 0 6px!important}
+  #paymentCard.bayana-open .bayana-amounts{padding:6px 12px!important}
 }
