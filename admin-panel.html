@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-no-condition11 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-clean-count12 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-17-orders-cutoff6';
+ var VER='2026-12-17-clean-count12';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -1844,10 +1844,7 @@ function itemStockHtml(it){
 }
 function itemProfitHtml(it){
  var r=itemProfit(it);
- if(!r.known){
-  return '<div class="itemprofit"><span class="muted">'+t('marginLbl')+': '+t('costNotSet')+'</span>'
-   +' <span style="color:#a08b7d">— '+(r.inList?t('writeCostHint'):t('notInProducts'))+'</span></div>';
- }
+ if(!r.known)return '';
  return '<div class="itemprofit known"><span style="color:#a08b7d">'+t('costShort')+': <b>'+fmt(r.cost)+'</b>'
   +(it.qty>1?' × '+it.qty:'')+'</span> · <span class="profitpart '+(r.total<0?'red':'green')+'">'
   +t('marginLbl')+': '+fmt(r.total)+' ('+pctText(r.pct)+')</span></div>';
@@ -1863,8 +1860,11 @@ function renderOrderCards(){
   var r=orderProfit(o);
   prof.profit+=r.net;prof.knownSale+=r.knownSale;prof.costTotal+=r.costTotal;prof.missing+=r.missing;prof.known+=r.known;
  });
- var profitValue=prof.known?fmt(prof.profit)+' ('+pctText(sales?prof.profit/sales*100:0)+')':t('costNotSet');
- var profitNote=prof.missing?t('missingCostNote').replace('{n}',prof.missing):'';
+ var profitValue=prof.known?fmt(prof.profit)+' ('+pctText(sales?prof.profit/sales*100:0)+')':fmt(0)+' (0%)';
+ /* User ka hukm: net profit ki rakam aur percent ek line mein,
+    us ke ilawa koi line nahi. '12 items cost not set' wali
+    line bilkul khatam, teen linein nahi banengi. */
+ var profitNote='';
  var cards=[
   [t('cardOrders'),list.length,t('tapToSee'),'clickable'+(orderFilter==='All'?' active':''),'All'],
   [t('cardNew'),list.filter(function(o){return o.status==='New';}).length,t('tapToSee'),'clickable'+(orderFilter==='New'?' active':''),'New'],
@@ -1883,10 +1883,7 @@ function renderOrderCards(){
 }
 function orderProfitHtml(o){
  var r=orderProfit(o);
- if(!r.known){
-  return '<div class="total-line"><span>'+t('itemsProfit')+'</span><b style="color:#a08b7d">'+t('costNotSet')+'</b></div>'
-   +'<div class="profitnote">'+t('writeCostHint')+'</div>';
- }
+ if(!r.known)return '';
  var h='<div class="total-line"><span>'+t('itemsProfit')+'</span><b class="'+(r.profit<0?'red':'green')+'">'
   +fmt(r.profit)+' ('+pctText(r.costTotal?r.profit/r.costTotal*100:0)+')</b></div>';
  if(r.missing===0){
@@ -1895,7 +1892,6 @@ function orderProfitHtml(o){
   h+='<div class="total-line netline'+(r.net<0?' neg':'')+'"><span>'+t('netProfit')+'</span><b class="'+(r.net<0?'red':'green')+'">'
    +fmt(r.net)+' ('+pctText(r.pct)+')</b></div>';
  }
- if(r.missing)h+='<div class="profitnote">'+t('missingCostNote').replace('{n}',r.missing)+'</div>';
  return h;
 }
 var CHECK_KEYS=['pay','stock','address','confirm'];
@@ -2072,12 +2068,19 @@ function renderOrders(){
  });
  document.getElementById('ordersBody').innerHTML=h;
  var note=document.getElementById('ordersFilterNote');
+ /* Counter: neeche kul kitne orders hain, saaf ginti har filter
+    mein, taake mark karke check ho sake. Is filter mein kitne
+    dikh rahe hain aur kul kitne hain, dono number saath. */
+ var kulOrders=rangeOrders().length;
+ var counterHtml='<span><b>'+shown+'</b> / <b>'+kulOrders+'</b> orders</span>';
  if(orderFilter!=='All'){
   var flabel=(orderFilter==='PayCheck')?t('cardPayCheck'):stLabel(orderFilter);
-  note.innerHTML='<span>'+t('filterShowing')+' '+flabel+' ('+shown+')</span>'
+  note.innerHTML='<span>'+t('filterShowing')+' '+flabel+'</span>'+counterHtml
    +'<button class="btn" onclick="clearOrderFilters()">'+t('showAllOrders')+'</button>';
-  note.classList.remove('hidden');
- }else{note.innerHTML='';note.classList.add('hidden');}
+ }else{
+  note.innerHTML='<span>'+t('all')+' orders</span>'+counterHtml;
+ }
+ note.classList.remove('hidden');
  var emptyEl=document.getElementById('ordersEmpty');
  emptyEl.innerHTML='<div>'+t('ordersEmpty')+'</div>'
   +'<button class="btn" onclick="clearOrderFilters()">'+t('showAllOrders')+'</button>';
@@ -2957,7 +2960,17 @@ function loadBackendProducts(){
  renderProducts();
  return Promise.resolve();
 }
+var backendOrdersLoading=null;
 function loadBackendOrders(){
+ /* Ek waqt mein ek hi load: tab click aur login dono ek saath
+    load kar dein to bhi list dobara nahi judegi. */
+ if(backendOrdersLoading)return backendOrdersLoading;
+ backendOrdersLoading=loadBackendOrdersOnce().then(function(r){
+  backendOrdersLoading=null;return r;
+ },function(e){backendOrdersLoading=null;throw e;});
+ return backendOrdersLoading;
+}
+function loadBackendOrdersOnce(){
  /* Naya qanoon (2026-12-17): seed 13 orders hamesha, aur backend
     se sirf wo naye asal orders juden jin ka naam asal ho (city backend bhejta hi nahi, lazmi nahi)
     aur jo 17 December 2026 ya us ke baad ke hon. User ka abhi
@@ -2992,13 +3005,19 @@ function loadBackendOrders(){
       orders (Karachi/Faisalabad naam walay) hamesha dikhte hain,
       aur user ka apna lagaya COD order naam ke saath aaye to
       wo bhi dikhta hai. */
-   if(!o.name||String(o.name).trim().toLowerCase()==='undefined'){
+   /* Naam ka qanoon: jis naam se order aaya hai wahi naam show ho,
+      beshak ek hi banda das baar order kare. Panel naam change
+      na kare, na jode, na badle. Backend naam customer.name mein
+      bhejta hai, wahi bilkul waisa ka waisa dikhega. */
+   if(o.customer&&o.customer.name)o.name=o.customer.name;
+   else if(!o.name||String(o.name).trim().toLowerCase()==='undefined'){
     var nb=o.billing||o.shipping||o.customer||o.address||{};
     o.name=o.customerName||o.customer_name||o.billingName||o.billing_name
      ||o.full_name||o.fullName||o.buyer_name||o.buyerName
+     ||nb.name
      ||(((o.first_name||o.firstName||nb.first_name||nb.firstName||'')+' '
         +(o.last_name||o.lastName||nb.last_name||nb.lastName||'')).trim())
-     ||o.billing_first_name||o.shipping_first_name||nb.name||'';
+     ||o.billing_first_name||o.shipping_first_name||'';
    }
    var nm=String(o.name||'').trim().toLowerCase();
    var badName=(!nm||nm==='undefined'||nm==='null'
@@ -3073,6 +3092,27 @@ function loadBackendOrders(){
     'completed':'Delivered','complete':'Delivered',
     'cancelled':'Cancelled','canceled':'Cancelled','refunded':'Cancelled'})[bs]||'New';
    if(!o.pay)o.pay=o.paymentMethod||o.payment_method||'COD';
+   /* Manual payment walay order (JazzCash, Easypaisa, U Paisa, Bank,
+      Bayana) backend mein on-hold status mein hote hain, upar wo
+      New ban chuke hain. Un ka payment naam saaf karo aur Payment
+      to check mein bhi dikhao, taake sirf COD nazar na aaye aur
+      baqi order ghayab na lagen. */
+   var payRaw=String(o.pay||'').toLowerCase();
+   if(payRaw.indexOf('jazz')>=0)o.pay='JazzCash';
+   else if(payRaw.indexOf('easy')>=0)o.pay='Easypaisa';
+   else if(payRaw.indexOf('upaisa')>=0||payRaw.indexOf('u paisa')>=0||payRaw.indexOf('u-paisa')>=0)o.pay='U Paisa';
+   else if(payRaw.indexOf('bank')>=0||payRaw.indexOf('bacs')>=0)o.pay='Bank';
+   else if(payRaw.indexOf('cod')>=0||payRaw.indexOf('cash')>=0)o.pay='COD';
+   var bk=o.booking||{};
+   if(!o.city&&bk.city)o.city=bk.city;
+   if(!o.phone&&bk.phone)o.phone=bk.phone;
+   if(!o.email&&bk.email)o.email=bk.email;
+   if(o.bayana===0&&+bk.bayana>0)o.bayana=+bk.bayana;
+   if(o.status==='New'&&(o.pay!=='COD'||o.bayana>0))o.payCheck=true;
+   /* Backend order kabhi saved copy mein jama na ho: wcId hamesha
+      maujood rakho, persistOrders inhein browser mein save nahi
+      karta. Yahi jama hona ginti barha raha tha. */
+   if(!o.wcId)o.wcId=o.id;
    /* Backend phone customer ke andar bhejta hai, time bhejta hi
       nahi: khaali field 'undefined' ban kar na dikhe. */
    var cu=o.customer||o.billing||{};
@@ -3090,17 +3130,40 @@ function loadBackendOrders(){
    return (b._sortTime-a._sortTime)||((+b.wcId||+b.id||0)-(+a.wcId||+a.id||0));
   });
   /* backend ke asal orders upar, panel ke orders neeche waisay ke waisay */
-  var seen={},backendUniq=[];
+  /* Saaf ginti ka qanoon: har load par list sıfır se banti hai,
+     purani list mein kuch jama nahi hota. Ek hi order dobara
+     kabhi na jude, pehchan wcId se bhi aur number se bhi.
+     Refresh par number nahi badlega: backend ke taaza orders
+     (zyada se zyada 100) aur seed 13, is se zyada kabhi nahi. */
+  var seenWc={},seenNum={},backendUniq=[];
   backend.forEach(function(o){
-   /* duplicate backend order kabhi na jude, wcId ho ya sirf id */
-   var key=o.wcId?('wc'+o.wcId):(o.id!==undefined&&o.id!==null?('id'+o.id):null);
-   if(key){if(seen[key])return;seen[key]=1;}
+   var wk=o.wcId?('wc'+o.wcId):null;
+   var nk=(o.id!==undefined&&o.id!==null&&o.id!=='')?('num'+o.id):null;
+   if(wk&&seenWc[wk])return;
+   if(nk&&seenNum[nk])return;
+   if(wk)seenWc[wk]=1;
+   if(nk)seenNum[nk]=1;
    backendUniq.push(o);
   });
-  var seedPanel=(panelOrders&&panelOrders.length>=SEED_ORDERS.length)?panelOrders:JSON.parse(JSON.stringify(SEED_ORDERS));
-  seedPanel.forEach(function(o){ensureHistory(o);});
-  /* Sirf seed orders ke duplicate na juden: backend order ka
-     number seed order jaisa ho to seed wali copy rehti hai. */
+  var seedPanel=JSON.parse(JSON.stringify(SEED_ORDERS));
+  /* User ki seed par ki hui tabdeeli (ticks, status, history)
+     panelOrders wali copy se wapas lao, lekin ginti seed 13 hi
+     rahegi, ek bhi extra nahi judega. */
+  var keepById={};
+  (panelOrders||[]).forEach(function(o){if(!keepById[o.id])keepById[o.id]=o;});
+  seedPanel.forEach(function(copy){
+   var keep=keepById[copy.id];
+   if(keep){
+    if(keep.checks)copy.checks=keep.checks;
+    if(keep.history&&keep.history.length)copy.history=keep.history;
+    if(keep.courier)copy.courier=keep.courier;
+    if(keep.track)copy.track=keep.track;
+    if(keep.cancelReason)copy.cancelReason=keep.cancelReason;
+    if(typeof keep.payCheck==='boolean')copy.payCheck=keep.payCheck;
+    if(keep.status&&!(keep.status==='Cancelled'&&copy.status!=='Cancelled'))copy.status=keep.status;
+   }
+   ensureHistory(copy);
+  });
   var seedIds={};seedPanel.forEach(function(o){seedIds[o.id]=1;});
   orders=backendUniq.filter(function(o){return !seedIds[o.id];}).concat(seedPanel);
   orders.sort(function(a,b){return (+b.id||0)-(+a.id||0);});
@@ -3370,7 +3433,11 @@ if(panelToken){
  applyMyPicture();
  var revealed=false;
  function revealOnce(){if(!revealed){revealed=true;revealPanel();}}
- setTimeout(revealOnce,5000);/* server bohat slow ho to page atke nahi */
+ /* Panel foran khule, data baad mein aaye: seed orders aur profile
+    pehle se render hain, is liye screen backend ke jawab ka
+    intezaar nahi karegi. Pehle /me aur orders aanay tak page
+    chhupa rehta tha, refresh par bari dair lagti thi. */
+ revealOnce();
  panelFetch('/me').then(function(me){
    var p;
    try{p=enterPanel(me);}catch(e){console.error(e);hideLogin();}
