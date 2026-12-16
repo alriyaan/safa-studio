@@ -1,4 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel v2026-12-15-detail-bigger --><title>Safa Studio Admin Panel</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-login-null2 --><title>Safa Studio Admin Panel</title><script>
+/* Taaza copy khud laao: browser purani cached copy pakar le to user ko
+   Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
+   Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
+   par reload, sessionStorage guard loop rokta hai. */
+(function(){
+ var VER='2026-12-17-login-null2';
+ if(location.protocol!=='http:'&&location.protocol!=='https:')return;
+ try{
+  fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
+  .then(function(r){return r.text();})
+  .then(function(txt){
+   var m=txt.match(/panel-ver:([a-z0-9-]+)/);
+   if(!m||m[1]===VER)return;
+   if(sessionStorage.getItem('safa-panel-fresh')===m[1])return;
+   sessionStorage.setItem('safa-panel-fresh',m[1]);
+   location.replace(location.pathname+'?fresh='+m[1]);
+  }).catch(function(){});
+ }catch(e){}
+})();
+</script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}body{margin:0;background:#ffffff;color:#2b2b2b}
 button,a,[role="button"],.card,.chip,.dchip,.row,.big button,label{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
@@ -2057,8 +2077,7 @@ function renderSelectionBar(list){
  all.checked=list.length>0&&visSel===list.length;
  all.indeterminate=visSel>0&&visSel<list.length;
  var sc=document.getElementById('selCount');
- sc.textContent=t('selectedCount').replace('{n}',sel);
- sc.classList.toggle('zero',!sel);
+ if(sc){sc.textContent=t('selectedCount').replace('{n}',sel);sc.classList.toggle('zero',!sel);}
  document.getElementById('clearSel').disabled=!sel;
  var be=document.getElementById('bulkEdit');
  be.classList.toggle('off',!sel);
@@ -2369,12 +2388,12 @@ var resetArmed=false,resetTimer=null;
 document.getElementById('resetBtn').onclick=function(){
  var btn=document.getElementById('resetBtn');
  if(!resetArmed){
-  resetArmed=true;btn.textContent=t('resetConfirm');
+  resetArmed=true;if(btn)btn.textContent=t('resetConfirm');
   showToast(t('toastResetPress'));
-  clearTimeout(resetTimer);resetTimer=setTimeout(function(){resetArmed=false;btn.textContent=t('resetBtn');},4000);
+  clearTimeout(resetTimer);resetTimer=setTimeout(function(){resetArmed=false;if(btn)btn.textContent=t('resetBtn');},4000);
   return;
  }
- resetArmed=false;btn.textContent=t('resetBtn');
+ resetArmed=false;if(btn)btn.textContent=t('resetBtn');
  try{localStorage.removeItem(COLOUR_OVERRIDE_KEY);}catch(e){}
  loadProducts(true);
  selectedKeys={};
@@ -2430,13 +2449,13 @@ function safaLightenPicture(file,done){
 }
 document.getElementById('npPhoto').addEventListener('change',function(){
  var f=this.files&&this.files[0],info=document.getElementById('npPhotoInfo'),prev=document.getElementById('npPhotoPrev');
- npPhotoData='';prev.style.display='none';
- if(!f){info.textContent='';return;}
- info.textContent='...';
+ npPhotoData='';if(prev)prev.style.display='none';
+ if(!f){if(info)info.textContent='';return;}
+ if(info)info.textContent='...';
  safaLightenPicture(f,function(data,size,w,h){
-  if(!data){info.textContent='';return;}
-  npPhotoData=data;prev.src=data;prev.style.display='block';
-  info.textContent=Math.round(f.size/1024)+' KB \u2192 '+Math.max(1,Math.round(size/1024))+' KB ('+w+'x'+h+')';
+  if(!data){if(info)info.textContent='';return;}
+  npPhotoData=data;if(prev){prev.src=data;prev.style.display='block';}
+  if(info)info.textContent=Math.round(f.size/1024)+' KB \u2192 '+Math.max(1,Math.round(size/1024))+' KB ('+w+'x'+h+')';
  });
 });
 document.getElementById('npAdd').onclick=function(){
@@ -2460,7 +2479,7 @@ document.getElementById('npAdd').onclick=function(){
   desc:desc||t('newDesc'),colors:colour,sizes:sizes};
  products.unshift(np);
  writeColourOverride(np.id,colour);
- ['npName','npPrice','npSale','npCost','npStock','npSizes','npDesc','npPhoto'].forEach(function(id){document.getElementById(id).value='';});npPhotoData='';document.getElementById('npPhotoInfo').textContent='';document.getElementById('npPhotoPrev').style.display='none';
+ ['npName','npPrice','npSale','npCost','npStock','npSizes','npDesc','npPhoto'].forEach(function(id){var _f=document.getElementById(id);if(_f)_f.value='';});npPhotoData='';var _npi=document.getElementById('npPhotoInfo');if(_npi)_npi.textContent='';var _npp=document.getElementById('npPhotoPrev');if(_npp)_npp.style.display='none';
  document.getElementById('productForm').classList.add('hidden');
  productFilter='All';stockFilter='all';document.getElementById('productSearch').value='';openProduct=isMobilePanel()?null:0;
  renderProducts();showToast(t('toastSaved'));
@@ -2683,12 +2702,15 @@ function panelFetch(path,opts){
  });
 }
 function showLogin(msg){
- document.getElementById('loginOverlay').classList.remove('hidden');
+ /* Login box mein kabhi technical error na dikhe, sirf saaf message. */
+ if(msg&&/cannot|properties of|null|undefined|textcontent|failed to fetch|typeerror|referenceerror/i.test(msg))
+  msg='Login nahi ho saka, dobara try karo';
+ var ov=document.getElementById('loginOverlay');
+ if(ov)ov.classList.remove('hidden');
  var e=document.getElementById('loginError');
- e.textContent=msg||'';
- e.classList.toggle('hidden',!msg);
+ if(e){e.textContent=msg||'';e.classList.toggle('hidden',!msg);}
 }
-function hideLogin(){document.getElementById('loginOverlay').classList.add('hidden');}
+function hideLogin(){var ov=document.getElementById('loginOverlay');if(ov)ov.classList.add('hidden');}
 
 /* --- orders backend sync: persistOrders ab backend ko bhejta hai --- */
 var orderSnapshot={};
@@ -2870,9 +2892,15 @@ document.getElementById('loginBtn').onclick=function(){
   .then(function(data){
    savePanelToken(data.token||(data.user&&data.user.token)||'');
    document.getElementById('loginPass').value='';
-   enterPanel(data);
-  }).catch(function(err){
-   showLogin(err.message||'Login failed, please try again');
+   /* Login kamyab hai. Andar ki koi UI ghalti ho bhi jaye to wapas login
+      par technical error ke saath na phenko, panel khula rakho. */
+   try{enterPanel(data);}
+   catch(e){console.error(e);hideLogin();showToast('Panel khul gaya hai, koi cheez na dikhe to page refresh kar lo');}
+  },function(err){
+   var m=(err&&err.message)||'';
+   if(!/invalid id or password|server se rabta|too many|try again later/i.test(m))
+    m='Login nahi ho saka, dobara try karo';
+   showLogin(m);
   }).then(function(){btn.disabled=false;btn.textContent='Login';});
 };
 document.getElementById('loginPass').addEventListener('keydown',function(e){
@@ -2940,8 +2968,10 @@ applyMyPicture();
 /* boot: purane panel-working orders asal list mein na aayen */
 orders=[];snapshotOrders();renderOrders();
 if(panelToken){
- panelFetch('/me').then(function(me){enterPanel(me);})
-  .catch(function(){savePanelToken('');showLogin('');});
+ panelFetch('/me').then(function(me){
+   try{enterPanel(me);}
+   catch(e){console.error(e);hideLogin();}
+  },function(){savePanelToken('');showLogin('');});
 }else{
  showLogin('');
 }
