@@ -28,12 +28,32 @@
 
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
 
+  // Har request ki had: server jawab na de to order hamesha ke liye
+  // hang na ho, saaf error aaye aur button wapas chale.
+  function fetchT(url, opts, ms) {
+    opts = opts || {};
+    if (typeof AbortController === 'undefined') return fetch(url, opts);
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, ms || 25000);
+    opts.signal = ctrl.signal;
+    return fetch(url, opts).then(function (r) {
+      clearTimeout(timer);
+      return r;
+    }, function (e) {
+      clearTimeout(timer);
+      if (e && e.name === 'AbortError') {
+        throw new Error('Server ne jawab nahi diya. Dobara try karo, order dobara lagane se pehle My Orders bhi check kar lo.');
+      }
+      throw e;
+    });
+  }
+
   function api(path, opts) {
     opts = opts || {};
     var headers = { 'Content-Type': 'application/json' };
     if (nonce) headers['Nonce'] = nonce;
     if (cartToken) headers['Cart-Token'] = cartToken;
-    return fetch(API + path, {
+    return fetchT(API + path, {
       method: opts.method || 'GET',
       headers: headers,
       body: opts.body ? JSON.stringify(opts.body) : undefined
@@ -55,18 +75,21 @@
 
   // Load the catalogue once (the cart call also gives us the session
   // nonce + cart token the Store API needs for the checkout POST).
-  var ready = api('/cart').then(function () {
-    return api('/products?per_page=100');
-  }).then(function (list) {
+  function loadCatalogue() {
+    return api('/cart').then(function () {
+      return api('/products?per_page=100');
+    }).then(function (list) {
     (list || []).forEach(function (p) {
       var sku = String(p.sku || '').trim();
       if (sku) wooBySku[sku] = p.id;
       var byName = 'name:' + norm(p.name);
       if (!wooBySku[byName]) wooBySku[byName] = p.id;
     });
-    catalogueLoaded = true;
-    return true;
-  }).catch(function () { return false; });
+      catalogueLoaded = true;
+      return true;
+    }).catch(function () { return false; });
+  }
+  var ready = loadCatalogue();
 
   function wooIdFor(staticId, name) {
     return wooBySku[staticId] || wooBySku['name:' + norm(name)] || null;
@@ -120,15 +143,17 @@
   }
 
 
-  // One-time voucher gate: backend se poochho ke ye voucher is pehchan
-  // (phone / email / exact full name / full address, koi ek match) par
-  // pehle use to nahi ho chuka. Endpoint na mile to order nahi rokte.
+  // One-time voucher qanoon (hamesha ke liye, testing aur live dono):
+  // voucher pehle use ho chuka ho to voucher udhar hi cancel ho jata
+  // hai, order KABHI nahi rukta. Order voucher ke baghair aage barhta
+  // hai aur customer ko saaf message milta hai. Ye function sirf
+  // batata hai ke voucher used hai (true) ya nahi (false).
   function voucherGate(couponCode, billing) {
-    if (!couponCode) return Promise.resolve();
-    try { if (localStorage.getItem('safa-dev-allow-v1') === '1') return Promise.resolve(); } catch (e) {}
+    if (!couponCode) return Promise.resolve(false);
+    try { if (localStorage.getItem('safa-dev-allow-v1') === '1') return Promise.resolve(false); } catch (e) {}
     var base = API.replace(/\/wc\/store\/v1$/, '');
     var b = billing || {};
-    return fetch(base + '/safa/v1/voucher-check', {
+    return fetchT(base + '/safa/v1/voucher-check', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -141,15 +166,12 @@
         area: b.area || '',
         city: b.city || ''
       })
-    }).then(function (res) {
+    }, 10000).then(function (res) {
       return res.ok ? res.json() : null;
     }).then(function (d) {
-      if (d && d.used) {
-        throw new Error('Ye voucher pehle use ho chuka hai, dobara use nahi ho sakta. Voucher hata kar order karein.');
-      }
-    }).catch(function (e) {
-      if (e && /pehle use ho chuka/.test(e.message || '')) throw e;
-      return null;
+      return !!(d && d.used);
+    }).catch(function () {
+      return false; // check na ho sake to order nahi rokte
     });
   }
 
@@ -164,19 +186,27 @@
   // Place a real COD order in WooCommerce.
   // lines: [{id (static product id), name, qty}]
   // billing: {name, phone, email, address, area, city, note}
+  var VOUCHER_USED_MSG = 'Voucher pehle use ho chuka tha, is liye hata diya gaya hai. Order voucher ke baghair lag gaya hai.';
+
   function placeCodOrder(lines, billing, couponCode) {
-    var items = [];
-    (lines || []).forEach(function (l) {
-      var id = wooIdFor(l.id, l.name);
-      if (id) items.push({ id: id, quantity: Math.max(1, Math.floor(l.qty) || 1) });
-    });
-    if (!items.length) {
-      return Promise.reject(new Error('Koi product WooCommerce catalogue se match nahi hua.'));
-    }
     var couponNote = '';
-    billing = voucherNote(couponCode, billing);
-    return voucherGate(couponCode, billing).then(function () {
-      return ready;
+    var items = [];
+    return voucherGate(couponCode, billing).then(function (used) {
+      if (used) {
+        // Voucher cancel, order aage: total voucher ke baghair banta hai.
+        couponNote = VOUCHER_USED_MSG;
+        couponCode = '';
+      }
+      billing = voucherNote(couponCode, billing);
+      return catalogueLoaded ? ready : loadCatalogue();
+    }).then(function () {
+      (lines || []).forEach(function (l) {
+        var id = wooIdFor(l.id, l.name);
+        if (id) items.push({ id: id, quantity: Math.max(1, Math.floor(l.qty) || 1) });
+      });
+      if (!items.length) {
+        throw new Error('Koi product WooCommerce catalogue se match nahi hua.');
+      }
     }).then(function () {
       return emptyCart();
     }).then(function () {
@@ -241,11 +271,16 @@
   // returned so the payment page can show it as the payment reference.
   function placeManualOrder(lines, billing, couponCode, method, partial) {
     var url = API.replace(/\/wc\/store\/v1$/, '') + '/safa/v1/manual-order';
-    billing = voucherNote(couponCode, billing);
     var manualPlace = splitCityState(billing.city, billing.state);
     billing = Object.assign({}, billing, { city: manualPlace.city, state: manualPlace.state });
-    return voucherGate(couponCode, billing).then(function () {
-      return fetch(url, {
+    return voucherGate(couponCode, billing).then(function (used) {
+      var couponNote = '';
+      if (used) {
+        couponNote = VOUCHER_USED_MSG;
+        couponCode = '';
+      }
+      billing = voucherNote(couponCode, billing);
+      return fetchT(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -257,13 +292,14 @@
         method: method || 'jazzcash',
         partial: partial || null
       })
-    }).then(function (res) {
-      return res.json().then(function (data) {
-        if (!res.ok || !data || !data.number) {
-          throw new Error((data && data.message) || ('Order error ' + res.status));
-        }
-        return data;
-      });
+      }, 25000).then(function (res) {
+        return res.json().then(function (data) {
+          if (!res.ok || !data || !data.number) {
+            throw new Error((data && data.message) || ('Order error ' + res.status));
+          }
+          if (couponNote) data.couponNote = couponNote;
+          return data;
+        });
       });
     });
   }
