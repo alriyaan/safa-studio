@@ -15,31 +15,9 @@
    nahi badalta. */
 (function(){
  if(!window.matchMedia||!matchMedia('(max-width:760px)').matches)return;
- /* Demo mein amount patti hide (user order 2026-12-14 18:28):
-    swipe demo ke dauran neeche amount/payment wali patti bilkul
-    nahi dikhegi, sirf page dikhega. Demo khatam hotay hi patti
-    normal wapis. Asal (bina demo) page par patti waisi hi hai. */
- var demoActive=false;
- function setDemoBarsHidden(on){
-  var el=document.getElementById('safa-demo-hide-bars');
-  if(on&&!el){
-   el=document.createElement('style');el.id='safa-demo-hide-bars';
-   el.textContent='.bottom-bar,.bag-checkout-bar{display:none!important}';
-   document.head.appendChild(el);
-  }else if(!on&&el)el.remove();
- }
- if(/safademoframe=1/.test(location.search)){
-  /* Transition preview iframe, asal page nahi. Demo preview mein
-     patti iframe ke andar se hi hide, slide ke doran bhi nahi
-     dikhegi. Asal swipe preview mein patti waisi hi dikhti hai. */
-  var _hide=/safademohidebar=1/.test(location.search);
-  if(!_hide){try{
-   var _st=JSON.parse(sessionStorage.getItem('safa-swipe-demo-stage-v4')||'null');
-   _hide=!!(_st&&Date.now()-_st.t<60000);
-  }catch(e){}}
-  if(_hide)setDemoBarsHidden(true);
-  return;
- }
+ /* Slide preview iframe, asal page nahi: andar swipe logic
+    dobara nahi chalti. */
+ if(/safademoframe=1/.test(location.search))return;
  var KEY='safa-swipe-opened-v1';
  function flags(){try{return JSON.parse(sessionStorage.getItem(KEY)||'{}')}catch(e){return{}}}
  function mark(name){var f=flags();f[name]=true;try{sessionStorage.setItem(KEY,JSON.stringify(f))}catch(e){}}
@@ -53,15 +31,6 @@
  var taStyle=document.createElement('style');
  taStyle.textContent='main,section,article,.checkout-card,.order-card,.bayana,.payment-options,.steps,.bag-page,.bag-brief,.full-bag-list,.card,.wrap,.product-card,.shop-grid,.products-grid{touch-action:pan-y}input,textarea,select,.bayana-range{touch-action:auto}';
  document.head.appendChild(taStyle);
- /* Stage wala page khultay hi, paint se pehle, patti hide kar
-    do taake aik frame ke liye bhi nazar na aaye. */
- try{
-  var _ds=JSON.parse(sessionStorage.getItem('safa-swipe-demo-stage-v4')||'null');
-  if(_ds&&Date.now()-_ds.t<60000&&
-     ((_ds.s==='bag'||_ds.s==='back')&&/bag\.html/.test(location.pathname)||
-      _ds.s==='pay'&&/checkout\.html/.test(location.pathname)))
-   setDemoBarsHidden(true);
- }catch(e){}
  /* Poori website swipe (2026-12-14 user order): har mobile page
     par swipe right = peeche khulay hue page par, swipe left =
     aagay sirf tab jab wo page pehle khul chuka ho aur user
@@ -92,14 +61,8 @@
  var HINTKEY='safa-swipe-hint-v2';
  function hintSeen(){try{return JSON.parse(sessionStorage.getItem(HINTKEY)||'{}')}catch(e){return{}}}
  function showHint(name,text){
-  /* Demo chal raha ho ya homepage par demo aana ho to chhoti
-     hint nahi dikhti, sirf haath dikhta hai. TESTING MODE
-     (user order 2026-12-14): demo har dafa show hota hai,
-     single-time wali setting filhal band hai. */
-  try{
-   if(sessionStorage.getItem('safa-swipe-demo-stage-v4'))return;
-   if(/(^|\/)(index\.html)?$/.test(location.pathname))return;
-  }catch(e){}
+  /* Homepage par bara swipe text aata hai, chhoti hint nahi. */
+  if(/(^|\/)(index\.html)?$/.test(location.pathname))return;
   var seen=hintSeen();if(seen[name])return;seen[name]=true;
   try{sessionStorage.setItem(HINTKEY,JSON.stringify(seen))}catch(e){}
   setTimeout(function(){
@@ -193,8 +156,7 @@
    var orig=document.querySelector(sel);
    var copy=inner.querySelector(sel);
    if(copy)copy.remove();
-   /* Demo mein patti clone mein bhi nahi aayegi (18:28 order). */
-   if(!orig||demoActive)return;
+   if(!orig)return;
    var r=orig.getBoundingClientRect();
    if(r.height<10||r.bottom<0||r.top>H)return;
    var bar=orig.cloneNode(true);
@@ -208,14 +170,14 @@
  /* dir: 1 = naya page left se aaye, purana right jaye (swipe
     right/back). -1 = naya right se, purana left (swipe left/
     aagay). apply() step change ke liye, targetUrl doosray
-    page ke liye. onProgress(e) haath ko saath chalanay ke liye. */
+    page ke liye. onProgress(e) transition progress ke liye. */
  var preloads={};
  function preloadPage(url){
   if(!url||preloads[url])return;
   var f=document.createElement('iframe');
   f.setAttribute('aria-hidden','true');
   f.style.cssText='position:fixed;left:-9999px;top:0;width:'+window.innerWidth+'px;height:'+window.innerHeight+'px;border:0;visibility:hidden;pointer-events:none';
-  f.src=url+(url.indexOf('?')>-1?'&':'?')+'safademoframe=1'+(demoActive?'&safademohidebar=1':'');
+  f.src=url+(url.indexOf('?')>-1?'&':'?')+'safademoframe=1';
   document.documentElement.appendChild(f);
   preloads[url]=f;
  }
@@ -233,7 +195,7 @@
     /* Step change mein body transform se asal fixed bottom bar
        page ke neeche chali jati hai. Us ki copy fixed overlay
        mein page ke saath slide karo (user 16:58 amount patti). */
-    var ob=demoActive?null:document.querySelector('.bottom-bar,.bag-checkout-bar');
+    var ob=document.querySelector('.bottom-bar,.bag-checkout-bar');
     if(ob){
      var br=ob.getBoundingClientRect();
      if(br.height>=10){
@@ -259,7 +221,7 @@
      /* END flash fix (user phone 2026-12-14 16:39): doosray page
         par jatay waqt incoming iframe NAHI hatana. Pehle iframe
         hat jata tha aur asal navigation se pehle peeche wala
-        purana page (demo ke aakhir mein checkout) aik dafa phir
+        purana page aik dafa phir
         nazar aa kar ghaib hota tha. Ab naya page iframe mein
         apni jagah khara rehta hai, done() asal navigation karta
         hai, browser naya page paint karne tak yahi dikhta hai,
@@ -276,7 +238,7 @@
    delete preloads[targetUrl];
    incoming.setAttribute('aria-hidden','true');
    incoming.style.cssText='position:fixed;left:0;top:0;width:'+W+'px;height:'+H+'px;border:0;z-index:9989;pointer-events:none;background:#FAF7F4;visibility:visible;transform:translateX('+(-dir*W)+'px)';
-   if(!incoming.src)incoming.src=targetUrl+(targetUrl.indexOf('?')>-1?'&':'?')+'safademoframe=1'+(demoActive?'&safademohidebar=1':'');
+   if(!incoming.src)incoming.src=targetUrl+(targetUrl.indexOf('?')>-1?'&':'?')+'safademoframe=1';
    if(!incoming.parentNode)document.documentElement.appendChild(incoming);
    var loaded=false;
    var onIncomingLoad=function(){
@@ -285,7 +247,7 @@
        wajah se checkout khud payment step par khulta hai, is liye
        click ke baad pehle payment page nazar aata tha. Preview
        iframe ko slide se pehle majbooran usi step par rakho jo
-       dikhana hai: demo mein pehla page checkout/address step. */
+       dikhana hai. */
     /* ASAL page poora (user 16:52): preview mein koi hissa
        chhupana nahi, koi simple page nahi. Page jaisa asal
        khulta hai waisa hi slide mein aata hai. */
@@ -299,11 +261,10 @@
      try{
       var d=incoming.contentDocument;
       var amt=d&&d.querySelector('#bottomSubtotal,#fullBagSubtotal,.bag-checkout-bar .subtotal strong,.bag-checkout-bar strong');
-      if(amt&&/PKR\s*0\b/.test(amt.textContent)&&!demoActive)ready=false;
+      if(amt&&/PKR\s*0\b/.test(amt.textContent))ready=false;
       var bar=d&&d.querySelector('.bottom-bar,.bag-checkout-bar');
-      if(bar&&demoActive){bar.style.setProperty('display','none','important');}
-      else if(bar){bar.style.setProperty('position','fixed','important');bar.style.setProperty('left','0','important');bar.style.setProperty('right','0','important');bar.style.setProperty('bottom','0','important');bar.style.setProperty('visibility','visible','important');bar.style.setProperty('opacity','1','important');}
-      else if(/bag\.html|checkout\.html/.test(targetUrl)&&!demoActive)ready=false;
+      if(bar){bar.style.setProperty('position','fixed','important');bar.style.setProperty('left','0','important');bar.style.setProperty('right','0','important');bar.style.setProperty('bottom','0','important');bar.style.setProperty('visibility','visible','important');bar.style.setProperty('opacity','1','important');}
+      else if(/bag\.html|checkout\.html/.test(targetUrl))ready=false;
      }catch(e){}
      if(ready||++tries>10)setTimeout(begin,30);
      else setTimeout(waitBar,50);
@@ -399,385 +360,32 @@
   go(dx<0?1:-1);
  },{passive:true});
  document.addEventListener('touchcancel',function(){blocked=true;locked=false;},{passive:true});
- /* Swipe sikhane wali animation (user final scope 2026-12-14,
-    Option 3 wala bara haath, haath ki back hamari taraf):
-    HOMEPAGE se pehli dafa shuru. Haath right swipe karay to asal
-    checkout page, phir right swipe payment page, phir right
-    swipe final payment page (naam pill mein dikhta hai). Phir
-    left swipe wapis payment, left swipe wapis checkout, left
-    swipe wapis homepage. Poori der user ka touch band, khatam
-    par touch khul jata hai. Demo mein asal order kabhi nahi
-    banta, sirf pages dikhte hain: demo item/address aarzi lagta
-    hai aur khatam par user ka asal cart/address wapis aa jata
-    hai. TESTING MODE (user order 2026-12-14): single-time
-    wali setting hata di hai, demo har dafa show hota hai
-    multiple times taake user test kar sakay. Sirf mobile. */
- var DEMOKEY='safa-swipe-demo-v4';
- var STAGEKEY='safa-swipe-demo-stage-v4';
- var BACKUPKEY='safa-swipe-demo-backup-v3';
- var scriptSrc=(document.currentScript&&document.currentScript.src)||'';
- var isHome=/(^|\/)(index\.html)?$/.test(location.pathname);
- var isCheckout=/\/checkout\.html$/.test(location.pathname);
- var isBag=/\/bag\.html$/.test(location.pathname);
- var isFinal=/\/manual-payment\.html$/.test(location.pathname);
- function isReload(){
-  try{
-   var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
-   if(n)return n.type==='reload';
-   return !!(performance.navigation&&performance.navigation.type===1);
-  }catch(e){return false;}
- }
- function demoStage(){
-  try{
-   var raw=sessionStorage.getItem(STAGEKEY);if(!raw)return '';
-   var o=JSON.parse(raw);
-   if(!o||Date.now()-o.t>60000){sessionStorage.removeItem(STAGEKEY);return '';}
-   return o.s||'';
-  }catch(e){return '';}
- }
- function setStage(v){
-  try{
-   if(v)sessionStorage.setItem(STAGEKEY,JSON.stringify({s:v,t:Date.now()}));
-   else sessionStorage.removeItem(STAGEKEY);
-  }catch(e){}
- }
- function seedDemoData(){
-  try{
-   var backup={
-    sel:sessionStorage.getItem('safa-selected-cart-v1'),
-    state:sessionStorage.getItem('safa-checkout-preview-state-v1'),
-    manS:sessionStorage.getItem('safa-manual-preview'),
-    manL:localStorage.getItem('safa-manual-preview'),
-    book:localStorage.getItem('safa-local-address-book-v1'),
-    cart:localStorage.getItem('safa-studio-cart-v3')
-   };
-   sessionStorage.setItem(BACKUPKEY,JSON.stringify(backup));
-   /* Demo mein hamesha aik hi demo item (2026-12-14 amount
-      match fix): pehle user ke cart/selection se bag par aik
-      amount aur checkout par doosra (10 guna) aa sakta tha.
-      Ab bag aur checkout dono par wahi aik item, wahi amount.
-      Cart khaali ho to bhi koi masla nahi. User ka asal cart
-      demo khatam honay par restoreDemoData se wapis aa jata hai. */
-   var selObj={'jewellery-02':1};
-   sessionStorage.setItem('safa-selected-cart-v1',JSON.stringify(selObj));
-   localStorage.setItem('safa-studio-cart-v3',JSON.stringify(selObj));
-   sessionStorage.removeItem('safa-checkout-preview-state-v1');
-   var book=[];try{book=JSON.parse(backup.book||'[]');}catch(e){}
-   if(!Array.isArray(book)||!book.length){
-    localStorage.setItem('safa-local-address-book-v1',JSON.stringify([{
-     id:'safa-demo-addr',name:'Demo',phone:'03000000000',city:'Faisalabad',
-     area:'Demo Area',address:'Demo address, sirf swipe demo ke liye',
-     landmark:'',isDefault:true
-    }]));
-   }
-   var preview=JSON.stringify({
-    items:[{id:'jewellery-02',name:'Oval Greenstone Earrings',
-     image:'assets/products/jewellery-02.webp',price:1850,q:1,size:'',color:''}],
-    gross:1850,cartDiscount:0,couponDiscount:0,total:1850,partial:false,
-    method:'jazzcash',orderNumber:'DEMO',orderTotal:2049,phone:''
-   });
-   sessionStorage.setItem('safa-manual-preview',preview);
-   localStorage.setItem('safa-manual-preview',preview);
-  }catch(e){}
- }
- function restoreDemoData(){
-  try{
-   var b=JSON.parse(sessionStorage.getItem(BACKUPKEY)||'null');
-   sessionStorage.removeItem(BACKUPKEY);
-   if(!b)return;
-   function put(store,k,v){if(v===null||v===undefined)store.removeItem(k);else store.setItem(k,v);}
-   put(sessionStorage,'safa-selected-cart-v1',b.sel);
-   put(sessionStorage,'safa-checkout-preview-state-v1',b.state);
-   put(sessionStorage,'safa-manual-preview',b.manS);
-   put(localStorage,'safa-manual-preview',b.manL);
-   put(localStorage,'safa-local-address-book-v1',b.book);
-   put(localStorage,'safa-studio-cart-v3',b.cart);
-  }catch(e){}
- }
- function markDemoDone(){
-  /* Testing mode: koi single-time nishan nahi lagta, purana
-     nishan bhi saaf kar do taake demo sirf refresh par aaye, bina refresh nahi. */
-  try{localStorage.removeItem(DEMOKEY);}catch(e){}
-  setStage('');restoreDemoData();setDemoBarsHidden(false);
- }
- function swipeDemo(){
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var stage=demoStage(),mode='';
-  if(isHome&&stage==='arrive')mode='arrive';
-  else if(isBag&&stage==='bag')mode='bag';
-  else if(isCheckout&&stage==='pay')mode='pay';
-  else if(isBag&&stage==='back')mode='back';
-  else if(isHome&&!stage&&isReload())mode='home';
-  /* User order 2026-12-14 16:24: demo SIRF page refresh par.
-     Bina refresh homepage par wapis aane (navigate/back) se
-     demo bilkul nahi aata. Testing mode mein bhi sirf refresh. */
-  else{if(stage){setStage('');restoreDemoData();}setDemoBarsHidden(false);return;}
-  /* Patti preload se pehle hi hide, taake preview iframe mein
-     bhi slide ke doran nazar na aaye. */
-  demoActive=true;setDemoBarsHidden(true);
-  var handUrl=(scriptSrc?scriptSrc.replace(/swipe-nav\.js.*$/,'swipe-hand.webp?v=3'):'assets/swipe-hand.webp?v=3');
-  var img=new Image();img.src=handUrl;
-  if(mode==='home'){seedDemoData();preloadPage('bag.html');}
-  else if(mode==='bag')preloadPage('checkout.html?selected=1');
-  else if(mode==='pay'||mode==='back')preloadPage(mode==='pay'?'bag.html':'index.html');
-  setTimeout(function(){runDemo(mode,handUrl);},mode==='home'?150:120);
-  function runDemo(mode,handUrl){
-   /* Sequence (user final 2026-12-14): pehle sirf "Swipe right"
-      likha aata hai, finger smooth khari rehti hai, kuch nahi
-      karti. Phir finger move shuru karti hai, arrow movement ke
-      END par show hota hai, front par nahi. Poora page aik hi
-      smooth slide mein next page par jata hai, koi jhatka nahi.
-      Aise hi "Swipe left" par left wala page. Do pages right,
-      do pages left wapis homepage. Haath preview-backhand wala,
-      chhota size. */
-   var DEMOW=window.innerWidth,DEMOH=window.innerHeight;
-   var arriveName={co:'Checkout',final:'Final payment',back:'Payment',arrive:''}[mode]||'';
-   var ov=document.createElement('div');
-   ov.setAttribute('aria-hidden','true');
-   ov.style.cssText='position:fixed;left:0;top:0;width:'+DEMOW+'px;height:'+DEMOH+'px;z-index:10000;touch-action:none;opacity:0;transition:opacity .25s ease;overflow:hidden';
-   ov.innerHTML='<div class="safa-demo-pill" style="position:absolute;left:'+(DEMOW/2)+'px;top:'+Math.round(DEMOH*.12)+'px;transform:translateX(-50%);background:rgba(59,11,20,.95);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap;opacity:0;transition:opacity .25s ease"></div>'
-    +'<div class="safa-demo-arrow" style="position:absolute;top:'+Math.round(DEMOH*.44)+'px;color:#3B0B14;font:700 40px/1 system-ui,sans-serif;opacity:0"></div>'
-    +'<div class="safa-demo-hand" style="position:absolute;top:'+Math.round(DEMOH*.46)+'px;width:80px;opacity:0;filter:drop-shadow(4px 8px 12px rgba(59,11,20,.30));transform-origin:50% 0">'
-    +'<img src="'+handUrl+'" alt="" style="display:block;width:100%;height:auto"></div>'
-    /* End wala good tick + text, page ke bilkul CENTER mein
-       (user 2026-12-14 16:54: You can shop now center mein
-       aaye, upar good ka tick stylish bane, neeche text). */
-    +'<div class="safa-demo-done" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;transition:opacity .35s ease,transform .5s cubic-bezier(.22,1.4,.36,1);pointer-events:none">'
-    +'<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="filter:drop-shadow(0 10px 22px rgba(30,125,50,.35))">'
-    +'<circle class="safa-done-ring" cx="60" cy="60" r="54" fill="rgba(255,255,255,.96)" stroke="#1E7D32" stroke-width="5" stroke-linecap="round" transform="rotate(-90 60 60)"/>'
-    +'<path class="safa-done-tick" d="M34 62 L52 80 L88 40" fill="none" stroke="#1E7D32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
-    +'</svg>'
-    +'<div style="background:rgba(30,125,50,.96);color:#fff;font:700 24px/1 system-ui,sans-serif;padding:14px 34px;border-radius:999px;letter-spacing:.01em;white-space:nowrap">You can shop now</div>'
-    +'</div>';
-   document.documentElement.appendChild(ov);
-   /* Haath/text aik hi jagah: page slide ke doran layout
-      viewport phailnay se overlay ki jagah badal sakti hai,
-      is liye html/body dono ka overflow band rakho. */
-   var prevOverflow=document.documentElement.style.overflow;
-   var prevBodyOverflow=document.body.style.overflow;
-   document.documentElement.style.overflow='hidden';
-   document.body.style.overflow='hidden';
-   function blockEv(e){e.preventDefault();e.stopPropagation();}
-   ['touchstart','touchmove','touchend','wheel','click'].forEach(function(t){
-    document.addEventListener(t,blockEv,{capture:true,passive:false});
-   });
-   function cleanup(){
-    /* Demo khatam: amount patti normal wapis (18:28 order). */
-    demoActive=false;setDemoBarsHidden(false);
-    ov.remove();
-    document.documentElement.style.overflow=prevOverflow;
-    document.body.style.overflow=prevBodyOverflow;
-    ['touchstart','touchmove','touchend','wheel','click'].forEach(function(t){
-     document.removeEventListener(t,blockEv,{capture:true,passive:false});
-    });
-    document.body.getAnimations&&document.body.getAnimations().forEach(function(a){a.cancel();});
-    document.body.style.transition='';document.body.style.transform='';document.body.style.willChange='';
-   }
-   requestAnimationFrame(function(){ov.style.opacity='1';});
-   var hand=ov.querySelector('.safa-demo-hand');
-   var pill=ov.querySelector('.safa-demo-pill');
-   var arrow=ov.querySelector('.safa-demo-arrow');
-   var EASE='cubic-bezier(.22,.61,.36,1)';
-   function showPill(text){
-    pill.textContent=text;
-    pill.style.opacity=text?'1':'0';
-   }
-   /* Preview-backhand wala haath (user pick 2026-12-14): peeth
-      hamari taraf, nakhun screen par, chhota size, burgundy
-      sleeve rose-gold bangle. Haath ki position kabhi upar
-      neeche nahi hoti, haath aik hi jagah (top 46%) par rehta
-      hai, Swipe right / Swipe left text bhi aik hi jagah
-      (top 12%) par rehta hai. Haath sirf dayein-bayein chalta
-      hai: darmiyan se aik qadam left se shuru, right swipe par
-      darmiyan, doosray right par aik qadam right, phir left
-      swipe par wapis darmiyan, doosray left par wapis shuru
-      wali jagah. Slow hai, jaldi nahi. */
-   var TRAVEL=130;
-   function placeHand(pos,visible){
-    if(hand.getAnimations)hand.getAnimations().forEach(function(a){a.cancel();});
-    hand.style.left=(Math.round(DEMOW/2)-40)+'px'; /* haath hamesha center se start (user 2026-12-14) */
-    hand.style.right='auto';
-    hand.style.transform='translateX(0)';
-    hand.style.opacity=visible?'1':'0';
-    hand.style.transition='none';
-    hand.style.willChange='transform';
-   }
-   /* Aik swipe slow: pehle text likha aata hai, thaharta hai,
-      haath khara rehta hai, phir haath swipe karta hai aur page
-      usi taraf smooth ho jata hai, arrow movement ke END par. */
-   function doSwipe(dir,pos,apply,targetUrl,done){
-    showPill(dir===1?'Swipe right':'Swipe left');
-    hand.style.left=(Math.round(DEMOW/2)-40)+'px'; /* center se right/left */
-    hand.style.opacity='1';hand.style.transition='none';
-    arrow.textContent=dir===1?'\u203A':'\u2039';
-    arrow.style.left=dir===1?'auto':'30px';
-    arrow.style.right=dir===1?'30px':'auto';
-    arrow.style.opacity='0';
-    /* FIX2 2026-12-14 (user phone: haath still, sirf page swipe):
-       CSS transition par bharosa khatam. Haath overlay page-slide
-       (body transform) se BAHAR fixed hai aur uski left har frame
-       JS requestAnimationFrame se badalti hai, is liye visual x
-       lazmi badalta hai. Page bhi usi progress par usi direction
-       mein slide hota hai. Swipe right = haath right, left = left.
-       Haath screen ke andar rehta hai, bahar nahi nikalta. */
-    setTimeout(function(){
-     /* Dono page aik saath: purana clone slide out, naya page/
-        step usi waqt slide in, haath same direction same speed.
-        Khaali/ghaib wala pal nahi (user 2026-12-14 16:33). */
-     var startX=Math.round(DEMOW/2)-40;
-     pageTransition(dir,1150,apply,targetUrl,function(e){
-      hand.style.left=Math.round(startX+dir*TRAVEL*e)+'px';
-      if(e>.75)arrow.style.opacity='1';
-     },function(){setTimeout(done,300);});
-    },1000);
-   }
-   /* Checkout click step (user sequence 2026-12-14): haath aata
-      hai, "Checkout" likha aata hai, haath bakayda tap/click
-      karta hai (dabta hai, ring phailti hai), phir checkout
-      page khul jata hai. */
-   function tapCheckout(done){
-    /* Tap timing (user order 2026-12-14 18:28): page pehle
-       aakar rukay, foran animation nahi. Phir haath center par
-       aaye, thahray, tap/click animation POORI mukammal ho,
-       uske BAAD page change ho. Pehle ring 280ms mein khatam
-       hokar page tap se pehle khul jata tha, maza nahi aata tha.
-       Zoom-out jhatka bilkul nahi, haath sirf halka dabta hai. */
-    showPill('');
-    placeHand(0,false);
-    arrow.style.opacity='0';
-    var ring=document.createElement('div');
-    ring.style.cssText='position:absolute;top:'+Math.round(DEMOH*.46)+'px;width:80px;height:80px;border:3px solid #D89C7E;border-radius:50%;opacity:0;pointer-events:none';
-    ring.style.left=(Math.round(DEMOW/2)-40)+'px';
-    ov.appendChild(ring);
-    setTimeout(function(){ /* page ruk gaya, ab haath aaye */
-     hand.style.transition='opacity .45s ease';
-     hand.style.opacity='1';
-     setTimeout(function(){ /* haath thahra, ab tap shuru */
-      var t0=null,D=750;
-      function frame(ts){
-       if(!t0)t0=ts;
-       var k=Math.min(1,(ts-t0)/D);
-       /* Dabna: pehle 35% mein haath halka neeche dabay,
-          phir wapis uthay. Ring tap ke saath phail kar khatam. */
-       var press=k<.35?k/.35:1-(k-.35)/.65;
-       hand.style.transform='translateY('+Math.round(7*press)+'px) scale('+(1-.06*press).toFixed(3)+')';
-       ring.style.transform='scale('+(0.55+1.05*k).toFixed(3)+')';
-       ring.style.opacity=String(Math.max(0,.95*(1-k)));
-       if(k<1)requestAnimationFrame(frame);
-       else{ /* tap animation mukammal, AB page change */
-        ring.remove();
-        hand.style.transform='translateY(0) scale(1)';
-        setTimeout(done,180);
-       }
-      }
-      requestAnimationFrame(frame);
-     },550);
-    },700);
-   }
-   /* Naya page/step doosri taraf se smooth andar aata hai,
-      naam usi text wali jagah par dikhta hai, haath usi jagah
-      khara rehta hai, phir thahar kar agla swipe. */
-   function slideIn(dir,name,pos,done){
-    /* Naya page pehle hi apni jagah par hai (transition mein
-       dono page saath chalay thay), yahan offset jump nahi,
-       sirf haath saaf jagah par fade-in hota hai. */
-    showPill('');
-    placeHand(pos,false);
-    arrow.style.transition='none';
-    arrow.style.opacity='0';
-    document.body.style.transform='';document.body.style.willChange='';
-    /* Page pehle aakar rukay (18:28 order), phir haath aaye. */
-    setTimeout(function(){
-     hand.style.transition='opacity .45s ease';
-     hand.style.opacity='1';
-     setTimeout(done,900);
-    },450);
-   }
-   /* Finger lift: haath ghayab ho kar nayi start jagah par
-      aata hai, screen par aagay peeche ghaseet-ta nahi. */
-   function reposition(pos,done){
-    hand.style.transition='opacity .4s ease';hand.style.opacity='0';
-    setTimeout(function(){
-     hand.style.left=(Math.round(DEMOW/2)-40)+'px';
-     hand.style.opacity='1';
-     setTimeout(done,350);
-    },350);
-   }
-   function swipeToPage(dir,pos,targetUrl,nextStage){
-    doSwipe(dir,pos,null,targetUrl,function(){setStage(nextStage);location.href=targetUrl;});
-   }
-   /* Naya sequence (user 2026-12-14 16:24-16:27, slow smooth):
-      Checkout click -> checkout page -> "Swipe left" (aagay)
-      payment page, processing par NAHI jana -> "Swipe right"
-      (peeche) checkout -> "Swipe right" homepage. Haath har
-      swipe se pehle saaf start jagah par fade-in hota hai
-      (finger lift), phir aik hi direction mein slow chalta hai,
-      aagay peeche bhatakta nahi. pos .5 = center se 65px. */
-   /* User sequence 16:52, bilkul seedha asal pages:
-      homepage click -> checkout wala page (bag, Checkout
-      button wala asal page) -> Swipe left -> payment wala
-      page (checkout.html asal poora, address aur payment
-      option saath) -> wait, Swipe right -> checkout wala
-      page wapis -> wait, Swipe right -> homepage ->
-      You can shop now. Koi hissa chhupana nahi. */
-   if(mode==='home'){
-    tapCheckout(function(){pageTransition(-1,900,null,'bag.html',null,function(){setStage('bag');location.href='bag.html';});});
-   }else if(mode==='bag'){
-    preloadPage('checkout.html?selected=1');
-    slideIn(1,'',.5,function(){
-     swipeToPage(-1,.5,'checkout.html?selected=1','pay');
-    });
-   }else if(mode==='pay'){
-    preloadPage('bag.html');
-    slideIn(-1,'',-.5,function(){
-     swipeToPage(1,-.5,'bag.html','back');
-    });
-   }else if(mode==='back'){
-    preloadPage('index.html');
-    slideIn(1,'',.5,function(){
-     reposition(-.5,function(){
-      restoreDemoData();
-      doSwipe(1,-.5,null,'index.html',function(){setStage('arrive');location.href='index.html';});
-     });
-    });
-   }else{ /* arrive: homepage wapis, OK text, demo khatam */
-    slideIn(1,'',.5,function(){
-     hand.style.transition='opacity .5s ease';
-     hand.style.opacity='0';
-     arrow.style.opacity='0';
-     /* User order 2026-12-14 16:54-16:55: end par good tick
-        page ke CENTER mein stylish bane, tick ki line pehle
-        neeche ko jaye phir upar proper, neeche likha aaye
-        You can shop now. Upar wala pill yahan nahi aayega. */
-     showPill('');
-     var doneBox=ov.querySelector('.safa-demo-done');
-     var ring=ov.querySelector('.safa-done-ring');
-     var tick=ov.querySelector('.safa-done-tick');
-     var ringLen=2*Math.PI*54,tickLen=tick.getTotalLength();
-     ring.style.strokeDasharray=ringLen;
-     ring.style.strokeDashoffset=ringLen;
-     tick.style.strokeDasharray=tickLen;
-     tick.style.strokeDashoffset=tickLen;
-     requestAnimationFrame(function(){
-      doneBox.style.opacity='1';
-      doneBox.style.transform='translate(-50%,-50%) scale(1)';
-      ring.style.transition='stroke-dashoffset .8s cubic-bezier(.22,.61,.36,1)';
-      ring.style.strokeDashoffset='0';
-      setTimeout(function(){
-       /* Tick drawing: pehle neeche wali line, phir upar wali
-          lambi line, smooth aik hi harkat mein. */
-       tick.style.transition='stroke-dashoffset .65s cubic-bezier(.65,0,.35,1)';
-       tick.style.strokeDashoffset='0';
-      },450);
-     });
-     setTimeout(function(){
-      ov.style.opacity='0';
-      setTimeout(function(){cleanup();markDemoDone();},450);
-     },2400);
-    });
-   }
+ /* Start wala swipe text (user order 2026-12-17): lamba haath
+    wala demo khatam. Mobile homepage khultay hi sirf bara sa
+    text beech mein aata hai, 3 second rehta hai taake user
+    parh le, phir khud gayab. Tap karne par foran band.
+    Page ka kaam nahi rukta (pointer-events sirf overlay par,
+    band hotay hi hat jata hai). Sirf mobile (upar wali
+    max-width check), PC par bilkul nahi. Asal swipe page
+    badalna bilkul waisa hi hai. */
+ function swipeStartText(){
+  if(!/(^|\/)(index\.html)?$/.test(location.pathname))return;
+  var ov=document.createElement('div');
+  ov.setAttribute('aria-hidden','true');
+  ov.style.cssText='position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(59,11,20,.45);opacity:0;transition:opacity .3s ease';
+  ov.innerHTML='<div style="background:#3B0B14;color:#FAF7F4;border:1px solid rgba(216,156,126,.7);border-radius:20px;padding:26px 28px;text-align:center;font:700 28px/1.35 system-ui,sans-serif;letter-spacing:.01em;max-width:320px;box-shadow:0 18px 44px rgba(59,11,20,.45)">Swipe left or right to move between pages</div>';
+  document.documentElement.appendChild(ov);
+  requestAnimationFrame(function(){ov.style.opacity='1';});
+  var gone=false;
+  function hide(){
+   if(gone)return;gone=true;
+   ov.style.opacity='0';
+   setTimeout(function(){ov.remove();},320);
   }
+  ov.addEventListener('touchstart',hide,{passive:true});
+  ov.addEventListener('click',hide);
+  setTimeout(hide,3000);
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',swipeDemo);
- else swipeDemo();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',swipeStartText);
+ else swipeStartText();
 })();
