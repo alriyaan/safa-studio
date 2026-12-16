@@ -1,0 +1,64 @@
+/* Sirf andar wala checkout area Markaz jaisa. Header/footer/topbar bilkul nahi chhera.
+   Har rule main.checkout-container ya .bottom-bar ke andar scoped hai. */
+main.checkout-container{max-width:1180px;margin:0 auto;padding:18px 16px 28px;box-sizing:border-box}
+main.checkout-container .mkz-secure{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e3e8e6;border-radius:12px;padding:12px 16px;font-weight:700;color:#0b2239;margin-bottom:10px}
+main.checkout-container .mkz-secure a{color:#15803d;text-decoration:none;font-size:13px}
+main.checkout-container .mkz-heading{font-size:28px;margin:6px 2px 12px;color:#0b2239}
+main.checkout-container .steps{background:#fff;border:1px solid #e3e8e6;border-radius:12px;padding:12px 16px;margin:0 0 14px;width:auto;box-sizing:border-box;display:flex;align-items:center;gap:10px}
+main.checkout-container .steps span{flex:1;height:2px;background:#dbe4df}
+main.checkout-container .steps button{color:#5b6b76;font-weight:600}
+main.checkout-container .steps button[aria-current="step"]{color:#0b2239}
+main.checkout-container .checkout-card{background:#fff;border:1px solid #e3e8e6;border-radius:12px;box-shadow:0 1px 3px rgba(8,28,51,.05);padding:18px;margin:0 0 14px;width:auto;box-sizing:border-box}
+main.checkout-container .card-label,main.checkout-container .coupon-title{color:#065f46;letter-spacing:.08em}
+main.checkout-container h2{color:#0b2239}
+main.checkout-container .mkz-courier{display:flex;gap:12px;align-items:center;border:1px solid #e3e8e6;border-radius:12px;padding:12px 14px;margin-top:14px;background:#fbfdfc}
+main.checkout-container .mkz-courier img{width:64px;height:28px;object-fit:contain}
+main.checkout-container .mkz-courier small{display:block;color:#6b7a85;margin-top:2px;line-height:1.5}
+main.checkout-container .mkz-courier>span{margin-left:auto;font-weight:800;color:#0b2239;white-space:nowrap}
+main.checkout-container .mkz-courier-mini{display:flex;align-items:center;gap:8px;font-weight:700;color:#33424e;margin:8px 0}
+main.checkout-container .mkz-courier-mini img{width:52px;height:22px;object-fit:contain}
+main.checkout-container .mkz-tcs-inline{width:44px;height:18px;object-fit:contain;vertical-align:-4px}
+main.checkout-container .mkz-info p{color:#5b6b76;line-height:1.6;margin:6px 0}
+main.checkout-container .payment-options{border:1px solid #e3e8e6;border-radius:12px;overflow:hidden}
+main.checkout-container .payment-options>label{background:#fff;border-bottom:1px solid #edf1ef}
+main.checkout-container .payment-options>label:has(input:checked){background:#f0fdf4;outline:2px solid #16a34a;outline-offset:-2px}
+main.checkout-container input[type="radio"],main.checkout-container input[type="checkbox"]{accent-color:#16a34a}
+main.checkout-container .coupon-row input{border:1px solid #cfdad4;border-radius:999px;background:#fff}
+main.checkout-container #couponApply{background:#0b2239;color:#fff;border-radius:999px;border:0;font-weight:700}
+main.checkout-container #couponApply:disabled{background:#b9c6c0}
+main.checkout-container .order-card{display:block!important}
+main.checkout-container .order-card .card-top{display:flex!important}
+main.checkout-container .order-card .package-card{display:block!important}
+main.checkout-container .order-card .summary-lines{display:block!important}
+main.checkout-container .package-card{border:1px solid #e3e8e6;border-radius:12px;padding:14px;background:#fff}
+main.checkout-container .summary-lines>div{display:flex;justify-content:space-between;padding:6px 0;color:#33424e}
+main.checkout-container .package-total{border-top:1px dashed #cfdad4;margin-top:6px;padding-top:10px;font-size:17px}
+main.checkout-container .bayana{border-radius:12px;overflow:hidden;margin-top:14px}
+main.checkout-container .bayana-head{background:linear-gradient(90deg,#065f46,#16a34a);color:#fff}
+main.checkout-container .button-primary{background:#16a34a;color:#fff;border:0;border-radius:999px;font-weight:700}
+.bottom-bar .mkz-guarantees{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;color:#33424e;padding:8px 0 2px}
+.bottom-bar #bottomAction{background:#16a34a!important;color:#fff;border-radius:999px;font-weight:700}
+@media(min-width:761px){
+ main.checkout-container .checkout-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 400px;gap:0 20px;align-items:start}
+ main.checkout-container .checkout-left,main.checkout-container .checkout-right{display:contents!important}
+ main.checkout-container #addressCard{grid-column:1;grid-row:1}
+ main.checkout-container #paymentCard{grid-column:1;grid-row:2;min-height:0!important}
+ main.checkout-container .mkz-delivery{grid-column:1;grid-row:3}
+ main.checkout-container .mkz-return{grid-column:1;grid-row:4}
+ main.checkout-container .coupon-card{grid-column:1;grid-row:5}
+ main.checkout-container .order-card{grid-column:2;grid-row:1;position:sticky;top:14px;align-self:start}
+}
+@media(max-width:760px){
+ main.checkout-container{padding:12px 10px 16px}
+ main.checkout-container .checkout-card{padding:14px}
+ main.checkout-container .checkout-layout{display:block}
+ .bottom-bar .mkz-guarantees{gap:8px;font-size:11px}
+}
+@media(min-width:761px){
+ main.checkout-container #paymentCard{display:block!important;height:auto!important}
+ main.checkout-container #paymentCard .payment-options{display:block!important;flex:none!important}
+ main.checkout-container #paymentCard .payment-options>label{flex:none!important;min-height:64px}
+ main.checkout-container .checkout-layout{align-items:start!important}
+}
+
+@media(min-width:761px){main.checkout-container .checkout-layout{grid-template-rows:auto auto auto auto auto!important}}
