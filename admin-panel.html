@@ -665,6 +665,17 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .headright{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #panelWho{font-size:13px;color:#8a6a5f;font-weight:700}
 #logoutBtn{padding:9px 18px;border:1.5px solid #3B0B14;border-radius:999px;background:#fff;color:#3B0B14;font-weight:700;cursor:pointer}
+.myacct{position:relative}
+#myAcctBtn{width:44px;height:44px;border-radius:50%;border:2px solid #D89C7E;background:#3B0B14;color:#fff;font-weight:800;font-size:17px;cursor:pointer;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center}
+#myAcctBtn img{width:100%;height:100%;object-fit:cover;display:block}
+#myAcctMenu{position:absolute;right:0;top:52px;width:240px;background:#fff;border:1px solid #f3e7de;border-radius:18px;box-shadow:0 18px 50px rgba(59,11,20,.18);padding:10px;z-index:150}
+#myAcctMenu .who{padding:10px 12px;border-bottom:1px solid #f3e7de;margin-bottom:6px}
+#myAcctMenu .who b{color:#3B0B14;display:block;font-size:16px}
+#myAcctMenu .who span{color:#8a6a5f;font-size:13px}
+#myAcctMenu button{display:block;width:100%;text-align:left;background:none;border:none;padding:12px;border-radius:12px;font-size:15px;font-weight:700;color:#3B0B14;cursor:pointer}
+#myAcctMenu button:hover{background:#FAF7F4}
+#myAcctMenu #logoutBtn{color:#a11;border:none;padding:12px;width:100%;text-align:left;background:none;border-radius:12px}
+@media(max-width:760px){.headright{flex-wrap:nowrap;width:100%}.headright .langswitch{flex:1;width:auto}.headright .langswitch button{width:auto;flex:1}}
 .big{grid-template-columns:1fr 1fr 1fr}
 @media(max-width:640px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}}
 .usersbox{background:#fff;border:1px solid #f3e7de;border-radius:20px;padding:24px;margin-bottom:20px}
@@ -698,10 +709,21 @@ body button,body a,body [role="button"],body [onclick]{cursor:pointer}
 </div>
 
 <header><div class="headwrap"><img class="safaword" src="assets/safa-wordmark-panel.webp" alt="Safa">
-<div class="headright"><span id="panelWho"></span><button id="logoutBtn" class="hidden">Logout</button>
+<div class="headright">
 <div class="langswitch" id="langSwitch" role="group" aria-label="Language">
 <button data-lang="en" class="on">English</button>
 <button data-lang="ur">Roman Urdu</button>
+</div>
+<div class="myacct hidden" id="myAcct">
+<button id="myAcctBtn" aria-label="My Account" title="My Account"><span id="myAcctInitial">S</span></button>
+<div id="myAcctMenu" class="hidden">
+<div class="who"><b id="menuWhoName">My Account</b><span id="panelWho"></span></div>
+<button id="menuPicture">Change picture</button>
+<button id="menuSettings">Settings</button>
+<button id="menuUsers">User permissions</button>
+<button id="logoutBtn">Logout</button>
+</div>
+<input type="file" id="myAcctFile" accept="image/*" class="hidden">
 </div>
 </div></div></header>
 <main>
@@ -808,6 +830,10 @@ body button,body a,body [role="button"],body [onclick]{cursor:pointer}
 </div>
 </div>
 </section>
+<section id="secSettings" class="hidden">
+<div class="usersbox"><h3>Settings</h3><p>Panel ki language chuno.</p>
+<div class="langswitch" id="settingsLang"><button data-lang="en">English</button><button data-lang="ur">Roman Urdu</button></div>
+</div></section>
 </main><div id="mobileDetail" class="hidden" role="dialog" aria-modal="true"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* ================= LANGUAGE ================= */
@@ -2745,7 +2771,11 @@ applyView=function(){
  origApplyView();
  var isOwner=(panelRole==='owner');
  document.getElementById('bigTabs').classList.toggle('hidden',!isOwner);
- document.getElementById('tabUsers').classList.toggle('hidden',!isOwner);
+ document.getElementById('tabUsers').classList.add('hidden');
+ document.getElementById('menuSettings').classList.toggle('hidden',!isOwner);
+ document.getElementById('menuUsers').classList.toggle('hidden',!isOwner);
+ document.getElementById('secSettings').classList.toggle('hidden',!(tab==='settings'&&isOwner));
+ if(tab==='settings'&&isOwner){document.getElementById('secOrders').classList.add('hidden');document.getElementById('secProducts').classList.add('hidden');}
  if(tab==='users'&&isOwner){
   document.getElementById('secOrders').classList.add('hidden');
   document.getElementById('secProducts').classList.add('hidden');
@@ -2799,7 +2829,10 @@ function enterPanel(me){
  panelRole=me.role;panelName=me.name||'';
  role=me.role;
  hideLogin();
- document.getElementById('logoutBtn').classList.remove('hidden');
+ document.getElementById('myAcct').classList.remove('hidden');
+ document.getElementById('menuWhoName').textContent=panelName||'My Account';
+ document.getElementById('myAcctInitial').textContent=(panelName||'S').charAt(0).toUpperCase();
+ applyMyPicture();
  document.getElementById('panelWho').textContent=panelName
   +(me.role==='owner'?' · Owner':(me.role==='orders'?' · Orders only':' · Products only'));
  if(me.role==='orders'){tab='orders';dateRange='today';}
@@ -2832,10 +2865,59 @@ document.getElementById('logoutBtn').onclick=function(){
  savePanelToken('');
  panelRole='';panelName='';
  orders=[];snapshotOrders();renderOrders();
- document.getElementById('logoutBtn').classList.add('hidden');
+ document.getElementById('myAcct').classList.add('hidden');
+ document.getElementById('myAcctMenu').classList.add('hidden');
  document.getElementById('panelWho').textContent='';
  showLogin('');
 };
+
+/* --- My Account dropdown + picture (2026-12-17) --- */
+function applyMyPicture(){
+ try{var pic=localStorage.getItem('safa-panel-picture');
+  var btn=document.getElementById('myAcctBtn');
+  if(pic){btn.innerHTML='<img src="'+pic+'" alt="">';}
+ }catch(e){}
+}
+document.getElementById('myAcctBtn').onclick=function(e){
+ e.stopPropagation();
+ document.getElementById('myAcctMenu').classList.toggle('hidden');
+};
+document.addEventListener('click',function(e){
+ var m=document.getElementById('myAcctMenu');
+ if(m&&!m.classList.contains('hidden')&&!document.getElementById('myAcct').contains(e.target))m.classList.add('hidden');
+});
+document.getElementById('menuUsers').onclick=function(){
+ document.getElementById('myAcctMenu').classList.add('hidden');
+ tab='users';applyView();loadUsers();
+};
+document.getElementById('menuSettings').onclick=function(){
+ document.getElementById('myAcctMenu').classList.add('hidden');
+ tab='settings';applyView();
+ document.querySelectorAll('#settingsLang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===lang);});
+};
+document.querySelectorAll('#settingsLang button').forEach(function(b){
+ b.onclick=function(){lang=b.dataset.lang;applyLang();
+  document.querySelectorAll('#settingsLang button').forEach(function(x){x.classList.toggle('on',x.dataset.lang===lang);});};
+});
+document.getElementById('menuPicture').onclick=function(){
+ document.getElementById('myAcctMenu').classList.add('hidden');
+ document.getElementById('myAcctFile').click();
+};
+document.getElementById('myAcctFile').onchange=function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ var img=new Image();
+ img.onload=function(){
+  var c=document.createElement('canvas');c.width=160;c.height=160;
+  var side=Math.min(img.width,img.height);
+  c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,160,160);
+  try{localStorage.setItem('safa-panel-picture',c.toDataURL('image/jpeg',0.85));}catch(e){}
+  applyMyPicture();showToast('Picture lag gayi');
+  URL.revokeObjectURL(img.src);
+ };
+ img.src=URL.createObjectURL(f);
+ this.value='';
+};
+applyMyPicture();
 
 /* boot: purane panel-working orders asal list mein na aayen */
 orders=[];snapshotOrders();renderOrders();
