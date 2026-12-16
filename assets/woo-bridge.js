@@ -190,11 +190,13 @@
 
   function placeCodOrder(lines, billing, couponCode) {
     var couponNote = '';
+    var couponCancelled = false;
     var items = [];
     return voucherGate(couponCode, billing).then(function (used) {
       if (used) {
         // Voucher cancel, order aage: total voucher ke baghair banta hai.
         couponNote = VOUCHER_USED_MSG;
+        couponCancelled = true;
         couponCode = '';
       }
       billing = voucherNote(couponCode, billing);
@@ -244,22 +246,40 @@
       // (form mein optional hai) to phone se guest email bana kar bhejo,
       // warna COD order reject ho jata tha aur customer ko pata bhi nahi chalta tha.
       addr.email = billing.email || ('guest-' + String(billing.phone || '').replace(/\D/g, '') + '@safastudio.pk');
-      return api('/checkout', {
-        method: 'POST',
-        body: {
-          billing_address: addr,
-          shipping_address: addr,
-          payment_method: 'cod',
-          payment_data: [],
-          create_account: false,
-          customer_note: billing.note || ''
-        }
+      function doCheckout(note) {
+        return api('/checkout', {
+          method: 'POST',
+          body: {
+            billing_address: addr,
+            shipping_address: addr,
+            payment_method: 'cod',
+            payment_data: [],
+            create_account: false,
+            customer_note: note || ''
+          }
+        });
+      }
+      return doCheckout(billing.note || '').catch(function (err) {
+        // Backend checkout par bhi voucher rokta hai (safa_voucher_used):
+        // voucher-check se bach bhi jaye to order yahan ruk jata tha.
+        // Qanoon wahi hai: voucher cancel, order voucher ke baghair lage.
+        var code = err && err.data && err.data.code;
+        var msg = String((err && err.message) || '');
+        if (!couponCode || (code !== 'safa_voucher_used' && msg.indexOf('voucher pehle use') === -1)) throw err;
+        couponNote = VOUCHER_USED_MSG;
+        couponCancelled = true;
+        var cleanNote = String(billing.note || '').replace('Voucher ' + couponCode + ' used (one-time).', '').trim();
+        return api('/cart/remove-coupon', { method: 'POST', body: { code: couponCode } })
+          .catch(function () { return null; })
+          .then(function () { return doCheckout(cleanNote); });
       });
     }).then(function (order) {
       return {
         number: order.order_number || order.order_id || order.id || '',
         id: order.order_id || order.id || '',
         couponNote: couponNote,
+        couponCancelled: couponCancelled,
+        total: order.totals && Number(order.totals.total_price) > 0 ? Number(order.totals.total_price) : null,
         raw: order
       };
     });
@@ -280,26 +300,44 @@
         couponCode = '';
       }
       billing = voucherNote(couponCode, billing);
-      return fetchT(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        items: (lines || []).map(function (l) {
-          return { sku: l.id, qty: Math.max(1, Math.floor(l.qty) || 1) };
-        }),
-        billing: billing || {},
-        coupon: couponCode || '',
-        method: method || 'jazzcash',
-        partial: partial || null
-      })
-      }, 25000).then(function (res) {
-        return res.json().then(function (data) {
-          if (!res.ok || !data || !data.number) {
-            throw new Error((data && data.message) || ('Order error ' + res.status));
-          }
-          if (couponNote) data.couponNote = couponNote;
-          return data;
+      function sendManual(coupon, bill) {
+        return fetchT(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            items: (lines || []).map(function (l) {
+              return { sku: l.id, qty: Math.max(1, Math.floor(l.qty) || 1) };
+            }),
+            billing: bill || {},
+            coupon: coupon || '',
+            method: method || 'jazzcash',
+            partial: partial || null
+          })
+        }, 25000).then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok || !data || !data.number) {
+              var err = new Error((data && data.message) || ('Order error ' + res.status));
+              err.data = data;
+              throw err;
+            }
+            return data;
+          });
         });
+      }
+      return sendManual(couponCode, billing).catch(function (err) {
+        // Backend voucher rok de to voucher cancel karke order dobara
+        // bhejo, order kabhi na ruke (COD wala hi qanoon).
+        var code = err && err.data && err.data.code;
+        var msg = String((err && err.message) || '');
+        if (!couponCode || (code !== 'safa_voucher_used' && msg.indexOf('voucher pehle use') === -1)) throw err;
+        couponNote = VOUCHER_USED_MSG;
+        var cleanBilling = Object.assign({}, billing, {
+          note: String(billing.note || '').replace('Voucher ' + couponCode + ' used (one-time).', '').trim()
+        });
+        return sendManual('', cleanBilling);
+      }).then(function (data) {
+        if (couponNote) data.couponNote = couponNote;
+        return data;
       });
     });
   }
