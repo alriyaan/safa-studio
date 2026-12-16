@@ -729,3 +729,26 @@
   #paymentCard .wallet-main-icon{width:40px!important;height:40px!important;flex:0 0 40px!important;padding:0!important;box-sizing:border-box!important;display:grid!important;place-items:center!important}
   #paymentCard .payment-options>label .wallet-main-icon img{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;min-height:0!important;object-fit:contain!important;object-position:center!important;transform:translate(-1px,-0.25px)!important;margin:0!important}
 }
+
+/* Upar wali bar ka selected logo centre + neeche wala box align
+   (2026-12-17 user wazahat: neeche teen selection wali line theek hai,
+   masla sab se upar wali bar ka hai jahan selected method ki picture
+   show hoti hai; JazzCash logo wahan centre mein nahi lagta tha.
+   Wajah: jazz.png ke gird khaali jagah bohat hai, 40px dabbe mein
+   rang wala hissa sirf 22px banta tha jabke Easypaisa/U Paisa 34-36px,
+   is liye chhota aur hata hua lagta tha. Ab JazzCash logo scale karke
+   rang wala hissa ~32px, bilkul centre. Baqi logos ke naape hue chhote
+   farq bhi centre kiye. Neeche wala bottom box upar walay boxes se
+   dono taraf align nahi tha (PC par 10px andar, desktop-view par 8px
+   bahar); ab chauraai upar walay container jitni, kinariyan barabar
+   line mein, scrollbar ki chauraai --safa-sbw se minus hoti hai.
+   Sirf desktop min-width:761px, mobile 390 nahi chhera. */
+@media(min-width:761px){
+  #paymentCard .payment-options>label .wallet-main-icon img{transform:none!important}
+  #paymentCard .payment-options>label .wallet-main-icon img[src*="jazz.png"]{transform:translate(-0.53px,-0.5px) scale(1.45)!important}
+  #paymentCard .payment-options>label .wallet-main-icon img[src*="easy.png"]{transform:translate(-0.8px,0px)!important}
+  #paymentCard .payment-options>label .wallet-main-icon img[src*="upaisa.jpg"]{transform:translate(-0.5px,-1.1px)!important}
+  #paymentCard .bank-icon-desktop{transform:translate(-0.5px,-0.65px)!important}
+  #paymentCard .cod-hand-icon{transform:translate(-0.5px,0.5px)!important}
+  .bottom-bar{width:min(1220px,calc(100% - 48px - var(--safa-sbw,0px)))!important;left:50%!important;right:auto!important;transform:translateX(calc(-50% - var(--safa-sbw,0px) / 2))!important}
+}
