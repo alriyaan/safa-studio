@@ -23,7 +23,7 @@
 button,a,[role="button"],.card,.chip,.dchip,.row,.big button,label{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 button::-moz-focus-inner{border:0}
-header{border-bottom:1px solid #f3e7de}
+header{border-bottom:1px solid #f3e7de;position:relative;z-index:80;background:#fff}
 .headwrap{max-width:1280px;margin:0 auto;padding:16px 44px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
 .safaword{height:56px;width:auto;display:block;flex:none;margin-left:26px}
 .headright{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -696,14 +696,35 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 #myAcctMenu button:hover{background:#FAF7F4}
 #myAcctMenu #logoutBtn{color:#a11;border:none;padding:12px;width:100%;text-align:left;background:none;border-radius:12px}
 @media(max-width:760px){.headright{flex-wrap:nowrap;width:100%}.headright .langswitch{flex:1;width:auto}.headright .langswitch button{width:auto;flex:1}}
-.big{grid-template-columns:1fr 1fr 1fr}
-@media(max-width:640px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}}
+/* Orders aur Products do bari pattiyan, aadhi aadhi poori width, Design B */
+.big{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .usersbox{background:#fff;border:1px solid #f3e7de;border-radius:20px;padding:24px;margin-bottom:20px}
 .usersbox h3{color:#3B0B14;margin:0 0 6px}
 .usersbox p{color:#8a6a5f;font-size:14px;margin:0 0 16px}
 .userrow{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid #f3e7de}
 .userrow b{color:#3B0B14;font-size:16px}
 .userrole{flex:1;color:#8a6a5f;font-size:14px}
+/* User permissions rangdaar: Safa burgundy + rose gold */
+#secUsers .usersbox{background:linear-gradient(180deg,#fff8f3,#fff);border:1.5px solid #ecd9c9;box-shadow:0 10px 28px rgba(59,11,20,.08)}
+#secUsers .usersbox h3{font-size:24px;background:linear-gradient(90deg,#3B0B14,#7a2436);-webkit-background-clip:text;background-clip:text;color:transparent}
+#secUsers .usersbox p{font-size:15px;color:#7a5a4e}
+#secUsers .userrow{background:#fff;border:1.5px solid #f0ddd0;border-left:6px solid #D89C7E;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(59,11,20,.06)}
+#secUsers .userrow.owner{border-left-color:#3B0B14;background:linear-gradient(90deg,#fdf1e7,#fff)}
+#secUsers .userrow.orders{border-left-color:#1d6fb8}
+#secUsers .userrow.products{border-left-color:#1c7a3d}
+#secUsers .uavatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;background:linear-gradient(135deg,#3B0B14,#7a2436)}
+#secUsers .userrow.orders .uavatar{background:linear-gradient(135deg,#1d6fb8,#4aa3df)}
+#secUsers .userrow.products .uavatar{background:linear-gradient(135deg,#1c7a3d,#43b06a)}
+#secUsers .userrow b{font-size:18px}
+#secUsers .userrole{flex:1}
+#secUsers .rbadge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.02em}
+#secUsers .rbadge.owner{background:#3B0B14;color:#f3c9a8}
+#secUsers .rbadge.orders{background:#e1f0fb;color:#14568f}
+#secUsers .rbadge.products{background:#e2f4e7;color:#14632f}
+#secUsers .nuform label{font-size:14px}
+#secUsers .nuform input,#secUsers .nuform select{border-color:#e3c3ab;background:#fff8f3;font-size:16px;padding:13px}
+#secUsers #nuAdd{background:linear-gradient(90deg,#3B0B14,#7a2436);color:#ffe9d6;border:none;padding:14px 22px;font-size:16px;border-radius:14px}
 .usersempty{color:#8a6a5f}
 .nuform{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end}
 .nuform label{font-size:13px;font-weight:700;color:#3B0B14}
@@ -728,7 +749,7 @@ body button,body a,body [role="button"],body [onclick]{cursor:pointer}
 </div>
 </div>
 
-<header><div class="headwrap"><img class="safaword" src="assets/safa-wordmark-panel.webp" alt="Safa">
+<header><div class="headwrap"><img class="safaword" id="safaHome" src="assets/safa-wordmark-panel.webp" alt="Safa" title="Home" role="button" style="cursor:pointer">
 <div class="headright">
 <div class="langswitch" id="langSwitch" role="group" aria-label="Language">
 <button data-lang="en" class="on">English</button>
@@ -739,8 +760,8 @@ body button,body a,body [role="button"],body [onclick]{cursor:pointer}
 <div id="myAcctMenu" class="hidden">
 <div class="who"><b id="menuWhoName">My Account</b><span id="panelWho"></span></div>
 <button id="menuPicture">Change picture</button>
-<button id="menuSettings">Settings</button>
 <button id="menuUsers">User permissions</button>
+<button id="menuSettings">Settings</button>
 <button id="logoutBtn">Logout</button>
 </div>
 <input type="file" id="myAcctFile" accept="image/*" class="hidden">
@@ -2863,13 +2884,21 @@ applyView=function(){
 document.getElementById('tabUsers').onclick=function(){tab='users';applyView();loadUsers();};
 
 function loadUsers(){
+ function card(id,role,label,del){
+  return '<div class="userrow '+role+'"><span class="uavatar">'+esc(String(id||'?').charAt(0).toUpperCase())+'</span>'
+   +'<b>'+esc(id)+'</b>'
+   +'<span class="userrole"><span class="rbadge '+role+'">'+label+'</span></span>'
+   +(del?'<button class="btn ghost" onclick="deleteUser(\''+esc(id)+'\')">Delete</button>':'')
+   +'</div>';
+ }
  panelFetch('/users').then(function(data){
-  var rows=(data.users||[]).map(function(u){
-   return '<div class="userrow"><b>'+esc(u.id)+'</b>'
-    +'<span class="userrole">'+(u.role==='orders'?'Orders only':'Products only')+'</span>'
-    +'<button class="btn ghost" onclick="deleteUser(\''+esc(u.id)+'\')">Delete</button></div>';
-  }).join('');
-  document.getElementById('usersList').innerHTML=rows||'<p class="usersempty">Abhi koi staff login nahi hai. Neeche se pehla login banao.</p>';
+  var rows=card(panelName||'safa','owner','Owner',false)
+   +(data.users||[]).map(function(u){
+    return card(u.id,u.role==='orders'?'orders':'products',
+     u.role==='orders'?'Orders only':'Products only',true);
+   }).join('');
+  document.getElementById('usersList').innerHTML=rows
+   +((data.users&&data.users.length)?'':'<p class="usersempty">Abhi koi staff login nahi hai. Neeche se pehla login banao.</p>');
  }).catch(function(err){showToast(err.message);});
 }
 function createUser(){
@@ -2973,6 +3002,17 @@ document.addEventListener('click',function(e){
 document.getElementById('menuUsers').onclick=function(){
  document.getElementById('myAcctMenu').classList.add('hidden');
  tab='users';applyView();loadUsers();
+};
+/* Safa logo par click: kisi bhi page se panel home (Orders/Products) */
+document.getElementById('safaHome').onclick=function(){
+ document.getElementById('myAcctMenu').classList.add('hidden');
+ openOrder=null;openProduct=null;mobileDetail=null;
+ var md=document.getElementById('mobileDetail');
+ if(md){md.classList.add('hidden');md.innerHTML='';}
+ document.body.classList.remove('mdopen');
+ tab=(panelRole==='products')?'products':'orders';
+ applyView();renderOrders();renderProducts();
+ window.scrollTo(0,0);
 };
 document.getElementById('menuSettings').onclick=function(){
  document.getElementById('myAcctMenu').classList.add('hidden');
