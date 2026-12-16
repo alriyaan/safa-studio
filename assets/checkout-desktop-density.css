@@ -672,3 +672,22 @@
 @media(min-width:761px) and (pointer:fine){
   #paymentCard .wallet-squares{padding-left:100px!important}
 }
+
+/* Payment spacing double + JazzCash logo centre + upar box standard
+   + Bayana icons standard (2026-12-17 user order, sirf PC pointer:fine,
+   mobile nahi chhera): wallet squares ke darmiyan gap 14px tha, saath
+   saath lage thay, ab double 28px, boxes 56x56 waisay hi. Upar dot
+   wala JazzCash box 40x44 chhota tha aur logo centre se 4px right /
+   2px neeche tha; ab box neeche U Paisa square jitna 56x56, logo
+   44x44 bilkul centre. Bayana icons bohat baray thay (Easypaisa
+   96px, U Paisa 84px chaura), ab yahi standard style: JazzCash
+   40x40, Easypaisa 64px, U Paisa 56px, Bank 36x36, sab centre. */
+@media(min-width:761px) and (pointer:fine){
+  #paymentCard .wallet-squares{gap:28px!important}
+  #paymentCard .wallet-main-icon{width:56px!important;height:56px!important;flex:0 0 56px!important;padding:5px!important;box-sizing:border-box!important;display:grid!important;place-items:center!important}
+  #paymentCard .payment-options>label .wallet-main-icon img{width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important;min-height:0!important;object-fit:contain!important;transform:none!important;margin:0!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="jazzcash"] img{width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="easypaisa"] img{width:64px!important;height:auto!important;max-width:64px!important;max-height:24px!important}
+  #paymentCard.bayana-open .bayana-method-card[data-method="upaisa"] img{width:56px!important;height:auto!important;max-width:56px!important;max-height:24px!important}
+  #paymentCard.bayana-open .bayana-method-card.bank img{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important}
+}
