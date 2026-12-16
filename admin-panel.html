@@ -1077,7 +1077,7 @@ var toastTimer=null;
 function openShot(src,i){if(i!==undefined&&i!==null&&orders[i]){addHist(orders[i],'shotview');persistOrders();}var d=document.createElement('div');d.className='shotlight';d.id='shotLight';d.innerHTML='<button class="shotclose" aria-label="Close" onclick="closeShot()">✕</button><img src="'+src+'" alt="">';d.onclick=function(e){if(e.target===d)closeShot();};document.body.appendChild(d);}
 function closeShot(){var d=document.getElementById('shotLight');if(d)d.remove();}
 function showToast(msg){
- var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
+ var el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');
  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},2600);
 }
 
@@ -2316,7 +2316,7 @@ function renderProducts(){
  });
  document.getElementById('productsBody').innerHTML=h;
  document.getElementById('productsEmpty').classList.toggle('hidden',list.length>0);
- document.getElementById('productCount').textContent=
+ var _pc=document.getElementById('productCount');if(_pc)_pc.textContent=
   t('countLine').replace('{n}',list.length).replace('{total}',products.length)
   +(stockFilter==='low'?' — '+t('pCardLow'):'')
   +(stockFilter==='out'?' — '+t('pCardOut'):'')
@@ -2585,7 +2585,7 @@ document.querySelectorAll('#roleSwitch button').forEach(function(b){
   b.classList.add('on');role=b.dataset.role;applyView();
  };
 });
-function setText(id,key){document.getElementById(id).textContent=t(key);}
+function setText(id,key){var e=document.getElementById(id);if(e)e.textContent=t(key);}
 function applyLang(){
  closeHistory();closeReason();
  document.documentElement.lang=(lang==='ur'?'ur':'en');
@@ -2847,10 +2847,10 @@ function enterPanel(me){
  me={role:panelRole,name:panelName};
  hideLogin();
  document.getElementById('myAcct').classList.remove('hidden');
- document.getElementById('menuWhoName').textContent=panelName||'My Account';
- document.getElementById('myAcctInitial').textContent=(panelName||'S').charAt(0).toUpperCase();
+ var _mw=document.getElementById('menuWhoName');if(_mw)_mw.textContent=panelName||'My Account';
+ var _mi=document.getElementById('myAcctInitial');if(_mi)_mi.textContent=(panelName||'S').charAt(0).toUpperCase();
  applyMyPicture();
- document.getElementById('panelWho').textContent=panelName
+ var _pw=document.getElementById('panelWho');if(_pw)_pw.textContent=panelName
   +(me.role==='owner'?' · Owner':(me.role==='orders'?' · Orders only':' · Products only'));
  if(me.role==='orders'){tab='orders';dateRange='today';}
  if(me.role==='products'){tab='products';}
@@ -2885,7 +2885,7 @@ document.getElementById('logoutBtn').onclick=function(){
  orders=[];snapshotOrders();renderOrders();
  document.getElementById('myAcct').classList.add('hidden');
  document.getElementById('myAcctMenu').classList.add('hidden');
- document.getElementById('panelWho').textContent='';
+ var _pw2=document.getElementById('panelWho');if(_pw2)_pw2.textContent='';
  showLogin('');
 };
 
@@ -2893,7 +2893,7 @@ document.getElementById('logoutBtn').onclick=function(){
 function applyMyPicture(){
  try{var pic=localStorage.getItem('safa-panel-picture');
   var btn=document.getElementById('myAcctBtn');
-  if(pic){btn.innerHTML='<img src="'+pic+'" alt="">';}
+  if(pic){btn.innerHTML='<span id="myAcctInitial" style="display:none"></span><img src="'+pic+'" alt="">';}
  }catch(e){}
 }
 document.getElementById('myAcctBtn').onclick=function(e){
