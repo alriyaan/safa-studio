@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-new-order9 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-city-optional10 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
@@ -2959,7 +2959,7 @@ function loadBackendProducts(){
 }
 function loadBackendOrders(){
  /* Naya qanoon (2026-12-17): seed 13 orders hamesha, aur backend
-    se sirf wo naye asal orders juden jin ka naam aur city asal ho
+    se sirf wo naye asal orders juden jin ka naam asal ho (city backend bhejta hi nahi, lazmi nahi)
     aur jo 17 December 2026 ya us ke baad ke hon. User ka abhi
     lagaya COD order (naam Chaudhary, number 1190) New tag ke
     saath sab se upar dikhega. Manual/undefined aur purane test
@@ -3003,16 +3003,21 @@ function loadBackendOrders(){
    var nm=String(o.name||'').trim().toLowerCase();
    var badName=(!nm||nm==='undefined'||nm==='null'
     ||nm.indexOf('undefined')>=0||nm.indexOf('manual')===0);
-   /* Undefined city walay orders bhi khatam: ye backend ke test
-      orders hain jo panel ne khud jod liye thay, kisi asal
-      customer ke nahi. Undefined naam ya undefined city wala
-      order panel mein kabhi na dikhe, gintee mein bhi na aaye. */
+   /* Asal wajah (backend parh kar mili): backend orders route
+      city ka field bhejta hi nahi. Naam customer.name mein,
+      number number field mein, tareekh date mein aati hai.
+      Panel city lazmi maangta tha, is liye naam walay asal
+      order bhi ruk gaye. Ab city lazmi nahi: naam asal ho to
+      order jud jayega, city booking ke andar se mil jaye to
+      wo, warna khaali dikhegi. Sirf 'undefined' likhi city
+      bahar rahegi. */
    if(!o.city||String(o.city).trim().toLowerCase()==='undefined'){
     var cb=o.billing||o.shipping||o.address||o.customer||{};
     o.city=cb.city||o.billing_city||o.shipping_city||o.cityName||o.city_name||'';
    }
    var ct=String(o.city||'').trim().toLowerCase();
-   var badCity=(!ct||ct==='undefined'||ct==='null'||ct.indexOf('undefined')>=0);
+   var badCity=(ct==='undefined'||ct==='null'||ct.indexOf('undefined')>=0);
+   if(badCity)o.city='';
    /* Tareekh ki shart Pakistan waqt se: 17 Dec 2026 raat 12 baje PKT
       = 16 Dec 19:00 UTC. Backend tareekh UTC mein bheje to user ka
       17 Dec subah wala order 16 Dec dikhta tha aur ruk jata tha.
@@ -3063,6 +3068,14 @@ function loadBackendOrders(){
     'completed':'Delivered','complete':'Delivered',
     'cancelled':'Cancelled','canceled':'Cancelled','refunded':'Cancelled'})[bs]||'New';
    if(!o.pay)o.pay=o.paymentMethod||o.payment_method||'COD';
+   /* Backend phone customer ke andar bhejta hai, time bhejta hi
+      nahi: khaali field 'undefined' ban kar na dikhe. */
+   var cu=o.customer||o.billing||{};
+   if(!o.phone)o.phone=cu.phone||o.billing_phone||'';
+   o.alt=o.alt||'';o.email=o.email||cu.email||'';
+   o.house=o.house||cu.address||'';o.area=o.area||'';
+   if(!o.time&&d&&!isNaN(d))o.time=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+   o.time=o.time||'';
    ensureHistory(o);
    return o;
   });
