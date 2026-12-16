@@ -851,7 +851,17 @@ body button,body a,body [role="button"],body [onclick]{cursor:pointer}
 </div>
 </section>
 <section id="secSettings" class="hidden">
-<div class="usersbox"><h3>Settings</h3><p>Panel ki language chuno.</p>
+<div class="usersbox"><h3>Settings</h3>
+<p>Apna admin ID aur password yahan se badlo. Password khaali chhoro to purana password rahega, sirf ID badlega.</p>
+<div class="nuform">
+<label>Current ID<input id="setCurrentId" readonly></label>
+<label>Naya ID<input id="setNewId" placeholder="naya ID likho" autocomplete="off"></label>
+<label>Naya password<input id="setNewPass" type="password" placeholder="khaali chhoro to purana rahega" autocomplete="new-password"></label>
+<label>Confirm password<input id="setConfirmPass" type="password" placeholder="naya password dobara likho" autocomplete="new-password"></label>
+<button class="btn dark" id="setSave">Save</button>
+</div>
+<p id="setMsg" class="hidden" style="margin-top:12px;font-weight:600"></p>
+<p style="margin-top:22px">Panel ki language chuno.</p>
 <div class="langswitch" id="settingsLang"><button data-lang="en">English</button><button data-lang="ur">Roman Urdu</button></div>
 </div></section>
 </main><div id="mobileDetail" class="hidden" role="dialog" aria-modal="true"></div><div id="toast" role="status" aria-live="polite"></div>
@@ -2713,6 +2723,11 @@ function showLogin(msg){
 function hideLogin(){var ov=document.getElementById('loginOverlay');if(ov)ov.classList.add('hidden');}
 
 /* --- orders backend sync: persistOrders ab backend ko bhejta hai --- */
+/* Panel ka apna data (70 products, panel orders, costs, stock) waisa ka
+   waisa rehta hai. Sirf password laga hai, data nahi badla. Backend se
+   asal order aaye to wo panel orders ke saath jud jata hai, panel ka
+   data mit-ta nahi. */
+var panelOrders=orders.slice();
 var orderSnapshot={};
 function orderSyncFields(o){
  return JSON.stringify({s:o.status,c:o.courier||'',tr:o.track||'',
@@ -2725,6 +2740,8 @@ function snapshotOrders(){
 }
 var origPersistOrders=persistOrders;
 persistOrders=function(){
+ /* panel orders ki changes isi browser mein save rahen, pehle ki tarah */
+ try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders.filter(function(o){return !o.wcId;})));}catch(e){}
  if(!panelToken||!panelRole)return;
  orders.forEach(function(o){
   if(!o.wcId)return;
@@ -2760,7 +2777,7 @@ persistProducts=function(){
 
 function loadBackendOrders(){
  return panelFetch('/orders').then(function(data){
-  orders=(data.orders||[]).map(function(o){
+  var backend=(data.orders||[]).map(function(o){
    var d=o.dateISO?new Date(o.dateISO+'T12:00:00'):new Date();
    o.daysAgo=Math.max(0,Math.round((startOfDay(new Date())-startOfDay(d))/86400000));
    o.items=(o.items||[]).map(function(it){
@@ -2770,25 +2787,46 @@ function loadBackendOrders(){
    ensureHistory(o);
    return o;
   });
+  /* backend ke asal orders upar, panel ke orders neeche waisay ke waisay */
+  var seen={};
+  backend.forEach(function(o){if(o.wcId)seen[o.wcId]=1;});
+  orders=backend.concat(panelOrders.filter(function(o){return !(o.wcId&&seen[o.wcId]);}));
   snapshotOrders();
   renderOrders();
  }).catch(function(err){
-  orders=[];snapshotOrders();renderOrders();
+  /* backend na mile to bhi panel ka data dikhta rahe, khaali na ho */
+  orders=panelOrders.slice();snapshotOrders();renderOrders();
   showToast('Orders backend se nahi aaye: '+err.message);
  });
 }
 function loadBackendProducts(){
  return panelFetch('/products').then(function(data){
-  if(data.products&&data.products.length){
-   products=data.products;
-   productsHash=JSON.stringify(products);
-  }else{
-   /* pehli dafa: maujooda panel data backend mein seed kar do */
-   productsHash='';
-   persistProducts();
-  }
+  var backend=(data.products&&data.products.length)?data.products:[];
+  /* panel ke 70 products waisay ke waisay: koi ghayab ho to asal
+     list se wapas lao, backend mein sirf naye products hon to wo
+     saath jud jayen, panel wali values backend se na dabain */
+  var byId={};
+  products.forEach(function(p){byId[String(p.id||p.sku||p.name)]=p;});
+  SITE_PRODUCTS.forEach(function(sp){
+   var cur=byId[String(sp.id)];
+   if(!cur){var copy=JSON.parse(JSON.stringify(sp));products.push(copy);byId[String(sp.id)]=copy;}
+   else{
+    if(!cur.img)cur.img=sp.img;
+    if(cur.cost===undefined||cur.cost===null||cur.cost==='')cur.cost=sp.cost;
+    if(cur.stock===undefined||cur.stock===null)cur.stock=sp.stock;
+    if(cur.price===undefined||cur.price===null)cur.price=sp.price;
+    if(cur.sale===undefined||cur.sale===null)cur.sale=sp.sale;
+   }
+  });
+  backend.forEach(function(bp){
+   var key=String(bp.id||bp.sku||bp.name);
+   if(!byId[key]){products.push(bp);byId[key]=bp;}
+  });
+  productsHash='';
+  persistProducts();
   renderProducts();
  }).catch(function(err){
+  renderProducts();
   showToast('Products backend se nahi aaye: '+err.message);
  });
 }
@@ -2939,7 +2977,39 @@ document.getElementById('menuUsers').onclick=function(){
 document.getElementById('menuSettings').onclick=function(){
  document.getElementById('myAcctMenu').classList.add('hidden');
  tab='settings';applyView();
+ document.getElementById('setCurrentId').value=panelName||'';
+ document.getElementById('setNewId').value=panelName||'';
  document.querySelectorAll('#settingsLang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===lang);});
+};
+document.getElementById('setSave').onclick=function(){
+ var msg=document.getElementById('setMsg');
+ function showMsg(text,ok){
+  msg.textContent=text;msg.classList.remove('hidden');
+  msg.style.color=ok?'#1c7a3d':'#b3261e';
+ }
+ var newId=document.getElementById('setNewId').value.trim().toLowerCase();
+ var newPass=document.getElementById('setNewPass').value;
+ var confirmPass=document.getElementById('setConfirmPass').value;
+ if(!newId){showMsg('Naya ID likho',false);return;}
+ if(newPass&&newPass!==confirmPass){showMsg('Naya password aur confirm password ek jaisay nahi hain',false);return;}
+ if(newPass&&newPass.length<6){showMsg('Password kam az kam 6 harf ka rakho',false);return;}
+ var btn=document.getElementById('setSave');
+ btn.disabled=true;btn.textContent='Save ho raha hai...';
+ var body={id:newId};
+ if(newPass)body.password=newPass;
+ panelFetch('/settings',{method:'POST',body:JSON.stringify(body)})
+  .then(function(){
+   panelName=newId;
+   document.getElementById('setCurrentId').value=newId;
+   document.getElementById('setNewPass').value='';
+   document.getElementById('setConfirmPass').value='';
+   var _mw=document.getElementById('menuWhoName');if(_mw)_mw.textContent=newId;
+   var _pw=document.getElementById('panelWho');if(_pw)_pw.textContent=newId+' · Owner';
+   showMsg('Save ho gaya. Agli dafa login par naya ID'+(newPass?' aur naya password':'')+' chalega. ID mein capital chhota harf dono chalenge.',true);
+   showToast('Settings save ho gayi');
+  },function(err){
+   showMsg('Save nahi hua: '+((err&&err.message)||'dobara try karo'),false);
+  }).then(function(){btn.disabled=false;btn.textContent='Save';});
 };
 document.querySelectorAll('#settingsLang button').forEach(function(b){
  b.onclick=function(){lang=b.dataset.lang;applyLang();
@@ -2965,8 +3035,9 @@ document.getElementById('myAcctFile').onchange=function(){
 };
 applyMyPicture();
 
-/* boot: purane panel-working orders asal list mein na aayen */
-orders=[];snapshotOrders();renderOrders();
+/* boot: panel ka data waisa ka waisa, login ke baad backend ke asal
+   orders is ke saath jud jate hain */
+orders=panelOrders.slice();snapshotOrders();renderOrders();
 if(panelToken){
  panelFetch('/me').then(function(me){
    try{enterPanel(me);}
