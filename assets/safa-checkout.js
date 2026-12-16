@@ -67,13 +67,102 @@ function renderPicker(){const q=$('#pickerSearch').value.trim().toLowerCase(),li
  function openPicker(mode){pickerMode=mode;pickerKeyNav=false;$('#pickerTitle').textContent=mode==='city'?'Select city':'Select area';const s=$('#pickerSearch');s.value='';s.placeholder=mode==='city'?'Search cities...':'Search areas...';renderPicker();if(!$('#pickerDialog').open)$('#pickerDialog').showModal();s.focus()}
  $('#cityPickerBtn').onclick=()=>openPicker('city');
  $('#areaPickerBtn').onclick=()=>{if($('#customerCity').value)openPicker('area')};
+  /* Use my location (2026-12-17 user order): sirf button dabane par
+     permission, city auto-select, area qareebi suggestion (lock nahi).
+     Coordinates sirf OpenStreetMap Nominatim ko ek request mein jate hain. */
+  function locMsg(text,ok){const m=$('#useLocationMsg');if(!m)return;m.hidden=!text;m.textContent=text||'';m.classList.toggle('is-ok',!!ok);m.classList.toggle('is-error',!ok)}
+  function cleanPlaceName(v){return String(v||'').trim().replace(/\s+(city tehsil|tehsil|district|division|city)$/i,'').trim()}
+  function matchGpsCity(addr){
+    const raw=[addr.city,addr.town,addr.municipality,addr.village,addr.county,addr.state_district,addr.district];
+    const cands=[];
+    raw.forEach(v=>{if(!v)return;const c=cleanPlaceName(v);if(c&&!cands.some(x=>x.toLowerCase()===c.toLowerCase()))cands.push(c)});
+    for(const c of cands){
+      const hit=normalizeCity(c);
+      if(SAFA_CITIES.includes(hit))return hit;
+      /* Ek hi naam ki kai cities hon (maslan Gojra) to district/state se chhanto */
+      const same=SAFA_CITIES.filter(x=>cityShort(x).toLowerCase()===c.toLowerCase());
+      if(same.length>1){
+        const hint=[addr.state_district,addr.district,addr.county,addr.state].filter(Boolean).join(' ').toLowerCase();
+        const pick=same.find(x=>x.split('-').slice(1,-1).some(part=>part.trim()&&hint.includes(part.trim().toLowerCase())));
+        if(pick)return pick;
+      }
+    }
+    return '';
+  }
+  function normAreaName(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'')}
+  function matchGpsArea(city,addr){
+    const areas=(window.SAFA_AREAS||{})[city]||[];
+    if(!areas.length)return null;
+    const locals=[addr.neighbourhood,addr.suburb,addr.quarter,addr.residential,addr.hamlet,addr.village]
+      .filter(v=>v&&cleanPlaceName(v).toLowerCase()!==cityShort(city).toLowerCase());
+    let best=null,bestScore=0;
+    for(const local of locals){
+      const ln=normAreaName(local);if(ln.length<3)continue;
+      const ltokens=new Set(String(local).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+      for(const area of areas){
+        const short=String(area[1]).split(' - ')[0].trim(),an=normAreaName(short);
+        if(!an)continue;
+        let score=0;
+        if(an===ln)score=100;
+        else if(ln.length>=5&&(an.includes(ln)||ln.includes(an)))score=82-Math.min(12,Math.abs(an.length-ln.length));
+        else{
+          const atokens=new Set(short.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+          const common=[...ltokens].filter(t=>atokens.has(t)).length;
+          const union=new Set([...ltokens,...atokens]).size;
+          if(union&&common/union>=0.66)score=60+Math.round(20*common/union);
+        }
+        if(score>bestScore){bestScore=score;best=area}
+      }
+      if(bestScore>=100)break;
+    }
+    /* Pakka match na mile to galat area nahi bharna */
+    return bestScore>=70?best:null;
+  }
+  const useLocBtn=$('#useLocationBtn');
+  if(useLocBtn)useLocBtn.onclick=()=>{
+    if(useLocBtn.disabled)return;
+    const label=useLocBtn.querySelector('span'),oldLabel=label?label.textContent:'Use my location';
+    const done=()=>{useLocBtn.disabled=false;if(label)label.textContent=oldLabel};
+    const fail=text=>{done();locMsg(text,false)};
+    locMsg('',false);
+    if(!navigator.geolocation){fail('Location is not available on this device. Please select your city manually.');return}
+    useLocBtn.disabled=true;if(label)label.textContent='Finding location...';
+    navigator.geolocation.getCurrentPosition(async pos=>{
+      try{
+        const lat=pos.coords.latitude,lon=pos.coords.longitude;
+        const url='https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+encodeURIComponent(lat)+'&lon='+encodeURIComponent(lon)+'&zoom=16&addressdetails=1&accept-language=en';
+        const res=await fetch(url,{headers:{'Accept':'application/json'}});
+        if(!res.ok)throw new Error('geocode '+res.status);
+        const data=await res.json(),addr=(data&&data.address)||{};
+        const city=matchGpsCity(addr);
+        if(!city){fail('We could not match your city. Please select it manually.');return}
+        const prevCity=$('#customerCity').value;
+        setCityUI(city);
+        $('#customerMissingCity').value='';
+        let areaNote='';
+        try{
+          await loadAreas();
+          const area=matchGpsArea(city,addr);
+          if(area){setAreaUI(area[1],area[0]);$('#customerMissingArea').value='';areaNote=' Area suggested: '+area[1]+' — you can change it.'}
+          else if(prevCity!==city){setAreaUI('');$('#customerMissingArea').value='';areaNote=' Please select your area.'}
+        }catch(e){if(prevCity!==city){setAreaUI('');$('#customerMissingArea').value=''}areaNote=' Please select your area.'}
+        done();
+        locMsg('City selected: '+city+'.'+areaNote,true);
+      }catch(e){
+        fail('Location could not be read. Please select your city manually.');
+      }
+    },err=>{
+      if(err&&err.code===1)fail('Location permission was not allowed. Please select your city manually.');
+      else fail('Location could not be found. Please select your city manually.');
+    },{enableHighAccuracy:false,timeout:10000,maximumAge:60000});
+  };
  $('#closePicker').onclick=()=>$('#pickerDialog').close();
  $('#pickerSearch').addEventListener('input',()=>{pickerKeyNav=false;renderPicker()});
  $('#pickerList').addEventListener('click',e=>{if(e.target.closest('[data-retry-areas]')){renderPicker();return}const b=e.target.closest('[data-pick]');if(!b)return;const add=b.dataset.addPlace;if(pickerMode==='city'){const prev=$('#customerCity').value;if(add)rememberCustomCity(b.dataset.pick);setCityUI(b.dataset.pick);$('#customerMissingCity').value=(add||isCustomCity(b.dataset.pick))?b.dataset.pick:'';if(prev!==b.dataset.pick){setAreaUI('');$('#customerMissingArea').value=''}if(add)reportMissingPlace('city',b.dataset.pick,'')}else{const city=$('#customerCity').value;if(add){rememberCustomArea(city,b.dataset.pick);const areaName=b.dataset.pick+' - '+cityShort(city);setAreaUI(areaName);$('#customerMissingArea').value=b.dataset.pick;reportMissingPlace('area',b.dataset.pick,city)}else{setAreaUI(b.dataset.pick,b.dataset.pickId);$('#customerMissingArea').value=isCustomArea(city,b.dataset.pick)?b.dataset.pick.split(' - ')[0].trim():''}}$('#pickerDialog').close()});
  $('#pickerList').addEventListener('mousemove',e=>{const b=e.target.closest('[data-pick]');if(!b||b.classList.contains('is-active'))return;const i=pickerOptions().indexOf(b);if(i>=0&&i!==pickerActive)setPickerActive(i)});
 $('#pickerDialog').addEventListener('keydown',e=>{const inSearch=e.target.id==='pickerSearch',inList=!!e.target.closest('#pickerList');if(!inSearch&&!inList)return;const opts=pickerOptions();if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!opts.length)return;e.preventDefault();pickerKeyNav=true;setPickerActive(pickerActive+(e.key==='ArrowDown'?1:-1),true)}else if(e.key==='Enter'){if(!opts.length)return;e.preventDefault();opts[pickerActive].click()}else if(e.key===' '||e.key==='Spacebar'){if(!pickerKeyNav||!opts.length)return;e.preventDefault();opts[pickerActive].click()}else if(e.key==='Escape'){e.preventDefault();$('#pickerDialog').close()}});
 $$('.save-as-btn').forEach(b=>b.onclick=()=>setSaveAsUI(b.dataset.saveas));
- function showAddressForm(item){editAddressId=item?.id||null;$('#savedAddressView').hidden=true;$('#addressForm').hidden=false;$('#addressForm').reset();if(item){for(const [key,value] of Object.entries(item)){const control=$('#addressForm').elements.namedItem(key);if(control&&control.type!=='hidden')control.value=value||''}}setCityUI(item?.city||'',item?.cityId);setAreaUI(item?.area||'',item?.areaId);$('#customerMissingCity').value=item?.missingCity||'';$('#customerMissingArea').value=item?.missingArea||'';setSaveAsUI(item?.saveAs||'Home');const dc=$('#defaultAddress');if(!item&&!addressBook.length){dc.checked=true;dc.disabled=true}else{dc.checked=!!item?.isDefault;dc.disabled=false}$('#addressForm h3').textContent=item?'Edit address':'Add new address';$('#customerName').focus()}
+ function showAddressForm(item){editAddressId=item?.id||null;$('#savedAddressView').hidden=true;$('#addressForm').hidden=false;$('#addressForm').reset();if(item){for(const [key,value] of Object.entries(item)){const control=$('#addressForm').elements.namedItem(key);if(control&&control.type!=='hidden')control.value=value||''}}locMsg('',false);setCityUI(item?.city||'',item?.cityId);setAreaUI(item?.area||'',item?.areaId);$('#customerMissingCity').value=item?.missingCity||'';$('#customerMissingArea').value=item?.missingArea||'';setSaveAsUI(item?.saveAs||'Home');const dc=$('#defaultAddress');if(!item&&!addressBook.length){dc.checked=true;dc.disabled=true}else{dc.checked=!!item?.isDefault;dc.disabled=false}$('#addressForm h3').textContent=item?'Edit address':'Add new address';$('#customerName').focus()}
  function showAddressList(){let list=$('#savedAddressList');list.innerHTML=addressBook.map((a,i)=>{let active=address?.id===a.id;return `<article class="saved-address-card ${active?'is-selected':''}"><button type="button" class="address-select" data-id="${esc(a.id)}" aria-label="Select address ${i+1}"><span class="address-check">${active?'✓':''}</span><span class="address-content"><strong>${esc(a.saveAs||('Address '+(i+1)))} ${a.isDefault?'<em>Default</em>':''}</strong>${a.name?`<span>${esc(a.name)}</span>`:''}<span>${esc([a.address,a.area,a.city].filter(Boolean).join(', '))}</span><span>${esc(a.phone)}</span>${a.email?`<span>${esc(a.email)}</span>`:''}</span></button><div class="address-actions"><button type="button" data-edit="${esc(a.id)}" aria-label="Edit address ${i+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16zM14.5 6.5l3 3"/></svg></button><button type="button" data-delete="${esc(a.id)}" aria-label="Delete address ${i+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 10v7M14 10v7"/></svg></button></div></article>`}).join('');$('#addressForm').hidden=true;$('#savedAddressView').hidden=false}
  function openAddress(){if(!$('#addressDialog').open)$('#addressDialog').showModal();if(addressBook.length)showAddressList();else showAddressForm(null)}
  $('#chooseAddress').onclick=openAddress;$('#changeAddress').onclick=openAddress;$('#closeAddress').onclick=()=>$('#addressDialog').close();$('#closeSavedAddress').onclick=()=>$('#addressDialog').close();$('#addNewAddress').onclick=()=>showAddressForm(null);$('#cancelAddress').onclick=()=>{if(addressBook.length)showAddressList();else $('#addressDialog').close()};

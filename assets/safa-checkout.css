@@ -335,3 +335,13 @@
 @media(min-width:761px){
  .bayana-amounts small{font-size:13px;font-weight:600;letter-spacing:.04em}
 }
+
+/* Use my location (2026-12-17 user order): City ke neeche, preview jaisa */
+.use-location-row{margin:-4px 0 12px}
+.use-location-btn{display:inline-flex;align-items:center;gap:7px;min-width:157px;height:40px;padding:0 18px;border:1px solid #D89C7E;border-radius:999px;background:#3B0B14;color:#fff;font:600 13.5px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px #3B0B1426}
+.use-location-btn svg{width:16px;height:16px;fill:none;stroke:#D89C7E;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
+.use-location-btn:disabled{opacity:.65;cursor:wait}
+.use-location-note{display:block;margin-top:6px;color:#98635d;font-size:11.5px}
+.use-location-msg{margin:6px 0 0;font-size:12px;font-weight:600;line-height:1.45}
+.use-location-msg.is-ok{color:#087553}
+.use-location-msg.is-error{color:#b3261e}
