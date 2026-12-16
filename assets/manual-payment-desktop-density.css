@@ -267,3 +267,16 @@
   body .summary-card:has(.product ~ .product ~ .product ~ .product) .preview-info{padding:5px 9px!important}
   body .summary-card:has(.product ~ .product ~ .product ~ .product) #finalTotal{margin-top:5px!important}
 }
+
+/* Upload line neeche + moti (2026-12-17 user order, sirf desktop):
+   desktop compact padding ki wajah se uploading wali line percentage
+   text ke upar chadhi thi (gap -2px). Ab uploading haalat mein neeche
+   padding zyada hai, line text se saaf neeche hai, aur line ki height
+   4px se 7px moti hai taake saaf dikhe. Animation wahi shimmer hai,
+   upload box ki kul height nahi barti (flex stretch waisa hi).
+   Mobile par gap pehle hi theek tha (7px), mobile nahi chhera. */
+@media(min-width:761px){
+  body .upload.uploading{padding-top:2px!important;padding-bottom:20px!important;gap:0!important}
+  body .upload.uploading .upload-icon svg{width:20px!important;height:20px!important}
+  body .upload.uploading::after{height:7px!important;bottom:7px!important}
+}
