@@ -678,10 +678,12 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .nuform label{font-size:13px;font-weight:700;color:#3B0B14}
 .nuform input,.nuform select{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1.5px solid #e8d5c8;border-radius:12px;font-size:15px;background:#FAF7F4}
 @media(max-width:760px){.nuform{grid-template-columns:1fr}}
-header,header *:not(button):not(input),#loginOverlay,#loginOverlay *:not(button):not(input){user-select:none!important;-webkit-user-select:none!important;cursor:default!important}
-header img,.safaword,.logincard img{cursor:default!important;user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important}
-header button,#loginOverlay button{cursor:pointer!important}
-#loginOverlay input{cursor:text!important;user-select:text!important;-webkit-user-select:text!important}
+/* poori panel page cursor qanoon (2026-12-17): kahin typing cursor nahi, sirf asal likhne walay khano mein */
+html,body,body *{cursor:default;user-select:none;-webkit-user-select:none}
+body img{-webkit-user-drag:none}
+body input,body textarea,body select,body [contenteditable="true"]{cursor:text;user-select:text;-webkit-user-select:text}
+body input[type="checkbox"],body input[type="radio"],body input[type="file"],body input[type="button"],body input[type="submit"]{cursor:pointer}
+body button,body a,body [role="button"],body [onclick]{cursor:pointer}
 </style></head><body>
 <div id="loginOverlay">
 <div class="logincard">
