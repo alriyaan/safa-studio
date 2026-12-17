@@ -365,3 +365,10 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
   html body .card.submit-card .final-bottom-total strong#finalBottomTotal{font-size:22px!important;line-height:23px!important}
   html body .card.submit-card #previewProof{width:300px!important;min-width:300px!important;max-width:300px!important;flex:0 0 300px!important;height:51px!important;min-height:51px!important;max-height:51px!important;padding:0!important;margin:0!important;font-size:22px!important;line-height:22px!important}
 }
+
+/* PC final bottom amount aur Pay Now text 22px se 18px (user order
+   2026-12-17). Baaki sticky bar waisa hi, mobile nahi chhera. */
+@media(min-width:761px){
+  html body .card.submit-card .final-bottom-total strong#finalBottomTotal{font-size:18px!important;line-height:19px!important}
+  html body .card.submit-card #previewProof{font-size:18px!important;line-height:18px!important}
+}

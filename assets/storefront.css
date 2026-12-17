@@ -1265,3 +1265,10 @@ img,video,svg{max-width:100%}
 @media(min-width:761px){
  .drawer{width:clamp(380px,28vw,480px)}
 }
+
+/* PC bag checkout final bottom amount 22px se 18px (user order
+   2026-12-17, farq wazeh dikhna chahiye). Sirf bag amount yahan,
+   baaki sticky bar waisa hi. Mobile nahi chhera. */
+@media(min-width:761px){
+ .safa-bag .checkout-bar-main>div>strong#fullBagSubtotal{font-size:18px!important;line-height:19px!important}
+}
