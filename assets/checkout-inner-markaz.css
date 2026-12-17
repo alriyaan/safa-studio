@@ -562,3 +562,23 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 .bottom-bar .bottom-amount #bottomSubtotal{order:3!important}
 .bottom-bar .bottom-amount span{order:4!important}
 }
+
+/* v45 sirf PC (user order 2026-12-17): right summary mein Package subtotal
+   ke direct neeche cutting amount (strikethrough), phir Total amount,
+   phir Delivery total ke baad. Bottom line order waisa hi: cutting,
+   TOTAL, PKR, FREE delivery. Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+main.checkout-container .order-card .summary-lines{display:flex!important;flex-direction:column!important}
+main.checkout-container .summary-lines>div:first-child{order:1}
+main.checkout-container .summary-lines>#checkoutDiscountRow{order:2}
+main.checkout-container .summary-lines>#couponDiscountRow{order:3}
+main.checkout-container .summary-lines>.package-total{order:4}
+main.checkout-container .summary-lines>.mkz-cutting-row{order:5;padding:2px 0 0!important}
+main.checkout-container .summary-lines>.mkz-total-amount{order:6}
+main.checkout-container .summary-lines>.mkz-delivery-row{order:7}
+main.checkout-container .summary-lines>#deliveryMsg{order:8}
+main.checkout-container .mkz-cutting-row s{font-size:15px;font-weight:600;color:#94a3b8;text-decoration:line-through;text-decoration-thickness:2px;white-space:nowrap}
+}
+@media(max-width:760px){
+.mkz-cutting-row{display:none!important}
+}
