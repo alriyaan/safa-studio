@@ -535,10 +535,11 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
    wapas 5px upar kiya hai (translateY 10px -> 5px), teeno saath hilte hain
    alignment waisi hi. Baqi kuch nahi chhera, mobile nahi chhera. */
 
-/* v42 sirf PC (user order 2026-12-17): bottom TOTAL ke baad pehle cutting
+/* v43 sirf PC (user order 2026-12-17): bottom TOTAL ke baad pehle cutting
    wali amount (discount se pehle wali asal amount, strikethrough), phir
-   PKR pay amount, phir FREE delivery agar ho warna nahi. Discount na ho
-   to cutting amount nahi aati. Mobile bilkul nahi chhera. */
+   PKR pay amount, phir FREE delivery agar ho warna nahi. User ne khud
+   dekha discount na ho to kuch nazar nahi aaya, is liye cutting amount
+   ab hamesha dikhti hai. Mobile bilkul nahi chhera. */
 @media(min-width:761px){
 .bottom-bar .bottom-amount{display:flex!important;flex-direction:row!important;align-items:baseline!important;column-gap:8px!important}
 .bottom-bar .bottom-amount small{order:1!important}
