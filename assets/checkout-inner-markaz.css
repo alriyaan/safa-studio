@@ -551,3 +551,14 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 @media(max-width:760px){
 .bottom-bar .bottom-amount .bottom-cutting{display:none!important}
 }
+
+/* v44 sirf PC (user order 2026-12-17): order theek kiya hai, cutting amount
+   TOTAL se pehle aati hai TOTAL ke baad nahi. Order: cutting amount
+   strikethrough, phir TOTAL, phir pay PKR amount, phir FREE delivery
+   agar ho. Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+.bottom-bar .bottom-amount .bottom-cutting{order:1!important}
+.bottom-bar .bottom-amount small{order:2!important}
+.bottom-bar .bottom-amount #bottomSubtotal{order:3!important}
+.bottom-bar .bottom-amount span{order:4!important}
+}
