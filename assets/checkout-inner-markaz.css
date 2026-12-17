@@ -321,3 +321,12 @@ main.checkout-container .mkz-delivery,main.checkout-container .mkz-return{width:
 main.checkout-container .mkz-delivery p,main.checkout-container .mkz-return p{padding-left:0!important;margin-left:0!important;text-indent:0!important}
 main.checkout-container .mkz-dot{color:#000!important;font-weight:900!important;margin-right:7px!important}
 @media(min-width:761px){main.checkout-container .checkout-layout{align-items:stretch!important}main.checkout-container .checkout-right{position:static!important;height:100%!important}main.checkout-container .checkout-right .order-card{flex:1 1 auto!important;background:#fff!important;margin-bottom:0!important}}
+
+/* v11 summary neeche payment line box (Bayana ke neeche wali line, Bayana wapas nahi) */
+main.checkout-container .mkz-payment-line{margin-top:10px;padding:12px 14px;border:1px solid #dfe7e2;border-radius:14px;background:#f8faf9;display:flex;flex-direction:column;gap:3px;box-sizing:border-box}
+main.checkout-container .mkz-payment-line strong{font-size:14px;color:#0b2239}
+main.checkout-container .mkz-payment-line span{font-size:12.5px;color:#5b6b76;line-height:1.45}
+main.checkout-container .mkz-heading{display:none!important}
+/* v11b upar logo/title aur right side boxes ke konay se andar, Delivery box ke upar align */
+body.reference-checkout .masthead .head-inner{width:min(1192px,calc(100% - 48px))!important;max-width:1192px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;padding-left:0!important;padding-right:0!important}
+@media(max-width:760px){body.reference-checkout .masthead .head-inner{width:calc(100% - 24px)!important;max-width:none!important}}
