@@ -790,12 +790,18 @@ a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2p
  .datechips{gap:6px}
  .dchip{height:38px;font-size:12.5px;padding:6px 2px}
  #orderCards{gap:8px;margin-bottom:14px}
- #orderCards .card{height:70px;min-height:0;padding:9px 12px;border-radius:18px}
+ #orderCards .card{height:70px;min-height:0;padding:9px 12px;border-radius:18px;
+  /* dashboard boxes: upar wali line (All orders/New orders) top par,
+     bottom wali line (tap to see) bottom par, center mein jagah
+     bache (2026-12-17 user order, saaray boxes) */
+  display:flex;flex-direction:column;justify-content:space-between}
  #orderCards .card small{min-height:0;font-size:12px;line-height:1.2}
- #orderCards .card div{font-size:18.5px;margin-top:2px;line-height:1.15}
+ #orderCards .card div{font-size:18.5px;margin-top:0;line-height:1.15}
  #orderCards .card div.profitnote{font-size:10.5px;margin-top:1px;line-height:1.2}
  #orderCards .card:not(.clickable):not(.profitcard){min-height:0;height:70px}
  #orderCards .card:not(.clickable):not(.profitcard)>div{margin-top:2px}
+ #orderCards .card.bottomcard{justify-content:space-between}
+ #orderCards .card.bottomcard>div{margin-top:0!important}
  #orderCards .card.profitcard{height:62px;min-height:0}
  #orderCards .card.profitcard div{font-size:20px}
 }
