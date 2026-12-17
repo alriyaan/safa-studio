@@ -88,12 +88,13 @@
     // (alpha channel, transparent corners) hain aur neeche wali list
     // mein hain. Jis picture ke peeche background hai woh hero mein
     // show hi nahi hogi, beshak woh slide skip ho jaye.
-    // (jewellery-05 white background baked tha, saaf transparent
-    // nahi bana, silver hissa kharab ho raha tha, is liye skip hai.
-    // Nails ki saari product pictures background wali hain, is liye
+    // (jewellery-05 ka white background hata kar transparent
+    // jewellery-05-transparent.webp bana diya gaya hai, user order
+    // par woh picture hero mein wapas hai. Nails ki saari product
+    // pictures background wali hain, is liye
     // nails group hero mein nahi aata.) Nayi hero picture lagani ho
     // to pehle transparent bana kar is list mein add karo.
-    const transparentHeroImages = new Set(["assets/products/shoes-01.webp", "assets/products/shoes-02.webp", "assets/products/shoes-03.webp", "assets/products/shoes-04.webp", "assets/products/shoes-05.webp", "assets/products/handbags-01.webp", "assets/products/handbags-02.webp", "assets/products/handbags-03.webp", "assets/products/handbags-04.webp", "assets/products/handbags-05.webp", "assets/products/jewellery-01.webp", "assets/products/jewellery-02.webp", "assets/products/jewellery-03.webp", "assets/products/clothing-01.webp", "assets/products/clothing-02.webp", "assets/products/clothing-03.webp", "assets/products/clothing-04.webp", "assets/products/clothing-05.webp", "assets/products/beauty-01.webp", "assets/products/beauty-02.webp", "assets/products/beauty-03.webp", "assets/products/beauty-04.webp", "assets/products/beauty-05.webp", "assets/products/fashion-01.webp", "assets/products/fashion-02.webp", "assets/products/fashion-03.webp", "assets/products/fashion-04.webp", "assets/products/fashion-05.webp"]);
+    const transparentHeroImages = new Set(["assets/products/shoes-01.webp", "assets/products/shoes-02.webp", "assets/products/shoes-03.webp", "assets/products/shoes-04.webp", "assets/products/shoes-05.webp", "assets/products/handbags-01.webp", "assets/products/handbags-02.webp", "assets/products/handbags-03.webp", "assets/products/handbags-04.webp", "assets/products/handbags-05.webp", "assets/products/jewellery-01.webp", "assets/products/jewellery-02.webp", "assets/products/jewellery-03.webp", "assets/products/jewellery-05-transparent.webp", "assets/products/clothing-01.webp", "assets/products/clothing-02.webp", "assets/products/clothing-03.webp", "assets/products/clothing-04.webp", "assets/products/clothing-05.webp", "assets/products/beauty-01.webp", "assets/products/beauty-02.webp", "assets/products/beauty-03.webp", "assets/products/beauty-04.webp", "assets/products/beauty-05.webp", "assets/products/fashion-01.webp", "assets/products/fashion-02.webp", "assets/products/fashion-03.webp", "assets/products/fashion-04.webp", "assets/products/fashion-05.webp"]);
     const groups = categories.map(category => ({
       category,
       products: allProducts.filter(product => product.category === category.id && transparentHeroImages.has(product.image)).slice(0, 5)
