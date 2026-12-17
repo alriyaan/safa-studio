@@ -3587,6 +3587,16 @@ document.addEventListener('visibilitychange',function(){
 });
 setInterval(function(){
  if(syncQueueRead().length)flushSyncQueue();
+ /* Panel khula rehne par bhi: Shipped/In Transit order jis ka
+    nishan backend par nahi gaya (purani jhooti kamyabi wali
+    Ship), woh khud dobara bheja jaye. Queue khaali ho tab bhi.
+    Nishan maujood ho to dobara nahi bhejte (2026-12-18). */
+ if(panelToken&&panelRole&&typeof orders!=='undefined')
+  orders.forEach(function(o){
+   if(o.wcId&&(o.status==='Shipped'||o.status==='In Transit')
+     &&!o.track&&!o._shipMarker)
+    syncOrderToBackend(o,orderSyncFields(o),true);
+  });
 },45000);
 persistOrders=function(){
  /* panel orders ki changes isi browser mein save rahen, pehle ki tarah */
@@ -3906,7 +3916,8 @@ function loadBackendOrdersOnce(){
      jaye, dobara status change na karna pare. Nishan maujood ho
      to dobara nahi bhejte. */
   orders.forEach(function(o){
-   if(o.wcId&&o.status==='Shipped'&&!o.track&&!o._shipMarker)
+   if(o.wcId&&(o.status==='Shipped'||o.status==='In Transit')
+     &&!o.track&&!o._shipMarker)
     syncOrderToBackend(o,orderSyncFields(o),true);
   });
   flushSyncQueue();
