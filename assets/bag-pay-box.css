@@ -30,6 +30,9 @@
 }
 .pay-box-note{font-size:12.5px;line-height:1.55;color:#806c65;margin:10px 0 0}
 @media(max-width:760px){
+  /* Mobile gift/bag page par neeche footer nahi (user order 2026-12-17).
+     Ye file sirf bag.html par load hoti hai, doosre pages ka footer waisa hi. */
+  footer.footer{display:none!important}
   .pay-box{margin:14px 0 22px;border-radius:14px}
   .pay-box-head{padding:14px 16px}
   .pay-box-body{padding:2px 16px 16px}
