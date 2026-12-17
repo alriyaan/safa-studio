@@ -417,3 +417,22 @@ main.checkout-container .mkz-subtotal-line{display:none!important}
 main.checkout-container .mkz-payment-delivery{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:12px!important;width:100%!important;box-sizing:border-box!important;margin-top:7px!important;padding-top:7px!important;border-top:1px dashed #dfe7e2!important}
 main.checkout-container .mkz-payment-delivery span{font-size:12.5px!important;color:#5b6b76!important;line-height:1.45!important}
 main.checkout-container .mkz-payment-delivery strong{font-size:13.5px!important;color:#0b2239!important;white-space:nowrap!important;text-align:right!important}
+
+/* v26 Total left pe PKR amount ke bilkul saath ek hi line mein, FREE delivery y amount end align neeche */
+.bottom-bar .bottom-amount{display:grid!important;grid-template-columns:auto auto!important;grid-template-rows:auto auto!important;align-items:baseline!important;column-gap:8px!important;row-gap:2px!important;width:max-content!important}
+.bottom-bar .bottom-amount small{order:initial!important;grid-column:1!important;grid-row:1!important;position:static!important;font-size:14px!important;line-height:1.3!important;font-weight:700!important;color:#64748b!important;white-space:nowrap!important}
+.bottom-bar .bottom-amount #bottomSubtotal{order:initial!important;grid-column:2!important;grid-row:1!important}
+.bottom-bar .bottom-amount span{position:static!important;grid-column:2!important;grid-row:2!important;justify-self:end!important;text-align:right!important}
+.bottom-bar .bottom-amount span.free-del{left:auto!important;right:auto!important}
+@media(max-width:760px){
+ .bottom-bar .bottom-amount{column-gap:6px!important}
+ .bottom-bar .bottom-amount small{font-size:12.5px!important}
+}
+
+/* v26b Markaz bottom: SUBTOTAL chhota left, PKR figure bara right same line */
+.bottom-bar .bottom-amount small{font-size:15px!important;font-weight:600!important;letter-spacing:.06em!important;color:#64748b!important}
+.bottom-bar .bottom-amount #bottomSubtotal{font-size:28px!important;line-height:29px!important;font-weight:800!important;color:#0b2239!important}
+@media(max-width:760px){
+ .bottom-bar .bottom-amount small{font-size:13px!important}
+ .bottom-bar .bottom-amount #bottomSubtotal{font-size:24px!important;line-height:25px!important}
+}
