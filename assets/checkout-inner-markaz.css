@@ -481,3 +481,7 @@ main.checkout-container .mkz-sticky-wrap{display:flex;flex-direction:column;widt
 /* v32 payment ubhra nahi: sticky stack teeno box flat, shadow bilkul nahi, gap barabar (user order 2026-12-17) */
 main.checkout-container .mkz-sticky-wrap .checkout-card{box-shadow:none!important}
 main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container .mkz-delivery.mkz-sticky-stack,main.checkout-container .mkz-return.mkz-sticky-stack{box-shadow:none!important}
+
+/* v33 FREE delivery minor sa neeche, amount par chadha hua tha (user order 2026-12-17) */
+.bottom-bar .bottom-amount span.free-del{transform:translateY(4px)!important}
+@media(max-width:760px){.bottom-bar .bottom-amount span.free-del{transform:translateY(3px)!important}}
