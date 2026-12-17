@@ -287,3 +287,20 @@ main.checkout-container #couponApply:disabled{background:#d9dfdc!important;color
 main.checkout-container .mkz-total-amount{border-top:1px solid #dfe7e2!important;margin-top:8px!important;padding-top:10px!important;font-size:16px!important;font-weight:800!important;color:#0b2239!important}
 main.checkout-container .mkz-total-amount strong{color:#0b2239!important}
 @media(max-width:760px){.bottom-bar .bottom-wrap{width:calc(100% - 24px)!important}}
+
+/* v10 user order 2026-12-17: address neeche gap voucher-summary jitna (8px), Courier Partner baqaida space wala part */
+main.checkout-container #addressCard{margin-bottom:8px!important}
+main.checkout-container .mkz-courier-mini{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:14px 0!important;padding:12px 14px!important;background:#f8faf9!important;border:1px solid #e2e8e5!important;border-radius:12px!important;font-size:13px!important;font-weight:700!important;color:#33424e!important;box-sizing:border-box!important}
+main.checkout-container .mkz-courier-mini img{width:84px!important;height:34px!important;object-fit:contain!important;background:#fff!important;border:1px solid #e2e8e5!important;border-radius:8px!important;padding:4px 8px!important;box-sizing:border-box!important;flex:0 0 auto!important}
+/* left side sab boxes darmiyan chhota barabar gap 8px: address, payment, delivery, return */
+main.checkout-container .checkout-left .checkout-card{margin-bottom:8px!important}
+main.checkout-container .checkout-left .mkz-return{margin-bottom:0!important}
+/* asal gap 8: left column ka andar wala gap khatam, sirf margin 8 rahe */
+main.checkout-container .checkout-left{gap:0!important}
+main.checkout-container .checkout-right{gap:0!important}
+/* Delivery Information / Return Policy Markaz jaisi chhoti compact, rang icon wahi */
+main.checkout-container .mkz-delivery,main.checkout-container .mkz-return{padding:11px 14px!important}
+main.checkout-container .mkz-delivery h2,main.checkout-container .mkz-return h2{font-size:13.5px!important;margin:0 0 5px!important}
+main.checkout-container .mkz-delivery p,main.checkout-container .mkz-return p{font-size:12.5px!important;line-height:1.45!important;margin:2px 0!important}
+main.checkout-container .mkz-info-icon{width:15px!important;height:15px!important}
+@media(max-width:760px){main.checkout-container .mkz-delivery,main.checkout-container .mkz-return{padding:10px 12px!important}}
