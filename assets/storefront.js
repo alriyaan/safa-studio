@@ -679,7 +679,7 @@
     const selected = Object.fromEntries(Object.entries(cart).filter(([key,q]) => selectedBagKeys.has(key) && Number(q) > 0));
     if (!Object.keys(selected).length) return;
     try { sessionStorage.setItem('safa-selected-cart-v1', JSON.stringify(selected)); } catch { toast('Unable to start checkout'); return; }
-    location.href = 'checkout.html?selected=1';
+    location.href = 'checkout.html?selected=1&v=cache2';
   });
   $('.bag-breakdown')?.addEventListener('toggle', event => { const toggle = $('#breakdownToggle'); if (toggle) toggle.textContent = event.currentTarget.open ? 'Hide' : 'View breakdown'; });
   function saveBagSelection() { save('safa-bag-selection-v1', [...selectedBagKeys].filter(key => Number(cart[key]) > 0)); }

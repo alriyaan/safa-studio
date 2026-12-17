@@ -110,7 +110,7 @@
    /* Final page se swipe right = checkout par wapas.
       Swipe left kuch nahi karta: order swipe se kabhi
       submit nahi hoga. */
-   if(dir===-1)slide(dir,null,'checkout.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1'));
+   if(dir===-1)slide(dir,null,'checkout.html'+(/buyNow=1/.test(location.search)?'?buyNow=1&v=cache2':'?selected=1&v=cache2'));
    return;
   }
   var s=step();if(s===prevStep)return;
@@ -292,7 +292,7 @@
    return;
   }
   if(page==='bag'){
-   if(dir===1&&f.address)slide(dir,null,'checkout.html?selected=1');
+   if(dir===1&&f.address)slide(dir,null,'checkout.html?selected=1&v=cache2');
    else if(dir===-1){var st3=stackState();if(st3.idx>0)slide(dir,null,st3.stack[st3.idx-1]);}
    return;
   }
@@ -300,7 +300,7 @@
    /* Final page se swipe right = checkout par wapas.
       Swipe left kuch nahi karta: order swipe se kabhi
       submit nahi hoga. */
-   if(dir===-1)slide(dir,null,'checkout.html'+(/buyNow=1/.test(location.search)?'?buyNow=1':'?selected=1'));
+   if(dir===-1)slide(dir,null,'checkout.html'+(/buyNow=1/.test(location.search)?'?buyNow=1&v=cache2':'?selected=1&v=cache2'));
    return;
   }
   var s=step();
