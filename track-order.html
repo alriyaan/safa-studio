@@ -47,6 +47,7 @@ document.getElementById('trackForm').addEventListener('submit', async function (
      wala refresh scroll nahi karta, "Checking" nahi dikhata aur
      error par purana result nahi mitata. */
   var silent = !!window.__safaTrackSilent; window.__safaTrackSilent = false;
+  window.__safaTrackTried = true;
   if (window.__safaTrackBusy) return; window.__safaTrackBusy = true;
   try { await safaTrackRun.call(this, silent); } finally { window.__safaTrackBusy = false; }
 });
@@ -95,8 +96,12 @@ async function safaTrackRun(silent) {
     setTimeout(goNow, 120); setTimeout(goNow, 400); setTimeout(goNow, 950);
   }
   if (!silent) { showResult(); title.textContent = 'Checking your order…'; body.textContent = 'One moment please.'; }
+  /* Fetch timeout (2026-12-18 fix): ek fetch atak jaye to busy
+     flag hamesha true reh kar auto-refresh band kar deta tha. */
+  var _ctl = window.AbortController ? new AbortController() : null;
+  var _timer = _ctl ? setTimeout(function () { _ctl.abort(); }, 10000) : null;
   try {
-    var response = await fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id=' + encodeURIComponent(orderId) + '&phone=' + encodeURIComponent(phone) + '&_=' + Date.now(), { cache: 'no-store' });
+    var response = await fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id=' + encodeURIComponent(orderId) + '&phone=' + encodeURIComponent(phone) + '&_=' + Date.now(), { cache: 'no-store', signal: _ctl ? _ctl.signal : undefined });
     if (response.status === 404) {
       if (silent) return;
       window.__safaTrackLoaded = false;
@@ -220,23 +225,29 @@ async function safaTrackRun(silent) {
     title.textContent = 'Something went wrong';
     body.textContent = 'We could not check your order right now. Please try again in a moment.';
   } finally {
+    if (_timer) clearTimeout(_timer);
     if (!silent) setTimeout(showResult, 60);
   }
 }
 /* Auto-refresh (2026-12-18 user order): result aa jane ke baad
    page khula rahe to har 30 second mein fresh status khud aa
-   jaye, bina reload/scroll. Page chhupa ho to skip, wapas
-   visible ho to foran ek dafa. */
+   jaye, bina reload/scroll. Visible/focus par foran ek dafa. */
 (function () {
   function refresh() {
-    if (document.hidden || !window.__safaTrackLoaded || window.__safaTrackBusy) return;
+    /* Hidden tab par bhi skip nahi (2026-12-18 fix): backend tab
+       se wapas aane par page pehle se fresh ho. Pehli koshish
+       error par ruki ho tab bhi silent retry chale, purana
+       result error par nahi mitta. */
+    if ((!window.__safaTrackLoaded && !window.__safaTrackTried) || window.__safaTrackBusy) return;
     window.__safaTrackSilent = true;
     var form = document.getElementById('trackForm');
     if (form.requestSubmit) form.requestSubmit();
     else form.dispatchEvent(new Event('submit', { cancelable: true }));
   }
   setInterval(refresh, 30000);
-  document.addEventListener('visibilitychange', refresh);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+  window.addEventListener('focus', refresh);
+  window.addEventListener('pageshow', refresh);
 })();
 /* My Orders Track button (2026-12-17 user order): order + phone wahan
    se khud aa jata hai, user ko kuch type/paste nahi karna parta. */
@@ -249,4 +260,4 @@ async function safaTrackRun(silent) {
   var form = document.getElementById('trackForm');
   if (auto.phone) { if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true })); }
 })();
-</script><script src="assets/mobile-topbar.js?v=321"></script><script>(function(){try{var c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}');var n=Array.isArray(c)?c.reduce(function(s,x){return s+(Number(x.q||x.qty||1)||1)},0):Object.values(c||{}).reduce(function(s,q){return s+(Number(q)||0)},0);var el=document.querySelector('.tb-bag-count');if(el)el.textContent=n}catch(e){}try{var w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');if(w&&w.length){var wi=document.querySelector('.tb-wish');if(wi)wi.classList.add('wish-on')}}catch(e){}})();</script><script src="assets/swipe-nav.js?v=324"></script></body></html>
+</script><script src="assets/mobile-topbar.js?v=321"></script><script>(function(){try{var c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}');var n=Array.isArray(c)?c.reduce(function(s,x){return s+(Number(x.q||x.qty||1)||1)},0):Object.values(c||{}).reduce(function(s,q){return s+(Number(q)||0)},0);var el=document.querySelector('.tb-bag-count');if(el)el.textContent=n}catch(e){}try{var w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');if(w&&w.length){var wi=document.querySelector('.tb-wish');if(wi)wi.classList.add('wish-on')}}catch(e){}})();</script><script src="assets/swipe-nav.js?v=326"></script></body></html>

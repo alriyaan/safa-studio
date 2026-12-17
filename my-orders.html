@@ -53,7 +53,7 @@ h1{font-size:24px;margin:4px 0 6px}
 </style>
 <link rel="stylesheet" href="assets/desktop-logo.css?v=269"><link rel="stylesheet" href="assets/desktop-topbar.css?v=270"><link rel="stylesheet" href="assets/home-footer.css?v=271"><style>/* Standard desktop window fit (2026-12-17 user order). Mobile nahi chhera. */
 @media(min-width:761px){main,.wrap{padding-top:12px!important}.sub{margin-bottom:10px!important}.card{padding:13px 16px!important;margin-bottom:10px!important}footer,.footer{padding-top:20px!important;padding-bottom:14px!important}}
-</style><style>@media(min-width:761px){footer.safa-home-footer{padding:18px 0 12px!important;margin-top:0!important}footer.safa-home-footer .footer-top{padding-bottom:12px!important;gap:18px!important}footer.safa-home-footer .copyright{padding-top:9px!important}footer.safa-home-footer ul{gap:5px!important}main{padding-bottom:14px!important}}</style><style>@media(min-width:761px) and (max-height:820px){footer.safa-home-footer{padding:12px 0 8px!important}footer.safa-home-footer .footer-top{padding-bottom:7px!important}}</style><link rel="stylesheet" href="assets/fixed-text-style.css?v=272"><link rel="stylesheet" href="assets/my-orders-markaz.css?v=323"></head>
+</style><style>@media(min-width:761px){footer.safa-home-footer{padding:18px 0 12px!important;margin-top:0!important}footer.safa-home-footer .footer-top{padding-bottom:12px!important;gap:18px!important}footer.safa-home-footer .copyright{padding-top:9px!important}footer.safa-home-footer ul{gap:5px!important}main{padding-bottom:14px!important}}</style><style>@media(min-width:761px) and (max-height:820px){footer.safa-home-footer{padding:12px 0 8px!important}footer.safa-home-footer .footer-top{padding-bottom:7px!important}}</style><link rel="stylesheet" href="assets/fixed-text-style.css?v=272"><link rel="stylesheet" href="assets/my-orders-markaz.css?v=325"></head>
 <body><header class="safa-topbar"><div class="tb-inner"><a class="safa-brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa Studio"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a><nav class="tb-nav" aria-label="Main navigation"><a href="index.html#shop">Shop all</a><a href="index.html?new=1#shop">New arrivals</a><a href="index.html#categories">Categories</a><a href="my-orders.html">My Orders</a><a href="track-order.html">Track order</a><a href="returns.html">Returns &amp; exchanges</a></nav><div class="tb-actions"><a class="tb-icon" href="index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a><a class="tb-icon tb-wish" href="index.html" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a><a class="tb-icon" href="bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="tb-bag-count">0</span></a></div></div></header>
 <header class="legacy-topbar">
 <a class="safa-brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa Studio"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
@@ -116,8 +116,11 @@ function money(n){return 'PKR '+Math.round(Number(n)||0).toLocaleString('en-PK')
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var moTab='progress',moQuery='';
 function moPC(){return window.matchMedia&&matchMedia('(min-width:761px)').matches}
-function tabOf(o){var st=String(o.status||'').toLowerCase();if(o.tracking&&(st==='on-hold'||st==='pending'))st='shipped';
- if(String(o.tracking||'').trim().toUpperCase()==='SAFA-SHIPPED')st='shipped';
+function tabOf(o){/* Effective status pehle (2026-12-18 fix): SAFA-SHIPPED
+   nishan backend Completed ko daba kar delivered order ko
+   Shipper's advice tab mein rok deta tha, Delivered tab khaali
+   rehta tha. Completed/Cancelled marker se upar hain. */
+ var st=moEffectiveStatus(o);
  if(st==='cancelled'||st==='failed')return 'cancelled';
  if(st==='completed'||st==='delivered')return 'delivered';
  if(st.indexOf('return')>-1&&st.indexOf('request')>-1)return 'return-request';
@@ -210,9 +213,28 @@ render();
 /* Auto-refresh (2026-12-18 user order): page khula rahe to har
    30 second mein backend se fresh status khud aa jaye, bina page
    reload. Tab/search waisa hi rehta hai, scroll bhi nahi hilta:
-   sirf tab render hota hai jab asal mein kuch badla ho. Page
-   chhupa ho to skip, wapas visible ho to foran ek dafa. */
+   sirf tab render hota hai jab asal mein kuch badla ho. */
 var moRefreshing=false;
+/* Fetch timeout + alternate phone (2026-12-18 user report fix):
+   ek fetch atak jaye to moRefreshing hamesha true reh kar saara
+   auto-refresh band kar deta tha; 10 second par abort. Stored
+   phone billing phone se alag ho to backend 404 deta tha aur
+   status chup chaap purana reh jata tha; alternate phone try. */
+function moFetchOrder(o,ph){
+ var ctl=window.AbortController?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort();},10000):null;
+ function req(phone){
+  return fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id='+encodeURIComponent(o.number)+'&phone='+encodeURIComponent(phone)+'&_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r.ok?r.json():(r.status===404?{__404:true}:null);});
+ }
+ return req(ph).then(function(j){
+  var alt=o.customer&&o.customer.alternate;
+  if(j&&j.__404&&alt&&moDigits(alt)&&moDigits(alt)!==moDigits(ph))
+   return req(alt).then(function(j2){if(j2&&!j2.__404)o.phone=alt;return j2;});
+  return j;
+ }).then(function(j){if(timer)clearTimeout(timer);return (j&&j.__404)?null:j;},
+ function(e){if(timer)clearTimeout(timer);throw e;});
+}
 function moRefreshStatuses(){
  if(moRefreshing)return;moRefreshing=true;
  var pending=0,changed=false;
@@ -225,12 +247,11 @@ function moRefreshStatuses(){
   pending++;
   /* Har dafa backend se fresh status, browser ki purani copy
      status ko daba na sake (2026-12-18 user report). */
-  fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id='+encodeURIComponent(o.number)+'&phone='+encodeURIComponent(ph)+'&_='+Date.now(),{cache:'no-store'})
-  .then(function(r){return r.ok?r.json():null}).then(function(j){
+  moFetchOrder(o,ph).then(function(j){
     if(j&&j.status){
       var before=[o.status,o.total,o.courier,o.tracking,o.tracking_url,o.panelStatus].join('|');
       o.status=j.status;if(j.total)o.total=j.total;o.courier=j.courier||'';o.tracking=j.tracking||'';o.tracking_url=j.tracking_url||'';o.panelStatus=j.panel_status||j.display_status||j.panelStatus||'';
-      if(j.customer||j.customer_name||j.address){o.customer=moCustomer({customer:j.customer||{},customerName:j.customer_name||'',phone:j.phone||o.phone,address:j.address||'',area:j.area||'',city:j.city||''});if(!o.customer.name&&j.customer_name)o.customer.name=j.customer_name}
+      if(j.customer||j.customer_name||j.address){o.customer=moCustomer({customer:j.customer||{},customerName:j.customer_name||'',phone:j.phone||o.phone,alternate:(o.customer&&o.customer.alternate)||j.alternate||'',address:j.address||'',area:j.area||'',city:j.city||''});if(!o.customer.name&&j.customer_name)o.customer.name=j.customer_name}
       if([o.status,o.total,o.courier,o.tracking,o.tracking_url,o.panelStatus].join('|')!==before)changed=true;
       try{localStorage.setItem('safa-my-orders-v1',JSON.stringify(orders))}catch(e){}}
   }).catch(function(){}).then(done);
@@ -238,8 +259,14 @@ function moRefreshStatuses(){
  if(!pending)moRefreshing=false;
 }
 moRefreshStatuses();
-setInterval(function(){if(!document.hidden)moRefreshStatuses();},30000);
+/* Hidden tab par bhi interval skip nahi (2026-12-18 fix): user
+   backend wale tab mein status badal kar wapas aaye to page pehle
+   se fresh ho. Browser hidden timer slow kar sakta hai, is liye
+   visible/focus/pageshow par foran ek dafa bhi. */
+setInterval(moRefreshStatuses,30000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)moRefreshStatuses();});
+window.addEventListener('focus',moRefreshStatuses);
+window.addEventListener('pageshow',moRefreshStatuses);
 })();
 </script>
 <script src="assets/mobile-topbar.js?v=321"></script><script>(function(){try{var c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}');var n=Array.isArray(c)?c.reduce(function(s,x){return s+(Number(x.q||x.qty||1)||1)},0):Object.values(c||{}).reduce(function(s,q){return s+(Number(q)||0)},0);var el=document.querySelector('.tb-bag-count');if(el)el.textContent=n}catch(e){}try{var w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');if(w&&w.length){var wi=document.querySelector('.tb-wish');if(wi)wi.classList.add('wish-on')}}catch(e){}})();</script><script src="assets/swipe-nav.js?v=276"></script></body>
