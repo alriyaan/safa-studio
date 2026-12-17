@@ -391,3 +391,11 @@ main.checkout-container .mkz-delivery .mkz-dot,main.checkout-container .mkz-retu
 /* v18 TCS logo peeche white background nahi, sirf TCS akela elegant */
 main.checkout-container .mkz-courier-mini img{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
 main.checkout-container .mkz-tcs-inline{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* v19 payment sticky sirf jab right box multiple items se lamba ho (JS class lagata hai) */
+@media(min-width:761px){
+ main.checkout-container #paymentCard.mkz-payment-sticky{position:sticky!important;top:66px!important;z-index:15!important;align-self:flex-start!important;box-shadow:0 10px 28px rgba(8,28,51,.14)!important}
+}
+
+/* v20 TCS logo dono jagah rahe, peeche white background bilkul nahi */
+main.checkout-container .mkz-courier-mini img,main.checkout-container .mkz-tcs-inline{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
