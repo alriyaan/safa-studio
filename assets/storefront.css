@@ -1223,3 +1223,14 @@ img,video,svg{max-width:100%}
 @media(min-width:761px) and (max-height:820px){
  .drawer .cart-variant{margin-top:7px}
 }
+
+/* PC bag page (gift unlock wala pehla page) neeche wali lines 5px upar
+   (user order 2026-12-17): cutting amount, PKR pay amount aur
+   + FREE delivery teeno 5px upar. Size, rang, font waisa hi.
+   SUBTOTAL label aur checkout button apni jagah. Sirf bag page,
+   checkout/final page aur mobile nahi chhera. */
+@media(min-width:761px){
+ .safa-bag .checkout-bar-main>div>strong#fullBagSubtotal{transform:translate(-5px,-5px)!important}
+ .safa-bag .checkout-bar-main .subtotal-old-row del{transform:translateY(-9px)!important}
+ .safa-bag .checkout-bar-main .subtotal-old-row small{transform:translate(-5px,-9px)!important}
+}
