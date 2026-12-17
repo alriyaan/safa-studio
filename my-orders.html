@@ -40,7 +40,7 @@ h1{font-size:24px;margin:4px 0 6px}
 .date{color:#9a857c;font-size:12px}
 .status{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
 .st-pending{background:#fff3cd;color:#8a6d00}.st-processing{background:#dbeafe;color:#1d4ed8}.st-completed{background:#dcfce7;color:#15803d}.st-cancelled{background:#fee2e2;color:#b91c1c}.st-other{background:#f3e8e2;color:#79554e}
-.items{margin:12px 0}.item{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #f3e8e2}.item:first-child{border-top:0}.item img{width:56px;height:68px;object-fit:cover;border-radius:12px;background:#f1e7df;flex:none}.item a{outline:none;display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;flex:1;min-width:0}.item .nm{font-weight:600;font-size:14px;line-height:1.35}.item .qt{color:#9a857c;font-size:12px;margin-top:2px}.item .pr{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.items{margin:12px 0}.item{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #f3e8e2}.item:first-child{border-top:0}.item img{width:56px;height:68px;object-fit:cover;border-radius:12px;background:#f1e7df;flex:none}.item a{outline:none;display:flex;align-items:center;text-decoration:none;color:inherit;flex:0 0 auto}.item .nm{cursor:default}.item .nm{font-weight:600;font-size:14px;line-height:1.35}.item .qt{color:#9a857c;font-size:12px;margin-top:2px}.item .pr{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
 .total{font-weight:800}
 .steps{display:flex;gap:6px;margin:14px 0 4px}
 .step{flex:1;text-align:center;font-size:11px;color:#b09a8f}
@@ -53,7 +53,7 @@ h1{font-size:24px;margin:4px 0 6px}
 </style>
 <link rel="stylesheet" href="assets/desktop-logo.css?v=8"><link rel="stylesheet" href="assets/desktop-topbar.css?v=7"><link rel="stylesheet" href="assets/home-footer.css?v=152"><style>/* Standard desktop window fit (2026-12-17 user order). Mobile nahi chhera. */
 @media(min-width:761px){main,.wrap{padding-top:12px!important}.sub{margin-bottom:10px!important}.card{padding:13px 16px!important;margin-bottom:10px!important}footer,.footer{padding-top:20px!important;padding-bottom:14px!important}}
-</style><style>@media(min-width:761px){footer.safa-home-footer{padding:18px 0 12px!important;margin-top:0!important}footer.safa-home-footer .footer-top{padding-bottom:12px!important;gap:18px!important}footer.safa-home-footer .copyright{padding-top:9px!important}footer.safa-home-footer ul{gap:5px!important}main{padding-bottom:14px!important}}</style><style>@media(min-width:761px) and (max-height:820px){footer.safa-home-footer{padding:12px 0 8px!important}footer.safa-home-footer .footer-top{padding-bottom:7px!important}}</style><link rel="stylesheet" href="assets/fixed-text-style.css?v=2"><link rel="stylesheet" href="assets/my-orders-markaz.css?v=153"></head>
+</style><style>@media(min-width:761px){footer.safa-home-footer{padding:18px 0 12px!important;margin-top:0!important}footer.safa-home-footer .footer-top{padding-bottom:12px!important;gap:18px!important}footer.safa-home-footer .copyright{padding-top:9px!important}footer.safa-home-footer ul{gap:5px!important}main{padding-bottom:14px!important}}</style><style>@media(min-width:761px) and (max-height:820px){footer.safa-home-footer{padding:12px 0 8px!important}footer.safa-home-footer .footer-top{padding-bottom:7px!important}}</style><link rel="stylesheet" href="assets/fixed-text-style.css?v=2"><link rel="stylesheet" href="assets/my-orders-markaz.css?v=154"></head>
 <body><header class="safa-topbar"><div class="tb-inner"><a class="safa-brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa Studio"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a><nav class="tb-nav" aria-label="Main navigation"><a href="index.html#shop">Shop all</a><a href="index.html?new=1#shop">New arrivals</a><a href="index.html#categories">Categories</a><a href="my-orders.html">My Orders</a><a href="track-order.html">Track order</a><a href="returns.html">Returns &amp; exchanges</a></nav><div class="tb-actions"><a class="tb-icon" href="index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a><a class="tb-icon tb-wish" href="index.html" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a><a class="tb-icon" href="bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="tb-bag-count">0</span></a></div></div></header>
 <header class="legacy-topbar">
 <a class="safa-brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa Studio"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
@@ -81,6 +81,25 @@ h1{font-size:24px;margin:4px 0 6px}
 var list=document.getElementById('list');
 var orders=[];
 try{orders=JSON.parse(localStorage.getItem('safa-my-orders-v1')||'[]')}catch(e){}
+/* Customer details (2026-12-17): naye orders mein checkout se customer
+   name/phone/address order ke saath save hota hai. Purane orders ke liye
+   isi device ki saved address book / checkout state se phone match karke
+   asal details lagti hain; match na mile to kuch invent nahi hota. */
+function moDigits(x){return String(x||'').replace(/\D/g,'').slice(-10)}
+function moCustomer(o){
+ var c=(o&&o.customer&&typeof o.customer==='object')?o.customer:{};
+ var out={name:c.name||o.customerName||o.name||'',phone:c.phone||o.phone||'',alternate:c.alternate||'',address:c.address||o.address||'',area:c.area||o.area||'',city:c.city||o.city||'',landmark:c.landmark||o.landmark||''};
+ if(out.name&&out.phone&&(out.address||out.area||out.city))return out;
+ var book=[];try{book=JSON.parse(localStorage.getItem('safa-local-address-book-v1')||'[]')}catch(e){}
+ if(!Array.isArray(book))book=[];
+ try{var st=JSON.parse(sessionStorage.getItem('safa-checkout-preview-state-v1')||'null');if(st&&st.address)book=book.concat([st.address])}catch(e){}
+ var ph=moDigits(out.phone),match=null;
+ if(ph)match=book.find(function(a){return a&&moDigits(a.phone)===ph})||book.find(function(a){return a&&moDigits(a.alternate)===ph});
+ if(!match&&book.length===1)match=book[0];
+ if(match){out.name=out.name||match.name||'';out.phone=(moDigits(out.phone)&&moDigits(out.phone)===moDigits(match.phone))?(match.phone||out.phone):(out.phone||match.phone||'');out.alternate=out.alternate||match.alternate||'';out.address=out.address||match.address||'';out.area=out.area||match.area||'';out.city=out.city||match.city||'';out.landmark=out.landmark||match.landmark||''}
+ return out;
+}
+orders.forEach(function(o){o.customer=moCustomer(o)});
 function money(n){return 'PKR '+Math.round(Number(n)||0).toLocaleString('en-PK')}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var moTab='progress',moQuery='';
@@ -98,7 +117,7 @@ function render(){
  if(!orders.length){list.innerHTML='<div class="card empty"><div style="font-size:40px">🛍️</div><p><b>No orders yet.</b><br>Your orders will appear here after you place an order.</p><a class="btn" href="index.html">Shop now</a></div>';return}
  var shown=orders;
  if(moPC()){
-  if(moQuery){var q=moQuery.toLowerCase();shown=orders.filter(function(o){return String(o.number||'').toLowerCase().indexOf(q)>-1||String(o.method||'').toLowerCase().indexOf(q)>-1||(Array.isArray(o.items)&&o.items.some(function(it){return String(it.name||'').toLowerCase().indexOf(q)>-1}))});}
+  if(moQuery){var q=moQuery.toLowerCase();shown=orders.filter(function(o){var cu=o.customer||{};return String(o.number||'').toLowerCase().indexOf(q)>-1||String(o.method||'').toLowerCase().indexOf(q)>-1||String(cu.name||'').toLowerCase().indexOf(q)>-1||String(cu.phone||'').indexOf(q)>-1||String([cu.address,cu.area,cu.city].join(' ')).toLowerCase().indexOf(q)>-1||(Array.isArray(o.items)&&o.items.some(function(it){return String(it.name||'').toLowerCase().indexOf(q)>-1}))});}
   else shown=orders.filter(function(o){return tabOf(o)===moTab});
   if(!shown.length){var e=moQuery?['No order found','No order matches \u201c'+esc(moQuery)+'\u201d. Check the order ID and try again.']:moEmpty[moTab];
    list.innerHTML='<div class="card empty"><div style="font-size:40px">📦</div><p><b>'+e[0]+'</b><br>'+e[1]+'</p></div>';return}
@@ -107,8 +126,9 @@ function render(){
   var st=labels[o.status]||['• '+(o.status||'Placed'),'st-other',1];
   var steps=['Order placed','Processing','Delivered'].map(function(t,j){return '<div class="step'+(j<st[2]?' on':'')+'"><i></i>'+t+'</div>'}).join('');
   return '<div class="card"><div class="row"><div><div class="ord">Order <b>#'+esc(o.number)+'<span class="mo-pkg"> (1/1)</span></b></div><div class="date">'+esc(o.date||'')+(o.method?' · '+esc(o.method):'')+'</div></div><span class="status '+st[1]+'">'+st[0]+'</span></div>'
-  +'<div class="mo-panel"><div><small>Safa Studio</small><strong>Package 1 of 1</strong><p>'+esc(o.method||'Payment on delivery')+'</p></div><div><small>Delivery</small><strong>'+esc(o.courier||'3–5 working days')+'</strong><p>'+(o.tracking?'Tracking number: '+esc(o.tracking):'Tracking will appear here once your order is shipped.')+'</p></div></div>'
-  +'<div class="items">'+(Array.isArray(o.items)?o.items.map(function(it){var pid=it.id;if(!pid&&window.SAFA_PRODUCTS){var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name});if(f)pid=f.id}var link=pid?'product.html?id='+encodeURIComponent(pid):'index.html#shop';return '<div class="item"><a href="'+link+'">'+(it.image?'<img src="'+esc(it.image)+'" alt="">':'')+'<div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+esc(it.qty)+'</div></div></a></div>'}).join(''):esc(o.items||''))+'</div>'
+  +(function(){var cu=o.customer||{};var addr=[cu.address,cu.area,cu.city].filter(Boolean).join(', ');var cust=(cu.name||cu.phone||addr)?('<strong class="mo-cust-name">'+esc(cu.name||'Customer')+'</strong>'+(cu.phone?'<p class="mo-cust-phone">'+esc(cu.phone)+(cu.alternate?' · '+esc(cu.alternate):'')+'</p>':'')+(addr?'<p class="mo-cust-addr">'+esc(addr)+(cu.landmark?' · Nearest landmark: '+esc(cu.landmark):'')+'</p>':'')):'<strong>Delivery details</strong><p>Customer name, number and address will appear here for orders placed from this device.</p>';
+  return '<div class="mo-panel"><div><small>Safa Studio</small><strong>Package 1 of 1</strong><p>'+esc(o.method||'Payment on delivery')+'</p><p>'+esc(o.courier||'Delivery in 3–5 working days')+(o.tracking?' · Tracking number: '+esc(o.tracking):'')+'</p></div><div><small>Delivery to</small>'+cust+'</div></div>';})()
+  +'<div class="items">'+(Array.isArray(o.items)?o.items.map(function(it){var pid=it.id;if(!pid&&window.SAFA_PRODUCTS){var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name});if(f)pid=f.id}var link=pid?'product.html?id='+encodeURIComponent(pid):'index.html#shop';return '<div class="item">'+(it.image?'<a class="mo-item-pic" href="'+link+'" aria-label="Open '+esc(it.name)+'"><img src="'+esc(it.image)+'" alt=""></a>':'')+'<div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+esc(it.qty)+'</div></div></div>'}).join(''):esc(o.items||''))+'</div>'
   +'<div class="row total-row"><span class="tl" style="color:#8a6a5f;font-size:13px"><span class="mo-mob">Total</span><span class="mo-pc">Total amount</span></span><span class="total">'+money(o.total)+'</span></div>'
   +(o.tracking?'<div style="border-top:1px solid #f0e4dc;margin-top:12px;padding-top:12px"><div style="font-weight:700;color:#3B0B14">Courier: '+esc(o.courier||'TCS')+'</div><div style="color:#8a6a5f;font-size:13px;margin:3px 0 6px">Tracking number: '+esc(o.tracking)+'</div><div style="color:#5a4a44;font-size:13px;margin:0 0 10px">Your parcel is with TCS. See where your parcel is, live:</div><a href="'+esc(o.tracking_url||'https://www.tcsexpress.com/track')+'" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:30px;background:#3B0B14;color:#fff;text-decoration:none;font-weight:700">Track your order</a></div>':'')
   +'<div class="steps">'+steps+'</div></div>';
@@ -122,7 +142,7 @@ orders.forEach(function(o){
  if(!o.number||!o.phone)return;
  fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id='+encodeURIComponent(o.number)+'&phone='+encodeURIComponent(o.phone))
  .then(function(r){return r.ok?r.json():null}).then(function(j){
-   if(j&&j.status){o.status=j.status;if(j.total)o.total=j.total;o.courier=j.courier||'';o.tracking=j.tracking||'';o.tracking_url=j.tracking_url||'';
+   if(j&&j.status){o.status=j.status;if(j.total)o.total=j.total;o.courier=j.courier||'';o.tracking=j.tracking||'';o.tracking_url=j.tracking_url||'';if(j.customer||j.customer_name||j.address){o.customer=moCustomer({customer:j.customer||{},customerName:j.customer_name||'',phone:j.phone||o.phone,address:j.address||'',area:j.area||'',city:j.city||''});if(!o.customer.name&&j.customer_name)o.customer.name=j.customer_name}
      try{localStorage.setItem('safa-my-orders-v1',JSON.stringify(orders))}catch(e){}
      render();}
  }).catch(function(){});

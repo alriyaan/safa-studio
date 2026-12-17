@@ -51,3 +51,8 @@
   .mo-trust svg{width:19px;height:19px;fill:none;stroke:#b76e4f;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   main .note{margin-top:22px!important}
 }
+@media(min-width:761px){
+  .mo-panel .mo-cust-name{font-size:15px}
+  .mo-panel .mo-cust-phone{font-weight:700;color:#56363b}
+  .mo-panel .mo-cust-addr{line-height:1.5}
+}
