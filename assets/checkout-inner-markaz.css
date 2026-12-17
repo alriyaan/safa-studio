@@ -534,3 +534,19 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 /* v41 sirf PC (user order 2026-12-17): TOTAL, PKR aur FREE delivery teeno ko
    wapas 5px upar kiya hai (translateY 10px -> 5px), teeno saath hilte hain
    alignment waisi hi. Baqi kuch nahi chhera, mobile nahi chhera. */
+
+/* v42 sirf PC (user order 2026-12-17): bottom TOTAL ke baad pehle cutting
+   wali amount (discount se pehle wali asal amount, strikethrough), phir
+   PKR pay amount, phir FREE delivery agar ho warna nahi. Discount na ho
+   to cutting amount nahi aati. Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+.bottom-bar .bottom-amount{display:flex!important;flex-direction:row!important;align-items:baseline!important;column-gap:8px!important}
+.bottom-bar .bottom-amount small{order:1!important}
+.bottom-bar .bottom-amount .bottom-cutting{order:2!important;display:block!important;font-size:20px!important;line-height:20px!important;font-weight:600!important;color:#94a3b8!important;text-decoration:line-through!important;text-decoration-thickness:2px!important;white-space:nowrap!important;transform:translateY(0)!important}
+.bottom-bar .bottom-amount .bottom-cutting[hidden]{display:none!important}
+.bottom-bar .bottom-amount #bottomSubtotal{order:3!important}
+.bottom-bar .bottom-amount span{order:4!important}
+}
+@media(max-width:760px){
+.bottom-bar .bottom-amount .bottom-cutting{display:none!important}
+}
