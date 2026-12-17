@@ -494,6 +494,20 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 .bottom-bar .mkz-guarantees{transform:translateY(-4px)!important}
 .bottom-bar .mkz-guarantees .mkz-g-icon{transform:translateY(-0.5px)!important}
 
+/* v35 icons bilkul straight line: row ka upar wala hack khatam, chaaron icon+text ek hi
+   centre line par, gap barabar; truck/return ki drawing andar se neeche thi woh optical
+   tor par 1px upar ki taake asal drawing bhi text ke saamne seedhi lage (PC only) */
+.bottom-bar .mkz-guarantees{transform:none!important;align-items:center!important;line-height:1!important;padding:2px 0 6px!important;gap:16px!important}
+.bottom-bar .mkz-guarantees>span{display:inline-flex!important;align-items:center!important;gap:6px!important;line-height:15px!important;height:15px!important;white-space:nowrap!important}
+.bottom-bar .mkz-guarantees .mkz-g-icon{width:15px!important;height:15px!important;flex:0 0 15px!important;transform:none!important;display:block!important}
+.bottom-bar .mkz-guarantees>span:nth-child(2) .mkz-g-icon{transform:translateY(-1px)!important}
+.bottom-bar .mkz-guarantees>span:nth-child(3) .mkz-g-icon{transform:translateY(-1px)!important}
+
+/* v35 FREE delivery neeche nahi: amount ke right side bilkul saamne, bottom amount ke
+   bottom se match, jis tarah TOTAL peeche bottom par hai (PC only, user order 2026-12-17) */
+.bottom-bar .bottom-amount{grid-template-columns:auto auto auto!important;grid-template-rows:auto!important;align-items:end!important}
+.bottom-bar .bottom-amount span.free-del{grid-column:3!important;grid-row:1!important;align-self:end!important;justify-self:start!important;text-align:left!important;transform:none!important;line-height:1.3!important;padding-bottom:1px!important}
+
 }
 /* Mobile purani wali: PC ke naye boxes mobile par nahi dikhenge */
 @media(max-width:760px){.mkz-delivery,.mkz-return,.mkz-guarantees,.mkz-courier-mini,.mkz-summary-address,.mkz-payment-line,.mkz-total-amount{display:none!important}.mkz-sticky-wrap{display:contents!important}}
