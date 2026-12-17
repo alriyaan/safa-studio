@@ -320,3 +320,4 @@ main.checkout-container .mkz-delivery p{margin:4px 0!important}
 main.checkout-container .mkz-delivery,main.checkout-container .mkz-return{width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
 main.checkout-container .mkz-delivery p,main.checkout-container .mkz-return p{padding-left:0!important;margin-left:0!important;text-indent:0!important}
 main.checkout-container .mkz-dot{color:#000!important;font-weight:900!important;margin-right:7px!important}
+@media(min-width:761px){main.checkout-container .checkout-layout{align-items:stretch!important}main.checkout-container .checkout-right{position:static!important;height:100%!important}main.checkout-container .checkout-right .order-card{flex:1 1 auto!important;background:#fff!important;margin-bottom:0!important}}
