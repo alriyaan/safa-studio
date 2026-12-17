@@ -353,3 +353,10 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
 @media(min-width:761px) and (max-height:760px){
   body .proof-link{margin-top:9px!important}
 }
+
+@media(min-width:761px){
+  /* User order 2026-12-17: final page neeche TOTAL PKR amount
+     28px se 22px, bag/checkout jaisa same. Pay Now button text
+     28px hi rahega. Mobile nahi chhera. */
+  body .card.submit-card .final-bottom-total strong#finalBottomTotal{font-size:22px!important;line-height:23px!important}
+}

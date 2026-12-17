@@ -1234,3 +1234,10 @@ img,video,svg{max-width:100%}
  .safa-bag .checkout-bar-main .subtotal-old-row del{transform:translateY(-9px)!important}
  .safa-bag .checkout-bar-main .subtotal-old-row small{transform:translate(-5px,-9px)!important}
 }
+
+/* PC bag page neeche pay PKR amount 28px se 22px (user order 2026-12-17).
+   Sirf amount size, cutting/+FREE/SUBTOTAL/button aur 5px upar wali
+   jagah waisi hi. Mobile nahi chhera. */
+@media(min-width:761px){
+ .safa-bag .checkout-bar-main>div>strong#fullBagSubtotal{font-size:22px!important;line-height:23px!important}
+}
