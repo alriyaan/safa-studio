@@ -3195,12 +3195,29 @@ function rowTracking(row){
  return row.track||row.tracking||row.tracking_number||row.trackingNumber
   ||bk.tracking||bk.track||bk.tracking_number||'';
 }
+/* Shipped ka backend nishan (2026-12-17 raat, #1272 website par
+   Processing dikh raha tha): Woo mein shipped status nahi, backend
+   par Shipped Processing banta hai aur customer website sirf
+   tracking dekh kar Shipped samajhti thi. Force-ship baghair
+   tracking par nishan tha hi nahi, is liye website Processing
+   dikhati rahi. Ab baghair asal tracking ke Shipped par tracking
+   wali jagah mein SAFA-SHIPPED nishan jata hai; website usay
+   Shipped parhti hai, customer ko number ki jagah nahi dikhta,
+   panel mein bhi number nahi banta. Asal tracking ho to wohi jati
+   hai. In Transit stage aaye to isi tareeke se SAFA-IN-TRANSIT. */
+function shipMarkerTracking(o){
+ if(o.track)return o.track;
+ if(o.status==='Shipped')return 'SAFA-SHIPPED';
+ if(o.status==='In Transit')return 'SAFA-IN-TRANSIT';
+ return '';
+}
 function syncPayload(o,statusValue){
+ var trk=shipMarkerTracking(o);
  return JSON.stringify({
   status:statusValue,panel_status:statusValue,wc_status:statusValue,
   new_status:statusValue,
-  courier:o.courier||'',courier_name:o.courier||'',
-  tracking:o.track||'',tracking_number:o.track||'',
+  courier:o.courier||'',courier_name:o.courier||'',courierName:o.courier||'',
+  tracking:trk,tracking_number:trk,track:trk,trackingNumber:trk,
   cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
   cancelCustomerMsg:o.cancelCustomerMsg||'',
   checks:o.checks||{},history:o.history||[]
@@ -3391,11 +3408,12 @@ function syncOrderToBackend(o,fields,fromQueue){
      parhe, usay wahi naam mile jo is try mein hai. Pehle
      panel_status hamesha panel naam rehta tha, is liye
      'shipped' wali try bhi bad_status par rukti thi. */
+  var trk=shipMarkerTracking(o);
   return JSON.stringify({
    status:statusValue,panel_status:statusValue,wc_status:statusValue,
    new_status:statusValue,
-   courier:o.courier||'',courier_name:o.courier||'',
-   tracking:o.track||'',tracking_number:o.track||'',
+   courier:o.courier||'',courier_name:o.courier||'',courierName:o.courier||'',
+   tracking:trk,tracking_number:trk,track:trk,trackingNumber:trk,
    cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
    cancelCustomerMsg:o.cancelCustomerMsg||'',
    checks:o.checks||{},history:o.history||[]
@@ -3697,6 +3715,11 @@ function loadBackendOrdersOnce(){
       liye tracking walay Processing/New order ko panel Shipped
       dikhaye, refresh par wapas Processing na ban jaye. */
    if(!o.track)o.track=rowTracking(o);
+   if(o.track==='SAFA-SHIPPED'||o.track==='SAFA-IN-TRANSIT'){
+    o._shipMarker=o.track;o.track='';
+    if(o.status==='Processing'||o.status==='New')
+     o.status=(o._shipMarker==='SAFA-IN-TRANSIT'?'In Transit':'Shipped');
+   }
    if(!o.courier)o.courier=o.courier_name||o.courierName
     ||(o.booking&&(o.booking.courier||o.booking.courier_name))||'';
    if((o.status==='Processing'||o.status==='New')&&o.track)o.status='Shipped';
@@ -3795,6 +3818,14 @@ function loadBackendOrdersOnce(){
   orders=backendUniq.filter(function(o){return !seedIds[o.id];}).concat(seedPanel);
   orders.sort(function(a,b){return (+b.id||0)-(+a.id||0);});
   snapshotOrders();
+  /* Pehle se Shipped order jis ka nishan backend par nahi (force
+     ship baghair tracking): panel khulne par nishan khud pohanch
+     jaye, dobara status change na karna pare. Nishan maujood ho
+     to dobara nahi bhejte. */
+  orders.forEach(function(o){
+   if(o.wcId&&o.status==='Shipped'&&!o.track&&!o._shipMarker)
+    syncOrderToBackend(o,orderSyncFields(o),true);
+  });
   flushSyncQueue();
   renderOrders();
  }).catch(function(err){
