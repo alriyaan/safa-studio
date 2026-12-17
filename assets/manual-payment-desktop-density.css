@@ -480,3 +480,15 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
   html body .instruction{margin-top:16px!important}
   html body .proof-link{font-size:12.5px!important}
 }
+
+/* PC final Pay Now button side chhoti (user order 2026-12-17):
+   P se sirf 2-3px seedha rahe, phir curve shuru ho, dono side.
+   Pay Now - 53,350 text 146.1px, button 260 se 202, golai
+   (51 unchai ka aadha 25.5) ke baad seedhi jagah dono taraf
+   takreeban 2.5px. Amount bara ho to button text ke saath
+   khud chauda ho jata hai (padding 27 dono taraf), seedhi
+   jagah 2.5 hi rehti hai, text kata nahi. Text 18, unchai 51,
+   right/neeche jagah waisi hi. Mobile nahi chhera. */
+@media(min-width:761px){
+  html body .card.submit-card #previewProof{width:auto!important;min-width:202px!important;max-width:none!important;flex:0 0 auto!important;padding:0 27px!important;white-space:nowrap!important}
+}

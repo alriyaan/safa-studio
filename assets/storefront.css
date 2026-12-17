@@ -1349,3 +1349,11 @@ img,video,svg{max-width:100%}
  .safa-bag .checkout-bar-main>div:has(>.subtotal-old-row>#originalSubtotal[hidden])>strong#fullBagSubtotal{transform:translate(0,-3px)!important}
  .safa-bag .checkout-bar-main>div:has(>.subtotal-old-row>#originalSubtotal[hidden]) .subtotal-old-row small{transform:translate(0,-2.5px)!important}
 }
+
+/* PC bag button Pay Now/Confirm jitna chauda (user order
+   2026-12-17): chaudi 260 se 202, teeno barabar. Bag text
+   Checkout (6) 84.8px, Checkout (100) bhi 100.4px, kata nahi.
+   Unchai 51, jagah waisi hi. Mobile nahi chhera. */
+@media(min-width:761px){
+ .safa-bag .checkout-bar-main .checkout-button#fullBagCheckout{width:202px!important;min-width:202px!important;max-width:202px!important;flex:0 0 202px!important}
+}

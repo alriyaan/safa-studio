@@ -599,3 +599,11 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 @media(min-width:761px){
  .bottom-bar #bottomAction{width:260px!important;min-width:260px!important;max-width:260px!important;flex:0 0 260px!important}
 }
+
+/* PC checkout Confirm button Pay Now jitna chauda (user order
+   2026-12-17): ab button par sirf Confirm hai, lamba text khatam,
+   is liye chaudi 260 se 202, final Pay Now barabar. Confirm text
+   53.7px, kata nahi. Unchai 51, jagah waisi hi. Mobile nahi chhera. */
+@media(min-width:761px){
+ .bottom-bar #bottomAction{width:202px!important;min-width:202px!important;max-width:202px!important;flex:0 0 202px!important}
+}
