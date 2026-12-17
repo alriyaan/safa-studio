@@ -1315,21 +1315,23 @@ img,video,svg{max-width:100%}
  .safa-bag .checkout-bar-main .checkout-button#fullBagCheckout{width:260px!important;min-width:260px!important;max-width:260px!important;flex:0 0 260px!important}
 }
 
-/* PC gift wala bag page neeche wali setting pehle jaisi wapas
-   (user order 2026-12-17, wapas nahi aaya): amount chhoti karne
-   se pehle wali setting. Amount 28, cutting 13, +FREE 14.5,
-   SUBTOTAL 11, button 158x51, patti unchai khud jitni bane
-   (1440 par 128.5), teeno gap 8, bottom ek line.
-   Sirf bag page PC, checkout/final/mobile nahi chhera. */
+/* PC gift wala bag page LAST FINAL setting wapas (user order
+   2026-12-17, subah wali purani nahi): amount 18 neeche delivery
+   ke saath teeno bottom ek line, cutting 11 gap 3, +FREE 11
+   gap 3, SUBTOTAL 11 upar wali jagah, button 260x51.
+   Cutting sirf discount par dikhti hai (selected total 5000+),
+   hidden na ho to lazmi dikhe. Sirf bag PC, checkout/final/
+   mobile nahi chhera. */
 @media(min-width:761px){
- .safa-bag .bag-checkout-bar{height:auto!important;min-height:0!important;max-height:none!important;display:block!important;padding:12px 17px 10px!important;box-sizing:border-box!important}
- .safa-bag .bag-checkout-bar .unlocked-discount{width:auto!important}
- .safa-bag .checkout-bar-main>div{column-gap:8px!important}
- .safa-bag .checkout-bar-main>div>span:first-child{font-size:11px!important;line-height:16.5px!important;font-weight:400!important;letter-spacing:.08em!important;margin-bottom:2px!important;transform:none!important}
- .safa-bag .checkout-bar-main>div>strong#fullBagSubtotal{font-size:28px!important;line-height:29px!important;transform:translate(-5px,-5px)!important}
- .safa-bag .checkout-bar-main .subtotal-old-row del{font-size:13px!important;line-height:19.5px!important;transform:translateY(-9px)!important}
- .safa-bag .checkout-bar-main .subtotal-old-row small{font-size:14.5px!important;line-height:19.5px!important;transform:translate(-5px,-9px)!important}
- .safa-bag #originalSubtotal:not([hidden]){display:block!important}
+ .safa-bag .bag-checkout-bar{height:126px!important;min-height:126px!important;max-height:126px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;padding:12px 17px 10px!important;box-sizing:border-box!important}
+ .safa-bag .bag-checkout-bar .unlocked-discount{align-self:stretch!important;width:100%!important}
+ .safa-bag .checkout-bar-main{width:100%!important}
+ .safa-bag .checkout-bar-main>div{column-gap:3px!important}
+ .safa-bag .checkout-bar-main>div>span:first-child{font-size:11px!important;line-height:18.2px!important;font-weight:600!important;letter-spacing:.06em!important;margin-bottom:-1.7px!important;transform:translateY(-9px)!important}
+ .safa-bag .checkout-bar-main>div>strong#fullBagSubtotal{font-size:18px!important;line-height:19px!important;transform:translate(-5px,-3px)!important}
+ .safa-bag .checkout-bar-main .subtotal-old-row del{font-size:11px!important;line-height:19.5px!important;transform:translateY(-2.5px)!important}
+ .safa-bag .checkout-bar-main .subtotal-old-row small{font-size:11px!important;line-height:19.5px!important;transform:translate(-5px,-2.5px)!important}
+ .safa-bag #originalSubtotal:not([hidden]){display:inline!important;visibility:visible!important;opacity:1!important}
  .safa-bag #originalSubtotal[hidden]{display:none!important}
- .safa-bag .checkout-bar-main .checkout-button#fullBagCheckout{width:158px!important;min-width:158px!important;max-width:158px!important;flex:0 0 158px!important;height:51px!important;min-height:51px!important;max-height:51px!important;margin-top:23px!important;margin-bottom:-23px!important;transform:translateY(-23px)!important;font-size:14px!important}
+ .safa-bag .checkout-bar-main .checkout-button#fullBagCheckout{width:260px!important;min-width:260px!important;max-width:260px!important;flex:0 0 260px!important;height:51px!important;min-height:51px!important;max-height:51px!important;margin-top:0!important;margin-bottom:0!important;transform:none!important;font-size:14px!important}
 }
