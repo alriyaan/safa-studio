@@ -534,3 +534,14 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 /* v41 sirf PC (user order 2026-12-17): TOTAL, PKR aur FREE delivery teeno ko
    wapas 5px upar kiya hai (translateY 10px -> 5px), teeno saath hilte hain
    alignment waisi hi. Baqi kuch nahi chhera, mobile nahi chhera. */
+
+/* v42 sirf PC (user order 2026-12-17): second checkout page ka button wala
+   card full page par phaila hua tha, usko box ke according kar diya hai
+   jaise third payment page ka card hai: card ki chauraai upar walay boxes
+   jitni (1192px, dono kinare boxes se match), upar walay corners gol 18px,
+   rang third page jaisa halka cream, andar TOTAL/button kinaron se 17px
+   andar jaise third page par hain. Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+.bottom-bar{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(1192px,calc(100% - 48px))!important;background:#faf6f2!important;border:none!important;border-radius:18px 18px 0 0!important;box-shadow:0 -5px 25px rgba(53,17,11,.08)!important;padding:6px 17px calc(12px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+.bottom-bar .bottom-wrap{width:100%!important}
+}
