@@ -1416,3 +1416,16 @@ img,video,svg{max-width:100%}
    box nahi hoga, sirf transparent picture hero ke rang par
    dikhegi. Layout/size nahi badla. */
 .home-hero-image,.home-hero-image #heroProductImage{background:transparent}
+
+/* PC home hero front setting pehle jaisi wapas (user order
+   2026-12-17 13:33): hero bara karne wali saari setting
+   khatam. Hero ki unchai, picture/text/buttons/dots ki jagah
+   aur look bilkul waisi jaisi bara karne se pehle thi
+   (padding-top 46, picture top 136, natural height).
+   Shop by category pehle view mein aata hai to aane do,
+   user ne khud kaha hai. New marker nahi hai, background
+   wali picture hero mein show nahi hogi wala rule waisa hi.
+   Sirf PC home, mobile nahi chhera. */
+@media(min-width:761px){
+ .home-hero{min-height:0;display:block}
+}
