@@ -1393,18 +1393,12 @@ img,video,svg{max-width:100%}
    Upar walay hisaab mein hero ka neeche wala kinara screen
    ke bilkul barabar tha (header 90 + hero 100vh-90) aur
    Shop by category sirf 35px neeche tha, user ki screen
-   par phir bhi aa raha tha. Ab hero screen se 120px zyada
-   bara hai, Shop by category har size aur har zoom par
+   par phir bhi aa raha tha. Ab hero screen se 250px zyada
+   bara hai (user ki screen par 60px wala bhi kata
+   dikh raha tha, is liye margin bohat zyada rakha), Shop by category har size aur har zoom par
    pehle view se pakka neeche rehta hai. Sirf PC home,
    mobile nahi chhera. */
 @media(min-width:761px){
- .home-hero{min-height:calc(100vh + 60px)}
+ .home-hero{min-height:calc(100vh + 250px)}
 }
 
-/* Temporary visible marker (2026-12-17): user ke paas nayi file
-   aayi hai ya nahi, ye chhota sa New nishan hero ke upar
-   right corner mein dikhta hai. Confirm hone par hata dein. */
-.home-hero{position:relative}
-.hero-version-marker{position:absolute;top:14px;right:18px;z-index:5;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e7d46;background:#e7f4ec;border:1px solid #bfe3cd;border-radius:999px;padding:4px 10px}
-.hero-version-marker i{width:8px;height:8px;border-radius:50%;background:#1e7d46;display:block}
-@media(max-width:760px){.hero-version-marker{display:none}}
