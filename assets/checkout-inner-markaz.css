@@ -612,3 +612,22 @@ main.checkout-container .summary-lines>.mkz-delivery-row{order:7!important}
 .bottom-bar .bottom-amount #bottomSubtotal{order:3!important}
 .bottom-bar .bottom-amount span{order:4!important}
 }
+
+/* v48 sirf PC (user order 2026-12-17): user ne bola abhi bhi waisay hi hai
+   pehle subtotal phir amount phir cutting. Exact vertical order summary
+   mein ye hai: Package subtotal, uske neeche cutting amount, uske baad
+   amount centre mein, last mein FREE delivery. Cache force fresh ke
+   liye CSS v48 aur JS v89 bump. Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+main.checkout-container .summary-lines>.package-total{order:4!important;justify-content:flex-start!important}
+main.checkout-container .summary-lines>.package-total #packageTotal{display:none!important}
+main.checkout-container .summary-lines>.mkz-cutting-row{order:5!important;display:flex!important;justify-content:flex-end!important;padding:2px 0 0!important}
+main.checkout-container .summary-lines>.mkz-total-amount{order:6!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;border-top:none!important;margin-top:2px!important;padding:4px 0 2px!important}
+main.checkout-container .summary-lines>.mkz-total-amount>span{display:none!important}
+main.checkout-container .summary-lines>.mkz-total-amount #summaryTotalAmount{display:block!important;font-size:26px!important;line-height:30px!important;font-weight:800!important;color:#0b2239!important;text-align:center!important}
+main.checkout-container .summary-lines>#deliveryMsg{display:none!important}
+main.checkout-container .summary-lines>.mkz-delivery-row{order:8!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding:4px 0 0!important}
+main.checkout-container .summary-lines>.mkz-delivery-row>span:first-child{display:none!important}
+main.checkout-container .summary-lines>.mkz-delivery-row #deliveryFeeText{font-size:16px!important;font-weight:800!important;text-align:center!important}
+main.checkout-container .summary-lines>.mkz-delivery-row #deliveryFeeText::after{content:" delivery"}
+}
