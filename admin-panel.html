@@ -3040,6 +3040,44 @@ function loadBackendOrders(){
  },function(e){backendOrdersLoading=null;throw e;});
  return backendOrdersLoading;
 }
+/* Purane orders ka payment screenshot: backend orders jawab mein
+   proof URL kabhi khaali aata hai (purane upload order meta se
+   juray nahi ya live snippet proof field nahi bhejta), is liye
+   panel media library se "Payment proof order <number>" wali
+   attachments khud parh kar order number se jod deta hai.
+   Jis purane order ka screenshot backend mein maujood hai wo
+   detail mein show hoga, naya ho ya purana. (2026-12-17 user
+   report: old order par screenshot nahi dikh raha tha) */
+var proofMapCache=null;
+function loadProofMap(){
+ if(proofMapCache)return Promise.resolve(proofMapCache);
+ var base='https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/wp/v2/media'
+  +'?search='+encodeURIComponent('Payment proof order')
+  +'&per_page=100&_fields=id,date,title,source_url&page=';
+ var map={};
+ function page(p){
+  return fetch(base+p).then(function(r){return r.ok?r.json():[];})
+  .catch(function(){return [];})
+  .then(function(list){
+   (list||[]).forEach(function(m){
+    var t=(m&&m.title&&m.title.rendered)||'';
+    var n=t.match(/order\s+(\d+)/i);
+    if(!n||!m.source_url)return;
+    var num=+n[1];
+    if(!map[num]||String(m.date||'')>String(map[num].date||''))
+     map[num]={url:m.source_url,date:m.date||''};
+   });
+   if(list&&list.length>=100&&p<5)return page(p+1);
+   return map;
+  });
+ }
+ return page(1).then(function(m){
+  var out={};
+  Object.keys(m).forEach(function(k){out[k]=m[k].url;});
+  proofMapCache=out;
+  return out;
+ });
+}
 function loadBackendOrdersOnce(){
  /* Naya qanoon (2026-12-17): seed 13 orders hamesha, aur backend
     se sirf wo naye asal orders juden jin ka naam asal ho (city backend bhejta hi nahi, lazmi nahi)
@@ -3047,7 +3085,8 @@ function loadBackendOrdersOnce(){
     lagaya COD order (naam Chaudhary, number 1190) New tag ke
     saath sab se upar dikhega. Manual/undefined aur purane test
     orders kabhi nahi judenge. */
- return panelFetch('/orders').then(function(data){
+ return Promise.all([panelFetch('/orders'),loadProofMap()]).then(function(res){
+  var data=res[0],proofMap=res[1]||{};
   var backend=(data.orders||[]).map(function(o){
    o=o||{};
    /* Asal backend jawab ki shakal tayyar snippet se alag hai: live
@@ -3193,7 +3232,7 @@ function loadBackendOrdersOnce(){
    var bkProof=(o.booking&&(o.booking.proof_url||o.booking.proofUrl||o.booking.shotImg))||'';
    o.shotImg=o.shotImg||o.proof_url||o.proofUrl||o.payment_proof_url
     ||o.paymentProofUrl||o.screenshot_url||o.screenshotUrl
-    ||o.shot_url||o.shotUrl||bkProof||'';
+    ||o.shot_url||o.shotUrl||bkProof||proofMap[o.id]||'';
    if(o.shotImg)o.shot=true;
    o.alt=o.alt||'';o.email=o.email||cu.email||'';
    o.house=o.house||cu.address||'';o.area=o.area||'';
