@@ -254,3 +254,7 @@ main.checkout-container #paymentCard .payment-options{display:flex!important;fle
  main.checkout-container .order-card{margin-top:0!important}
 }
 main.checkout-container .checkout-left .checkout-card{width:100%!important;box-sizing:border-box!important}
+/* guarantees asal centre, button wahi jahan tha */
+.bottom-bar .mkz-guarantees{width:100%!important;margin:0 auto!important;justify-content:center!important;text-align:center!important}
+.bottom-bar .bottom-wrap{margin-left:auto!important;margin-right:auto!important}
+main.checkout-container .mkz-courier-mini img{width:72px!important;height:30px!important;object-fit:contain!important;background:#fff!important;border:1px solid #e2e8e5!important;border-radius:8px!important;padding:3px 6px!important;box-sizing:border-box!important}
