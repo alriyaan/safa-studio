@@ -592,3 +592,23 @@ main.checkout-container .summary-lines>.mkz-cutting-row{display:flex!important;j
 main.checkout-container .mkz-cutting-row s{display:block!important;font-size:22px!important;line-height:26px!important;font-weight:700!important;color:#64748b!important;text-decoration:line-through!important;text-decoration-thickness:3px!important;visibility:visible!important;opacity:1!important}
 .bottom-bar .bottom-amount .bottom-cutting{font-size:24px!important;line-height:24px!important;font-weight:700!important;color:#64748b!important;text-decoration-thickness:3px!important}
 }
+
+/* v47 sirf PC (user order 2026-12-17): values ultay lag rahe thay.
+   Summary mein Package subtotal wali line par pay amount cutting se
+   pehle aa raha tha. Ab order ye hai: Package subtotal label, uske
+   bilkul neeche pehle cutting amount (asal bari amount, strikethrough),
+   phir Total amount (pay amount), phir Delivery. Subtotal line ka
+   duplicate amount PC par hide hai taake amount cutting ke baad hi aaye.
+   Bottom order waisa hi: cutting, TOTAL, pay PKR, FREE delivery.
+   Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+main.checkout-container .summary-lines>.package-total{order:4!important}
+main.checkout-container .summary-lines>.package-total #packageTotal{display:none!important}
+main.checkout-container .summary-lines>.mkz-cutting-row{order:5!important}
+main.checkout-container .summary-lines>.mkz-total-amount{order:6!important}
+main.checkout-container .summary-lines>.mkz-delivery-row{order:7!important}
+.bottom-bar .bottom-amount .bottom-cutting{order:1!important}
+.bottom-bar .bottom-amount small{order:2!important}
+.bottom-bar .bottom-amount #bottomSubtotal{order:3!important}
+.bottom-bar .bottom-amount span{order:4!important}
+}
