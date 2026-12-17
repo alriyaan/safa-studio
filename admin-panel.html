@@ -145,6 +145,7 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .dactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
 .dactions .lbl{color:#a08b7d;font-weight:bold;font-size:13px;letter-spacing:1px;margin-right:2px}
 .stbtn{border:2px solid #ecd9ca;background:#fff;color:#3B0B14;padding:9px 16px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:14px;min-height:44px}
+.stbtn .stdate{display:block;font-size:10px;font-weight:600;opacity:.75;margin-top:2px;white-space:nowrap}
 .stbtn.on{background:#3B0B14;color:#fff;border-color:#3B0B14}
 .stbtn:disabled{background:#eee;color:#999;border-color:#e3e3e3;cursor:not-allowed}
 .chkbox{margin:0 0 16px;background:#FFF8F1;border:2px solid #D89C7E;border-radius:20px;padding:14px 20px}
@@ -2080,8 +2081,9 @@ function orderDetailInner(o,i){
  var statusBtns=['New','Processing','Shipped','In Transit','Delivered','Cancelled'].map(function(s){
   var dis=(s==='Processing'&&procLocked);
   var ready=(s==='Processing'&&o.status==='New'&&!procLocked);
+  var _sd=stageDateLabel(o,s);
   return '<button class="stbtn stbtn-'+String(s).replace(/\s+/g,'')+(reached.indexOf(s)!==-1?' reached':'')+(s===o.status?' on':'')+(ready?' ready':'')+'"'+(dis?' disabled':'')
-   +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
+   +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+(_sd?'<span class="stdate">'+esc(_sd)+'</span>':'')+'</button>';
  }).join('');
  return checklistHtml(o,i)+'<div class="dgrid">'
   +'<div class="dbox"><h3>'+t('customer')+'</h3>'
@@ -2116,10 +2118,50 @@ function orderDetailInner(o,i){
   +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
   +statusStripHtml(o,i);
 }
+
+/* Har stage ke saath date (2026-12-18 user order): asal history
+   se, jhooti date nahi. New = order placed date/time, baqi
+   status change ka record kiya hua waqt (at). Record na ho to
+   khaali. Pakistan time, maslan 18 Dec, 12:57 AM. */
+function stageDateAt(o,s){
+ if(s==='New'){
+  var pl=null;
+  if(Array.isArray(o.history))o.history.forEach(function(e){if(e.kind==='placed'&&e.at)pl=e;});
+  if(pl)return pl.at;
+  return null;
+ }
+ var ev=null;
+ if(Array.isArray(o.history))o.history.forEach(function(e){
+  if(e.kind==='status'&&e.a===s&&e.at)ev=e;
+ });
+ return ev?ev.at:null;
+}
+function fmtStageDate(at){
+ if(!at)return '';
+ var d=new Date(at); if(isNaN(d))return '';
+ try{
+  var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(d);
+  var v={};parts.forEach(function(x){v[x.type]=x.value;});
+  return v.day+' '+v.month+', '+v.hour+':'+v.minute+' '+(v.dayPeriod||'').toUpperCase();
+ }catch(e){return '';}
+}
+function stageDateLabel(o,s){
+ var at=stageDateAt(o,s);
+ if(at)return fmtStageDate(at);
+ if(s==='New')return dateLabel(orderDate(o))+(o.time?', '+o.time:'');
+ return '';
+}
+function stageDatesPayload(o){
+ var map={'New':'placed','Processing':'processing','Shipped':'shipped','In Transit':'in_transit','Delivered':'delivered','Cancelled':'cancelled'};
+ var out={};
+ Object.keys(map).forEach(function(s){var at=stageDateAt(o,s);if(at)out[map[s]]=at;});
+ return out;
+}
 function statusStripHtml(o,i){
  var st=o.status||'New',txt='',extra='';
  if(st==='Cancelled'){
-  txt='<b>'+t('cancellationReason')+':</b> '+esc(o.cancelReason||t('reasonNotRecorded'));
+  var _cd=stageDateLabel(o,'Cancelled');
+  txt=(_cd?'<b>'+esc(_cd)+'</b> \u00b7 ':'')+'<b>'+t('cancellationReason')+':</b> '+esc(o.cancelReason||t('reasonNotRecorded'));
   if(o.cancelCustomerMsg)extra='<button class="btn wa" onclick="waCancelMessage('+i+')">'+t('sendOnWhatsApp')+'</button>';
  }else if(st==='Delivered'){
   txt='<b>'+t('stripDelivered')+'</b>';
@@ -3227,7 +3269,7 @@ function syncPayload(o,statusValue){
   tracking:trk,tracking_number:trk,track:trk,trackingNumber:trk,
   cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
   cancelCustomerMsg:o.cancelCustomerMsg||'',
-  checks:o.checks||{},history:o.history||[]
+  checks:o.checks||{},history:o.history||[],stage_dates:stageDatesPayload(o)
  });
 }
 /* #1272 wala masla (2026-12-17 raat): sahi route ke baad bhi status
@@ -3423,7 +3465,7 @@ function syncOrderToBackend(o,fields,fromQueue){
    tracking:trk,tracking_number:trk,track:trk,trackingNumber:trk,
    cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
    cancelCustomerMsg:o.cancelCustomerMsg||'',
-   checks:o.checks||{},history:o.history||[]
+   checks:o.checks||{},history:o.history||[],stage_dates:stageDatesPayload(o)
   });
  };
  var verifyNow=function(){

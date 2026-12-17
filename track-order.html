@@ -131,11 +131,52 @@ document.getElementById('trackForm').addEventListener('submit', async function (
       heading.style.color='#b42318';
       heading.textContent = 'Order ' + order.status;
       title.textContent = 'This order was ' + order.status;
-      body.textContent = 'If you need help with this order, please contact us.';
+      var _cAt = (order.stage_dates && order.stage_dates.cancelled) || order.cancelled_at || null;
+      if (!_cAt && Array.isArray(order.history)) order.history.forEach(function(e){ if(e&&e.kind==='status'&&e.a==='Cancelled'&&e.at)_cAt=e.at; });
+      var _cTxt = '';
+      if (_cAt) { var _cd2=new Date(_cAt); if(!isNaN(_cd2)) { try{ var _pp=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(_cd2); var _vv={}; _pp.forEach(function(x){_vv[x.type]=x.value;}); _cTxt=_vv.day+' '+_vv.month+', '+_vv.hour+':'+_vv.minute+' '+(_vv.dayPeriod||'').toUpperCase(); }catch(e){} } }
+      var _cReason = order.cancel_reason || order.cancelReason || '';
+      body.textContent = (_cTxt ? _cTxt + '. ' : '') + (_cReason ? 'Reason: ' + _cReason + '. ' : '') + 'If you need help with this order, please contact us.';
       return;
     }
     var current = stages[order.status] !== undefined ? stages[order.status] : 0;
+    /* Har stage ke saath date (2026-12-18 user order): asal
+       history/stage_dates se, jhooti date nahi. Order Placed
+       backend order date se. Pakistan time. */
+    var _sd = order.stage_dates || order.stageDates || order.dates || {};
+    var _hist = Array.isArray(order.history) ? order.history : [];
+    var _stageKeys = ['placed','processing','shipped','in_transit','delivered'];
+    var _stageNames = ['New','Processing','Shipped','In Transit','Delivered'];
+    function _fmtStage(at) {
+      if (!at) return '';
+      var d = new Date(at); if (isNaN(d)) return '';
+      try {
+        var parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(d);
+        var v={}; parts.forEach(function(x){v[x.type]=x.value;});
+        return v.day+' '+v.month+', '+v.hour+':'+v.minute+' '+(v.dayPeriod||'').toUpperCase();
+      } catch(e) { return ''; }
+    }
+    function _stageAt(i) {
+      var k=_stageKeys[i];
+      if (_sd[k]) return _sd[k];
+      if (_sd[_stageNames[i]]) return _sd[_stageNames[i]];
+      var found=null;
+      _hist.forEach(function(e){
+        if (!e || !e.at) return;
+        if (i===0 && e.kind==='placed') found=e.at;
+        if (e.kind==='status' && e.a===_stageNames[i]) found=e.at;
+      });
+      if (found) return found;
+      if (i===0 && order.date) return order.datetime || order.date_time || order.created_at || (order.time ? order.date+'T'+order.time : null);
+      return null;
+    }
     milestones.forEach(function (m, i) {
+      var _sub = m.querySelector('.step-sub');
+      if (_sub) {
+        var _at = (i <= current || order.status==='completed' || order.status==='delivered') ? _stageAt(i) : null;
+        var _lbl = _fmtStage(_at);
+        _sub.textContent = _lbl || (i===0 && order.date ? new Date(order.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '—');
+      }
       if (order.status === 'completed' || order.status === 'delivered' || i < current) {
         m.className = 'milestone done';
         m.querySelector('.dot').textContent = '✓';
@@ -147,11 +188,11 @@ document.getElementById('trackForm').addEventListener('submit', async function (
     var messages = {
       'pending': ['Order placed', 'We have received your order and will confirm it shortly.'],
       'on-hold': ['Order placed', 'We have received your order and will confirm it shortly.'],
-      'processing': ['Order confirmed · Payment clear', 'Your order is confirmed, your payment is clear, and it is being prepared.'],
-      'shipped': ['Order shipped · Payment clear', 'Your order has been shipped and your payment is clear.'],
-      'in-transit': ['Order in transit · Payment clear', 'Your order is on its way and your payment is clear.'],
-      'delivered': ['Delivered · Payment clear', 'Your order has been delivered and your payment is clear. Thank you for shopping with Safa Studio.'],
-      'completed': ['Delivered · Payment clear', 'Your order has been delivered and your payment is clear. Thank you for shopping with Safa Studio.']
+      'processing': ['Processing', 'Your order is confirmed and is being prepared.'],
+      'shipped': ['Shipped', 'Your order has been shipped.'],
+      'in-transit': ['In Transit', 'Your order is on its way.'],
+      'delivered': ['Delivered successfully', 'Your order has been delivered. Thank you for shopping with Safa Studio.'],
+      'completed': ['Delivered successfully', 'Your order has been delivered. Thank you for shopping with Safa Studio.']
     };
     var message = messages[order.status] || ['Order update', 'Your order status is: ' + order.status + '.'];
     heading.textContent = message[0];
@@ -161,7 +202,7 @@ document.getElementById('trackForm').addEventListener('submit', async function (
     if (order.tracking) {
       liveBox.style.display = 'block';
       var cName = order.courier || 'TCS'; var cLow = String(cName).toLowerCase(); var cNum = String(order.tracking).replace(/\s+/g, ''); var cUrl = (order.tracking_url && order.tracking_url.indexOf(cNum) > -1) ? order.tracking_url : (cLow.indexOf('postex') > -1 || cLow.indexOf('post ex') > -1) ? 'https://merchant.postex.pk/?cn=' + encodeURIComponent(cNum) : (cLow.indexOf('leopard') > -1) ? 'https://pk.leopardscourier.com/tracking?cn=' + encodeURIComponent(cNum) : (cLow.indexOf('pakistan post') > -1 || cLow.indexOf('pakpost') > -1) ? 'https://ep.gov.pk/track.asp' : 'https://www.tcsexpress.com/track?trackingNumber=' + encodeURIComponent(cNum);
-      liveBox.innerHTML = '<div style="font-weight:700;color:#3B0B14">Courier: ' + cName + '</div><div style="color:#8a6a5f;font-size:13px;margin:3px 0 6px">Tracking number: ' + order.tracking + '</div><div style="color:#5a4a44;font-size:13px;margin:0 0 10px">Aapka parcel ' + cName + ' ke paas hai, payment clear hai. Parcel kahan hai, courier ki website par live dekhein:</div><a href="' + cUrl + '" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:30px;background:#3B0B14;color:#fff;text-decoration:none;font-weight:700">Track on ' + cName + ' · ' + order.tracking + '</a>';
+      liveBox.innerHTML = '<div style="font-weight:700;color:#3B0B14">Courier: ' + cName + '</div><div style="color:#8a6a5f;font-size:13px;margin:3px 0 6px">Tracking number: ' + order.tracking + '</div><div style="color:#5a4a44;font-size:13px;margin:0 0 10px">Aapka parcel ' + cName + ' ke paas hai, Parcel kahan hai, courier ki website par live dekhein:</div><a href="' + cUrl + '" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:30px;background:#3B0B14;color:#fff;text-decoration:none;font-weight:700">Track on ' + cName + ' · ' + order.tracking + '</a>';
     } else { liveBox.style.display = 'none'; liveBox.innerHTML = ''; }
   } catch (error) {
     reset();
