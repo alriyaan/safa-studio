@@ -554,9 +554,3 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 .bottom-bar .bottom-amount span.free-del{color:#1e7d46!important}
 }
 
-/* v44 sirf PC (user order 2026-12-17): checkout neeche TOTAL PKR
-   amount 28px se 22px, bag aur final page jaisa same. Baaki sab
-   waisa hi, mobile bilkul nahi chhera. */
-@media(min-width:761px){
- body .bottom-bar .bottom-amount strong#bottomSubtotal{font-size:22px!important;line-height:23px!important}
-}
