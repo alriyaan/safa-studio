@@ -94,10 +94,18 @@
     // pictures background wali hain, is liye
     // nails group hero mein nahi aata.) Nayi hero picture lagani ho
     // to pehle transparent bana kar is list mein add karo.
-    const transparentHeroImages = new Set(["assets/products/shoes-01.webp", "assets/products/shoes-02.webp", "assets/products/shoes-03.webp", "assets/products/shoes-04.webp", "assets/products/shoes-05.webp", "assets/products/handbags-01.webp", "assets/products/handbags-02.webp", "assets/products/handbags-03.webp", "assets/products/handbags-04.webp", "assets/products/handbags-05.webp", "assets/products/jewellery-01.webp", "assets/products/jewellery-02.webp", "assets/products/jewellery-03.webp", "assets/products/jewellery-05-transparent.webp", "assets/products/clothing-01.webp", "assets/products/clothing-02.webp", "assets/products/clothing-03.webp", "assets/products/clothing-04.webp", "assets/products/clothing-05.webp", "assets/products/beauty-01.webp", "assets/products/beauty-02.webp", "assets/products/beauty-03.webp", "assets/products/beauty-04.webp", "assets/products/beauty-05.webp", "assets/products/fashion-01.webp", "assets/products/fashion-02.webp", "assets/products/fashion-03.webp", "assets/products/fashion-04.webp", "assets/products/fashion-05.webp"]);
+    const transparentHeroImages = new Set(["assets/products/shoes-01.webp", "assets/products/shoes-02.webp", "assets/products/shoes-03.webp", "assets/products/shoes-04.webp", "assets/products/shoes-05.webp", "assets/products/handbags-01.webp", "assets/products/handbags-02.webp", "assets/products/handbags-03.webp", "assets/products/handbags-04.webp", "assets/products/handbags-05.webp", "assets/products/jewellery-01.webp", "assets/products/jewellery-02.webp", "assets/products/jewellery-03.webp", "assets/products/jewellery-04-transparent.webp", "assets/products/jewellery-05-transparent.webp", "assets/products/clothing-01.webp", "assets/products/clothing-02.webp", "assets/products/clothing-03.webp", "assets/products/clothing-04.webp", "assets/products/clothing-05.webp", "assets/products/beauty-01.webp", "assets/products/beauty-02.webp", "assets/products/beauty-03.webp", "assets/products/beauty-04.webp", "assets/products/beauty-05.webp", "assets/products/fashion-01.webp", "assets/products/fashion-02.webp", "assets/products/fashion-03.webp", "assets/products/fashion-04.webp", "assets/products/fashion-05.webp"]);
+    // Ek picture ek hi title ke saath hero mein aayegi (user order
+    // 2026-12-17): same image dobara kisi doosre title par nahi.
+    const seenHeroImages = new Set();
     const groups = categories.map(category => ({
       category,
-      products: allProducts.filter(product => product.category === category.id && transparentHeroImages.has(product.image)).slice(0, 5)
+      products: allProducts.filter(product => {
+        if (product.category !== category.id || !transparentHeroImages.has(product.image)) return false;
+        if (seenHeroImages.has(product.image)) return false;
+        seenHeroImages.add(product.image);
+        return true;
+      }).slice(0, 5)
     })).filter(group => group.products.length);
     if (!groups.length) return;
     let activeCategoryIndex = 0;
