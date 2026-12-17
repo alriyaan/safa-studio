@@ -631,3 +631,7 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 @media(min-width:761px){
  .bottom-bar .bottom-amount{transform:translateY(-1.7px)!important}
 }
+
+/* Bayana mobile se bhi khatam (user order 2026-12-17 14:42):
+   popup, slider, partial option kahin na dikhe, PC pehle hi band tha. */
+main.checkout-container .bayana,#bayanaPopup{display:none!important}
