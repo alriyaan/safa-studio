@@ -466,3 +466,14 @@ main.checkout-container .mkz-payment-delivery strong{font-size:13.5px!important;
  .bottom-bar .bottom-amount small{font-size:12.5px!important}
  .bottom-bar .bottom-amount span.free-del{font-size:13.5px!important}
 }
+
+/* v31 sticky fix: Payment+Delivery+Return ek hi wrapper mein sticky stack, koi peeche/overlap nahi jab right multiple items se lamba ho (user order 2026-12-17) */
+main.checkout-container .mkz-sticky-wrap{display:flex;flex-direction:column;width:100%}
+@media(min-width:761px){
+ main.checkout-container .checkout-left{align-self:stretch!important}
+ main.checkout-container .mkz-sticky-wrap.mkz-sticky-on{position:sticky!important;top:66px!important;z-index:15!important}
+ main.checkout-container .checkout-right.mkz-right-static{position:static!important;top:auto!important}
+}
+/* TOTAL isi line mein 10px neeche (user order 2026-12-17) */
+.bottom-bar .bottom-amount small{transform:translateY(10px)!important}
+@media(max-width:760px){main.checkout-container .mkz-sticky-wrap{display:contents!important}}
