@@ -431,15 +431,15 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 #mobileDetail{display:none}
 @media(max-width:800px){
  body.mdopen{overflow:hidden}
- #mobileDetail{display:block;position:fixed;inset:0;z-index:70;background:#FAF7F4;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ #mobileDetail{display:block;position:fixed;inset:0;z-index:85;background:#FAF7F4;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
  #mobileDetail.hidden{display:none!important}
- .mdhead{position:sticky;top:0;z-index:2;background:#3B0B14;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(59,11,20,.25)}
- .mdback{flex:none;background:#fff;color:#3B0B14;border:0;border-radius:999px;padding:12px 20px;font-weight:bold;font-size:16px;min-height:48px;cursor:pointer}
- .mdclose{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;color:#3B0B14;border:0;font-size:24px;font-weight:bold;line-height:1;cursor:pointer}
+ .mdhead{position:sticky;top:0;z-index:2;background:#3B0B14;color:#fff;padding:8px 12px;display:flex;align-items:center;gap:9px;box-shadow:0 4px 16px rgba(59,11,20,.25)}
+ .mdback{flex:none;background:#fff;color:#3B0B14;border:0;border-radius:999px;padding:7px 14px;font-weight:bold;font-size:13.5px;min-height:36px;cursor:pointer}
+ .mdclose{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;color:#3B0B14;border:0;font-size:18px;font-weight:bold;line-height:1;cursor:pointer}
  .mdend{text-align:center;color:#a08b7d;font-weight:bold;font-size:14px;padding:22px 10px 6px}
  .mdtitle{min-width:0;flex:1}
- .mdtitle b{display:block;font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .mdtitle small{display:block;color:#ecd9ca;font-size:12.5px;line-height:1.35;margin-top:2px}
+ .mdtitle b{display:block;font-size:14.5px;line-height:1.3;white-space:normal;overflow-wrap:break-word}
+ .mdtitle small{display:block;color:#ecd9ca;font-size:11.5px;line-height:1.3;margin-top:1px}
  .mdbody{padding:16px 16px calc(30px + env(safe-area-inset-bottom,0px))}
  .mdbody .dgrid{grid-template-columns:1fr;gap:14px}
  .mdbody .dbox{padding:19px;background:#fff;border:2px solid #f3e7de}
@@ -463,14 +463,14 @@ button,input,select,textarea{font-family:Arial,sans-serif}
    PC product detail purana inline hi rehta hai. */
 @media(min-width:801px){
  body.mdopen{overflow:hidden}
- #mobileDetail.pcorder{display:block;position:fixed;inset:0;z-index:70;background:#FAF7F4;overflow-y:auto;overscroll-behavior:contain}
+ #mobileDetail.pcorder{display:block;position:fixed;inset:0;z-index:85;background:#FAF7F4;overflow-y:auto;overscroll-behavior:contain}
  #mobileDetail.hidden{display:none!important}
- .mdhead{position:sticky;top:0;z-index:2;background:#3B0B14;color:#fff;padding:10px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 4px 16px rgba(59,11,20,.25)}
- .mdback{flex:none;background:#fff;color:#3B0B14;border:0;border-radius:999px;padding:10px 22px;font-weight:bold;font-size:15px;min-height:44px;cursor:pointer}
- .mdclose{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:#3B0B14;border:0;font-size:22px;font-weight:bold;line-height:1;cursor:pointer}
+ .mdhead{position:sticky;top:0;z-index:2;background:#3B0B14;color:#fff;padding:7px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(59,11,20,.25)}
+ .mdback{flex:none;background:#fff;color:#3B0B14;border:0;border-radius:999px;padding:6px 16px;font-weight:bold;font-size:13.5px;min-height:36px;cursor:pointer}
+ .mdclose{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;color:#3B0B14;border:0;font-size:18px;font-weight:bold;line-height:1;cursor:pointer}
  .mdtitle{min-width:0;flex:1}
- .mdtitle b{display:block;font-size:19px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .mdtitle small{display:block;color:#ecd9ca;font-size:12.5px;line-height:1.3;margin-top:1px}
+ .mdtitle b{display:block;font-size:15.5px;line-height:1.3;white-space:normal;overflow-wrap:break-word}
+ .mdtitle small{display:block;color:#ecd9ca;font-size:11.5px;line-height:1.3;margin-top:1px}
  /* saara kuch ek hi screen mein, scroll na karna pade */
  .mdbody{width:100%;max-width:100%;margin:0 auto;padding:19px 27px 21px}
  .mdbody .chkbox{margin-bottom:16px;padding:12px 18px}
@@ -3124,6 +3124,73 @@ function snapshotOrders(){
  orders.forEach(function(o){if(o.wcId)orderSnapshot[o.wcId]=orderSyncFields(o);});
 }
 var origPersistOrders=persistOrders;
+/* Status sync asal wajah (2026-12-17): live backend par status badalne
+   ka route POST /panel/orders/{id}/status hai. Panel pehle
+   POST /panel/orders/{id} par bhej raha tha jahan sirf DELETE hai,
+   backend 404 deta tha aur error khamoshi se dab jata tha. Isi liye
+   panel mein Ship dikhta tha lekin backend/website par order
+   on-hold hi rehta tha (masalan #1273). Ab sahi route, fail ho to
+   pending queue mein save aur dobara try, khamoshi kabhi nahi. */
+var SYNC_QUEUE_KEY='safa-panel-pending-sync-v1';
+var syncInFlight={};
+function syncQueueRead(){
+ try{var q=JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY)||'[]');return Array.isArray(q)?q:[];}catch(e){return[];}
+}
+function syncQueueWrite(q){
+ try{localStorage.setItem(SYNC_QUEUE_KEY,JSON.stringify(q));}catch(e){}
+}
+function wcStatusName(s){
+ return {'New':'on-hold','Processing':'processing','Shipped':'shipped',
+  'Delivered':'completed','Cancelled':'cancelled'}[s]||String(s||'').toLowerCase();
+}
+function syncPayload(o,statusValue){
+ return JSON.stringify({
+  status:statusValue,panel_status:o.status,wc_status:wcStatusName(o.status),
+  courier:o.courier||'',courier_name:o.courier||'',
+  tracking:o.track||'',tracking_number:o.track||'',
+  cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
+  cancelCustomerMsg:o.cancelCustomerMsg||'',
+  checks:o.checks||{},history:o.history||[]
+ });
+}
+function syncOrderToBackend(o,fields){
+ var key=String(o.wcId);
+ if(syncInFlight[key]===fields)return;
+ syncInFlight[key]=fields;
+ var done=function(ok){
+  if(syncInFlight[key]===fields)delete syncInFlight[key];
+  var q=syncQueueRead().filter(function(x){return String(x.wcId)!==key;});
+  if(ok){
+   orderSnapshot[o.wcId]=fields;
+  }else{
+   q.push({wcId:o.wcId,number:o.id,fields:fields,
+    status:o.status,courier:o.courier||'',track:o.track||'',
+    cancelReason:o.cancelReason||'',cancelCustomerMsg:o.cancelCustomerMsg||'',
+    checks:o.checks||{},history:o.history||[],at:Date.now()});
+   showToast('Order #'+o.id+' ka status backend tak nahi gaya, dobara try hoga. Internet check karo.');
+  }
+  syncQueueWrite(q);
+ };
+ panelFetch('/orders/'+o.wcId+'/status',{method:'POST',body:syncPayload(o,o.status)})
+ .then(function(){done(true);},function(){
+  /* backend status ka Woo naam mange to doosri shakal bhej kar dekho */
+  panelFetch('/orders/'+o.wcId+'/status',{method:'POST',body:syncPayload(o,wcStatusName(o.status))})
+  .then(function(){done(true);},function(){done(false);});
+ });
+}
+function flushSyncQueue(){
+ if(!panelToken||!panelRole)return;
+ syncQueueRead().forEach(function(x){
+  var o=orders.find(function(y){return String(y.wcId)===String(x.wcId);});
+  if(!o)return;
+  /* pehle se change kiya hua status panel mein waisa hi dikhe
+     aur backend tak dobara bheja jaye, purana backend status
+     usay daba na de */
+  o.status=x.status;o.courier=x.courier||o.courier||'';o.track=x.track||'';
+  if(x.cancelReason)o.cancelReason=x.cancelReason;
+  syncOrderToBackend(o,x.fields||orderSyncFields(o));
+ });
+}
 persistOrders=function(){
  /* panel orders ki changes isi browser mein save rahen, pehle ki tarah */
  try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders.filter(function(o){return !o.wcId;})));}catch(e){}
@@ -3132,16 +3199,7 @@ persistOrders=function(){
   if(!o.wcId)return;
   var now=orderSyncFields(o);
   if(orderSnapshot[o.wcId]===now)return;
-  orderSnapshot[o.wcId]=now;
-  var payload=JSON.stringify({
-   status:o.status,courier:o.courier||'',tracking:o.track||'',
-   cancelReason:o.cancelReason||'',cancelCustomerMsg:o.cancelCustomerMsg||'',
-   checks:o.checks||{},history:o.history||[]
-  });
-  panelFetch('/orders/'+o.wcId,{method:'POST',body:payload}).catch(function(){
-   /* khamoshi se ek dafa retry, data screen par waisa hi rahe */
-   setTimeout(function(){panelFetch('/orders/'+o.wcId,{method:'POST',body:payload}).catch(function(){});},4000);
-  });
+  syncOrderToBackend(o,now);
  });
 };
 
@@ -3421,6 +3479,7 @@ function loadBackendOrdersOnce(){
   orders=backendUniq.filter(function(o){return !seedIds[o.id];}).concat(seedPanel);
   orders.sort(function(a,b){return (+b.id||0)-(+a.id||0);});
   snapshotOrders();
+  flushSyncQueue();
   renderOrders();
  }).catch(function(err){
   /* backend na mile to bhi panel ka data dikhta rahe, khaali na ho */
