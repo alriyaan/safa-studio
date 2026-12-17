@@ -1182,3 +1182,34 @@ img,video,svg{max-width:100%}
  .drawer .cart-line .qty{height:40px}
  .drawer .cart-line .qty button{height:38px}
 }
+
+/* PC bag side panel Markaz jaisa (user order 2026-12-17, screenshot diya):
+   card sirf title (max 2 line), simple size/colour grey line, price left
+   + qty gol pill right. Extra description line PC panel mein nahi.
+   Checkout button ke upar icons line: Cash on delivery, 7-day returns,
+   Secure checkout. Sirf PC drawer, mobile aur bag page nahi chhera. */
+.cv-simple{display:none}
+.drawer-trust{display:none}
+@media(min-width:761px){
+ .drawer .cv-full{display:none}
+ .drawer .cv-simple{display:inline}
+ .drawer .cart-variant-note{display:none}
+ .drawer .cart-line h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+ .drawer .cart-variant{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+ .drawer .cart-row-bottom{flex-wrap:nowrap}
+ .drawer .cart-line .qty{border-radius:999px}
+ .drawer .drawer-trust{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;white-space:nowrap;margin:0 0 10px;color:#5d4a43;font-size:11px;line-height:1.3}
+ .drawer .drawer-trust span{display:inline-flex;align-items:center;gap:4px}
+ .drawer .drawer-trust svg{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:#0a9d6c;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+}
+@media(min-width:761px) and (max-height:820px){
+ .drawer .drawer-scroll{padding-top:12px}
+ .drawer .cart-line{padding:9px 10px}
+ .drawer .cart-line h3{margin:0 0 2px}
+ .drawer .cart-variant{font-size:12px;margin:0}
+ .drawer .cart-row-bottom{margin-top:5px}
+ .drawer .cart-line .qty{height:38px}
+ .drawer .cart-line .qty button{height:36px}
+ .drawer .drawer-trust{margin-bottom:8px}
+ .drawer .drawer-bottom{padding-top:11px;padding-bottom:13px}
+}

@@ -438,7 +438,16 @@
     const button = $('#wishlistButton');
     if (button) button.classList.toggle('has-items', wishlist.length > 0);
   }
+  function ensureDrawerTrust() {
+    const bottom = document.querySelector('.drawer .drawer-bottom');
+    if (!bottom || bottom.querySelector('.drawer-trust')) return;
+    const trust = document.createElement('div');
+    trust.className = 'drawer-trust';
+    trust.innerHTML = '<span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg>Cash on delivery</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A9 9 0 1 1 3 13.5"/><path d="M3.5 3.8v4.7h4.7"/></svg>7-day returns</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8-7 9.7-4-1.7-7-5.1-7-9.7V5.6Z"/><path d="m9 11.8 2.1 2.1L15.4 9.6"/></svg>Secure checkout</span>';
+    bottom.prepend(trust);
+  }
   function updateCart() {
+    ensureDrawerTrust();
     const count = cartCount();
     const badge = $('#bagCount'); const button = $('#bagButton');
     if (badge) badge.textContent = count;
@@ -451,8 +460,9 @@
     }).filter(x => x.p);
     const html = rows.length ? rows.map(({key,variant,p,q}) => {
       const choices = [p.size?.length && `Size: ${variant.size ? esc(variant.size) : 'Not selected'}`, p.color?.length && `Color: ${variant.color ? esc(variant.color) : 'Not selected'}`].filter(Boolean).join(' · ');
+      const simpleChoices = [variant.size && esc(variant.size), variant.color && esc(variant.color)].filter(Boolean).join(' · ') || 'Standard Size';
       const decrease = q === 1 ? `<button type="button" data-remove-cart="${esc(key)}" aria-label="Remove ${esc(p.name)} from bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v6m4-6v6"/></svg></button>` : `<button type="button" data-cart-qty="${esc(key)}" data-delta="-1" aria-label="Decrease quantity">−</button>`;
-      return `<article class="cart-line"><img src="${imagePath(p)}" alt=""><div class="cart-line-main"><h3><a href="${assetBase}product.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>${choices ? `<small class="cart-variant">${choices}</small>` : ''}${(p.size?.length && !variant.size) || (p.color?.length && !variant.color) ? '<small class="cart-variant">Unselected options: seller may choose or contact you.</small>' : ''}<div class="cart-row-bottom"><strong>${money(p.price)}</strong><div class="qty">${decrease}<span>${q}</span><button type="button" data-cart-qty="${esc(key)}" data-delta="1" aria-label="Increase quantity">+</button></div></div></div></article>`;
+      return `<article class="cart-line"><img src="${imagePath(p)}" alt=""><div class="cart-line-main"><h3><a href="${assetBase}product.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>${choices ? `<small class="cart-variant"><span class="cv-full">${choices}</span><span class="cv-simple">${simpleChoices}</span></small>` : `<small class="cart-variant"><span class="cv-simple">${simpleChoices}</span></small>`}${(p.size?.length && !variant.size) || (p.color?.length && !variant.color) ? '<small class="cart-variant cart-variant-note">Unselected options: seller may choose or contact you.</small>' : ''}<div class="cart-row-bottom"><strong>${money(p.price)}</strong><div class="qty">${decrease}<span>${q}</span><button type="button" data-cart-qty="${esc(key)}" data-delta="1" aria-label="Increase quantity">+</button></div></div></div></article>`;
     }).join('') : '<div class="empty-state"><strong>Your bag is waiting</strong>Add something lovely.</div>';
     const list = $('#cartList'); if (list) list.innerHTML = html;
     const fullList = $('#fullBagList');
