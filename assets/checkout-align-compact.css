@@ -66,10 +66,39 @@
   body.safa-final-page .upload-icon{margin-top:0!important}
 }
 
-/* Final JazzCash centre align (2026-12-17 user order): faaltu line
-   JS se sirf JazzCash par hidden, JazzCash logo+heading centre mein.
-   Easypaisa/Bank/U Paisa waisay hi. Sirf PC. */
+/* Final JazzCash LEFT wapas (2026-12-17 user order 14:17, centre wala
+   ghalat tha): logo+heading block left par jahan account detail lines
+   shuru hoti hain (logo ka left kinara account box ke left kinare ke
+   barabar), centre mein nahi. Sirf heading text logo ke vertical
+   centre mein align hai. Faaltu line JS se sirf JazzCash par hidden
+   rehti hai, wapas nahi aati. Easypaisa/Bank/U Paisa waisay hi.
+   Sirf PC, mobile nahi chhera. */
 @media(min-width:761px){
-  body.safa-final-page.jazz-centre .payment-top{justify-content:center!important;text-align:center!important}
+  body.safa-final-page.jazz-centre .payment-top{justify-content:flex-start!important;align-items:center!important;text-align:left!important}
   body.safa-final-page.jazz-centre .payment-top>div:last-child{text-align:left!important}
+  body.safa-final-page.jazz-centre #methodHeading{display:flex!important;align-items:center!important}
+}
+
+/* Final page halka scroll khatam (2026-12-17 user order 14:17):
+   1-2 items par page ek screen mein, scroll nahi. Body ke neeche
+   fixed Pay Now bar (73px) jitni hi jagah rakhi hai, pehle zyada thi
+   is liye 1-3px ka halka scroll aa raha tha. Multiple items par
+   content khud lamba hoga aur natural scroll aa jayega. Sirf PC. */
+@media(min-width:761px){
+  body.safa-final-page{padding-bottom:74px!important}
+}
+
+/* Checkout bottom sticky box compact (2026-12-17 user order 14:18):
+   Cash on Delivery / Fast Shipping trust row ke saath neeche wala
+   sticky box bohat bara/peeche tha (126px, trust row ke upar 35px
+   khaali). Ab box trust row se shuru hokar amount/button ke foran
+   baad khatam, extra khaali unchai nahi. Amount 18px, button jagah
+   waisi hi. Sirf PC, mobile nahi chhera. */
+@media(min-width:761px){
+  body.reference-checkout{padding-bottom:94px!important}
+  body.reference-checkout .bottom-bar{height:auto!important;min-height:0!important;max-height:none!important;padding:6px 17px 8px!important}
+  body.reference-checkout .bottom-wrap{height:auto!important;min-height:0!important;padding:0!important}
+  body.reference-checkout .bottom-bar .mkz-guarantees{margin:0!important;padding:0 0 4px!important}
+  body.reference-checkout .bottom-bar .bottom-inner{height:51px!important;min-height:51px!important}
+  body.reference-checkout #bottomSubtotal{font-size:18px!important}
 }

@@ -9,3 +9,15 @@
 .safa-home-footer a:hover{text-decoration:underline}
 .safa-home-footer .copyright{border-top:1px solid rgba(255,255,255,.17);padding-top:15px;color:#d4bcb0;font-size:11px;display:flex;justify-content:space-between;gap:14px}
 @media(max-width:760px){.safa-home-footer .footer-top{grid-template-columns:1fr 1fr;gap:24px 16px}.safa-home-footer .footer-top>div:first-child{grid-column:1/-1}.safa-home-footer .copyright{font-size:10px;flex-direction:column}}
+
+/* Track page footer neeche (2026-12-17 user order 14:19, sirf PC):
+   footer saath laga hua tha, ab footer ki POORI height jitna gap
+   pehle, phir footer. Bari screen par footer 195px uncha, gap bhi
+   195px. Choti height (max-height:820px) par footer 169px, gap bhi
+   169px. Footer design same, mobile nahi chhera. */
+@media(min-width:761px){
+  body.safa-track-page footer.safa-home-footer{margin-top:195px!important}
+}
+@media(min-width:761px) and (max-height:820px){
+  body.safa-track-page footer.safa-home-footer{margin-top:169px!important}
+}
