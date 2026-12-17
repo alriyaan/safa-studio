@@ -409,3 +409,6 @@ main.checkout-container .mkz-courier-mini img,main.checkout-container .mkz-tcs-i
 .bottom-bar .bottom-amount span.free-del{left:auto!important;right:0!important;text-align:right!important}
 .bottom-bar .bottom-amount small{margin-left:0!important;padding-left:0!important;text-align:left!important}
 @media(max-width:760px){.bottom-bar .bottom-amount span.free-del{left:auto!important;right:0!important}}
+
+/* v24 right payment box sirf payment ka naam, extra SUBTOTAL/amount nahi (teen amount confusion khatam) */
+main.checkout-container .mkz-subtotal-line{display:none!important}
