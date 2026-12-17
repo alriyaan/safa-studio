@@ -412,3 +412,8 @@ main.checkout-container .mkz-courier-mini img,main.checkout-container .mkz-tcs-i
 
 /* v24 right payment box sirf payment ka naam, extra SUBTOTAL/amount nahi (teen amount confusion khatam) */
 main.checkout-container .mkz-subtotal-line{display:none!important}
+
+/* v25 right side last box mein har payment ke saath delivery charges: lag rahe hon to PKR 199, nahi to PKR 0 */
+main.checkout-container .mkz-payment-delivery{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:12px!important;width:100%!important;box-sizing:border-box!important;margin-top:7px!important;padding-top:7px!important;border-top:1px dashed #dfe7e2!important}
+main.checkout-container .mkz-payment-delivery span{font-size:12.5px!important;color:#5b6b76!important;line-height:1.45!important}
+main.checkout-container .mkz-payment-delivery strong{font-size:13.5px!important;color:#0b2239!important;white-space:nowrap!important;text-align:right!important}
