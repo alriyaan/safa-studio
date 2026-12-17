@@ -545,3 +545,11 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 .bottom-bar{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(1192px,calc(100% - 48px))!important;background:#faf6f2!important;border:none!important;border-radius:18px 18px 0 0!important;box-shadow:0 -5px 25px rgba(53,17,11,.08)!important;padding:6px 17px calc(12px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
 .bottom-bar .bottom-wrap{width:100%!important}
 }
+
+/* v43 sirf PC (user order 2026-12-17): second checkout page par
+   "+ FREE delivery" green, pehle bag page jaisa green #1e7d46.
+   Pehle grey #64748b !important JS ke green ko daba raha tha.
+   Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+.bottom-bar .bottom-amount span.free-del{color:#1e7d46!important}
+}
