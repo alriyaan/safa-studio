@@ -50,23 +50,27 @@
   .safa-topbar .safa-brand img{width:48px!important;height:48px!important}
   .masthead .mobile-menu,.masthead .icon-button.mobile-menu{display:none!important}
 
-  /* Nav hamesha ek hi jagah se shuru: container left se 202px.
-     Links kam/zyada hon (My Orders order par, final payment par
-     Returns neeche hai) to bhi pehla link aur baqi links ki jagah
-     nahi hilti. */
+  /* Nav (categories) logo aur search bar ke bilkul beech center
+     mein (user order 2026-12-17): logo 48px left par, actions
+     122px right par (search pehla icon), is liye center point
+     container ke center se 37px peeche hai ((48-122)/2). Dono
+     taraf gap barabar rehta hai, links kam/zyada hon to bhi. */
   .masthead .nav,
   body .mp-nav,
   .safa-topbar .tb-nav{
     position:absolute!important;
-    left:202px!important;
+    left:calc(50% - 37px)!important;
     top:50%!important;
-    transform:translateY(-50%)!important;
+    transform:translate(-50%,-50%)!important;
     display:flex!important;
     align-items:center!important;
     gap:26px!important;
     margin:0!important;
     padding:0!important;
   }
+  /* Final payment page par logo container se 17px andar hai,
+     is liye wahan center point 8.5px aagay hai. */
+  body.safa-final-page .mp-nav{left:calc(50% - 28.5px)!important}
   .masthead .nav a,
   body .mp-nav a,
   .safa-topbar .tb-nav a{
@@ -130,7 +134,7 @@
 @media(min-width:761px) and (max-width:1100px){
   .masthead .nav,
   body .mp-nav,
-  .safa-topbar .tb-nav{left:150px!important;gap:14px!important}
+  .safa-topbar .tb-nav{gap:14px!important}
   .masthead .nav a,
   body .mp-nav a,
   .safa-topbar .tb-nav a{font-size:12px!important}
@@ -169,7 +173,9 @@
 /* Chhoti desktop window 761-900: nav icons se na takraye, sab apni
    jagah rahe. Bari screen par set design bilkul waisa hi. */
 @media(min-width:761px) and (max-width:900px){
-  .masthead .nav,body .mp-nav,.safa-topbar .tb-nav{left:104px!important;gap:10px!important}
+  /* Icons 32px, actions kul 100px: center point (48-100)/2 = 26px peeche. */
+  .masthead .nav,body .mp-nav,.safa-topbar .tb-nav{left:calc(50% - 26px)!important;gap:10px!important}
+  body.safa-final-page .mp-nav{left:calc(50% - 17.5px)!important}
   .masthead .nav a,body .mp-nav a,.safa-topbar .tb-nav a{font-size:11px!important;letter-spacing:.04em!important}
   .masthead .actions,body .mp-actions,.safa-topbar .tb-actions{gap:2px!important}
   .masthead .icon-button,body .mp-icon,.safa-topbar .tb-icon{width:32px!important;min-width:32px!important;height:32px!important}
