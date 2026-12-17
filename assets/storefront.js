@@ -491,6 +491,14 @@
       const original = $('#originalSubtotal'); if (original) { original.hidden = !promo.discount; original.textContent = money(selectedSubtotal); }
       const amount = $('#fullBagSubtotal'); if (amount) amount.textContent = money(promo.total);
       const delLabel = document.querySelector('.subtotal-old-row small'); if (delLabel) { const free = promo.total >= 2499; delLabel.textContent = free ? '+ FREE delivery' : '+ delivery'; delLabel.style.color = free ? '#1e7d46' : ''; delLabel.style.fontWeight = free ? '700' : ''; }
+      const payDeliveryAmt = selectedRows.length ? (promo.total >= 2499 ? 0 : 199) : 0;
+      const payGrand = promo.total + payDeliveryAmt;
+      const payItems = $('#payItems'); if (payItems) payItems.textContent = money(selectedSubtotal);
+      const payDiscRow = $('#payDiscountRow'); if (payDiscRow) payDiscRow.hidden = !promo.discount;
+      const payDisc = $('#payDiscount'); if (payDisc) payDisc.textContent = `− ${money(promo.discount)}`;
+      const payDel = $('#payDelivery'); if (payDel) { payDel.textContent = payDeliveryAmt ? money(payDeliveryAmt) : 'FREE'; payDel.classList.toggle('pay-box-free', !payDeliveryAmt && !!selectedRows.length); }
+      const payTotal = $('#payTotal'); if (payTotal) payTotal.textContent = money(payGrand);
+      const payBoxTotal = $('#payBoxTotal'); if (payBoxTotal) payBoxTotal.textContent = money(payGrand);
       const breakdown = $('#fullBagBreakdown'); if (breakdown) breakdown.textContent = money(promo.total);
       const breakdownRow = $('#breakdownDiscountRow'); if (breakdownRow) breakdownRow.hidden = !promo.discount;
       const breakdownDiscount = $('#breakdownDiscount'); if (breakdownDiscount) breakdownDiscount.textContent = `− ${money(promo.discount)}`;
@@ -685,6 +693,12 @@
   $('#wishlistButton')?.addEventListener('click', openWishlist);
   $('#accountNavButton')?.addEventListener('click', openAccount);
   $('#checkoutButton')?.addEventListener('click', checkout);
+  $('#payBoxToggle')?.addEventListener('click', () => {
+    const box = $('#payBox'); if (!box) return;
+    const closed = box.classList.toggle('is-closed');
+    $('#payBoxToggle').setAttribute('aria-expanded', String(!closed));
+    const hide = $('#payBoxHide'); if (hide) hide.textContent = closed ? 'Show' : 'Hide';
+  });
   $('#fullBagCheckout')?.addEventListener('click', () => {
     const selected = Object.fromEntries(Object.entries(cart).filter(([key,q]) => selectedBagKeys.has(key) && Number(q) > 0));
     if (!Object.keys(selected).length) return;

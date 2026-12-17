@@ -1,0 +1,36 @@
+/* Bag page "What you'll pay" box — Markaz cart dropdown jaisa,
+   Safa ke asal numbers ke saath (user order 2026-12-17).
+   PC aur mobile dono par, bag ki sticky patti waisi hi. */
+.pay-box{
+  background:#fff;border:1px solid #eadfd9;border-radius:16px;
+  margin:18px 0 26px;overflow:hidden;
+  box-shadow:0 6px 18px rgba(59,11,20,.05);
+}
+.pay-box-head{
+  width:100%;display:flex;align-items:center;gap:12px;
+  background:none;border:0;cursor:pointer;
+  padding:16px 20px;font:inherit;text-align:left;color:#3B0B14;
+}
+.pay-box-head .pay-box-title{font-size:15px;font-weight:700}
+.pay-box-head .pay-box-total{margin-left:auto;font-size:15px;font-weight:700}
+.pay-box-head .pay-box-hide{font-size:13px;font-weight:600;color:#8d4c38}
+.pay-box-head svg{width:18px;height:18px;stroke:#8d4c38;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.pay-box.is-closed .pay-box-head svg{transform:rotate(180deg)}
+.pay-box-body{padding:2px 20px 18px}
+.pay-box.is-closed .pay-box-body{display:none}
+.pay-box-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:14px;color:#4a3a36;padding:7px 0;
+}
+.pay-box-row .pay-box-free{color:#1e7d46;font-weight:700}
+.pay-box-row.pay-box-discount{color:#1e7d46}
+.pay-box-row.pay-box-grand{
+  border-top:1px solid #eadfd9;margin-top:8px;padding-top:14px;
+  font-size:15px;font-weight:700;color:#3B0B14;
+}
+.pay-box-note{font-size:12.5px;line-height:1.55;color:#806c65;margin:10px 0 0}
+@media(max-width:760px){
+  .pay-box{margin:14px 0 22px;border-radius:14px}
+  .pay-box-head{padding:14px 16px}
+  .pay-box-body{padding:2px 16px 16px}
+}
