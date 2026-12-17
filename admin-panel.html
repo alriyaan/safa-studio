@@ -263,7 +263,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 /* category + status filter lines: same left/right edges, same height, equal chips filling the line */
 #productFilters,#orderFilters{display:grid;gap:8px;width:100%}
 #productFilters{grid-template-columns:repeat(8,1fr)}
-#orderFilters{grid-template-columns:repeat(7,1fr)}
+#orderFilters{grid-template-columns:repeat(8,1fr)}
 #productFilters .chip,#orderFilters .chip{width:auto;min-width:0;flex:none;padding:10px 2px}
 #secOrders .toolbar{flex-direction:column;align-items:stretch}
 #secOrders .toolbar .search{width:100%;flex:none}
@@ -986,7 +986,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  from:'From',to:'To',apply:'Apply',
  showing:'Showing',ordersWord:'orders',salesWord:'sales',
  orderSearch:'Search by order number, phone or name...',
- all:'All',stNew:'New',stProcessing:'Processing',stShipped:'Shipped',stDelivered:'Delivered',stCancelled:'Cancelled',
+ all:'All',stNew:'New',stProcessing:'Processing',stShipped:'Shipped',stInTransit:'In Transit',stDelivered:'Delivered',stCancelled:'Cancelled',
  thOrder:'ORDER / DATE',thName:'NAME / PHONE',thCity:'CITY',thTotal:'TOTAL',thPayment:'PAYMENT',thStatus:'STATUS',
  ordersEmpty:'No orders in this filter.',showAllOrders:'Show all orders',filterShowing:'Showing only:',
  cardOrders:'All orders',cardNew:'New orders',cardPayCheck:'Payment to check',cardProcessing:'Processing',
@@ -1085,7 +1085,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  from:'Se',to:'Tak',apply:'Lagao',
  showing:'Dikh rahe hain',ordersWord:'orders',salesWord:'sale',
  orderSearch:'Order number, phone ya naam likh kar dhoondo...',
- all:'Sab',stNew:'Naya',stProcessing:'Processing',stShipped:'Shipped',stDelivered:'Deliver ho gaya',stCancelled:'Cancel',
+ all:'Sab',stNew:'Naya',stProcessing:'Processing',stShipped:'Shipped',stInTransit:'In Transit',stDelivered:'Deliver ho gaya',stCancelled:'Cancel',
  thOrder:'ORDER / DATE',thName:'NAAM / PHONE',thCity:'CITY',thTotal:'TOTAL',thPayment:'PAYMENT',thStatus:'STATUS',
  ordersEmpty:'Is filter mein koi order nahi hai.',showAllOrders:'Saaray orders dikhao',filterShowing:'Sirf ye dikh rahe hain:',
  cardOrders:'Saaray orders',cardNew:'Naye orders',cardPayCheck:'Payment check',cardProcessing:'Processing',
@@ -1178,7 +1178,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  toastDateBad:'Sahi From aur To date chuno.'
 }};
 function t(k){var v=L[lang][k];if(v===undefined)v=L.en[k];return v===undefined?k:v;}
-function stLabel(s){return t('st'+s);}
+function stLabel(s){return t('st'+String(s).replace(/\s+/g,''));}
 function payLabel(p){if(p==='Advance')return t('advance');if(p==='Bank')return t('bank');return p;}
 function badgeLabel(b){if(b==='New')return t('badgeNew');if(b==='Popular')return t('badgePopular');return b;}
 
@@ -1293,7 +1293,7 @@ document.getElementById('dateApply').onclick=function(){
 
 /* ================= ORDERS ================= */
 var orderFilter='All',openOrder=null;
-var orderFilterList=['All','New','PayCheck','Processing','Shipped','Delivered','Cancelled'];
+var orderFilterList=['All','New','PayCheck','Processing','Shipped','In Transit','Delivered','Cancelled'];
 var COURIERS=['TCS','Leopards','PostEx','Pakistan Post'];
 var ORDERS_KEY='safa-admin-panel-orders-v2';
 var ORDERS_KEY_OLD='safa-admin-panel-orders-v1';
@@ -1377,7 +1377,7 @@ function backfillEmailEvents(o,includeCurrent){
     record history mein aa jaye, asal email backend connection par jayegi.
     Status badalne ke waqt current step ka event queueConfirmationEmail
     khud lagata hai, is liye backfill usay doosri dafa nahi lagata. */
- var flow=['New','Processing','Shipped','Delivered'];
+ var flow=['New','Processing','Shipped','In Transit','Delivered'];
  var sts=(o.status==='Cancelled')?['New','Cancelled']:flow.slice(0,flow.indexOf(o.status)+1);
  if(!includeCurrent&&sts.length&&sts[sts.length-1]===o.status)sts.pop();
  sts.forEach(function(st){
@@ -1408,9 +1408,9 @@ function ensureHistory(o,forDisplay){
   h.push({at:null,date:dateLabel(orderDate(o)),kind:'status',a:'Cancelled',b:o.cancelReason||''});
   if(o.cancelCustomerMsg)h.push({at:null,date:dateLabel(orderDate(o)),kind:'cancelmsg',a:o.cancelCustomerMsg});
  }else{
-  var idx=['New','Processing','Shipped','Delivered'].indexOf(o.status);
+  var idx=['New','Processing','Shipped','In Transit','Delivered'].indexOf(o.status);
   for(var j=1;j<=idx;j++){
-   var st=['New','Processing','Shipped','Delivered'][j];
+   var st=['New','Processing','Shipped','In Transit','Delivered'][j];
    h.push({at:null,date:dateLabel(orderDate(o)),kind:'status',a:st,b:(st==='Shipped'?o.courier||'':''),c:(st==='Shipped'?o.track||'':'')});
   }
   if(o.track&&o.status!=='Shipped'&&o.status!=='Delivered')
@@ -1911,7 +1911,7 @@ function orderProfit(o){
   pct:(totalSale?net/totalSale*100:0)};
 }
 function pctText(v){return (Math.round(v*10)/10).toString().replace(/\.0$/,'')+'%';}
-var STATUS_FLOW=['New','Processing','Shipped','Delivered'];
+var STATUS_FLOW=['New','Processing','Shipped','In Transit','Delivered'];
 function reachedOf(o){
  if(o.status==='Cancelled')return ['Cancelled'];
  var idx=STATUS_FLOW.indexOf(o.status);
@@ -1988,7 +1988,7 @@ function checksOf(o){if(!o.checks||typeof o.checks!=='object')o.checks={};return
    payment tick clear ki ho ya nahi, Shipped/Delivered order ka
    payment status Pending/Payment to check kabhi nahi dikhega,
    na ginti mein aayega. New/Processing par pending waisa hi. */
-function payIsClear(o){return o.status==='Shipped'||o.status==='Delivered';}
+function payIsClear(o){return o.status==='Shipped'||o.status==='In Transit'||o.status==='Delivered';}
 function payNeedsCheck(o){return !!o.payCheck&&!payIsClear(o);}
 function checksLeft(o){var c=checksOf(o);return CHECK_KEYS.filter(function(k){return !c[k];}).length;}
 function toggleCheck(i,k,v){
@@ -2077,10 +2077,10 @@ function orderDetailInner(o,i){
  var courierHtml=courierHtmlFor(o,i);
  var procLocked=(o.status==='New'&&checksLeft(o)>0);
  var reached=reachedOf(o);
- var statusBtns=['New','Processing','Shipped','Delivered','Cancelled'].map(function(s){
+ var statusBtns=['New','Processing','Shipped','In Transit','Delivered','Cancelled'].map(function(s){
   var dis=(s==='Processing'&&procLocked);
   var ready=(s==='Processing'&&o.status==='New'&&!procLocked);
-  return '<button class="stbtn stbtn-'+s+(reached.indexOf(s)!==-1?' reached':'')+(s===o.status?' on':'')+(ready?' ready':'')+'"'+(dis?' disabled':'')
+  return '<button class="stbtn stbtn-'+String(s).replace(/\s+/g,'')+(reached.indexOf(s)!==-1?' reached':'')+(s===o.status?' on':'')+(ready?' ready':'')+'"'+(dis?' disabled':'')
    +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
  }).join('');
  return checklistHtml(o,i)+'<div class="dgrid">'
@@ -2284,7 +2284,7 @@ function markDelivered(i){
  orders[i].reached=STATUS_FLOW.slice();orders[i].status='Delivered';orders[i].payCheck=false;
  addHist(orders[i],'status','Delivered');
  queueConfirmationEmail(orders[i],'Delivered');
- if(orderFilter==='Shipped')orderFilter='Delivered';
+ if(orderFilter==='Shipped'||orderFilter==='In Transit')orderFilter='Delivered';
  persistOrders();
  renderOrders();showToast(t('toastDelivered'));
 }
@@ -3210,9 +3210,12 @@ function rowTracking(row){
    panel mein bhi number nahi banta. Asal tracking ho to wohi jati
    hai. In Transit stage aaye to isi tareeke se SAFA-IN-TRANSIT. */
 function shipMarkerTracking(o){
+ /* In Transit ka nishan asal tracking par bhi jeetay, warna
+    customer ko Shipped dikhega panel In Transit ke bawajood.
+    Asal number payload ke courier_tracking_number mein jata hai. */
+ if(o.status==='In Transit')return 'SAFA-IN-TRANSIT';
  if(o.track)return o.track;
  if(o.status==='Shipped')return 'SAFA-SHIPPED';
- if(o.status==='In Transit')return 'SAFA-IN-TRANSIT';
  return '';
 }
 function syncPayload(o,statusValue){
@@ -3245,7 +3248,7 @@ function syncPayload(o,statusValue){
 function panelStatusName(s){
  var bs=String(s||'').trim().toLowerCase().replace(/[ _]+/g,'-');
  return {'new':'New','pending':'New','on-hold':'New','checkout-draft':'New',
-  'processing':'Processing','shipped':'Shipped','delivered':'Delivered',
+  'processing':'Processing','shipped':'Shipped','in-transit':'In Transit','delivered':'Delivered',
   'completed':'Delivered','complete':'Delivered',
   'cancelled':'Cancelled','canceled':'Cancelled','refunded':'Cancelled'}[bs]||'';
 }
@@ -3711,7 +3714,7 @@ function loadBackendOrdersOnce(){
       pehchana na jaye wo New ban kar dikhega. */
    var bs=String(o.status||'').trim().toLowerCase().replace(/[ _]+/g,'-');
    o.status=({'new':'New','pending':'New','on-hold':'New','checkout-draft':'New',
-    'processing':'Processing','shipped':'Shipped','delivered':'Delivered',
+    'processing':'Processing','shipped':'Shipped','in-transit':'In Transit','delivered':'Delivered',
     'completed':'Delivered','complete':'Delivered',
     'cancelled':'Cancelled','canceled':'Cancelled','refunded':'Cancelled'})[bs]||'New';
    /* Tracking/courier backend jis naam se bhi bheje panel ke
