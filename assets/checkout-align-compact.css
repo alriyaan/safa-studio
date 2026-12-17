@@ -1,0 +1,75 @@
+/* Checkout flow logo/bag box ke andar walay corner par + checkout page
+   wapas chota (2026-12-17 user order, sirf PC min-width:761px, mobile
+   bilkul nahi chhera):
+   - Bag page: header 1220 tha, centre box 1200, logo/bag dono 10px
+     box se bahar thay. Ab header bhi 1200, logo left corner ke andar,
+     bag right corner ke andar, bahar ek pixel bhi nahi.
+   - Checkout page: header pehle hi box (1192) ke barabar tha, lock kar diya.
+   - Final page: logo margin-left:17px se box ke andar dhakela hua tha,
+     ab margin 0, logo bilkul left corner par, bag right corner par.
+   - Checkout page bara ho gaya tha (1176px lamba, trust row se bohat
+     upar tak scroll). Cards/gaps compact karke page wapas chota:
+     address/payment/delivery/return boxes ki fazool unchai kam,
+     right summary stretch khatam, text size waisa hi. */
+@media(min-width:761px){
+  /* --- Logo/bag internal corner alignment --- */
+  body[data-page="bag"] .masthead .head-inner{
+    width:min(1200px,calc(100% - 48px))!important;max-width:1200px!important;
+    margin-inline:auto!important;padding-left:0!important;padding-right:0!important;
+  }
+  body.reference-checkout .masthead .head-inner{
+    width:min(1192px,calc(100% - 48px))!important;max-width:1192px!important;
+    margin-inline:auto!important;padding-left:0!important;padding-right:0!important;
+  }
+  body.safa-final-page header .header-inner a.safa-brand{margin-left:0!important}
+  body.safa-final-page .mp-nav{left:calc(50% - 37px)!important}
+
+  /* --- Checkout page wapas chota/compact --- */
+  body.reference-checkout .checkout-container{padding-top:6px!important;padding-bottom:4px!important}
+  body.reference-checkout .steps{padding:4px 14px!important;margin-bottom:6px!important}
+  body.reference-checkout .checkout-layout{gap:6px 24px!important}
+  body.reference-checkout .checkout-left{gap:6px!important}
+  body.reference-checkout .checkout-card{padding:11px 14px!important}
+  /* Address empty box compact */
+  body.reference-checkout #noAddress{padding:12px 14px!important}
+  body.reference-checkout .address-icon{width:38px!important;height:38px!important;margin:0 auto 6px!important}
+  body.reference-checkout #noAddress h2{margin:0 0 3px!important}
+  body.reference-checkout #noAddress p{margin:0 0 9px!important}
+  body.reference-checkout #chooseAddress{min-height:40px!important;padding:8px 26px!important}
+  body.reference-checkout .address-saved{min-height:0!important;padding:4px 2px 6px!important}
+  /* Payment compact, text size waisa hi */
+  body.reference-checkout #paymentCard{min-height:0!important}
+  body.reference-checkout #paymentCard .card-top p{margin:1px 0 0!important}
+  body.reference-checkout #paymentCard .payment-options{margin-top:6px!important;gap:6px!important}
+  body.reference-checkout #paymentCard .payment-options>label{flex:0 0 auto!important;min-height:48px!important;height:48px!important;padding:5px 12px!important}
+  body.reference-checkout #paymentCard .wallet-squares{padding-top:2px!important;padding-bottom:2px!important}
+  body.reference-checkout #paymentCard .wallet-choice{height:44px!important}
+  body.reference-checkout #paymentCard .wallet-choice>span{height:44px!important}
+  /* Delivery/Return compact */
+  body.reference-checkout .mkz-delivery,body.reference-checkout .mkz-return{padding:9px 14px!important}
+  body.reference-checkout .mkz-info p{margin:1px 0!important;line-height:1.4!important}
+  /* Right side stretch khatam, natural height */
+  body.reference-checkout .checkout-right{height:auto!important}
+  body.reference-checkout .checkout-right .order-card{flex:0 0 auto!important}
+  body.reference-checkout .coupon-card{height:auto!important;min-height:0!important;padding:12px 16px!important}
+  body.reference-checkout .mkz-payment-line{margin-top:8px!important;padding:9px 14px!important}
+}
+
+/* Final page Upload heading box ke TOP par (2026-12-17 user order):
+   heading ke upar khaali jagah khatam, number 2 saath hi hai.
+   Upload box utna lamba, icon border ko touch nahi karta, saaf gap.
+   Baaki layout/amount/Pay Now jagah waisi hi, sirf PC. */
+@media(min-width:761px){
+  body.safa-final-page .proof-card{padding-top:10px!important}
+  body.safa-final-page .proof-card .steps-title{margin-top:0!important;margin-bottom:6px!important}
+  body.safa-final-page .upload{height:116px!important;min-height:116px!important;max-height:116px!important;padding:16px 14px 14px!important;justify-content:center!important;box-sizing:border-box!important}
+  body.safa-final-page .upload-icon{margin-top:0!important}
+}
+
+/* Final JazzCash centre align (2026-12-17 user order): faaltu line
+   JS se sirf JazzCash par hidden, JazzCash logo+heading centre mein.
+   Easypaisa/Bank/U Paisa waisay hi. Sirf PC. */
+@media(min-width:761px){
+  body.safa-final-page.jazz-centre .payment-top{justify-content:center!important;text-align:center!important}
+  body.safa-final-page.jazz-centre .payment-top>div:last-child{text-align:left!important}
+}
