@@ -485,3 +485,7 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 /* v33 FREE delivery minor sa neeche, amount par chadha hua tha (user order 2026-12-17) */
 .bottom-bar .bottom-amount span.free-del{transform:translateY(4px)!important}
 @media(max-width:760px){.bottom-bar .bottom-amount span.free-del{transform:translateY(3px)!important}}
+
+/* v34 bottom icons line ke bilkul barabar saamne, neeche door nahi (user order 2026-12-17) */
+.bottom-bar .mkz-guarantees{transform:translateY(-4px)!important}
+.bottom-bar .mkz-guarantees .mkz-g-icon{transform:translateY(-0.5px)!important}
