@@ -1241,3 +1241,18 @@ img,video,svg{max-width:100%}
 @media(min-width:761px){
  .safa-bag .checkout-bar-main>div>strong#fullBagSubtotal{font-size:22px!important;line-height:23px!important}
 }
+
+/* PC sirf 3 pages bottom sticky bar barabar (user order 2026-12-17):
+   bag/checkout/final patti unchai 126px, amount 22px, label 14px,
+   button 300x51 right kinare se 17px, neeche se 10px. Bag par
+   cutting/+FREE jahan thay wahi, size nahi badla. Mobile nahi chhera. */
+@media(min-width:761px){
+ .safa-bag .bag-checkout-bar{height:126px!important;min-height:126px!important;max-height:126px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;padding:12px 17px 10px!important;box-sizing:border-box!important}
+ .safa-bag .checkout-bar-main>div>span:first-child{font-size:14px!important;line-height:18.2px!important;font-weight:600!important;letter-spacing:.06em!important;margin-bottom:-1.7px!important}
+ .safa-bag .bag-checkout-bar .unlocked-discount{align-self:stretch!important;width:100%!important}
+ .safa-bag .checkout-bar-main{width:100%!important}
+ .safa-bag .checkout-bar-main>div>strong#fullBagSubtotal{transform:translate(-5px,-3px)!important}
+ .safa-bag .checkout-bar-main .subtotal-old-row del{transform:translateY(-7px)!important}
+ .safa-bag .checkout-bar-main .subtotal-old-row small{transform:translate(-5px,-7px)!important}
+ .safa-bag .checkout-bar-main .checkout-button#fullBagCheckout{width:300px!important;min-width:300px!important;max-width:300px!important;flex:0 0 300px!important;height:51px!important;min-height:51px!important;max-height:51px!important;margin-top:0!important;margin-bottom:0!important;transform:none!important;font-size:14px!important}
+}

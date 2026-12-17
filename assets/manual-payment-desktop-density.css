@@ -354,3 +354,14 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
   body .proof-link{margin-top:9px!important}
 }
 
+
+/* PC sirf 3 pages bottom sticky bar barabar (user order 2026-12-17):
+   patti chaudi 1192 aur unchai 126px bag/checkout jaisi, amount aur
+   Pay Now text 28 se 22px, label 14px, button 300x51 right kinare se
+   17px neeche se 10px. Mobile nahi chhera. */
+@media(min-width:761px){
+  html body .card.submit-card{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(1192px,calc(100% - 48px))!important;max-width:1192px!important;height:126px!important;min-height:126px!important;max-height:126px!important;padding:65px 17px 10px!important;align-items:flex-start!important;box-sizing:border-box!important}
+  html body .card.submit-card .final-bottom-total{transform:translate(0,15.5px)!important}
+  html body .card.submit-card .final-bottom-total strong#finalBottomTotal{font-size:22px!important;line-height:23px!important}
+  html body .card.submit-card #previewProof{width:300px!important;min-width:300px!important;max-width:300px!important;flex:0 0 300px!important;height:51px!important;min-height:51px!important;max-height:51px!important;padding:0!important;margin:0!important;font-size:22px!important;line-height:22px!important}
+}
