@@ -1166,3 +1166,19 @@ img,video,svg{max-width:100%}
 
 /* Quick view PC: sirf price tak view, price ke neeche 8px gap, neeche wala part scroll par (user order 2026-12-17). Mobile nahi chhera. */
 @media(min-width:761px){.quick-view-image{height:calc(100vh - 358px);height:calc(100dvh - 358px)}}
+
+/* PC bag side panel: chhoti screen par kam az kam 4 items poori dikhen
+   (user order 2026-12-17, preview picture waisa hi). Sirf PC panel,
+   mobile nahi. Badi screen par sab waisa hi. Panel width, picture,
+   text size, header, footer, checkout button nahi chhera. */
+@media(min-width:761px) and (max-width:1350px){
+ .drawer .cart-line .qty button{width:32px}
+ .drawer .cart-line .qty span{min-width:20px}
+}
+@media(min-width:761px) and (max-height:820px){
+ .drawer .cart-line{padding:10px;margin:0 0 8px}
+ .drawer .cart-line h3{margin:0 0 3px}
+ .drawer .cart-row-bottom{margin-top:6px}
+ .drawer .cart-line .qty{height:40px}
+ .drawer .cart-line .qty button{height:38px}
+}
