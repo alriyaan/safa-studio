@@ -258,3 +258,17 @@ main.checkout-container .checkout-left .checkout-card{width:100%!important;box-s
 .bottom-bar .mkz-guarantees{width:100%!important;margin:0 auto!important;justify-content:center!important;text-align:center!important}
 .bottom-bar .bottom-wrap{margin-left:auto!important;margin-right:auto!important}
 main.checkout-container .mkz-courier-mini img{width:72px!important;height:30px!important;object-fit:contain!important;background:#fff!important;border:1px solid #e2e8e5!important;border-radius:8px!important;padding:3px 6px!important;box-sizing:border-box!important}
+/* boxes end align, Bayana khul kar lamba na ho */
+main.checkout-container .checkout-left .checkout-card,main.checkout-container .checkout-right .checkout-card{width:100%!important;box-sizing:border-box!important}
+main.checkout-container .bayana-body{padding:10px 12px!important}
+main.checkout-container .bayana-method-cards{gap:6px!important;margin-top:6px!important}
+main.checkout-container .bayana-method-card{min-height:46px!important;padding:5px 4px!important}
+main.checkout-container .bayana-method-card img{height:20px!important}
+main.checkout-container .bayana-percentage{margin:4px 0 0!important}
+main.checkout-container .bayana-range{margin:4px 0 6px!important}
+main.checkout-container .bayana-body p{margin:3px 0 6px!important;font-size:12px!important}
+main.checkout-container .bayana-amounts{padding:8px 10px!important;margin-top:6px!important}
+main.checkout-container .bayana-label{font-size:10px!important}
+/* Bayana neeche nahi, upar ko khulay */
+main.checkout-container .bayana{position:relative!important;overflow:visible!important}
+main.checkout-container .bayana-body{position:absolute!important;left:0!important;right:0!important;bottom:calc(100% + 8px)!important;top:auto!important;background:#fff!important;border:1px solid #cfe8d8!important;border-radius:14px!important;box-shadow:0 -10px 30px rgba(8,28,51,.16)!important;z-index:30!important}
