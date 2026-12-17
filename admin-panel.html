@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-ship-har-dafa16 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-ship-pay-sync17 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-17-ship-har-dafa16';
+ var VER='2026-12-17-ship-pay-sync17';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -997,7 +997,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  chkConfirm:'Customer confirmed (call / WhatsApp)',
  chkTotal:'Total amount correct (items, discount, delivery)',
  chkLeft:'{n} check(s) left — tick all, then Processing will open',
- chkDone:'All checks done — press Processing',amountToCheck:'Amount to check',tapToSee:'tap to see these orders',payConfirmed:'Payment confirmed',advanceConfirmed:'Advance confirmed',codConfirmed:'COD confirmed',
+ chkDone:'All checks done — press Processing',amountToCheck:'Amount to check',tapToSee:'tap to see these orders',payConfirmed:'Payment confirmed',payClear:'Payment clear',advanceConfirmed:'Advance confirmed',codConfirmed:'COD confirmed',
  chkShortPay:'Payment',chkShortAdv:'Advance',chkShortCod:'COD',chkShortStock:'Stock',chkShortAddress:'Address',chkShortConfirm:'Customer',chkShortTotal:'Total',chkSelectAll:'Select all',
  advance:'Advance 20%',bank:'Bank transfer',
  toastShot:'The payment screenshot will open here',
@@ -1096,7 +1096,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  chkConfirm:'Customer ne confirm kar diya (call / WhatsApp)',
  chkTotal:'Total rakam sahi hai (items, discount, delivery)',
  chkLeft:'{n} tick baqi hain — sab tick karo, phir Processing khulega',
- chkDone:'Sab check ho gaye — Processing dabao',amountToCheck:'Check karne wali rakam',tapToSee:'ye orders dekhne ke liye dabao',payConfirmed:'Payment confirm ho gayi',advanceConfirmed:'Bayana confirm ho gaya',codConfirmed:'COD confirm ho gaya',
+ chkDone:'Sab check ho gaye — Processing dabao',amountToCheck:'Check karne wali rakam',tapToSee:'ye orders dekhne ke liye dabao',payConfirmed:'Payment confirm ho gayi',payClear:'Payment clear hai',advanceConfirmed:'Bayana confirm ho gaya',codConfirmed:'COD confirm ho gaya',
  chkShortPay:'Payment',chkShortAdv:'Bayana',chkShortCod:'COD',chkShortStock:'Stock',chkShortAddress:'Address',chkShortConfirm:'Customer',chkShortTotal:'Total',chkSelectAll:'Sab select',
  advance:'Bayana 20%',bank:'Bank transfer',
  toastShot:'Payment screenshot yahan khulega',
@@ -1785,7 +1785,7 @@ function courierPicked(sel){
  if(sel.value){var inp=document.getElementById('trackInput');if(inp)inp.focus();}
 }
 function renderOrderFilters(){
- var payCount=orders.filter(function(o){return o.payCheck;}).length;
+ var payCount=orders.filter(function(o){return payNeedsCheck(o);}).length;
  document.getElementById('orderFilters').innerHTML=orderFilterList.map(function(f){
   var label=(f==='All')?t('all'):(f==='PayCheck'?t('cardPayCheck')+' ('+payCount+')':stLabel(f));
   var act=(f==='PayCheck')?'cardClicked(\'PayCheck\')':'setOrderFilter(\''+f+'\')';
@@ -1793,7 +1793,7 @@ function renderOrderFilters(){
  }).join('');
 }
 function matchesOrderFilter(o,f){
- if(f==='PayCheck')return !!o.payCheck;
+ if(f==='PayCheck')return payNeedsCheck(o);
  if(f==='All')return true;
  return o.status===f;
 }
@@ -1930,7 +1930,7 @@ function renderOrderCards(){
  var cards=[
   [t('cardOrders'),list.length,t('tapToSee'),'clickable'+(orderFilter==='All'?' active':''),'All'],
   [t('cardNew'),list.filter(function(o){return o.status==='New';}).length,t('tapToSee'),'clickable'+(orderFilter==='New'?' active':''),'New'],
-  [t('cardPayCheck'),list.filter(function(o){return o.payCheck;}).length,t('tapToSee'),'clickable'+(orderFilter==='PayCheck'?' active':''),'PayCheck'],
+  [t('cardPayCheck'),list.filter(function(o){return payNeedsCheck(o);}).length,t('tapToSee'),'clickable'+(orderFilter==='PayCheck'?' active':''),'PayCheck'],
   [t('cardProcessing'),list.filter(function(o){return o.status==='Processing';}).length,t('tapToSee'),'clickable'+(orderFilter==='Processing'?' active':''),'Processing'],
   [t('cardDelivered'),list.filter(function(o){return o.status==='Delivered';}).length,t('tapToSee'),'clickable'+(orderFilter==='Delivered'?' active':''),'Delivered'],
   [t('cardSales'),fmt(sales),'','bottomcard'],
@@ -1958,6 +1958,12 @@ function orderProfitHtml(o){
 }
 var CHECK_KEYS=['pay','stock','address','confirm'];
 function checksOf(o){if(!o.checks||typeof o.checks!=='object')o.checks={};return o.checks;}
+/* Ship ho jaye to payment clear (2026-12-17 user order): chahe
+   payment tick clear ki ho ya nahi, Shipped/Delivered order ka
+   payment status Pending/Payment to check kabhi nahi dikhega,
+   na ginti mein aayega. New/Processing par pending waisa hi. */
+function payIsClear(o){return o.status==='Shipped'||o.status==='Delivered';}
+function payNeedsCheck(o){return !!o.payCheck&&!payIsClear(o);}
 function checksLeft(o){var c=checksOf(o);return CHECK_KEYS.filter(function(k){return !c[k];}).length;}
 function toggleCheck(i,k,v){
  var o=orders[i],c=checksOf(o);
@@ -1998,6 +2004,12 @@ function checklistHtml(o,i){
   +(left?t('chkLeft').replace('{n}',left):t('chkDone'))+'</div></div>';
 }
 function payBadgeHtml(o){
+ if(payIsClear(o))return '<br><span class="paybadge ok">✓ '+t('payClear')+'</span>';
+ if(o.status==='Processing'){
+  if(checksOf(o).pay)return '<br><span class="paybadge ok">✓ '+t('payClear')+'</span>';
+  if(o.payCheck)return '<br><span class="paybadge">'+t('cardPayCheck')+'</span>';
+  return '';
+ }
  if(o.status!=='New')return '';
  var confirmed=(o.bayana>0)?t('advanceConfirmed'):((o.pay==='COD')?t('codConfirmed'):t('payConfirmed'));
  if(o.payCheck)return '<br><span class="paybadge">'+t('cardPayCheck')+'</span>';
@@ -2178,7 +2190,7 @@ function renderOrders(){
  orders.forEach(function(o,i){
   if(!inRange(o))return;
   var keepOpen=(openOrder===i)||(mobileDetail&&mobileDetail.type==='order'&&mobileDetail.i===i);
-  if(orderFilter==='PayCheck'){if(!o.payCheck&&!keepOpen)return;}
+  if(orderFilter==='PayCheck'){if(!payNeedsCheck(o)&&!keepOpen)return;}
   else if(orderFilter!=='All'&&o.status!==orderFilter&&!keepOpen)return;
   if(q){
    var hay=(o.id+' '+o.name+' '+o.phone+' '+o.alt+' '+(o.email||'')).toLowerCase();
@@ -2188,7 +2200,7 @@ function renderOrders(){
   var okey=orderKey(o);
   var chk='<input type="checkbox" class="ordcheck" aria-label="Select order #'+o.id+'" '+(selectedOrderKeys[okey]?'checked ':'')+'onclick="event.stopPropagation()" onchange="toggleOrderSelect(\''+okey+'\',this.checked)">';
   h+='<tr class="row'+(openOrder===i?' open':'')+'" onclick="toggleOrder('+i+')"><td><span class="deskcell">'+chk+'<b>#'+o.id+'</b><br><small style="color:#a08b7d">'+dateLabel(orderDate(o))+' · '+o.time+'</small></span>'
-   +'<span class="msum">'+chk+'<span class="mid">#'+o.id+'</span><span class="mname">'+esc(o.name)+'</span><span class="mamt">'+fmt(orderTotal(o))+'</span>'+(o.payCheck?'<span class="mpay" title="'+t('cardPayCheck')+'"></span>':'')+'<span class="status st-'+o.status+'">'+stLabel(o.status)+'</span><span class="mchev">›</span></span></td>'
+   +'<span class="msum">'+chk+'<span class="mid">#'+o.id+'</span><span class="mname">'+esc(o.name)+'</span><span class="mamt">'+fmt(orderTotal(o))+'</span>'+(payNeedsCheck(o)?'<span class="mpay" title="'+t('cardPayCheck')+'"></span>':'')+'<span class="status st-'+o.status+'">'+stLabel(o.status)+'</span><span class="mchev">›</span></span></td>'
    +'<td>'+esc(o.name)+'<br>'+esc(o.phone)+'</td><td>'+esc(o.city)+'</td><td><b>'+fmt(orderTotal(o))+'</b></td><td>'+esc(payLabel(o.pay))+payBadgeHtml(o)+'</td>'
    +'<td><span class="status st-'+o.status+'">'+stLabel(o.status)+'</span></td>'
    +'<td><button class="btn small">'+(openOrder===i?t('close'):t('detail'))+'</button></td></tr>';
@@ -2299,7 +2311,7 @@ function doShip(i,courier,track){
     dikhata rahega. Courier jo box mein chuna wahi save ho. */
  o.courier=courier||'';
  o.track=track||'';
- o.reached=STATUS_FLOW.slice(0,3);o.status='Shipped';o.payCheck=false;
+ o.reached=STATUS_FLOW.slice(0,3);o.status='Shipped';o.payCheck=false;checksOf(o).pay=true;
  if(orderFilter==='Processing')orderFilter='Shipped';
  addHist(o,'status','Shipped',o.courier||'',o.track||'');
  if(track)addHist(o,'tracking',o.courier||'',track);
@@ -2320,7 +2332,7 @@ function addTrack(i){
  /* Saving any tracking number means the parcel is with the courier,
     so the order moves to Shipped straight away. */
  if(prevStatus==='Processing'||prevStatus==='New'){
-  orders[i].reached=STATUS_FLOW.slice(0,3);orders[i].status='Shipped';orders[i].payCheck=false;
+  orders[i].reached=STATUS_FLOW.slice(0,3);orders[i].status='Shipped';orders[i].payCheck=false;checksOf(orders[i]).pay=true;
   if(orderFilter==='Processing')orderFilter='Shipped';
   addHist(orders[i],'status','Shipped',courier,v);
  }else{
@@ -2875,7 +2887,7 @@ function mobileDetailHeadHtml(){
  if(mobileDetail.type==='order'){
   var o=orders[mobileDetail.i];if(!o)return '';
   title='#'+o.id+' · '+o.name;
-  sub=stLabel(o.status)+' · '+fmt(orderTotal(o))+(o.payCheck?' · '+t('cardPayCheck'):'');
+  sub=stLabel(o.status)+' · '+fmt(orderTotal(o))+(payNeedsCheck(o)?' · '+t('cardPayCheck'):'');
  }else{
   var p=products[mobileDetail.i];if(!p)return '';
   title=p.name;
@@ -3340,6 +3352,7 @@ function loadBackendOrdersOnce(){
    if(!o.email&&bk.email)o.email=bk.email;
    if(o.bayana===0&&+bk.bayana>0)o.bayana=+bk.bayana;
    if(o.status==='New'&&(o.pay!=='COD'||o.bayana>0))o.payCheck=true;
+   if(payIsClear(o)){o.payCheck=false;checksOf(o).pay=true;}
    /* Backend order kabhi saved copy mein jama na ho: wcId hamesha
       maujood rakho, persistOrders inhein browser mein save nahi
       karta. Yahi jama hona ginti barha raha tha. */
@@ -3400,6 +3413,7 @@ function loadBackendOrdersOnce(){
     if(keep.cancelReason)copy.cancelReason=keep.cancelReason;
     if(typeof keep.payCheck==='boolean')copy.payCheck=keep.payCheck;
     if(keep.status&&!(keep.status==='Cancelled'&&copy.status!=='Cancelled'))copy.status=keep.status;
+    if(payIsClear(copy)){copy.payCheck=false;checksOf(copy).pay=true;}
    }
    ensureHistory(copy);
   });

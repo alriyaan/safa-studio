@@ -116,7 +116,7 @@ function money(n){return 'PKR '+Math.round(Number(n)||0).toLocaleString('en-PK')
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var moTab='progress',moQuery='';
 function moPC(){return window.matchMedia&&matchMedia('(min-width:761px)').matches}
-function tabOf(o){var st=String(o.status||'').toLowerCase();
+function tabOf(o){var st=String(o.status||'').toLowerCase();if(o.tracking&&(st==='on-hold'||st==='pending'))st='shipped';
  if(st==='cancelled'||st==='failed')return 'cancelled';
  if(st==='completed'||st==='delivered')return 'delivered';
  if(st.indexOf('return')>-1&&st.indexOf('request')>-1)return 'return-request';
@@ -124,7 +124,31 @@ function tabOf(o){var st=String(o.status||'').toLowerCase();
  if(st.indexOf('advice')>-1||st.indexOf('problem')>-1||st==='shipped'||st.indexOf('out-for-delivery')>-1||st.indexOf('on-its-way')>-1)return 'advice';
  return 'progress';}
 var moEmpty={'progress':['No orders in progress','Orders you place will show here while they are being prepared and delivered.'],'advice':["No shipper's advice needed",'If the courier needs your advice about a delivery, it will show here.'],'delivered':['No delivered orders yet','Orders that reach you will show here.'],'return':['No returns yet','Returned or refunded orders will show here.'],'return-request':['No return requests yet','If you request a return, it will show here.'],'cancelled':['No cancelled orders','Cancelled orders will show here.']};
-var labels={'on-hold':['⏳ Payment pending','st-pending',1],'pending':['⏳ Payment pending','st-pending',1],'processing':['📦 Processing','st-processing',2],'completed':['✅ Completed','st-completed',3],'cancelled':['✕ Cancelled','st-cancelled',0],'refunded':['↩ Refunded','st-cancelled',0],'failed':['✕ Failed','st-cancelled',0]};
+var labels={'on-hold':['⏳ Payment pending','st-pending',1],'pending':['⏳ Payment pending','st-pending',1],'processing':['📦 Processing · Payment clear','st-processing',2],'shipped':['🚚 Shipped · Payment clear','st-completed',2],'delivered':['✅ Delivered · Payment clear','st-completed',3],'completed':['✅ Completed · Payment clear','st-completed',3],'cancelled':['✕ Cancelled','st-cancelled',0],'refunded':['↩ Refunded','st-cancelled',0],'failed':['✕ Failed','st-cancelled',0]};
+/* Ship ho jaye to payment clear (2026-12-17 user order): tracking
+   aa jaye ya status shipped/delivered/completed ho to customer ko
+   Payment pending kabhi na dikhe, Shipped + Payment clear dikhe.
+   Backend status on-hold reh jaye tab bhi tracking wala order
+   shipped hi hai. New/Processing baghair tracking pending waisa hi. */
+function moEffectiveStatus(o){var st=String(o.status||'').toLowerCase();
+ if(st==='shipped'||st==='delivered'||st==='completed')return st;
+ if(o.tracking&&(st==='on-hold'||st==='pending'||st==='processing'||!st))return 'shipped';
+ return st;}
+/* Courier ki asal tracking website, number URL mein dala hua
+   (2026-12-17 user order). PostEx number URL se khud bhar leta
+   hai (?cn=). TCS/Leopards par number URL mein jata hai, website
+   bharay ya na bharay number card par saaf dikhta hai copy ke liye.
+   Pakistan Post number URL se nahi leta, sirf tracking page khulta
+   hai. Backend tracking_url mein number ho to wohi pehle. */
+function moCourierUrl(courier,tracking,backendUrl){
+ var num=String(tracking||'').trim();if(!num)return backendUrl||'';
+ var c=String(courier||'').toLowerCase(),clean=num.replace(/\s+/g,''),enc=encodeURIComponent(clean);
+ if(backendUrl&&backendUrl.indexOf(clean)>-1)return backendUrl;
+ if(c.indexOf('postex')>-1||c.indexOf('post ex')>-1)return 'https://merchant.postex.pk/?cn='+enc;
+ if(c.indexOf('leopard')>-1)return 'https://pk.leopardscourier.com/tracking?cn='+enc;
+ if(c.indexOf('pakistan post')>-1||c.indexOf('pakpost')>-1)return 'https://ep.gov.pk/track.asp';
+ return 'https://www.tcsexpress.com/track?trackingNumber='+enc;
+}
 function render(){
  var rh=document.getElementById('moReturnHelp');if(rh)rh.hidden=!(moPC()&&moTab==='return-request'&&!moQuery);
  if(!orders.length){list.innerHTML='<div class="card empty"><div style="font-size:40px">🛍️</div><p><b>No orders yet.</b><br>Your orders will appear here after you place an order.</p><a class="btn" href="index.html">Shop now</a></div>';return}
@@ -136,14 +160,14 @@ function render(){
    list.innerHTML='<div class="card empty"><div style="font-size:40px">📦</div><p><b>'+e[0]+'</b><br>'+e[1]+'</p></div>';return}
  }
  list.innerHTML=shown.map(function(o,i){
-  var st=labels[o.status]||['• '+(o.status||'Placed'),'st-other',1];
+  var effSt=moEffectiveStatus(o);var st=labels[effSt]||['• '+(o.status||'Placed'),'st-other',1];
   var steps=['Order placed','Processing','Delivered'].map(function(t,j){return '<div class="step'+(j<st[2]?' on':'')+'"><i></i>'+t+'</div>'}).join('');
   return '<div class="card mo-order-card" data-track-order="'+esc(o.number||'')+'" data-track-phone="'+esc(o.phone||(o.customer&&o.customer.phone)||'')+'" title="Track your order"><div class="row"><div><div class="ord">Order <b>#'+esc(o.number)+'<span class="mo-pkg"> (1/1)</span></b></div><div class="date">'+esc(o.date||'')+(o.method?' · '+esc(o.method):'')+'</div></div><span class="status '+st[1]+'">'+st[0]+'</span></div>'
   +(function(){var cu=o.customer||{};var addr=[cu.address,cu.area,cu.city].filter(Boolean).join(', ');var cust=(cu.name||cu.phone||addr)?('<strong class="mo-cust-name">'+esc(cu.name||'Customer')+'</strong>'+(cu.phone?'<p class="mo-cust-phone">'+esc(cu.phone)+(cu.alternate?' · '+esc(cu.alternate):'')+'</p>':'')+(addr?'<p class="mo-cust-addr">'+esc(addr)+(cu.landmark?' · Nearest landmark: '+esc(cu.landmark):'')+'</p>':'')):'<strong>Delivery details</strong><p>Customer name, number and address will appear here for orders placed from this device.</p>';
   return '<div class="mo-panel"><div><small>Safa Studio</small><strong>Package 1 of 1</strong><p>'+esc(o.method||'Payment on delivery')+'</p><p>'+esc(o.courier||'Delivery in 3–5 working days')+(o.tracking?' · Tracking number: '+esc(o.tracking):'')+'</p></div><div><small>Customer</small>'+cust+'</div></div>';})()
   +'<div class="items">'+(Array.isArray(o.items)?o.items.map(function(it){var pid=it.id;if(!pid&&window.SAFA_PRODUCTS){var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name});if(f)pid=f.id}var link=pid?'product.html?id='+encodeURIComponent(pid):'index.html#shop';return '<div class="item">'+(it.image?'<a class="mo-item-pic" href="'+link+'" aria-label="Open '+esc(it.name)+'"><img src="'+esc(it.image)+'" alt=""></a>':'')+'<div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+esc(it.qty)+'</div></div></div>'}).join(''):esc(o.items||''))+'</div>'
   +'<div class="row total-row"><span class="tl" style="color:#8a6a5f;font-size:13px"><span class="mo-mob">Total</span><span class="mo-pc">Total amount</span></span><span class="total">'+money(o.total)+'</span></div>'
-  +(o.tracking?'<div style="border-top:1px solid #f0e4dc;margin-top:12px;padding-top:12px"><div style="font-weight:700;color:#3B0B14">Courier: '+esc(o.courier||'TCS')+'</div><div style="color:#8a6a5f;font-size:13px;margin:3px 0 6px">Tracking number: '+esc(o.tracking)+'</div><div style="color:#5a4a44;font-size:13px;margin:0 0 10px">Your parcel is with TCS. See where your parcel is, live:</div><a href="'+esc(o.tracking_url||'https://www.tcsexpress.com/track')+'" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:30px;background:#3B0B14;color:#fff;text-decoration:none;font-weight:700">Track your order</a></div>':'')
+  +(o.tracking?'<div style="border-top:1px solid #f0e4dc;margin-top:12px;padding-top:12px"><div style="font-weight:700;color:#3B0B14">Courier: '+esc(o.courier||'TCS')+'</div><div style="color:#8a6a5f;font-size:13px;margin:3px 0 6px">Tracking number: '+esc(o.tracking)+'</div><div style="color:#5a4a44;font-size:13px;margin:0 0 10px">Your parcel is with '+esc(o.courier||'TCS')+'. Payment clear. See where your parcel is, live on the courier website:</div><a href="'+esc(moCourierUrl(o.courier,o.tracking,o.tracking_url))+'" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:30px;background:#3B0B14;color:#fff;text-decoration:none;font-weight:700">Track on '+esc(o.courier||'TCS')+' · '+esc(o.tracking)+'</a></div>':'')
   +'<div class="steps">'+steps+'</div>'
   +'<button type="button" class="mo-track-btn" data-track-order="'+esc(o.number||'')+'" data-track-phone="'+esc(o.phone||(o.customer&&o.customer.phone)||'')+'">Track your order</button></div>';
  }).join('');
