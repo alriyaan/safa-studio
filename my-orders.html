@@ -270,15 +270,107 @@ function moRefreshStatuses(){
  });
  if(!pending)moRefreshing=false;
 }
+/* Backend se naye orders (2026-12-18 user report, PC 1247 par
+   atka, Delivered zero): My Orders sirf isi device ke saved
+   orders dikhata tha. Naya order phone se laga ho to PC ko woh
+   order maloom hi nahi hota tha, refresh/auto-refresh sirf saved
+   orders ka status mangta tha, naya order list mein kabhi aata
+   hi nahi tha. Ab device par maloom phone (saved orders +
+   address book) se backend ke saare orders aa kar merge hote
+   hain. Sirf usi phone ke orders, doosre customer ka data nahi.
+   Backend endpoint na ho (404) to chup chaap purana behaviour,
+   agle interval par dobara try, taake snippet lagte hi khula
+   page khud theek ho jaye. */
+var moSyncing=false,moLastSync=0;
+function moKnownPhones(){
+ var out=[],seen={};
+ function add(p){var d=moDigits(p);if(d.length===10&&!seen[d]){seen[d]=1;out.push(String(p));}}
+ orders.forEach(function(o){add(o.phone);if(o.customer){add(o.customer.phone);add(o.customer.alternate);}});
+ var book=[];try{book=JSON.parse(localStorage.getItem('safa-local-address-book-v1')||'[]')}catch(e){}
+ if(Array.isArray(book))book.forEach(function(a){if(a){add(a.phone);add(a.alternate);}});
+ return out.slice(0,4);
+}
+function moFillItemImages(items){
+ if(!Array.isArray(items))return items;
+ return items.map(function(it){
+  if(it&&!it.image&&window.SAFA_PRODUCTS){
+   var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name||String(x.id)===String(it.id);});
+   if(f){it.image=f.image||'';if(!it.id)it.id=f.id;}
+  }
+  return it;
+ });
+}
+function moMergeBackend(list){
+ if(!Array.isArray(list)||!list.length)return false;
+ var changed=false;
+ list.forEach(function(b){
+  if(!b||!b.number)return;
+  var num=String(b.number);
+  var ex=orders.find(function(o){return String(o.number)===num;});
+  var cust=b.customer&&typeof b.customer==='object'?b.customer:null;
+  if(!ex){
+   orders.push({number:num,total:Number(b.total)||0,method:b.method||'',phone:b.phone||(cust&&cust.phone)||'',
+    customer:cust,items:moFillItemImages(Array.isArray(b.items)?b.items:[]),date:b.date||'',
+    status:b.status||'',tracking:b.tracking||'',courier:b.courier||'',tracking_url:b.tracking_url||'',
+    panelStatus:b.panel_status||b.display_status||''});
+   changed=true;return;
+  }
+  var before=[ex.status,ex.total,ex.method,ex.date,ex.tracking,ex.courier,ex.panelStatus,
+    JSON.stringify(ex.items||[]),JSON.stringify(ex.customer||{})].join('|');
+  if(b.status)ex.status=b.status;
+  if(b.total)ex.total=Number(b.total)||ex.total;
+  if(b.method)ex.method=b.method;
+  if(b.date)ex.date=b.date;
+  ex.tracking=b.tracking||'';ex.courier=b.courier||'';ex.tracking_url=b.tracking_url||'';
+  ex.panelStatus=b.panel_status||b.display_status||'';
+  if(Array.isArray(b.items)&&b.items.length)ex.items=moFillItemImages(b.items);
+  if(cust&&(cust.name||cust.phone||cust.address))ex.customer=moCustomer({customer:cust,phone:b.phone||ex.phone});
+  if([ex.status,ex.total,ex.method,ex.date,ex.tracking,ex.courier,ex.panelStatus,
+    JSON.stringify(ex.items||[]),JSON.stringify(ex.customer||{})].join('|')!==before)changed=true;
+ });
+ if(changed){
+  orders.sort(function(a,b){return (Number(b.number)||0)-(Number(a.number)||0);});
+  orders=orders.slice(0,50);
+  try{localStorage.setItem('safa-my-orders-v1',JSON.stringify(orders))}catch(e){}
+ }
+ return changed;
+}
+function moSyncFromBackend(force){
+ var now=Date.now();
+ if(moSyncing)return;
+ if(!force&&now-moLastSync<20000)return;
+ var phones=moKnownPhones();
+ if(!phones.length)return;
+ moSyncing=true;moLastSync=now;
+ var pending=phones.length,changed=false;
+ phones.forEach(function(ph){
+  var ctl=window.AbortController?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort();},10000):null;
+  fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/my-orders?phone='+encodeURIComponent(ph)+'&_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){
+   if(timer)clearTimeout(timer);
+   var list=Array.isArray(j)?j:(j&&Array.isArray(j.orders)?j.orders:null);
+   if(list&&moMergeBackend(list))changed=true;
+  })
+  .catch(function(){if(timer)clearTimeout(timer);})
+  .then(function(){
+   if(--pending<=0){moSyncing=false;
+    if(changed){var y=window.scrollY||0;render();
+     try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}}
+  });
+ });
+}
 moRefreshStatuses();
+moSyncFromBackend(true);
 /* Hidden tab par bhi interval skip nahi (2026-12-18 fix): user
    backend wale tab mein status badal kar wapas aaye to page pehle
    se fresh ho. Browser hidden timer slow kar sakta hai, is liye
    visible/focus/pageshow par foran ek dafa bhi. */
-setInterval(moRefreshStatuses,30000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)moRefreshStatuses();});
-window.addEventListener('focus',moRefreshStatuses);
-window.addEventListener('pageshow',moRefreshStatuses);
+setInterval(function(){moRefreshStatuses();moSyncFromBackend(true);},30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){moRefreshStatuses();moSyncFromBackend();}});
+window.addEventListener('focus',function(){moRefreshStatuses();moSyncFromBackend();});
+window.addEventListener('pageshow',function(){moRefreshStatuses();moSyncFromBackend();});
 })();
 </script>
 <script src="assets/mobile-topbar.js?v=321"></script><script>(function(){try{var c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}');var n=Array.isArray(c)?c.reduce(function(s,x){return s+(Number(x.q||x.qty||1)||1)},0):Object.values(c||{}).reduce(function(s,q){return s+(Number(q)||0)},0);var el=document.querySelector('.tb-bag-count');if(el)el.textContent=n}catch(e){}try{var w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');if(w&&w.length){var wi=document.querySelector('.tb-wish');if(wi)wi.classList.add('wish-on')}}catch(e){}})();</script><script src="assets/swipe-nav.js?v=276"></script></body>
