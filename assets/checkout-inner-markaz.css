@@ -513,3 +513,15 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 @media(max-width:760px){.mkz-delivery,.mkz-return,.mkz-guarantees,.mkz-courier-mini,.mkz-summary-address,.mkz-payment-line,.mkz-total-amount{display:none!important}.mkz-sticky-wrap{display:contents!important}}
 /* PC par Bayana nahi (nikaal diya tha), Bayana sirf purani mobile checkout mein hai */
 @media(min-width:761px){main.checkout-container .bayana{display:none!important}}
+
+/* v37 sirf PC (user order 2026-12-17): 7-day returns icon thoda chhota (16->13.5px)
+   aur text ke thoda paas (gap 5->3px) taake match kare, margin-left 4.5px se
+   7-day text bilkul apni jagah rehta hai na hilta hai; Cash/Fast/Buyer bilkul
+   nahi chhere. TOTAL, PKR amount aur FREE delivery teeno same time 5px neeche:
+   bottom-amount par translateY(5px), teeno saath hilte hain,
+   alignment waisi hi rehti hai. Mobile bilkul nahi chhera. */
+@media(min-width:761px){
+.bottom-bar .mkz-guarantees>span:nth-child(3){gap:3px!important;margin-left:4.5px!important}
+.bottom-bar .mkz-guarantees>span:nth-child(3) .mkz-g-icon{width:13.5px!important;height:13.5px!important;transform:translateY(-1.11px)!important}
+.bottom-bar .bottom-amount{transform:translateY(5px)!important}
+}
