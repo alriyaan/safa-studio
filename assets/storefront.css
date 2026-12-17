@@ -1282,3 +1282,16 @@ img,video,svg{max-width:100%}
  .safa-bag .checkout-bar-main .subtotal-old-row del{font-size:11px!important}
  .safa-bag .checkout-bar-main .subtotal-old-row small{font-size:11px!important}
 }
+
+/* PC bag sticky bar bottom ek line + gap kam (user order 2026-12-17):
+   cutting aur +FREE ke harf ka neeche kinara pay PKR amount ke
+   neeche kinare se 4.5px upar tha, dono ko 4.5px neeche kiya
+   (translateY -7 se -2.5) taake teeno ka bottom ek hi line par ho.
+   Teeno ke darmiyan gap 8px se 3px, qareeb qareeb, chipke nahi.
+   Size koi nahi badla, SUBTOTAL/button/patti waisay hi.
+   Mobile nahi chhera. */
+@media(min-width:761px){
+ .safa-bag .checkout-bar-main>div{column-gap:3px!important}
+ .safa-bag .checkout-bar-main .subtotal-old-row del{transform:translateY(-2.5px)!important}
+ .safa-bag .checkout-bar-main .subtotal-old-row small{transform:translate(-5px,-2.5px)!important}
+}

@@ -582,3 +582,12 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
  .bottom-bar .bottom-amount small{font-size:11px!important}
  .bottom-bar .bottom-amount span.free-del{font-size:11px!important}
 }
+
+/* PC checkout +FREE bottom amount ke bottom par + gap kam
+   (user order 2026-12-17): +FREE ke harf ka neeche kinara amount
+   se 2px upar tha, 2px neeche kiya (translateY 5 se 7), aur
+   amount se gap 8px se 3px (translateX -5), bag page barabar.
+   Size nahi badla, TOTAL/button/patti waisay hi. Mobile nahi chhera. */
+@media(min-width:761px){
+ .bottom-bar .bottom-amount span.free-del{transform:translate(-5px,7px)!important}
+}
