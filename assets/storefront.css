@@ -1163,4 +1163,3 @@ img,video,svg{max-width:100%}
 .qv-title-price{display:block;margin:0 0 7px}
 .qv-title-price h2{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qv-title-price strong{display:block;font-size:24px;white-space:nowrap;margin-top:2px}
-@media(min-width:761px){.quick-view-image{height:min(44vh,440px)}.quick-view-thumbnails{padding:8px 12px}.quick-view-thumbnails button{width:52px;height:52px}.quick-view-details{padding-top:12px}}
