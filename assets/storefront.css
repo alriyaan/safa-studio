@@ -1213,3 +1213,13 @@ img,video,svg{max-width:100%}
  .drawer .drawer-trust{margin-bottom:8px}
  .drawer .drawer-bottom{padding-top:11px;padding-bottom:13px}
 }
+
+/* PC bag side panel subtitle thoda neeche (user order 2026-12-17):
+   size/colour grey line title se chipki thi, gap 5px zyada.
+   Sirf subtitle ki jagah, baqi sab waisa hi. Mobile nahi chhera. */
+@media(min-width:761px){
+ .drawer .cart-variant{margin-top:10px}
+}
+@media(min-width:761px) and (max-height:820px){
+ .drawer .cart-variant{margin-top:7px}
+}
