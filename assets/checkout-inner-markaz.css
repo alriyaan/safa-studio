@@ -622,3 +622,12 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 @media(max-width:760px){
  body .bottom-bar .bottom-controls #bottomAction{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0 26.5px!important;white-space:nowrap!important}
 }
+
+/* PC checkout TOTAL, PKR amount aur FREE delivery teeno lines
+   5px upar (user order 2026-12-17): bottom-amount translateY
+   3.3px se -1.7px, teeno saath hilti hain alignment waisi hi.
+   Amount neeche se 21.7 se 26.7px upar, bag/final ke 26.5
+   ke barabar. Size aur button waisay hi. Mobile nahi chhera. */
+@media(min-width:761px){
+ .bottom-bar .bottom-amount{transform:translateY(-1.7px)!important}
+}
