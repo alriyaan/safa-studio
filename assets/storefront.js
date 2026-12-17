@@ -547,7 +547,7 @@
     drawer.innerHTML = `<div class="quick-view-head"><span id="quickViewTitle">Quick view</span><button type="button" data-close class="quick-view-close" aria-label="Close quick view">×</button></div>
       <div class="quick-view-scroll"><div class="quick-view-image"><img src="${img}" alt="${esc(p.name)}"></div>
       <div class="quick-view-thumbnails"><button type="button" aria-label="Show image 1" aria-pressed="true"><img src="${img}" alt=""></button></div>
-      <div class="quick-view-details"><h2>${esc(p.name)}</h2><strong>${money(p.price)}</strong>
+      <div class="quick-view-details"><div class="qv-title-price"><h2>${esc(p.name)}</h2><strong>${money(p.price)}</strong></div>
       <div class="qv-cards">
         <div class="qv-card qv-cod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg><strong>COD</strong><span>Pay on delivery</span></div>
         <div class="qv-card qv-jazz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><strong>JAZZCASH</strong><span>Easypaisa too</span></div>
