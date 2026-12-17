@@ -345,3 +345,11 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
   body .product{margin-top:8px!important;padding:8px!important}
   body .summary-lines div{padding:3px 0!important}
 }
+@media(min-width:761px){
+  /* User order 2026-12-17: verify line 5px neeche, right Order summary
+     box bhi 5px bara taake dono box bottom se barabar align rahen. */
+  body .proof-link{margin-top:10px!important}
+}
+@media(min-width:761px) and (max-height:760px){
+  body .proof-link{margin-top:9px!important}
+}
