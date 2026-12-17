@@ -3167,12 +3167,38 @@ function syncQueueWrite(q){
  try{localStorage.setItem(SYNC_QUEUE_KEY,JSON.stringify(q));}catch(e){}
 }
 function wcStatusName(s){
- return {'New':'on-hold','Processing':'processing','Shipped':'shipped',
+ /* WooCommerce mein 'shipped' naam ka status hota hi nahi, live
+    backend usay 400 safa_panel_bad_status "Invalid status" se
+    mana kar deta hai (2026-12-17 bell screenshot #1271/#1272).
+    Shipped backend par Processing + tracking se banta hai,
+    customer side tracking dekh kar Shipped dikhata hai. */
+ return {'New':'on-hold','Processing':'processing','Shipped':'processing',
   'Delivered':'completed','Cancelled':'cancelled'}[s]||String(s||'').toLowerCase();
+}
+/* Backend ko bhejne walay naam, tartib se. Har try mein status ke
+   saaray field (status/panel_status/wc_status/new_status) ek hi
+   naam le kar jate hain, pehle panel_status hamesha 'Shipped'
+   rehta tha is liye doosri try bhi bad_status par rukti thi.
+   Shipped pehle apne naam se, phir Processing/processing se:
+   backend jis naam ko qabool kare wohi chalega, 'shipped'
+   kabhi nahi bhejna. */
+function backendStatusTries(s){
+ return {'New':['New','on-hold','pending'],
+  'Processing':['Processing','processing'],
+  'Shipped':['Shipped','Processing','processing'],
+  'Delivered':['Delivered','completed'],
+  'Cancelled':['Cancelled','cancelled']}[s]||[s];
+}
+function rowTracking(row){
+ if(!row)return '';
+ var bk=row.booking||{};
+ return row.track||row.tracking||row.tracking_number||row.trackingNumber
+  ||bk.tracking||bk.track||bk.tracking_number||'';
 }
 function syncPayload(o,statusValue){
  return JSON.stringify({
-  status:statusValue,panel_status:o.status,wc_status:wcStatusName(o.status),
+  status:statusValue,panel_status:statusValue,wc_status:statusValue,
+  new_status:statusValue,display_status:o.status,
   courier:o.courier||'',courier_name:o.courier||'',
   tracking:o.track||'',tracking_number:o.track||'',
   cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
@@ -3297,8 +3323,26 @@ function statusOfRow(row){
  if(!row)return '';
  var v=row.status;
  if(v&&typeof v==='object')v=v.slug||v.name||v.label||v.value||'';
- return panelStatusName(v)||panelStatusName(row.panel_status)
+ var st=panelStatusName(v)||panelStatusName(row.panel_status)
   ||panelStatusName(row.wc_status)||panelStatusName(row.new_status)||'';
+ /* Backend par Shipped aksar Processing + tracking ki shakal mein
+    hota hai (Woo mein shipped status nahi). Tracking maujood ho
+    ya history ka aakhri status Shipped ho to panel Shipped hi
+    samjhe, warna verify har dafa fail aur bell error rehta. */
+ if(st==='Processing'||st==='New'){
+  if(panelStatusName(row.display_status)==='Shipped')return 'Shipped';
+  if(rowTracking(row))return 'Shipped';
+  var h=row.history;
+  if(Array.isArray(h)){
+   for(var i=h.length-1;i>=0;i--){
+    if(h[i]&&h[i].kind==='status'){
+     if(h[i].a==='Shipped')return 'Shipped';
+     break;
+    }
+   }
+  }
+ }
+ return st;
 }
 /* Asal wajah jo pichli do fixes mein reh gayi (2026-12-17 raat):
    panel POST se pehle GET /orders/{id} se id verify karta tha.
@@ -3343,9 +3387,13 @@ function syncOrderToBackend(o,fields,fromQueue){
   renderSyncBar();
  };
  var payloadFor=function(statusValue){
+  /* Saaray status field ek hi naam: backend jis field ko bhi
+     parhe, usay wahi naam mile jo is try mein hai. Pehle
+     panel_status hamesha panel naam rehta tha, is liye
+     'shipped' wali try bhi bad_status par rukti thi. */
   return JSON.stringify({
-   status:statusValue,panel_status:o.status,wc_status:wcStatusName(o.status),
-   new_status:statusValue,
+   status:statusValue,panel_status:statusValue,wc_status:statusValue,
+   new_status:statusValue,display_status:o.status,
    courier:o.courier||'',courier_name:o.courier||'',
    tracking:o.track||'',tracking_number:o.track||'',
    cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
@@ -3371,7 +3419,7 @@ function syncOrderToBackend(o,fields,fromQueue){
   if(x===undefined||x===null||x==='')return;
   if(ids.map(String).indexOf(String(x))<0)ids.push(x);
  });
- var tries=[o.status,wcStatusName(o.status)];
+ var tries=backendStatusTries(o.status);
  var attempt=function(idIdx,tryIdx){
   if(idIdx>=ids.length)
    return Promise.reject(lastErr||new Error('Backend se jawab nahi aaya'));
@@ -3384,6 +3432,13 @@ function syncOrderToBackend(o,fields,fromQueue){
    if(got===o.status){o.wcId=id;return data;}
    return verifyNow().then(function(now){
     if(now===o.status){o.wcId=id;return data;}
+    /* Shipped backend par Processing + tracking hai. POST ok
+       aaya (bad_status nahi) aur list mein Processing hai to
+       yehi asal kamyabi hai, tracking customer ko Shipped
+       dikhayegi. Baghair tracking force-ship par bhi yehi. */
+    if(o.status==='Shipped'&&(now==='Processing'||got==='Processing')){
+     o.wcId=id;return data;
+    }
     lastErr=new Error('Backend par status abhi "'+(now||got||'purana')
      +'" hai, "'+o.status+'" nahi hua (id '+id+', status naam "'
      +tries[tryIdx]+'")');
@@ -3635,6 +3690,24 @@ function loadBackendOrdersOnce(){
     'processing':'Processing','shipped':'Shipped','delivered':'Delivered',
     'completed':'Delivered','complete':'Delivered',
     'cancelled':'Cancelled','canceled':'Cancelled','refunded':'Cancelled'})[bs]||'New';
+   /* Tracking/courier backend jis naam se bhi bheje panel ke
+      track/courier mein lao. Backend par Shipped Processing +
+      tracking hota hai (Woo mein shipped status nahi, live
+      backend 'shipped' ko bad_status se mana karta hai), is
+      liye tracking walay Processing/New order ko panel Shipped
+      dikhaye, refresh par wapas Processing na ban jaye. */
+   if(!o.track)o.track=rowTracking(o);
+   if(!o.courier)o.courier=o.courier_name||o.courierName
+    ||(o.booking&&(o.booking.courier||o.booking.courier_name))||'';
+   if((o.status==='Processing'||o.status==='New')&&o.track)o.status='Shipped';
+   if(o.status==='Processing'&&Array.isArray(o.history)){
+    for(var hi=o.history.length-1;hi>=0;hi--){
+     if(o.history[hi]&&o.history[hi].kind==='status'){
+      if(o.history[hi].a==='Shipped')o.status='Shipped';
+      break;
+     }
+    }
+   }
    if(!o.pay)o.pay=o.paymentMethod||o.payment_method||'COD';
    /* Manual payment walay order (JazzCash, Easypaisa, U Paisa, Bank,
       Bayana) backend mein on-hold status mein hote hain, upar wo
