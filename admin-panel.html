@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-ship-pay-sync17 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-order1272-status-sync18 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
@@ -3081,12 +3081,13 @@ function panelFetch(path,opts){
     Login par purana token bilkul na bhejo. */
  if(panelToken&&path!=='/login')opts.headers['Authorization']='Bearer '+panelToken;
  return fetch(PANEL_API+path,opts).catch(function(){
-  throw new Error('Server se rabta nahi ho raha, internet check karke dobara try karo');
+  var err=new Error('Server se rabta nahi ho raha, internet check karke dobara try karo');
+  err.network=true;throw err;
  }).then(function(r){
   return r.json().catch(function(){return {};}).then(function(data){
    if(!r.ok){
     var err=new Error((data&&data.message)||('Error '+r.status));
-    err.status=r.status;throw err;
+    err.status=r.status;err.code=(data&&data.code)||'';throw err;
    }
    return data;
   });
@@ -3153,44 +3154,158 @@ function syncPayload(o,statusValue){
   checks:o.checks||{},history:o.history||[]
  });
 }
-function syncOrderToBackend(o,fields){
- var key=String(o.wcId);
+/* #1272 wala masla (2026-12-17 raat): sahi route ke baad bhi status
+   backend tak nahi gaya aur banner har wajah par "Internet check karo"
+   keh raha tha, asal backend error phenk diya jata tha. Ab:
+   - pehle GET /orders/{id} se verify karo ke ye id asal mein isi
+     display number walay order ki hai; wcId ghalat nikle (display
+     number hi wcId ban gaya ho) to display number wali id verify
+     karke wohi istemal karo, ghalat order kabhi na badle.
+   - payload pehle chhota (sirf status/courier/tracking), phir panel
+     naam, phir poora payload; jo shakal backend qabool kare wohi.
+   - jawab mein status wapas aaye to wohi check karo, khaali ok par
+     bharosa nahi.
+   - fail ho to banner mein asal wajah (login khatam / order nahi mila /
+     backend ka apna message), internet ka jhoota ilzaam nahi.
+   - pending queue khud dobara try karti hai: panel khulne par,
+     internet wapas aanay par aur har 45 second baad. */
+function panelStatusName(s){
+ var bs=String(s||'').trim().toLowerCase().replace(/[ _]+/g,'-');
+ return {'new':'New','pending':'New','on-hold':'New','checkout-draft':'New',
+  'processing':'Processing','shipped':'Shipped','delivered':'Delivered',
+  'completed':'Delivered','complete':'Delivered',
+  'cancelled':'Cancelled','canceled':'Cancelled','refunded':'Cancelled'}[bs]||'';
+}
+function syncMinimalPayload(o,statusValue){
+ return JSON.stringify({status:statusValue,
+  courier:o.courier||'',tracking:o.track||'',
+  tracking_number:o.track||'',
+  cancel_reason:o.cancelReason||'',cancelReason:o.cancelReason||''});
+}
+function orderRowOf(data){
+ if(!data)return null;
+ return data.order||data.data||data;
+}
+function orderRowNumber(row){
+ if(!row)return null;
+ var n=row.number||row.order_number||row.orderNumber||row.reference||row.ref||null;
+ if(n!==null&&isFinite(+n))return +n;
+ return null;
+}
+function syncErrorText(o,err){
+ var head='Order #'+o.id+' ka status backend tak nahi gaya, dobara try hoga. ';
+ if(err&&err.network)return head+'Internet check karo.';
+ if(err&&(err.status===401||err.status===403))
+  return head+'Login khatam ho gaya lagta hai, dobara login karo.';
+ if(err&&err.status===404)
+  return head+'Backend par ye order nahi mila ('+(err.message||'404')+').';
+ if(err&&err.message)
+  return head+'Backend ne kaha: '+err.message+(err.status?' ('+err.status+')':'');
+ return head+'Backend se jawab nahi aaya.';
+}
+function syncOrderToBackend(o,fields,fromQueue){
+ var key=String(o.wcId||o.id);
  if(syncInFlight[key]===fields)return;
  syncInFlight[key]=fields;
+ var lastErr=null;
  var done=function(ok){
   if(syncInFlight[key]===fields)delete syncInFlight[key];
-  var q=syncQueueRead().filter(function(x){return String(x.wcId)!==key;});
+  var q=syncQueueRead().filter(function(x){
+   return String(x.wcId)!==key&&String(x.number)!==String(o.id);});
   if(ok){
    orderSnapshot[o.wcId]=fields;
+   if(fromQueue)showToast('Order #'+o.id+' ka status backend tak pohanch gaya.');
   }else{
    q.push({wcId:o.wcId,number:o.id,fields:fields,
     status:o.status,courier:o.courier||'',track:o.track||'',
     cancelReason:o.cancelReason||'',cancelCustomerMsg:o.cancelCustomerMsg||'',
-    checks:o.checks||{},history:o.history||[],at:Date.now()});
-   showToast('Order #'+o.id+' ka status backend tak nahi gaya, dobara try hoga. Internet check karo.');
+    checks:o.checks||{},history:o.history||[],at:Date.now(),
+    lastError:lastErr?String(lastErr.message||lastErr):'',
+    lastStatus:(lastErr&&lastErr.status)||0});
+   showToast(syncErrorText(o,lastErr));
   }
   syncQueueWrite(q);
  };
- panelFetch('/orders/'+o.wcId+'/status',{method:'POST',body:syncPayload(o,o.status)})
- .then(function(){done(true);},function(){
-  /* backend status ka Woo naam mange to doosri shakal bhej kar dekho */
-  panelFetch('/orders/'+o.wcId+'/status',{method:'POST',body:syncPayload(o,wcStatusName(o.status))})
-  .then(function(){done(true);},function(){done(false);});
- });
+ var postTo=function(id){
+  var tries=[
+   syncMinimalPayload(o,wcStatusName(o.status)),
+   syncMinimalPayload(o,o.status),
+   syncPayload(o,o.status),
+   syncPayload(o,wcStatusName(o.status))
+  ];
+  var attempt=function(i){
+   if(i>=tries.length)return Promise.reject(lastErr||new Error('Backend se jawab nahi aaya'));
+   return panelFetch('/orders/'+id+'/status',{method:'POST',body:tries[i]})
+   .then(function(data){
+    var row=orderRowOf(data);
+    var got=row?panelStatusName(row.status):'';
+    if(got&&got!==o.status){
+     lastErr=new Error('Backend par status abhi '+got+' hai');
+     return attempt(i+1);
+    }
+    return data;
+   },function(err){
+    lastErr=err;
+    if(err&&(err.network||err.status===401||err.status===403||err.status===404))
+     throw err;
+    return attempt(i+1);
+   });
+  };
+  return attempt(0);
+ };
+ var verifyId=function(id){
+  return panelFetch('/orders/'+id).then(function(data){
+   var row=orderRowOf(data);
+   var num=orderRowNumber(row);
+   /* number mile aur display number se alag ho to ye kisi aur
+      order ki id hai, is par status kabhi na bhejo */
+   if(num!==null&&String(num)!==String(o.id)){
+    var e=new Error('Order nahi mila');e.status=404;throw e;
+   }
+   return id;
+  });
+ };
+ var firstId=o.wcId||o.id;
+ verifyId(firstId).then(function(id){return postTo(id);},function(err){
+  lastErr=err;
+  if(err&&(err.network||err.status===401||err.status===403))throw err;
+  if(String(o.id)===String(firstId))throw err;
+  /* wcId se order nahi mila: display number wali id verify karke dekho */
+  return verifyId(o.id).then(function(id){
+   o.wcId=id;
+   return postTo(id);
+  });
+ }).then(function(){done(true);},function(err){lastErr=err||lastErr;done(false);});
 }
 function flushSyncQueue(){
  if(!panelToken||!panelRole)return;
  syncQueueRead().forEach(function(x){
-  var o=orders.find(function(y){return String(y.wcId)===String(x.wcId);});
-  if(!o)return;
-  /* pehle se change kiya hua status panel mein waisa hi dikhe
-     aur backend tak dobara bheja jaye, purana backend status
-     usay daba na de */
-  o.status=x.status;o.courier=x.courier||o.courier||'';o.track=x.track||'';
-  if(x.cancelReason)o.cancelReason=x.cancelReason;
-  syncOrderToBackend(o,x.fields||orderSyncFields(o));
+  var o=orders.find(function(y){
+   return String(y.wcId)===String(x.wcId)||String(y.id)===String(x.number);});
+  if(!o){
+   /* order list mein na bhi ho to pending change ruka na rahe,
+      queue walay data se hi backend tak bhejo */
+   o={wcId:x.wcId,id:x.number,status:x.status,courier:x.courier||'',
+    track:x.track||'',cancelReason:x.cancelReason||'',
+    cancelCustomerMsg:x.cancelCustomerMsg||'',
+    checks:x.checks||{},history:x.history||[]};
+  }else{
+   /* pehle se change kiya hua status panel mein waisa hi dikhe
+      aur backend tak dobara bheja jaye, purana backend status
+      usay daba na de */
+   o.status=x.status;o.courier=x.courier||o.courier||'';o.track=x.track||'';
+   if(x.cancelReason)o.cancelReason=x.cancelReason;
+  }
+  syncOrderToBackend(o,x.fields||orderSyncFields(o),true);
  });
 }
+window.addEventListener('online',function(){flushSyncQueue();});
+document.addEventListener('visibilitychange',function(){
+ if(!document.hidden)flushSyncQueue();
+});
+setInterval(function(){
+ if(syncQueueRead().length)flushSyncQueue();
+},45000);
 persistOrders=function(){
  /* panel orders ki changes isi browser mein save rahen, pehle ki tarah */
  try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders.filter(function(o){return !o.wcId;})));}catch(e){}
