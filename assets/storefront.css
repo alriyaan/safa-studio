@@ -762,7 +762,7 @@ body[data-page-category="all"] .hero-product-cta{
  .shop-section .quick-filter-menu[data-quick-menu="rating"],.shop-section .quick-filter-menu[data-quick-menu="price"],.shop-section .quick-filter-menu[data-quick-menu="color"],.shop-section .quick-filter-menu[data-quick-menu="size"]{position:absolute;top:calc(100% + 10px);left:0;right:auto;transform:none;width:auto;max-height:70vh}
  .shop-section .sort-menu{left:0;right:auto;width:auto}
 }
-#wishlistButton.has-items svg{fill:#d62031;stroke:#d62031}
+#wishlistButton.has-items{color:#d62031!important}#wishlistButton.has-items svg{fill:#d62031!important;stroke:#d62031!important}
 .search-panel.open{display:flex;position:fixed;inset:0;z-index:80;background:rgba(43,20,24,.45);align-items:center;justify-content:center;padding:20px;border-top:0}
 .search-card{position:relative;width:min(92vw,420px);background:#fff;border-radius:24px;padding:28px 24px 24px;box-shadow:0 24px 60px rgba(43,20,24,.28);text-align:center}
 .search-close{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:28px;line-height:1;color:var(--muted);cursor:pointer;padding:6px}

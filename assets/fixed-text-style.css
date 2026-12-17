@@ -4,8 +4,8 @@
    Font har page ek hi: title Georgia, baaki Arial.
    Mobile bilkul nahi chhera. Header/footer icon button waisay hi.
    Bag/checkout/final sticky bar aur final page ka fix hua layout
-   is file se nahi bigadta: bag amount neeche alag se pehle jaisi
-   bari wapas ki hai, checkout/final sticky yahan chhera hi nahi. */
+   is file se nahi bigadta: gift wala bag page is file se bilkul bahar hai, checkout/final
+   sticky yahan chhera hi nahi. */
 @media(min-width:761px){
  body{font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important}
  .masthead,footer,.footer{font-size:16px}
@@ -54,20 +54,6 @@
  .modal-content .cart-line p,.quick-view-price,.drawer .cart-row-bottom strong{
   font-family:Arial,Helvetica,sans-serif!important;font-size:15px!important;line-height:1.35!important}
 
- /* Bag page neeche wali amount pehle jaisi bari wapas
-    (user shikayat 2026-12-17: PKR bohat chhoti aur left par,
-    cutting gayab). Amount 18 se wapas 28, cutting 11 se 13,
-    +FREE 11 se 14.5. Discount lagay to cutting lazmi dikhe.
-    SUBTOTAL 11 aur upar wali jagah, teeno ka bottom ek line,
-    gap 3, button 260x51, patti 126, sab waisa hi. */
- .safa-bag .checkout-bar-main>div>strong#fullBagSubtotal{
-  font-size:28px!important;line-height:29px!important}
- .safa-bag .checkout-bar-main .subtotal-old-row del{
-  font-size:13px!important;line-height:19.5px!important}
- .safa-bag .checkout-bar-main .subtotal-old-row small{
-  font-size:14.5px!important;line-height:19.5px!important}
- .safa-bag #originalSubtotal:not([hidden]){display:block!important}
- .safa-bag #originalSubtotal[hidden]{display:none!important}
 
  /* Final payment page jo fix ho chuka hai woh na bigde:
     is page par sirf font family ek jaisi, size/layout waisa hi. */

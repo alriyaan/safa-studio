@@ -120,6 +120,8 @@
   .masthead .icon-button svg,
   body .mp-icon svg,
   .safa-topbar .tb-icon svg{width:20px!important;height:20px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  .masthead #wishlistButton.has-items{color:#d62031!important}
+  .masthead #wishlistButton.has-items svg{fill:#d62031!important;stroke:#d62031!important}
   .safa-topbar .tb-wish.wish-on{color:#d62031!important}
   .safa-topbar .tb-wish.wish-on svg{fill:#d62031!important}
   .safa-topbar .tb-bag-count{position:absolute!important;top:1px!important;right:0!important;min-width:17px!important;height:17px!important;border-radius:50%!important;background:#3B0B14!important;color:#fff!important;font-size:10px!important;display:grid!important;place-items:center!important;padding:0 4px!important}
