@@ -1,3 +1,7 @@
+/* PC ONLY (user order 2026-12-17): aaj ki Markaz checkout changes sirf PC par.
+   Mobile (760px tak) purani wali checkout hi rahegi, ye file mobile par kuch nahi karti
+   siwaye neeche wale mobile hide rules ke. Header/footer nahi chhera. */
+@media(min-width:761px){
 /* Sirf andar wala checkout area Markaz jaisa. Header/footer/topbar bilkul nahi chhera.
    Har rule main.checkout-container ya .bottom-bar ke andar scoped hai. */
 main.checkout-container{max-width:1180px;margin:0 auto;padding:18px 16px 28px;box-sizing:border-box}
@@ -489,3 +493,9 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 /* v34 bottom icons line ke bilkul barabar saamne, neeche door nahi (user order 2026-12-17) */
 .bottom-bar .mkz-guarantees{transform:translateY(-4px)!important}
 .bottom-bar .mkz-guarantees .mkz-g-icon{transform:translateY(-0.5px)!important}
+
+}
+/* Mobile purani wali: PC ke naye boxes mobile par nahi dikhenge */
+@media(max-width:760px){.mkz-delivery,.mkz-return,.mkz-guarantees,.mkz-courier-mini,.mkz-summary-address,.mkz-payment-line,.mkz-total-amount{display:none!important}.mkz-sticky-wrap{display:contents!important}}
+/* PC par Bayana nahi (nikaal diya tha), Bayana sirf purani mobile checkout mein hai */
+@media(min-width:761px){main.checkout-container .bayana{display:none!important}}
