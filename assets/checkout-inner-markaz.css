@@ -582,3 +582,13 @@ main.checkout-container .mkz-cutting-row s{font-size:15px;font-weight:600;color:
 @media(max-width:760px){
 .mkz-cutting-row{display:none!important}
 }
+
+/* v46 sirf PC (user order 2026-12-17): user ne phir bola abhi tak nahi hui.
+   Live HTML repo se match tha, cache/version force fresh ke liye CSS v46
+   aur JS v88 bump. Cutting amount wazeh bari: summary 15px -> 22px,
+   bottom 20px -> 24px, rang gehra, taake nazar aaye. Mobile nahi chhera. */
+@media(min-width:761px){
+main.checkout-container .summary-lines>.mkz-cutting-row{display:flex!important;justify-content:flex-end!important;visibility:visible!important;opacity:1!important}
+main.checkout-container .mkz-cutting-row s{display:block!important;font-size:22px!important;line-height:26px!important;font-weight:700!important;color:#64748b!important;text-decoration:line-through!important;text-decoration-thickness:3px!important;visibility:visible!important;opacity:1!important}
+.bottom-bar .bottom-amount .bottom-cutting{font-size:24px!important;line-height:24px!important;font-weight:700!important;color:#64748b!important;text-decoration-thickness:3px!important}
+}
