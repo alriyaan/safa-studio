@@ -380,3 +380,13 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
 @media(min-width:761px){
   html body .card.submit-card .final-bottom-total small{font-size:11px!important}
 }
+
+/* PC final sticky box upar se trim (user order 2026-12-17): box
+   126px uncha tha, button ke upar 65px khali jagah thi, bura lag
+   raha tha. Ab box 73px, button ke upar sirf 12px, upar wala
+   kinara button se thoda hi upar. Amount aur button ki neeche
+   se jagah bilkul waisi hi, size koi nahi badla, TOTAL waisa hi.
+   Bag/checkout box nahi chhera. Mobile nahi chhera. */
+@media(min-width:761px){
+  html body .card.submit-card{height:73px!important;min-height:73px!important;max-height:73px!important;padding:12px 17px 10px!important}
+}
