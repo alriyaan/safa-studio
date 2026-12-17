@@ -1430,3 +1430,5 @@ img,video,svg{max-width:100%}
  .home-hero{min-height:0;display:block}
 }
 @media(min-width:761px){.home-categories{padding-bottom:14px}.shop-section{padding-top:18px}}
+/* Mobile quick view (user order 2026-12-17 14:40): title single line truncate, PKR amount doosri line. PC waisa hi. */
+@media(max-width:760px){.qv-title-price h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qv-title-price strong{display:block}}
