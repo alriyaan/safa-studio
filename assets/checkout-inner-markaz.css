@@ -647,3 +647,21 @@ main.checkout-container .bayana,#bayanaPopup{display:none!important}
  main.checkout-container .order-card{display:none!important}
  main.checkout-container .order-card:has(#voucherSaving:not([hidden])){display:block!important}
 }
+
+/* Mobile doosra checkout page amount style pehle gift/bag page jaisa
+   (user order 2026-12-17): upar SUBTOTAL, discount ho to saath cutting
+   amount, neeche PKR amount aur usi line mein + FREE delivery / + delivery.
+   Size/jagah bag page barabar (label 13, amount 17, delivery 11.5).
+   Button text/size/jagah bilkul nahi chhera. PC nahi chhera:
+   PC par cutting wala hissa chhupa rehta hai, TOTAL style waisa hi. */
+@media(min-width:761px){
+ body .bottom-bar .bottom-amount #bottomCutting{display:none!important}
+}
+@media(max-width:760px){
+ body .bottom-bar .bottom-amount{display:grid!important;grid-template-columns:auto auto!important;grid-template-rows:auto auto!important;align-items:baseline!important;column-gap:4px!important;row-gap:6px!important;width:max-content!important;max-width:100%!important;flex:0 0 auto!important;margin-left:0!important;transform:translateY(1px)!important}
+ body .bottom-bar .bottom-amount small{grid-column:1!important;grid-row:1!important;position:static!important;display:block!important;margin:0!important;padding:0!important;font-size:13px!important;line-height:15px!important;font-weight:600!important;letter-spacing:.04em!important;color:#80685e!important;text-align:left!important;transform:none!important}
+ body .bottom-bar .bottom-amount #bottomCutting{grid-column:2!important;grid-row:1!important;position:static!important;font-size:13px!important;line-height:15px!important;color:#a08a7d!important;white-space:nowrap!important}
+ body .bottom-bar .bottom-amount #bottomCutting[hidden]{display:none!important}
+ body .bottom-bar .bottom-amount #bottomSubtotal{grid-column:1!important;grid-row:2!important;position:static!important;display:block!important;margin:0!important;font-size:17px!important;line-height:20px!important;font-weight:800!important;letter-spacing:-.02em!important;color:#3b0b14!important;text-align:left!important;white-space:nowrap!important;transform:none!important}
+ body .bottom-bar .bottom-amount span{grid-column:2!important;grid-row:2!important;position:static!important;display:block!important;margin:0!important;padding:0!important;font-size:11.5px!important;line-height:14px!important;text-align:left!important;white-space:nowrap!important;transform:none!important}
+}
