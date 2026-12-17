@@ -66,3 +66,25 @@
   .cat-hero-img{width:200px;height:160px;right:32px}
   .collection-intro .wrap{padding:36px 36px;min-height:208px}
 }
+
+/* PC category rating bar upar picture ke paas (user order
+   2026-12-17): hero aur rating/filter bar ke darmiyan gap
+   94px tha, pehli product row aadhi kati dikhti thi. Gap kam
+   kiya, hero thoda compact kiya, taake pehli row poori pehle
+   view mein dikhe. Sirf PC category page, mobile waisa hi. */
+@media(min-width:761px){
+  .collection-intro{padding:10px 0 10px!important}
+  .collection-intro .wrap{min-height:182px;padding:22px 44px}
+  .collection-intro p.cat-eyebrow{margin:0 0 7px!important}
+  .collection-intro h1{font-size:36px!important;max-width:22ch}
+  .collection-intro p{margin:9px 0 0!important;max-width:52ch}
+  .cat-hero-img{width:198px;height:154px;right:40px}
+  .shop-section{padding-top:12px}
+  .shop-section .product-photo{aspect-ratio:3/3.7}
+  .shop-section .shop-toolbar{padding:9px 16px;margin-bottom:12px}
+}
+@media(min-width:761px) and (max-width:1100px){
+  .collection-intro .wrap{min-height:176px;padding:24px 36px}
+  .collection-intro h1{font-size:34px!important}
+  .cat-hero-img{width:180px;height:142px;right:30px}
+}
