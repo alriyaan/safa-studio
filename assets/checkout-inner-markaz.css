@@ -304,3 +304,13 @@ main.checkout-container .mkz-delivery h2,main.checkout-container .mkz-return h2{
 main.checkout-container .mkz-delivery p,main.checkout-container .mkz-return p{font-size:12.5px!important;line-height:1.45!important;margin:2px 0!important}
 main.checkout-container .mkz-info-icon{width:15px!important;height:15px!important}
 @media(max-width:760px){main.checkout-container .mkz-delivery,main.checkout-container .mkz-return{padding:10px 12px!important}}
+/* Delivery / Return simple white, baqi boxes jaisa (user order 2026-12-17) */
+main.checkout-container .mkz-delivery,main.checkout-container .mkz-return{background:#fff!important;border:1px solid #e6e2dd!important;border-left:1px solid #e6e2dd!important}
+main.checkout-container .mkz-delivery h2,main.checkout-container .mkz-return h2{color:#0b2239!important}
+main.checkout-container .mkz-delivery p,main.checkout-container .mkz-return p{color:#33424e!important}
+.bottom-bar .bottom-method{font-size:13px;font-weight:600;color:#33424e;white-space:nowrap}
+@media(max-width:760px){.bottom-bar .bottom-method{font-size:12px!important}}
+@media(max-width:760px){.bottom-bar .bottom-inner{flex-wrap:wrap!important;row-gap:4px!important}.bottom-bar .bottom-controls{width:100%!important;display:flex!important;align-items:center!important;gap:10px!important}.bottom-bar .bottom-method{flex:0 0 auto!important}.bottom-bar #bottomAction{flex:1 1 auto!important;width:auto!important;min-width:0!important;padding:0 8px!important;font-size:12.5px!important}}
+@media(max-width:760px){body .bottom-bar #bottomAction{flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important}body .bottom-bar .bottom-method:not([hidden]){display:block!important}}
+main.checkout-container .mkz-courier-mini img{width:98px!important;height:40px!important;padding:0!important}
+main.checkout-container .mkz-tcs-inline{width:54px!important;height:22px!important}
