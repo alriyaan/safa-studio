@@ -379,3 +379,15 @@ main.checkout-container .mkz-payment-line{width:100%!important;background:#fff!i
 main.checkout-container .mkz-subtotal-line{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:12px!important;border-bottom:1px dashed #dfe7e2!important;padding-bottom:8px!important;margin-bottom:8px!important}
 main.checkout-container .mkz-subtotal-line span{font-size:11px!important;font-weight:800!important;letter-spacing:.12em!important;color:#64748b!important}
 main.checkout-container .mkz-subtotal-line strong{font-size:20px!important;line-height:1.2!important;color:#0b2239!important;white-space:nowrap!important}
+
+/* v17 FREE delivery zero zero ke neeche proper right side, size thoda bara; Delivery heading bari neeche text chhota align */
+.bottom-bar .bottom-amount span.free-del{left:calc(100% - 38px)!important;right:auto!important;text-align:left!important;font-size:14.5px!important}
+@media(max-width:760px){.bottom-bar .bottom-amount span.free-del{left:calc(100% - 34px)!important;font-size:13.5px!important}}
+main.checkout-container .mkz-delivery h2,main.checkout-container .mkz-return h2{font-size:17px!important;line-height:1.3!important;margin:0 0 8px!important;display:flex!important;align-items:center!important;gap:7px!important}
+main.checkout-container .mkz-delivery p,main.checkout-container .mkz-return p{font-size:13px!important;line-height:1.5!important;margin:3px 0!important;display:flex!important;align-items:baseline!important;gap:7px!important;text-align:left!important}
+main.checkout-container .mkz-delivery .mkz-clear-line,main.checkout-container .mkz-return .mkz-clear-line{font-size:13px!important;font-weight:600!important;line-height:1.5!important}
+main.checkout-container .mkz-delivery .mkz-dot,main.checkout-container .mkz-return .mkz-dot{margin-right:0!important;flex:0 0 auto!important}
+
+/* v18 TCS logo peeche white background nahi, sirf TCS akela elegant */
+main.checkout-container .mkz-courier-mini img{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+main.checkout-container .mkz-tcs-inline{background:transparent!important;border:0!important;box-shadow:none!important}
