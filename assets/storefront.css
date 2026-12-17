@@ -1402,3 +1402,11 @@ img,video,svg{max-width:100%}
  .home-hero{min-height:calc(100vh + 250px)}
 }
 
+/* PC home hero cache-collision fix (user order 2026-12-17):
+   storefront.css?v=128 pehle bag page par istemal ho chuka tha,
+   is liye user ke browser ne purani cached CSS chala di aur
+   Shop by category pehle view mein wapas aa gaya. Home ab
+   storefront.css?v=140 istemal karta hai jo pehle kabhi
+   istemal nahi hua. Rule wahi hai, New marker nahi hai,
+   mobile nahi chhera. */
+
