@@ -1,0 +1,53 @@
+/* My Orders Markaz-style design (2026-12-17 user order, sirf PC
+   min-width:761px, mobile bilkul nahi chhera):
+   Markaz orders page jaisa INTERNAL layout (header/footer Safa ke waisay hi) — "My orders"
+   heading + subtitle, status tabs pill (In-progress, Shipper's
+   advice, Delivered, Return, Return request, Cancelled), search by
+   ID gol pill, stacked bare rounded cards, card ke andar cream panel,
+   product row, neeche Total amount, trust strip.
+   Rang Safa ke hain (burgundy/rose/cream), Markaz ka naam/identity
+   nahi. Data Safa ka asal hai, jis tab ka status Safa mein nahi
+   wahan saaf empty state hai. */
+.mo-tabs,.mo-search,.mo-panel,.mo-trust,.mo-pc,.mo-pkg{display:none}
+@media(min-width:761px){
+  body{background:#FAF7F4!important}
+  .mo-pc{display:inline!important}
+  .mo-mob{display:none!important}
+  .mo-pkg{display:inline!important;font-size:13px;font-weight:600;color:#9a857c}
+  main{max-width:880px!important;margin:0 auto!important;padding:26px 24px 40px!important}
+  main h1{font-size:30px!important;font-weight:800!important;color:#3B0B14!important;margin:0 0 4px!important;letter-spacing:-.01em}
+  main .sub{font-size:14px!important;color:#806b63!important;margin:0 0 18px!important}
+  .mo-tabs{display:flex!important;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .mo-tab{border:1px solid #eadfd9;background:#fff;color:#56363b;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:Arial,Helvetica,sans-serif}
+  .mo-tab:hover{border-color:#D89C7E}
+  .mo-tab.on{background:#3B0B14;border-color:#3B0B14;color:#fff}
+  .mo-search{display:block!important;position:relative;margin:0 0 18px}
+  .mo-search input{width:100%;box-sizing:border-box;border:1px solid #eadfd9;background:#fff;border-radius:999px;padding:13px 20px 13px 46px;font-size:14px;color:#3B0B14;outline:none;font-family:Arial,Helvetica,sans-serif}
+  .mo-search input:focus{border-color:#D89C7E}
+  .mo-search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:#a77268;stroke-width:2;stroke-linecap:round}
+  #list .card{border:1px solid #f0e4dc!important;border-radius:24px!important;padding:20px 22px!important;margin-bottom:16px!important;box-shadow:0 6px 22px rgba(59,11,20,.06)!important}
+  #list .ord{font-size:11px!important;letter-spacing:.1em;text-transform:uppercase;color:#a77268;font-weight:700}
+  #list .ord b{display:block;font-size:19px;letter-spacing:0;text-transform:none;color:#3B0B14;margin-top:2px}
+  #list .date{font-size:12.5px!important;color:#9a857c!important;margin-top:3px}
+  #list .status{font-size:12px!important;padding:7px 14px!important;border:1px solid #eadfd9;background:#fff!important;color:#56363b!important}
+  #list .st-completed{color:#15803d!important;border-color:#b9dfc5!important}
+  #list .st-cancelled{color:#b91c1c!important;border-color:#fecaca!important}
+  .mo-panel{display:grid!important;grid-template-columns:1fr 1fr;gap:18px;background:#fbf6f1;border-radius:16px;padding:14px 18px;margin:14px 0 4px}
+  .mo-panel small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#b76e4f;font-weight:800;margin-bottom:4px}
+  .mo-panel strong{font-size:14px;color:#3B0B14}
+  .mo-panel p{margin:2px 0 0;font-size:12.5px;color:#806b63}
+  #list .items{margin:6px 0 0!important}
+  #list .item{padding:12px 0!important;border-top:1px solid #f3e8e2!important}
+  #list .item img{width:64px!important;height:64px!important;border-radius:12px!important}
+  #list .item .nm{font-size:14.5px!important;font-weight:700!important;color:#3B0B14}
+  #list .item .qt{font-size:12.5px!important}
+  #list .total-row{border-top:1px solid #f0e4dc;padding-top:14px;margin-top:4px}
+  #list .total-row .tl{font-size:13px;color:#806b63}
+  #list .total{font-size:19px!important;color:#3B0B14}
+  #list .steps{display:none!important}
+  #list .empty{padding:56px 20px!important}
+  .mo-trust{display:flex!important;justify-content:center;gap:36px;flex-wrap:wrap;margin:26px 0 6px;font-size:12.5px;font-weight:600;color:#56363b}
+  .mo-trust span{display:inline-flex;align-items:center;gap:8px}
+  .mo-trust svg{width:19px;height:19px;fill:none;stroke:#b76e4f;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  main .note{margin-top:22px!important}
+}
