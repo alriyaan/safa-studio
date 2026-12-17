@@ -805,10 +805,22 @@ a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2p
  #orderCards .card.profitcard{height:62px;min-height:0}
  #orderCards .card.profitcard div{font-size:20px}
 }
-#syncBar{background:#fdf0ec;border-bottom:2px solid #e8b4a0;color:#7a1f12;padding:8px 14px;font-size:13px;line-height:1.45}
-#syncBar .syncrow{max-width:1280px;margin:0 auto}
-#syncBar b{color:#5c1408}
-@media(max-width:800px){#syncBar{padding:7px 12px;font-size:12.5px}}
+/* Notification bell (2026-12-17 user order): error ki lambi patti
+   khatam, errors top bar ki bell mein badge + list ki shakal mein */
+.bellwrap{position:relative;flex:none}
+#bellBtn{width:44px;height:44px;border-radius:50%;border:2px solid #ecd9ca;background:#fff;color:#3B0B14;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;position:relative}
+#bellBtn svg{width:22px;height:22px;display:block}
+#bellBadge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#b3261e;color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;box-sizing:border-box}
+#bellMenu{position:absolute;right:0;top:52px;width:min(370px,92vw);max-height:min(70vh,520px);overflow:auto;background:#fff;border:1px solid #f3e7de;border-radius:18px;box-shadow:0 18px 50px rgba(59,11,20,.18);padding:12px;z-index:160;text-align:left}
+#bellMenu h4{margin:2px 4px 10px;color:#3B0B14;font-size:16px}
+#bellMenu .bellempty{padding:8px 4px 12px;color:#8a6a5f;font-size:14px;line-height:1.45}
+#bellMenu .bellrow{background:#fdf0ec;border:1px solid #f0c9b8;border-radius:14px;padding:10px 12px;margin-bottom:9px;color:#7a1f12;font-size:13.5px;line-height:1.45}
+#bellMenu .bellrow b{color:#5c1408}
+#bellMenu .bellbtns{display:flex;gap:8px;margin-top:9px}
+#bellMenu .bellbtns button{flex:1;border-radius:11px;padding:9px 6px;font-size:13.5px;font-weight:800;cursor:pointer}
+#bellMenu .bellretry{background:#3B0B14;color:#fff;border:2px solid #3B0B14}
+#bellMenu .bellclear{background:#fff;color:#3B0B14;border:2px solid #ecd9ca}
+@media(max-width:800px){#bellBtn{width:36px;height:36px}#bellBtn svg{width:19px;height:19px}#bellMenu{top:44px;right:-44px}}
 </style></head><body>
 <div id="loginOverlay">
 <div class="logincard">
@@ -828,6 +840,10 @@ a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2p
 <button data-lang="en" class="on">English</button>
 <button data-lang="ur">Urdu</button>
 </div>
+<div class="bellwrap" id="bellWrap">
+<button id="bellBtn" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="bellBadge" class="hidden">0</span></button>
+<div id="bellMenu" class="hidden" role="dialog" aria-label="Notifications"></div>
+</div>
 <div class="myacct hidden" id="myAcct">
 <button id="myAcctBtn" aria-label="My Account" title="My Account"><span id="myAcctInitial">S</span></button>
 <div id="myAcctMenu" class="hidden">
@@ -840,7 +856,6 @@ a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2p
 <input type="file" id="myAcctFile" accept="image/*" class="hidden">
 </div>
 </div></div></header>
-<div id="syncBar" class="hidden" role="alert"></div>
 <main>
 
 <div class="big" id="bigTabs">
@@ -3213,27 +3228,70 @@ function syncErrorText(o,err){
    +(err.code?' ['+err.code+']':'')+(err.status?' ('+err.status+')':'');
  return head+'Backend se jawab nahi aaya.';
 }
-/* Notification bar (2026-12-17 user order): jin orders ka status
-   backend tak nahi pohanchay un ka error panel ke upar order number
-   ke saath show ho, saare ek saath. Error khatam to bar se hat
-   jaye, koi error na ho to bar hi ghayab. Wajah mein backend ka
-   asal error code/message lazmi, taake screenshot se wajah pakri
-   ja sake. */
+/* Notification bell (2026-12-17 user order, purani error patti
+   ki jagah): jin orders ka status backend tak nahi pohanchay un
+   ki ginti bell par badge, bell dabane par list mein har error
+   order number + asal wajah ke saath. Dobara try aur saaf karne
+   ka option wahi. Saaf karne se sirf notification hat ti hai,
+   order status change nahi hota. Error sirf tab hat ta hai jab
+   backend se verify ho jaye ke status asal mein badal gaya,
+   jhooti kamyabi par nahi. */
+function bellEsc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function renderSyncBar(){
- var bar=document.getElementById('syncBar');
- if(!bar)return;
+ var badge=document.getElementById('bellBadge');
+ var menu=document.getElementById('bellMenu');
+ if(!badge||!menu)return;
  var q=syncQueueRead();
- if(!q.length){bar.classList.add('hidden');bar.innerHTML='';return;}
- bar.innerHTML=q.map(function(x){
-  var why=x.lastError||'Backend se jawab nahi aaya';
-  var code=x.lastCode?' ['+x.lastCode+']':'';
-  var http=x.lastStatus?' ('+x.lastStatus+')':'';
-  return '<div class="syncrow">⚠ <b>Order #'+x.number+'</b> ka status "'
-   +(x.status||'')+'" backend tak nahi gaya. Wajah: '
-   +String(why).replace(/</g,'&lt;')+code+http
-   +'. Dobara try khud hoga.</div>';
- }).join('');
- bar.classList.remove('hidden');
+ if(q.length){badge.textContent=q.length>9?'9+':String(q.length);
+  badge.classList.remove('hidden');}
+ else badge.classList.add('hidden');
+ var h='<h4>Notifications</h4>';
+ if(!q.length){
+  h+='<div class="bellempty">Koi error nahi. Saaray order status backend tak pohanchay hue hain.</div>';
+ }else{
+  h+=q.map(function(x){
+   var why=x.lastError||'Backend se jawab nahi aaya';
+   var code=x.lastCode?' ['+bellEsc(x.lastCode)+']':'';
+   var http=x.lastStatus?' ('+bellEsc(x.lastStatus)+')':'';
+   return '<div class="bellrow">⚠ <b>Order #'+bellEsc(x.number)+'</b> ka status \u201c'
+    +bellEsc(x.status||'')+'\u201d backend tak nahi gaya.<br>Wajah: '
+    +bellEsc(why)+code+http
+    +'<div class="bellbtns">'
+    +'<button class="bellretry" onclick="bellRetry(\''+bellEsc(x.number)+'\')">Dobara try karo</button>'
+    +'<button class="bellclear" onclick="bellClear(\''+bellEsc(x.number)+'\')">Saaf karo</button>'
+    +'</div></div>';
+  }).join('');
+ }
+ menu.innerHTML=h;
+}
+function bellRetry(number){
+ var x=syncQueueRead().find(function(y){return String(y.number)===String(number);});
+ if(!x){renderSyncBar();return;}
+ var o=orders.find(function(y){
+  return String(y.wcId)===String(x.wcId)||String(y.id)===String(x.number);});
+ if(!o){
+  o={wcId:x.wcId,id:x.number,status:x.status,courier:x.courier||'',
+   track:x.track||'',cancelReason:x.cancelReason||'',
+   cancelCustomerMsg:x.cancelCustomerMsg||'',
+   checks:x.checks||{},history:x.history||[]};
+ }else{
+  o.status=x.status;o.courier=x.courier||o.courier||'';o.track=x.track||'';
+  if(x.cancelReason)o.cancelReason=x.cancelReason;
+ }
+ showToast('Order #'+x.number+' ka status dobara bhej raha hoon...');
+ syncOrderToBackend(o,x.fields||orderSyncFields(o),true);
+}
+function bellClear(number){
+ var q=syncQueueRead();
+ var x=q.find(function(y){return String(y.number)===String(number);});
+ /* sirf notification hat ti hai, order status waisa hi rehta hai.
+    Snapshot bhi barabar kar do taake yehi purana change khud
+    dobara queue mein na aa jaye; agli asal tabdeeli par sync
+    phir chalega. */
+ if(x&&x.wcId&&x.fields)orderSnapshot[x.wcId]=x.fields;
+ syncQueueWrite(q.filter(function(y){return String(y.number)!==String(number);}));
+ renderSyncBar();
+ showToast('Notification saaf ho gayi. Order #'+number+' ka status change nahi hua.');
 }
 function statusOfRow(row){
  if(!row)return '';
@@ -3279,7 +3337,7 @@ function syncOrderToBackend(o,fields,fromQueue){
     lastError:lastErr?String(lastErr.message||lastErr):'',
     lastCode:(lastErr&&lastErr.code)||'',
     lastStatus:(lastErr&&lastErr.status)||0});
-   showToast(syncErrorText(o,lastErr));
+   if(!fromQueue)showToast('Order #'+o.id+' ka status backend tak nahi gaya. Upar bell mein dekho.');
   }
   syncQueueWrite(q);
   renderSyncBar();
@@ -3814,8 +3872,20 @@ function applyMyPicture(){
 }
 document.getElementById('myAcctBtn').onclick=function(e){
  e.stopPropagation();
+ document.getElementById('bellMenu').classList.add('hidden');
  document.getElementById('myAcctMenu').classList.toggle('hidden');
 };
+document.getElementById('bellBtn').onclick=function(e){
+ e.stopPropagation();
+ document.getElementById('myAcctMenu').classList.add('hidden');
+ renderSyncBar();
+ document.getElementById('bellMenu').classList.toggle('hidden');
+};
+document.addEventListener('click',function(e){
+ if(e.target&&e.target.isConnected===false)return;
+ var bm=document.getElementById('bellMenu');
+ if(bm&&!bm.classList.contains('hidden')&&!document.getElementById('bellWrap').contains(e.target))bm.classList.add('hidden');
+});
 document.addEventListener('click',function(e){
  var m=document.getElementById('myAcctMenu');
  if(m&&!m.classList.contains('hidden')&&!document.getElementById('myAcct').contains(e.target))m.classList.add('hidden');
