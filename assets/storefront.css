@@ -1429,3 +1429,4 @@ img,video,svg{max-width:100%}
 @media(min-width:761px){
  .home-hero{min-height:0;display:block}
 }
+@media(min-width:761px){.home-categories{padding-bottom:14px}.shop-section{padding-top:18px}}
