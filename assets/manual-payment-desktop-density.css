@@ -398,3 +398,29 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
 @media(min-width:761px){
   html body .card.submit-card #previewProof{width:260px!important;min-width:260px!important;max-width:260px!important;flex:0 0 260px!important}
 }
+
+/* PC final sticky box poora chauda + upar walay boxes neeche tak
+   (user order 2026-12-17): sticky box 1192 tha, upar wala content
+   1220, dono kinaron par 14px andar tha. Ab sticky box content
+   jitna hi chauda hai, left/right kinare ek line par. Upar walay
+   boxes aur sticky box ke beech khali jagah thi (1440x900 par
+   216px, 1280x720 par 83px, 1 item par). Ab layout ki kam se kam
+   unchai screen ke hisaab se hai, is liye 1 item ho ya zyada,
+   boxes sticky box se sirf ~18px upar tak phailay rehte hain,
+   khali jagah wapas nahi aati. Zyada items par boxes apni asal
+   unchai se baray ho jayein to page scroll ho jata hai, kuch
+   kata nahi, sticky box apni jagah rehta hai. Amount, TOTAL,
+   Pay Now button 260x51 aur neeche se jagah bilkul waisi hi,
+   sticky box unchai 73 waisi hi. Bag/checkout nahi chhera.
+   Mobile nahi chhera. */
+@media(min-width:761px){
+  html body{padding-bottom:79px!important}
+  html body .layout{min-height:calc(100vh - 210px)!important}
+  html body .account-card{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
+  html body .account-card .otp-inside{margin-top:auto!important}
+  html body .proof-card .steps-description{margin-top:auto!important}
+  html body .card.submit-card{width:min(1220px,calc(100% - 48px))!important;max-width:1220px!important}
+}
+@media(min-width:761px) and (max-height:760px){
+  html body .layout{min-height:calc(100vh - 201px)!important}
+}
