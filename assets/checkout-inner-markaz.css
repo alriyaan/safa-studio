@@ -687,3 +687,24 @@ main.checkout-container .bayana,#bayanaPopup{display:none!important}
 @media(max-width:340px){
  body .bottom-bar .bottom-controls #bottomAction{font-size:11.5px!important;padding:0 10px!important}
 }
+
+/* Main Mobile Wallets/JazzCash category icon box neeche walay
+   JazzCash/Easypaisa/U Paisa boxes ke barabar (user order
+   2026-12-17 raat): pehle main icon box mobile par 40x42 tha,
+   neeche walay boxes 54x54, is liye upar wala chhota lagta tha.
+   Ab main icon box bhi 54x54, andar logo 42x42 (neeche walay
+   Easypaisa/U Paisa logo jitna), border/golai/padding bhi waisi
+   hi. Upar wali row ki unchai 68 waisi hi rakhi hai (padding
+   12 se 7), Bank/COD rows nahi chheri, amount patti aur button
+   waisay hi. PC par bhi main icon 40x40 tha aur neeche walay
+   boxes 56x44, ab main bhi 56x44, row unchai 48 waisi hi. */
+@media(max-width:760px){
+ main.checkout-container #paymentCard .payment-options>label:first-of-type{padding-top:6px!important;padding-bottom:7px!important}
+ main.checkout-container #paymentCard .wallet-main-icon{width:54px!important;height:54px!important;flex:0 0 54px!important;padding:5px!important;border:1px solid #dfd0c8!important;border-radius:9px!important;box-sizing:border-box!important}
+ main.checkout-container #paymentCard .wallet-main-icon img{width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important;object-fit:contain!important;transform:none!important;margin:auto!important}
+}
+@media(min-width:761px){
+ body.reference-checkout main.checkout-container #paymentCard .payment-options>label:first-of-type{padding-top:2px!important;padding-bottom:2px!important}
+ body.reference-checkout main.checkout-container #paymentCard .wallet-main-icon{width:56px!important;height:44px!important;flex:0 0 56px!important;padding:5px!important;border:1px solid #dfd0c8!important;border-radius:9px!important;box-sizing:border-box!important}
+ body.reference-checkout main.checkout-container #paymentCard .wallet-main-icon img{width:44px!important;height:34px!important;max-width:44px!important;max-height:34px!important;object-fit:contain!important;transform:none!important;margin:auto!important}
+}

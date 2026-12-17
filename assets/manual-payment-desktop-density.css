@@ -492,3 +492,32 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
 @media(min-width:761px){
   html body .card.submit-card #previewProof{width:auto!important;min-width:202px!important;max-width:none!important;flex:0 0 auto!important;padding:0 27px!important;white-space:nowrap!important}
 }
+
+/* Mobile par desktop view final page layout saaf (user order
+   2026-12-17 raat, screenshot ke saath): phone ke Chrome desktop
+   mode mein chaudi ~980 hoti hai lekin unchai bohat zyada, is
+   liye PC wala rule (layout min-height 100vh, boxes flex stretch)
+   teeno boxes ko screen bhar lamba kar deta tha, content upar
+   chipka aur neeche khaali jagah. Bottom Pay Now patti bhi sirf
+   pointer:fine (mouse walay PC) par fixed thi, phone desktop
+   view mein woh right column ke neeche chhoti si pari thi.
+   Ab touch walay desktop view (pointer:coarse, chaudi 761+) par
+   boxes content jitni unchai ke hain, stretch khatam, dono
+   column upar se shuru, aur neeche PC jaisi fixed patti hai
+   (TOTAL left, Pay Now right). Asal PC (pointer:fine) bilkul
+   waisa hi, mobile normal view (760 tak) bhi nahi chhera. */
+@media(min-width:761px) and (pointer:coarse){
+  html body{padding-bottom:86px!important}
+  html body .layout{min-height:0!important;align-items:start!important}
+  html body .column{height:auto!important}
+  html body .account-card,html body .proof-card,html body .summary-card{flex:0 0 auto!important}
+  html body .summary-card .summary-lines{flex:0 0 auto!important;justify-content:flex-start!important}
+  html body .instruction{margin-top:16px!important}
+  html body .account-card .otp-inside{margin-top:12px!important}
+  html body .proof-card .steps-description{margin-top:12px!important}
+  html body .privacy{position:static!important;margin:12px auto 0!important;text-align:center!important}
+  html body .card.submit-card{position:fixed!important;left:24px!important;right:24px!important;bottom:0!important;transform:none!important;width:auto!important;max-width:1220px!important;margin-inline:auto!important;height:73px!important;min-height:73px!important;max-height:73px!important;padding:12px 17px 10px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;background:#faf6f2!important;border:none!important;border-radius:18px 18px 0 0!important;box-shadow:0 -5px 25px #35110b14!important;z-index:50!important;box-sizing:border-box!important}
+  html body .final-bottom-total{display:block!important}
+  html body .final-bottom-total small{display:block!important;font-size:11px!important;line-height:14px!important;color:#80645e!important;letter-spacing:.08em!important}
+  html body .final-bottom-total strong{display:block!important;font-size:18px!important;line-height:19px!important;color:#3B0B14!important}
+}
