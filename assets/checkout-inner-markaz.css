@@ -272,3 +272,18 @@ main.checkout-container .bayana-label{font-size:10px!important}
 /* Bayana neeche nahi, upar ko khulay */
 main.checkout-container .bayana{position:relative!important;overflow:visible!important}
 main.checkout-container .bayana-body{position:absolute!important;left:0!important;right:0!important;bottom:calc(100% + 8px)!important;top:auto!important;background:#fff!important;border:1px solid #cfe8d8!important;border-radius:14px!important;box-shadow:0 -10px 30px rgba(8,28,51,.16)!important;z-index:30!important}
+
+/* v9 live check fix 2026-12-17 */
+main.checkout-container .checkout-layout{margin-top:0!important}
+main.checkout-container .checkout-left{padding-top:0!important}
+main.checkout-container .mkz-heading,main.checkout-container .steps,main.checkout-container .checkout-layout{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+main.checkout-container .bayana{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;border-radius:14px!important}
+main.checkout-container .bayana-head{border-radius:14px!important;box-sizing:border-box!important;max-width:100%!important}
+main.checkout-container .bayana-body{box-sizing:border-box!important;max-width:100%!important}
+.bottom-bar .bottom-wrap{width:min(1192px,calc(100% - 48px))!important;margin-left:auto!important;margin-right:auto!important}
+.bottom-bar .mkz-guarantees{justify-content:center!important;text-align:center!important}
+.bottom-bar .mkz-guarantees span:nth-child(n){color:#15803d!important}
+main.checkout-container #couponApply:disabled{background:#d9dfdc!important;color:#8a9791!important;opacity:.75!important;cursor:not-allowed!important;box-shadow:none!important}
+main.checkout-container .mkz-total-amount{border-top:1px solid #dfe7e2!important;margin-top:8px!important;padding-top:10px!important;font-size:16px!important;font-weight:800!important;color:#0b2239!important}
+main.checkout-container .mkz-total-amount strong{color:#0b2239!important}
+@media(max-width:760px){.bottom-bar .bottom-wrap{width:calc(100% - 24px)!important}}
