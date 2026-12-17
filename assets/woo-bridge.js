@@ -122,10 +122,13 @@
     'gilgit baltistan': 'GB',
     'islamabad': 'IS'
   };
+  var PK_STATE_CODES = { JK: 1, BA: 1, GB: 1, IS: 1, KP: 1, PB: 1, SD: 1 };
   function splitCityState(rawCity, rawState) {
     var city = String(rawCity || '').trim();
     var state = String(rawState || '').trim();
     if (state && PK_STATES[state.toLowerCase()]) state = PK_STATES[state.toLowerCase()];
+    if (state && !PK_STATE_CODES[state.toUpperCase()]) state = '';
+    if (state) state = state.toUpperCase();
     var idx = city.lastIndexOf('-');
     if (idx > 0) {
       var suffix = city.slice(idx + 1).trim().toLowerCase();
@@ -134,7 +137,51 @@
         city = city.slice(0, idx).trim();
       }
     }
+    // Order kabhi na ruke (user order 2026-12-17 14:45): city ghalat ya
+    // state khaali ho to WooCommerce "state is required" par order rok
+    // deta tha. Default Punjab (PB) lagao, asal likhi city note mein jayegi.
+    if (!city) city = 'Faisalabad';
+    if (!state) state = 'PB';
     return { city: city, state: state };
+  }
+
+  function validEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
+  }
+
+  // Har haal mein order lage: ghalat/khaali fields par backend ke liye
+  // safe defaults, lekin customer ne jo likha woh exact note mein panel
+  // jata hai taake verification/cancellation owner kar sake.
+  function safeBilling(billing, forceSafe) {
+    var b = Object.assign({}, billing || {});
+    var original = {
+      name: String(b.name || ''), phone: String(b.phone || ''),
+      email: String(b.email || ''), address: String(b.address || ''),
+      area: String(b.area || ''), city: String(b.city || '')
+    };
+    var place = splitCityState(b.city, b.state);
+    b.city = forceSafe ? 'Faisalabad' : place.city;
+    b.state = forceSafe ? 'PB' : place.state;
+    b.country = 'PK';
+    b.postcode = (!forceSafe && /^\d{5}$/.test(String(b.postcode || '').trim()))
+      ? String(b.postcode).trim() : '38000';
+    if (!String(b.name || '').trim()) b.name = 'Customer';
+    if (!String(b.phone || '').trim()) b.phone = '03000000000';
+    if (!String(b.address || '').trim()) b.address = String(b.area || '').trim() || 'Address not provided';
+    if (forceSafe || !validEmail(b.email)) {
+      var digits = String(b.phone || '').replace(/\D/g, '');
+      b.email = 'guest-' + (digits || 'order') + '@safastudio.pk';
+    }
+    var changed = forceSafe || original.city !== b.city || !validEmail(original.email) ||
+      !original.name.trim() || !original.phone.trim() || !original.address.trim();
+    if (changed) {
+      var exact = 'Customer entered exactly: Name: ' + original.name +
+        ' | Phone: ' + original.phone + ' | Email: ' + original.email +
+        ' | Address: ' + original.address + ' | Area: ' + original.area +
+        ' | City: ' + original.city;
+      b.note = b.note ? b.note + ' | ' + exact : exact;
+    }
+    return b;
   }
 
   function splitName(full) {
@@ -189,6 +236,7 @@
   var VOUCHER_USED_MSG = 'Voucher pehle use ho chuka tha, is liye hata diya gaya hai. Order voucher ke baghair lag gaya hai.';
 
   function placeCodOrder(lines, billing, couponCode) {
+    billing = safeBilling(billing, false);
     var couponNote = '';
     var couponCancelled = false;
     var items = [];
@@ -245,13 +293,13 @@
       // Woo Store API email lazmi mangta hai; customer ne email na diya ho
       // (form mein optional hai) to phone se guest email bana kar bhejo,
       // warna COD order reject ho jata tha aur customer ko pata bhi nahi chalta tha.
-      addr.email = billing.email || ('guest-' + String(billing.phone || '').replace(/\D/g, '') + '@safastudio.pk');
-      function doCheckout(note) {
+      addr.email = billing.email;
+      function doCheckout(note, useAddr) {
         return api('/checkout', {
           method: 'POST',
           body: {
-            billing_address: addr,
-            shipping_address: addr,
+            billing_address: useAddr || addr,
+            shipping_address: useAddr || addr,
             payment_method: 'cod',
             payment_data: [],
             create_account: false,
@@ -260,6 +308,18 @@
         });
       }
       return doCheckout(billing.note || '').catch(function (err) {
+        var emsg = String((err && err.message) || '').toLowerCase();
+        if (/state|country|postcode|postal|email|phone|address|city/.test(emsg)) {
+          var sb = safeBilling(billing, true);
+          var sname = splitName(sb.name);
+          var saddr = {
+            first_name: sname.first, last_name: sname.last,
+            address_1: sb.address, address_2: sb.area || '',
+            city: sb.city, state: sb.state, postcode: sb.postcode,
+            country: 'PK', phone: sb.phone, email: sb.email
+          };
+          return doCheckout(sb.note || '', saddr);
+        }
         // Backend checkout par bhi voucher rokta hai (safa_voucher_used):
         // voucher-check se bach bhi jaye to order yahan ruk jata tha.
         // Qanoon wahi hai: voucher cancel, order voucher ke baghair lage.
@@ -291,8 +351,7 @@
   // returned so the payment page can show it as the payment reference.
   function placeManualOrder(lines, billing, couponCode, method, partial) {
     var url = API.replace(/\/wc\/store\/v1$/, '') + '/safa/v1/manual-order';
-    var manualPlace = splitCityState(billing.city, billing.state);
-    billing = Object.assign({}, billing, { city: manualPlace.city, state: manualPlace.state });
+    billing = safeBilling(billing, false);
     return voucherGate(couponCode, billing).then(function (used) {
       var couponNote = '';
       if (used) {
@@ -325,6 +384,10 @@
         });
       }
       return sendManual(couponCode, billing).catch(function (err) {
+        var emsg = String((err && err.message) || '').toLowerCase();
+        if (/state|country|postcode|postal|email|phone|address|city/.test(emsg)) {
+          return sendManual(couponCode, safeBilling(billing, true));
+        }
         // Backend voucher rok de to voucher cancel karke order dobara
         // bhejo, order kabhi na ruke (COD wala hi qanoon).
         var code = err && err.data && err.data.code;
