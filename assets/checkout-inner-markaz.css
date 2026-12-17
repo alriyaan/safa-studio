@@ -665,3 +665,25 @@ main.checkout-container .bayana,#bayanaPopup{display:none!important}
  body .bottom-bar .bottom-amount #bottomSubtotal{grid-column:1!important;grid-row:2!important;position:static!important;display:block!important;margin:0!important;font-size:17px!important;line-height:20px!important;font-weight:800!important;letter-spacing:-.02em!important;color:#3b0b14!important;text-align:left!important;white-space:nowrap!important;transform:none!important}
  body .bottom-bar .bottom-amount span{grid-column:2!important;grid-row:2!important;position:static!important;display:block!important;margin:0!important;padding:0!important;font-size:11.5px!important;line-height:14px!important;text-align:left!important;white-space:nowrap!important;transform:none!important}
 }
+
+/* Confirm button box ke andar + JazzCash wala payment box bada
+   (user order 2026-12-17 raat, mobile): 360 par Continue to Confirm
+   button sticky box se 26px bahar nikal raha tha (right 372, box
+   right 346). Ab controls jagah ke hisaab se sikudta hai, button ka
+   right kinara hamesha box ke right kinare par, text kata nahi,
+   390 par button waisa hi 178.7 chauda. Amount bilkul nahi hilta.
+   JazzCash wala payment box (upar Mobile Wallets/JazzCash) 324
+   chauda tha, neeche wala coupon card 358, ab dono ke kinare
+   barabar (x16 se right 374 at 390). Heading jagah waisi hi.
+   PC bilkul nahi chhera. */
+@media(max-width:760px){
+ body .bottom-bar .bottom-inner{gap:8px!important}
+ body .bottom-bar .bottom-controls{flex:1 1 auto!important;min-width:0!important;justify-content:flex-end!important}
+ body .bottom-bar .bottom-controls #bottomAction{flex:0 1 auto!important;min-width:0!important;max-width:100%!important}
+ main.checkout-container #paymentCard{padding-left:0!important;padding-right:0!important}
+ main.checkout-container #paymentCard .card-top{padding-left:17px!important;padding-right:17px!important}
+ main.checkout-container #paymentCard .payment-options{margin-left:-1px!important;margin-right:-1px!important;border-left:0!important;border-right:0!important;border-radius:0!important}
+}
+@media(max-width:340px){
+ body .bottom-bar .bottom-controls #bottomAction{font-size:11.5px!important;padding:0 10px!important}
+}
