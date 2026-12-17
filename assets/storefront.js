@@ -22,7 +22,7 @@
     const saved = Number(load(layoutStorageKey(), max));
     return Number.isInteger(saved) && saved >= 1 && saved <= max ? saved : max;
   }
-  let perPage = 24, columns = mobileLayout.matches ? 2 : 6, currentPage = 1, toastTimer;
+  let perPage = (!mobileLayout.matches && pageCategory === 'all') ? 60 : 24, columns = mobileLayout.matches ? 2 : 6, currentPage = 1, toastTimer;
   let cart = normalizeCart(load('safa-studio-cart-v3', {})), wishlist = load('safa-studio-wishlist-v1', []);
   const storeConfig = window.SAFA_STORE_CONFIG || {};
   const savedBagSelection = load('safa-bag-selection-v1', null);
@@ -862,7 +862,7 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
-  mobileLayout.addEventListener('change', () => { columns = mobileLayout.matches ? 2 : 6; renderProducts(); });
+  mobileLayout.addEventListener('change', () => { columns = mobileLayout.matches ? 2 : 6; perPage = (!mobileLayout.matches && pageCategory === 'all') ? 60 : 24; currentPage = 1; renderProducts(); });
   initHeroCarousel();
   initFilters();
   for (const key of ['Color','Size']) { const source=$(`#${key.toLowerCase()}Options`), target=$(`#quick${key}Options`); if (target && source) target.innerHTML=source.innerHTML || '<p>No options available.</p>'; }
