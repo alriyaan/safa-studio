@@ -359,3 +359,23 @@ main.checkout-container .mkz-payment-line{padding:10px 14px!important}
 @media(max-width:760px){
  .bottom-bar .bottom-amount small{font-size:11px!important}
 }
+
+/* v15 FREE delivery hamesha amount ke end par, amount 10 hazar lakh jo bhi ho; size thoda bara */
+.bottom-bar .bottom-amount{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:max-content!important;max-width:100%!important;flex:0 0 auto!important}
+.bottom-bar .bottom-amount #bottomSubtotal{order:1!important;display:block!important;white-space:nowrap!important;font-size:30px!important;line-height:31px!important}
+.bottom-bar .bottom-amount small{order:2!important;position:static!important;display:block!important;font-size:13px!important;line-height:1.3!important;transform:none!important}
+.bottom-bar .bottom-amount span{display:block!important;position:absolute!important;right:0!important;bottom:0!important;margin:0!important;text-align:right!important;font-size:13px!important;line-height:1.3!important;white-space:nowrap!important;transform:none!important}
+@media(max-width:760px){
+ .bottom-bar .bottom-amount #bottomSubtotal{font-size:26px!important;line-height:27px!important}
+ .bottom-bar .bottom-amount small,.bottom-bar .bottom-amount span{font-size:12px!important}
+}
+
+/* v16 right side last white payment box bilkul end par, Return Policy ke barabar, neeche white gap khatam */
+@media(min-width:761px){
+ main.checkout-container .order-card{display:flex!important;flex-direction:column!important}
+ main.checkout-container .mkz-payment-line{margin-top:10px!important;flex:1 1 auto!important;justify-content:center!important}
+}
+main.checkout-container .mkz-payment-line{width:100%!important;background:#fff!important}
+main.checkout-container .mkz-subtotal-line{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:12px!important;border-bottom:1px dashed #dfe7e2!important;padding-bottom:8px!important;margin-bottom:8px!important}
+main.checkout-container .mkz-subtotal-line span{font-size:11px!important;font-weight:800!important;letter-spacing:.12em!important;color:#64748b!important}
+main.checkout-container .mkz-subtotal-line strong{font-size:20px!important;line-height:1.2!important;color:#0b2239!important;white-space:nowrap!important}
