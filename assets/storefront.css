@@ -1335,3 +1335,17 @@ img,video,svg{max-width:100%}
  .safa-bag #originalSubtotal[hidden]{display:none!important}
  .safa-bag .checkout-bar-main .checkout-button#fullBagCheckout{width:260px!important;min-width:260px!important;max-width:260px!important;flex:0 0 260px!important;height:51px!important;min-height:51px!important;max-height:51px!important;margin-top:0!important;margin-bottom:0!important;transform:none!important;font-size:14px!important}
 }
+
+/* PC bag bina discount amount SUBTOTAL ke bilkul neeche (user
+   order 2026-12-17): cutting hidden ho to amount ka -5px shift
+   usay SUBTOTAL ke left kinare se 5px peeche le jata tha. Ab
+   bina cutting amount aur +FREE dono 5px aagay, amount ka left
+   kinara SUBTOTAL ke left kinare ke bilkul neeche ek line par,
+   amount se +FREE ka gap 3 waisa hi. Discount wali halat
+   (cutting, amount, FREE) bilkul waisi hi. Amount 18, SUBTOTAL
+   11, button 260x51 waisay hi. Sirf bag PC, checkout/final/
+   mobile nahi chhera. */
+@media(min-width:761px){
+ .safa-bag .checkout-bar-main>div:has(>.subtotal-old-row>#originalSubtotal[hidden])>strong#fullBagSubtotal{transform:translate(0,-3px)!important}
+ .safa-bag .checkout-bar-main>div:has(>.subtotal-old-row>#originalSubtotal[hidden]) .subtotal-old-row small{transform:translate(0,-2.5px)!important}
+}
