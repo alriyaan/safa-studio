@@ -1377,3 +1377,14 @@ img,video,svg{max-width:100%}
 @media(min-width:761px){
  .home-hero{padding-top:46px}
 }
+
+/* PC home hero poori pehli screen (user order 2026-12-17):
+   10px neeche kaafi nahi hua, Shop by category user ki screen
+   par pehle view mein kata dikh raha tha. Ab hero area itna
+   bara hai ke pehli screen sirf hero ki hai aur Shop by
+   category pehle view se bilkul neeche hai, kata bhi nahi
+   dikhta. Hero ke andar ka area darmiyan mein rehta hai.
+   Sirf PC home, mobile nahi chhera. */
+@media(min-width:761px){
+ .home-hero{min-height:calc(100vh - 90px);display:flex;align-items:center}
+}
