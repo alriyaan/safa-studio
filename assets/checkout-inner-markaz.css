@@ -338,3 +338,15 @@ main.checkout-container .mkz-summary-address{background:#faf3ef!important;border
 main.checkout-container .summary-item{background:#faf3ef!important;border:1px solid #ecd9ce!important}
 
 main.checkout-container .mkz-payment-line{padding:10px 14px!important}
+
+/* v13 Markaz style TOTAL: figure bari height, TOTAL chhota us ke neeche */
+.bottom-bar .bottom-amount{display:grid!important;grid-template-columns:auto auto!important;grid-template-rows:auto auto!important;align-items:baseline!important;column-gap:8px!important;row-gap:3px!important}
+.bottom-bar .bottom-amount #bottomSubtotal{grid-column:1!important;grid-row:1!important;font-size:28px!important;line-height:29px!important;font-weight:800!important;letter-spacing:-.02em!important}
+.bottom-bar .bottom-amount span{grid-column:2!important;grid-row:1!important;font-size:11px!important}
+.bottom-bar .bottom-amount small{grid-column:1!important;grid-row:2!important;font-size:10px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:.14em!important;color:#64748b!important}
+@media(max-width:760px){
+ .bottom-bar .bottom-amount #bottomSubtotal{font-size:24px!important;line-height:25px!important}
+ .bottom-bar .bottom-amount small{font-size:9.5px!important}
+}
+.bottom-bar{padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
+.bottom-bar .bottom-amount{align-content:center!important}
