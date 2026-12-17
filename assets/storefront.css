@@ -1159,7 +1159,7 @@ img,video,svg{max-width:100%}
  .drawer-bottom small{font-size:12px}
 }
 
-/* Quick view: price title ke peeche, ek hi line mein right side */
-.qv-title-price{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 0 7px}
-.qv-title-price h2{margin:0;min-width:0}
-.qv-title-price strong{font-size:24px;white-space:nowrap;flex:0 0 auto}
+/* Quick view: title sirf pehli line, price doosri line mein */
+.qv-title-price{display:block;margin:0 0 7px}
+.qv-title-price h2{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qv-title-price strong{display:block;font-size:24px;white-space:nowrap;margin-top:2px}
