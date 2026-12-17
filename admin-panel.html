@@ -3558,10 +3558,12 @@ function loadBackendOrders(){
    report: old order par screenshot nahi dikh raha tha) */
 var proofMapCache=null;
 function loadProofMap(){
- if(proofMapCache)return Promise.resolve(proofMapCache);
+ /* Cache hamesha ke liye nahi: panel khula rehne par naya
+    screenshot bhi aana chahiye, is liye har orders load par
+    media library dobara parhi jati hai (2026-12-18 fix). */
  var base='https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/wp/v2/media'
   +'?search='+encodeURIComponent('Payment proof order')
-  +'&per_page=100&_fields=id,date,title,source_url&page=';
+  +'&per_page=100&_fields=id,date,title,source_url&_cb='+Date.now()+'&page=';
  var map={};
  function page(p){
   return fetch(base+p).then(function(r){return r.ok?r.json():[];})
