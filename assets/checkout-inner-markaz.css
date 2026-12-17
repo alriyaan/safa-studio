@@ -474,8 +474,8 @@ main.checkout-container .mkz-sticky-wrap{display:flex;flex-direction:column;widt
  main.checkout-container .mkz-sticky-wrap.mkz-sticky-on{position:sticky!important;top:66px!important;z-index:15!important}
  main.checkout-container .checkout-right.mkz-right-static{position:static!important;top:auto!important}
 }
-/* TOTAL isi line mein 10px neeche (user order 2026-12-17) */
-.bottom-bar .bottom-amount small{transform:translateY(10px)!important}
+/* TOTAL isi line mein 5px upar, bottom PKR bottom se exact match, right-left nahi (user order 2026-12-17) */
+.bottom-bar .bottom-amount small{transform:translateY(5px)!important}
 @media(max-width:760px){main.checkout-container .mkz-sticky-wrap{display:contents!important}}
 
 /* v32 payment ubhra nahi: sticky stack teeno box flat, shadow bilkul nahi, gap barabar (user order 2026-12-17) */
