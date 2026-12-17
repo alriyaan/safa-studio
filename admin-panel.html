@@ -451,8 +451,10 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .mdbody .dactions .btn{flex:1 1 0;min-width:0;padding:10px 4px;font-size:13px;min-height:44px;line-height:1.15;white-space:normal;text-align:center}
  /* date range wali line mobile par nahi, PC par waisi hi */
  #secOrders .rangeline{display:none}
- /* payment picture mobile par sirf full screen: neeche wali picture band, sirf Payment screenshot line + View button */
- .shotimg{display:none!important}
+ /* payment screenshot mobile par order detail mein saaf dikhe,
+    tap karne par full screen khule (2026-12-17 user report:
+    mobile par screenshot nazar nahi aa raha tha) */
+ .mdbody .shotimg{display:block!important;width:100%;max-width:280px;height:auto;margin:10px 0 6px}
  .shotlight{padding:10px;background:rgba(20,5,10,.97)}
  .shotlight img{max-width:96vw;max-height:94vh;width:auto;height:auto;object-fit:contain}
 }
@@ -3185,6 +3187,14 @@ function loadBackendOrdersOnce(){
       nahi: khaali field 'undefined' ban kar na dikhe. */
    var cu=o.customer||o.billing||{};
    if(!o.phone)o.phone=cu.phone||o.billing_phone||'';
+   /* Payment screenshot: backend jis naam se bhi proof URL bheje,
+      panel usay shotImg mein le le, warna asal order par
+      "Payment screenshot —" dikhta tha aur picture gayab rehti thi. */
+   var bkProof=(o.booking&&(o.booking.proof_url||o.booking.proofUrl||o.booking.shotImg))||'';
+   o.shotImg=o.shotImg||o.proof_url||o.proofUrl||o.payment_proof_url
+    ||o.paymentProofUrl||o.screenshot_url||o.screenshotUrl
+    ||o.shot_url||o.shotUrl||bkProof||'';
+   if(o.shotImg)o.shot=true;
    o.alt=o.alt||'';o.email=o.email||cu.email||'';
    o.house=o.house||cu.address||'';o.area=o.area||'';
    if(!o.time&&d&&!isNaN(d))o.time=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
