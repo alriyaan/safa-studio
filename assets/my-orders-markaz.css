@@ -77,3 +77,8 @@
   .mo-trust{display:none!important}
   main .note{display:none!important}
 }
+
+/* Track button (2026-12-17 user order, PC + mobile): har order card
+   ke neeche, click par Track page usi order ka status khud fetch kare. */
+#list .mo-track-btn{display:block;width:100%;margin-top:14px;padding:13px 18px;border:0;border-radius:999px;background:#3B0B14;color:#fff;font:inherit;font-weight:700;font-size:14.5px;text-align:center;cursor:pointer}
+#list .mo-track-btn:active{opacity:.88}

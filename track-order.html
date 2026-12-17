@@ -126,4 +126,15 @@ document.getElementById('trackForm').addEventListener('submit', async function (
     setTimeout(showResult, 60);
   }
 });
+/* My Orders Track button (2026-12-17 user order): order + phone wahan
+   se khud aa jata hai, user ko kuch type/paste nahi karna parta. */
+(function () {
+  var auto = null;
+  try { auto = JSON.parse(sessionStorage.getItem('safa-track-auto') || 'null'); sessionStorage.removeItem('safa-track-auto'); } catch (e) {}
+  if (!auto || !auto.order) return;
+  document.getElementById('orderId').value = auto.order;
+  if (auto.phone) document.getElementById('phone').value = auto.phone;
+  var form = document.getElementById('trackForm');
+  if (auto.phone) { if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true })); }
+})();
 </script><script src="assets/mobile-topbar.js?v=303"></script><script>(function(){try{var c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}');var n=Array.isArray(c)?c.reduce(function(s,x){return s+(Number(x.q||x.qty||1)||1)},0):Object.values(c||{}).reduce(function(s,q){return s+(Number(q)||0)},0);var el=document.querySelector('.tb-bag-count');if(el)el.textContent=n}catch(e){}try{var w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');if(w&&w.length){var wi=document.querySelector('.tb-wish');if(wi)wi.classList.add('wish-on')}}catch(e){}})();</script><script src="assets/swipe-nav.js?v=304"></script></body></html>
