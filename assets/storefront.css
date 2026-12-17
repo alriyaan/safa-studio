@@ -1295,3 +1295,12 @@ img,video,svg{max-width:100%}
  .safa-bag .checkout-bar-main .subtotal-old-row del{transform:translateY(-2.5px)!important}
  .safa-bag .checkout-bar-main .subtotal-old-row small{transform:translate(-5px,-2.5px)!important}
 }
+
+/* PC bag SUBTOTAL label upar (user order 2026-12-17): label neeche
+   wali cheezon ke beech ghusa lag raha tha, 9px upar kiya taake
+   farq saaf dikhe. Size 11px waisa hi, cutting/pay amount/FREE/
+   button/patti sab waisay hi, amount ki jagah nahi badli.
+   Checkout/final TOTAL nahi chhera. Mobile nahi chhera. */
+@media(min-width:761px){
+ .safa-bag .checkout-bar-main>div>span:first-child{transform:translateY(-9px)!important}
+}
