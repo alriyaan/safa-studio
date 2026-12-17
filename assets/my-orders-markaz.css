@@ -114,3 +114,14 @@
   #list .step i{height:4px!important;margin-bottom:4px!important}
   #list .mo-track-btn{margin-top:8px!important;padding:10px 16px!important;font-size:14px!important}
 }
+
+/* Poora order card clickable (2026-12-17 user order, PC + mobile):
+   cursor/hover se pata chale card clickable hai, size/layout waisa
+   hi, mobile 2-orders size nahi bigadta. Picture apna cursor rakhti
+   hai kyun ke woh product kholti hai. */
+#list .mo-order-card{cursor:pointer}
+@media(min-width:761px){
+  #list .mo-order-card:hover{border-color:#D89C7E!important;box-shadow:0 10px 28px rgba(59,11,20,.12)!important}
+}
+#list .mo-order-card:active{opacity:.97}
+#list .mo-item-pic{cursor:pointer}

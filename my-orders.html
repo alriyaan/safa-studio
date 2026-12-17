@@ -53,7 +53,7 @@ h1{font-size:24px;margin:4px 0 6px}
 </style>
 <link rel="stylesheet" href="assets/desktop-logo.css?v=269"><link rel="stylesheet" href="assets/desktop-topbar.css?v=270"><link rel="stylesheet" href="assets/home-footer.css?v=271"><style>/* Standard desktop window fit (2026-12-17 user order). Mobile nahi chhera. */
 @media(min-width:761px){main,.wrap{padding-top:12px!important}.sub{margin-bottom:10px!important}.card{padding:13px 16px!important;margin-bottom:10px!important}footer,.footer{padding-top:20px!important;padding-bottom:14px!important}}
-</style><style>@media(min-width:761px){footer.safa-home-footer{padding:18px 0 12px!important;margin-top:0!important}footer.safa-home-footer .footer-top{padding-bottom:12px!important;gap:18px!important}footer.safa-home-footer .copyright{padding-top:9px!important}footer.safa-home-footer ul{gap:5px!important}main{padding-bottom:14px!important}}</style><style>@media(min-width:761px) and (max-height:820px){footer.safa-home-footer{padding:12px 0 8px!important}footer.safa-home-footer .footer-top{padding-bottom:7px!important}}</style><link rel="stylesheet" href="assets/fixed-text-style.css?v=272"><link rel="stylesheet" href="assets/my-orders-markaz.css?v=310"></head>
+</style><style>@media(min-width:761px){footer.safa-home-footer{padding:18px 0 12px!important;margin-top:0!important}footer.safa-home-footer .footer-top{padding-bottom:12px!important;gap:18px!important}footer.safa-home-footer .copyright{padding-top:9px!important}footer.safa-home-footer ul{gap:5px!important}main{padding-bottom:14px!important}}</style><style>@media(min-width:761px) and (max-height:820px){footer.safa-home-footer{padding:12px 0 8px!important}footer.safa-home-footer .footer-top{padding-bottom:7px!important}}</style><link rel="stylesheet" href="assets/fixed-text-style.css?v=272"><link rel="stylesheet" href="assets/my-orders-markaz.css?v=311"></head>
 <body><header class="safa-topbar"><div class="tb-inner"><a class="safa-brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa Studio"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a><nav class="tb-nav" aria-label="Main navigation"><a href="index.html#shop">Shop all</a><a href="index.html?new=1#shop">New arrivals</a><a href="index.html#categories">Categories</a><a href="my-orders.html">My Orders</a><a href="track-order.html">Track order</a><a href="returns.html">Returns &amp; exchanges</a></nav><div class="tb-actions"><a class="tb-icon" href="index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a><a class="tb-icon tb-wish" href="index.html" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a><a class="tb-icon" href="bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="tb-bag-count">0</span></a></div></div></header>
 <header class="legacy-topbar">
 <a class="safa-brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa Studio"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
@@ -138,7 +138,7 @@ function render(){
  list.innerHTML=shown.map(function(o,i){
   var st=labels[o.status]||['• '+(o.status||'Placed'),'st-other',1];
   var steps=['Order placed','Processing','Delivered'].map(function(t,j){return '<div class="step'+(j<st[2]?' on':'')+'"><i></i>'+t+'</div>'}).join('');
-  return '<div class="card"><div class="row"><div><div class="ord">Order <b>#'+esc(o.number)+'<span class="mo-pkg"> (1/1)</span></b></div><div class="date">'+esc(o.date||'')+(o.method?' · '+esc(o.method):'')+'</div></div><span class="status '+st[1]+'">'+st[0]+'</span></div>'
+  return '<div class="card mo-order-card" data-track-order="'+esc(o.number||'')+'" data-track-phone="'+esc(o.phone||(o.customer&&o.customer.phone)||'')+'" title="Track your order"><div class="row"><div><div class="ord">Order <b>#'+esc(o.number)+'<span class="mo-pkg"> (1/1)</span></b></div><div class="date">'+esc(o.date||'')+(o.method?' · '+esc(o.method):'')+'</div></div><span class="status '+st[1]+'">'+st[0]+'</span></div>'
   +(function(){var cu=o.customer||{};var addr=[cu.address,cu.area,cu.city].filter(Boolean).join(', ');var cust=(cu.name||cu.phone||addr)?('<strong class="mo-cust-name">'+esc(cu.name||'Customer')+'</strong>'+(cu.phone?'<p class="mo-cust-phone">'+esc(cu.phone)+(cu.alternate?' · '+esc(cu.alternate):'')+'</p>':'')+(addr?'<p class="mo-cust-addr">'+esc(addr)+(cu.landmark?' · Nearest landmark: '+esc(cu.landmark):'')+'</p>':'')):'<strong>Delivery details</strong><p>Customer name, number and address will appear here for orders placed from this device.</p>';
   return '<div class="mo-panel"><div><small>Safa Studio</small><strong>Package 1 of 1</strong><p>'+esc(o.method||'Payment on delivery')+'</p><p>'+esc(o.courier||'Delivery in 3–5 working days')+(o.tracking?' · Tracking number: '+esc(o.tracking):'')+'</p></div><div><small>Customer</small>'+cust+'</div></div>';})()
   +'<div class="items">'+(Array.isArray(o.items)?o.items.map(function(it){var pid=it.id;if(!pid&&window.SAFA_PRODUCTS){var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name});if(f)pid=f.id}var link=pid?'product.html?id='+encodeURIComponent(pid):'index.html#shop';return '<div class="item">'+(it.image?'<a class="mo-item-pic" href="'+link+'" aria-label="Open '+esc(it.name)+'"><img src="'+esc(it.image)+'" alt=""></a>':'')+'<div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+esc(it.qty)+'</div></div></div>'}).join(''):esc(o.items||''))+'</div>'
@@ -151,7 +151,23 @@ function render(){
 document.querySelectorAll('.mo-tab').forEach(function(b){b.addEventListener('click',function(){moTab=b.getAttribute('data-tab');document.querySelectorAll('.mo-tab').forEach(function(x){x.classList.toggle('on',x===b)});render();});});
 var moIn=document.getElementById('moSearch');if(moIn)moIn.addEventListener('input',function(){moQuery=moIn.value.trim();render();});
 var moWasPC=moPC();window.addEventListener('resize',function(){var now=moPC();if(now!==moWasPC){moWasPC=now;render();}});
-list.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.mo-track-btn'):null;if(!b)return;try{sessionStorage.setItem('safa-track-auto',JSON.stringify({order:b.getAttribute('data-track-order')||'',phone:b.getAttribute('data-track-phone')||''}))}catch(err){}window.location.href='track-order.html';});
+/* Poora order card clickable (2026-12-17 user order, PC + mobile):
+   card par kahin click ho to Track/status page usi order ka status
+   khud fetch kare, Track button ki tarah. Exceptions: product
+   picture (sirf-picture-clickable rule, product khulta hai), Track
+   button khud, aur courier wala external link apna kaam karte hain.
+   Text select kiya ho to navigate nahi hota. */
+list.addEventListener('click',function(e){
+ if(!e.target.closest)return;
+ var pic=e.target.closest('.mo-item-pic');if(pic)return;
+ var b=e.target.closest('.mo-track-btn');
+ var src=b||e.target.closest('.mo-order-card');
+ if(!src)return;
+ if(!b&&e.target.closest('a,button'))return;
+ if(!b&&window.getSelection&&String(window.getSelection()||'').trim())return;
+ try{sessionStorage.setItem('safa-track-auto',JSON.stringify({order:src.getAttribute('data-track-order')||'',phone:src.getAttribute('data-track-phone')||''}))}catch(err){}
+ window.location.href='track-order.html';
+});
 render();
 orders.forEach(function(o){
  if(!o.number||!o.phone)return;
