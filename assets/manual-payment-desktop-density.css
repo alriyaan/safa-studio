@@ -447,3 +447,36 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
   html body .instruction{margin-top:16px!important}
   html body .proof-card .steps-title{margin-top:10px!important}
 }
+
+/* PC final line aur neeche + account lines bari + box mota +
+   screenshot line barabar (user order 2026-12-17):
+   1) JazzCash instruction line ke upar gap 21 tha, neeche OTP
+      colorful line tak 91, balance nahi tha. Account box mota
+      honay ke baad line itni neeche hai ke upar aur neeche gap
+      takreeban barabar hai (1440x900 par ~55/~56).
+   2) Account title/number/amount/reference lines ka text bara:
+      label 12 se 14, value 13 se 15, account number 15 se 17,
+      lines ke darmiyan gap bhi khula (row padding 3 se 6).
+   3) Upar wala account box mota: unchai 95 se 128, bhara hua
+      lagta hai, neeche walay box se chipka nahi.
+   4) Screenshot verify wali line 11 se 13, neeche wali 01/02
+      lines ke hisaab se barabar.
+   JazzCash line ka text/size, amount, button, sticky box,
+   upload box aur send screenshot title waisay hi.
+   Bag/checkout nahi chhera. Mobile nahi chhera. */
+@media(min-width:761px){
+  html body .account-row{padding:6px 0!important}
+  html body .account-row span,html body .account-details span{font-size:14px!important}
+  html body .account-row strong,html body .account-details strong{font-size:15px!important}
+  html body #accountNumber{font-size:17px!important}
+  html body .instruction{margin-top:55px!important}
+  html body .proof-link{font-size:13px!important}
+}
+@media(min-width:761px) and (max-height:760px){
+  html body .account-row{padding:4px 0!important}
+  html body .account-row span,html body .account-details span{font-size:13px!important}
+  html body .account-row strong,html body .account-details strong{font-size:14px!important}
+  html body #accountNumber{font-size:16px!important}
+  html body .instruction{margin-top:16px!important}
+  html body .proof-link{font-size:12.5px!important}
+}
