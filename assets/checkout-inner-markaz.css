@@ -574,3 +574,11 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 @media(min-width:761px){
  .bottom-bar .bottom-amount #bottomSubtotal{font-size:18px!important;line-height:19px!important}
 }
+
+/* PC checkout sticky bar labels chhote (user order 2026-12-17):
+   TOTAL 14 se 11px, +FREE 14.5 se 11px, bag/final barabar.
+   Amount 18px, button/patti/jagah waisi hi. Mobile nahi chhera. */
+@media(min-width:761px){
+ .bottom-bar .bottom-amount small{font-size:11px!important}
+ .bottom-bar .bottom-amount span.free-del{font-size:11px!important}
+}

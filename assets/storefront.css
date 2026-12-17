@@ -1272,3 +1272,13 @@ img,video,svg{max-width:100%}
 @media(min-width:761px){
  .safa-bag .checkout-bar-main>div>strong#fullBagSubtotal{font-size:18px!important;line-height:19px!important}
 }
+
+/* PC bag sticky bar labels chhote (user order 2026-12-17): SUBTOTAL
+   14 se 11px, cutting 13 se 11px, +FREE 14.5 se 11px, taake pay
+   PKR amount 18px wazeh bara dikhe. Line-height/jagah waisi hi,
+   amount/button/patti nahi chhera. Mobile nahi chhera. */
+@media(min-width:761px){
+ .safa-bag .checkout-bar-main>div>span:first-child{font-size:11px!important}
+ .safa-bag .checkout-bar-main .subtotal-old-row del{font-size:11px!important}
+ .safa-bag .checkout-bar-main .subtotal-old-row small{font-size:11px!important}
+}

@@ -372,3 +372,11 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
   html body .card.submit-card .final-bottom-total strong#finalBottomTotal{font-size:18px!important;line-height:19px!important}
   html body .card.submit-card #previewProof{font-size:18px!important;line-height:18px!important}
 }
+
+/* PC final sticky bar label chhota (user order 2026-12-17):
+   TOTAL 14 se 11px, bag/checkout barabar. Amount aur Pay Now
+   text 18px waisay hi, button/patti/jagah waisi hi.
+   Mobile nahi chhera. */
+@media(min-width:761px){
+  html body .card.submit-card .final-bottom-total small{font-size:11px!important}
+}
