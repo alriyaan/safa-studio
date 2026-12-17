@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-bottom-delete13 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-dashboard-profit14 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-17-clean-count12';
+ var VER='2026-12-17-dashboard-profit14';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -755,6 +755,37 @@ body img{-webkit-user-drag:none}
 body input,body textarea,body select,body [contenteditable="true"]{cursor:text;user-select:text;-webkit-user-select:text}
 body input[type="checkbox"],body input[type="radio"],body input[type="file"],body input[type="button"],body input[type="submit"]{cursor:pointer}
 body button,body a,body [role="button"],body [onclick]{cursor:pointer}
+
+/* order detail item picture: asal product photo, na mile to pehla harf (2026-12-17) */
+.item .thumb{width:54px;height:54px;border-radius:14px}
+.itemthumb{position:relative;overflow:hidden}
+.itemthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.28)}
+/* mobile dashboard first screen: profit tak saray 9 boxes pehli screen par
+   poore clear, us ke baad neeche wala hissa scroll par (2026-12-17 user order).
+   PC bilkul waisa hi. */
+@media(max-width:800px){
+ main{padding:10px 12px 18px}
+ .headwrap{padding:8px 12px;gap:8px}
+ .safaword{height:38px;margin-left:0}
+ .headright{gap:8px}
+ .langswitch button{min-height:36px;padding:6px 4px}
+ #myAcctBtn{width:38px;height:38px}
+ .big{gap:10px;margin-bottom:10px}
+ .big button{height:52px;padding:10px 6px;font-size:19px;border-radius:18px}
+ .datebar{padding:10px 12px;margin-bottom:10px;border-radius:18px}
+ .datebar .dlabel{display:none}
+ .datechips{gap:6px}
+ .dchip{height:38px;font-size:12.5px;padding:6px 2px}
+ #orderCards{gap:8px;margin-bottom:14px}
+ #orderCards .card{height:72px;min-height:0;padding:9px 12px;border-radius:18px}
+ #orderCards .card small{min-height:0;font-size:12px;line-height:1.2}
+ #orderCards .card div{font-size:18.5px;margin-top:2px;line-height:1.15}
+ #orderCards .card div.profitnote{font-size:10.5px;margin-top:1px;line-height:1.2}
+ #orderCards .card:not(.clickable):not(.profitcard){min-height:0;height:72px}
+ #orderCards .card:not(.clickable):not(.profitcard)>div{margin-top:2px}
+ #orderCards .card.profitcard{height:64px;min-height:0}
+ #orderCards .card.profitcard div{font-size:20px}
+}
 </style></head><body>
 <div id="loginOverlay">
 <div class="logincard">
@@ -1776,11 +1807,18 @@ function clearOrderFilters(){
    Current items were set once at cost = sale/1.2, so profit is
    20% of cost. No automatic rule for new items or price changes. */
 function productForItem(it){
- if(it.sku){
-  for(var i=0;i<products.length;i++)if(products[i].sku===it.sku)return products[i];
+ var key=String(it.sku||it.id||'').trim().toLowerCase();
+ if(key){
+  for(var i=0;i<products.length;i++)
+   if(String(products[i].sku||'').toLowerCase()===key||String(products[i].id||'').toLowerCase()===key)return products[i];
  }
  var n=String(it.name||'').trim().toLowerCase();
- for(var j=0;j<products.length;j++)if(String(products[j].name||'').trim().toLowerCase()===n)return products[j];
+ /* purane seed orders ke kuch item naam products list se alag hain,
+    un ki asal product picture/stock isi jod se aata hai */
+ var alias={'two-tone slides':'shoes-01','rose nail polish set':'nails-05','pearl hair clip set':'nails-08','green crystal earrings':'jewellery-01'};
+ if(alias[n])n=alias[n];
+ for(var j=0;j<products.length;j++)
+  if(String(products[j].name||'').trim().toLowerCase()===n||String(products[j].id||'').toLowerCase()===n)return products[j];
  return null;
 }
 function itemProfit(it){
@@ -1833,15 +1871,7 @@ function reachedOf(o){
  return STATUS_FLOW.slice(0,(idx<0?0:idx)+1);
 }
 function itemStockHtml(it){
- var p=null,i;
- if(it.sku||it.id){
-  for(i=0;i<products.length;i++){
-   if((it.sku&&(products[i].sku===it.sku||products[i].id===it.sku))||(it.id&&(products[i].id===it.id||products[i].sku===it.id))){p=products[i];break;}
-  }
- }
- if(!p){
-  for(i=0;i<products.length;i++){if(products[i].name===it.name){p=products[i];break;}}
- }
+ var p=productForItem(it);
  var qty=+it.qty||1;
  if(!p)return '<br><span class="stockbadge miss">'+t('stockNotFound').replace('{q}',qty)+'</span>';
  var stock=Math.max(0,Math.round(+p.stock||0));
@@ -1968,7 +1998,10 @@ function waCustomer(i){
 }
 function orderDetailInner(o,i){
  var items=o.items.map(function(it){
-  return '<div class="item"><div class="thumb" style="background:'+it.color+'">'+esc(it.name.charAt(0))+'</div>'
+  var ip=productForItem(it);
+  var iimg=it.img||it.image||(ip&&ip.img)||'';
+  return '<div class="item"><div class="thumb itemthumb" style="background:'+(it.color||'#3B0B14')+'">'+esc(String(it.name||'?').charAt(0))
+   +(iimg?'<img src="'+esc(iimg)+'" alt="'+esc(it.name)+'" loading="lazy" onerror="this.remove()">':'')+'</div>'
    +'<div class="grow"><b>'+esc(it.name)+'</b><br><small>'+fmt(it.price)+' × '+it.qty+'</small>'
    +itemStockHtml(it)+itemProfitHtml(it)+'</div>'
    +'<b>'+fmt(it.qty*it.price)+'</b></div>';
