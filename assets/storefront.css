@@ -1304,3 +1304,13 @@ img,video,svg{max-width:100%}
 @media(min-width:761px){
  .safa-bag .checkout-bar-main>div>span:first-child{transform:translateY(-9px)!important}
 }
+
+/* PC teeno button chaudi 300 se 260 (user order 2026-12-17):
+   Pay Now text 146px hai, us ke hisaab se 204 banti thi lekin
+   checkout ka sab se lamba text "Place order - Cash on delivery"
+   201px hai, woh kat jata. Is liye teeno 260, sab text poora
+   aata hai, golai ke baad seedhi jagah text ke dono taraf
+   takreeban 4px. Unchai 51, jagah waisi hi. Mobile nahi chhera. */
+@media(min-width:761px){
+ .safa-bag .checkout-bar-main .checkout-button#fullBagCheckout{width:260px!important;min-width:260px!important;max-width:260px!important;flex:0 0 260px!important}
+}

@@ -390,3 +390,11 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
 @media(min-width:761px){
   html body .card.submit-card{height:73px!important;min-height:73px!important;max-height:73px!important;padding:12px 17px 10px!important}
 }
+
+/* PC teeno button chaudi 300 se 260 (user order 2026-12-17):
+   Pay Now text ke hisaab se chhota, lekin checkout ke sab se
+   lambay text ki wajah se teeno 260 same. Unchai 51, jagah
+   waisi hi. Mobile nahi chhera. */
+@media(min-width:761px){
+  html body .card.submit-card #previewProof{width:260px!important;min-width:260px!important;max-width:260px!important;flex:0 0 260px!important}
+}
