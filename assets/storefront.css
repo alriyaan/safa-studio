@@ -1163,3 +1163,6 @@ img,video,svg{max-width:100%}
 .qv-title-price{display:block;margin:0 0 7px}
 .qv-title-price h2{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qv-title-price strong{display:block;font-size:24px;white-space:nowrap;margin-top:2px}
+
+/* Quick view PC: sirf price tak view, price ke neeche 8px gap, neeche wala part scroll par (user order 2026-12-17). Mobile nahi chhera. */
+@media(min-width:761px){.quick-view-image{height:calc(100vh - 358px);height:calc(100dvh - 358px)}}
