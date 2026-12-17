@@ -202,3 +202,55 @@ main.checkout-container .coupon-card .voucher-safety{margin-top:6px!important}
  main.checkout-container .mkz-delivery{order:5}
  main.checkout-container .mkz-return{order:6}
 }
+
+/* v6 user order: corner halke se thode zyada gol, summary coupon ke paas upar */
+main.checkout-container .checkout-card{border-radius:16px!important}
+main.checkout-container .payment-options>label,main.checkout-container .package-card,main.checkout-container .coupon-row input,main.checkout-container #couponApply,main.checkout-container .mkz-courier,main.checkout-container .bayana,main.checkout-container .summary-item{border-radius:14px!important}
+main.checkout-container .coupon-card{margin-bottom:8px!important}
+main.checkout-container .order-card{margin-top:0!important}
+/* address mein courier dobara nahi, naam area bara */
+main.checkout-container #addressCard .mkz-courier{display:none!important}
+main.checkout-container .address-saved{min-height:92px!important;padding:10px 2px 12px!important;align-items:flex-start!important}
+main.checkout-container #addressName{font-size:20px!important;line-height:1.3!important}
+main.checkout-container .address-saved p{font-size:14px!important;line-height:1.55!important}
+/* payment teeno lines halka gap, click lines na judein */
+main.checkout-container .payment-options{gap:14px!important}
+main.checkout-container .wallet-squares{margin-top:0!important}
+main.checkout-container .payment-options>label:has(input:checked){outline-offset:2px!important}
+@media(min-width:761px){
+ main.checkout-container .checkout-layout{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(360px,5fr)!important;gap:0 24px!important;align-items:start!important}
+ main.checkout-container .checkout-left,main.checkout-container .checkout-right{display:flex!important;flex-direction:column!important;min-width:0!important}
+ main.checkout-container .checkout-right{position:sticky!important;top:10px!important}
+ main.checkout-container .coupon-card{margin-bottom:8px!important}
+ main.checkout-container .order-card{position:static!important;margin-top:0!important}
+}
+/* Delivery/Return apna rang, nazar aaye */
+main.checkout-container .mkz-delivery{background:#fdf3ec!important;border:1px solid #eccdb8!important;border-left:5px solid #D89C7E!important}
+main.checkout-container .mkz-return{background:#f7eef0!important;border:1px solid #e3c3cb!important;border-left:5px solid #3B0B14!important}
+main.checkout-container .mkz-delivery h2{color:#8a4b2a!important}
+main.checkout-container .mkz-return h2{color:#3B0B14!important}
+main.checkout-container .mkz-delivery p,main.checkout-container .mkz-return p{color:#5b4038!important}
+main.checkout-container .mkz-info-icon{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+main.checkout-container .mkz-selected-payment{margin-top:10px;padding:10px 12px;border:1px solid #dfe7e2;border-radius:14px;background:#f8faf9;font-weight:700;color:#0b2239;font-size:13px}
+main.checkout-container .payment-options{display:flex!important;flex-direction:column!important;gap:14px!important}
+main.checkout-container .coupon-card{margin-bottom:8px!important}
+main.checkout-container .checkout-right{gap:0!important}
+/* payment/place order button centre, colourful */
+.bottom-bar .bottom-controls{margin:0 auto!important}
+.bottom-bar #bottomAction{background:linear-gradient(90deg,#3B0B14,#8a2b3d 55%,#D89C7E)!important;color:#fff!important;box-shadow:0 6px 18px rgba(59,11,20,.28)!important}
+@media(max-width:760px){.bottom-bar .bottom-controls{margin:0!important}}
+/* correction: button centre nahi, guarantees centre colourful */
+.bottom-bar .bottom-controls{margin:0!important}
+.bottom-bar #bottomAction{background:#3B0B14!important;box-shadow:none!important}
+.bottom-bar .mkz-guarantees{justify-content:center!important;text-align:center!important;color:#15803d!important;font-weight:700!important}
+.bottom-bar .mkz-guarantees span:nth-child(1){color:#15803d!important}
+.bottom-bar .mkz-guarantees span:nth-child(2){color:#b45309!important}
+.bottom-bar .mkz-guarantees span:nth-child(3){color:#3B0B14!important}
+.bottom-bar .mkz-guarantees span:nth-child(4){color:#065f46!important}
+main.checkout-container #paymentCard .payment-options{display:flex!important;flex-direction:column!important;gap:14px!important}
+@media(max-width:760px){
+ main.checkout-container .checkout-layout{gap:0!important}
+ main.checkout-container .coupon-card{margin-bottom:8px!important}
+ main.checkout-container .order-card{margin-top:0!important}
+}
+main.checkout-container .checkout-left .checkout-card{width:100%!important;box-sizing:border-box!important}
