@@ -3198,7 +3198,7 @@ function rowTracking(row){
 function syncPayload(o,statusValue){
  return JSON.stringify({
   status:statusValue,panel_status:statusValue,wc_status:statusValue,
-  new_status:statusValue,display_status:o.status,
+  new_status:statusValue,
   courier:o.courier||'',courier_name:o.courier||'',
   tracking:o.track||'',tracking_number:o.track||'',
   cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
@@ -3393,7 +3393,7 @@ function syncOrderToBackend(o,fields,fromQueue){
      'shipped' wali try bhi bad_status par rukti thi. */
   return JSON.stringify({
    status:statusValue,panel_status:statusValue,wc_status:statusValue,
-   new_status:statusValue,display_status:o.status,
+   new_status:statusValue,
    courier:o.courier||'',courier_name:o.courier||'',
    tracking:o.track||'',tracking_number:o.track||'',
    cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
