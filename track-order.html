@@ -125,8 +125,11 @@ async function safaTrackRun(silent) {
     var _ps = String(order.panel_status || order.display_status || order.panelStatus || '').toLowerCase().replace(/[ _]+/g, '-');
     if (order.status !== 'cancelled' && order.status !== 'refunded' && order.status !== 'failed'
         && order.status !== 'completed' && order.status !== 'delivered') {
-      if (_mk === 'SAFA-SHIPPED' || _ps === 'shipped') order.status = 'shipped';
+      /* Panel Delivered purane Shipped nishan se upar
+         (2026-12-18 user report, My Orders wala hi masla). */
+      if (_ps === 'delivered' || _ps === 'completed') order.status = 'delivered';
       else if (_mk === 'SAFA-IN-TRANSIT' || _ps === 'in-transit') order.status = 'in-transit';
+      else if (_mk === 'SAFA-SHIPPED' || _ps === 'shipped') order.status = 'shipped';
       else if (order.tracking && (order.status === 'on-hold' || order.status === 'pending' || order.status === 'processing')) order.status = 'shipped';
     }
     if (_mk === 'SAFA-SHIPPED' || _mk === 'SAFA-IN-TRANSIT') order.tracking = '';
@@ -260,4 +263,4 @@ async function safaTrackRun(silent) {
   var form = document.getElementById('trackForm');
   if (auto.phone) { if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true })); }
 })();
-</script><script src="assets/mobile-topbar.js?v=321"></script><script>(function(){try{var c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}');var n=Array.isArray(c)?c.reduce(function(s,x){return s+(Number(x.q||x.qty||1)||1)},0):Object.values(c||{}).reduce(function(s,q){return s+(Number(q)||0)},0);var el=document.querySelector('.tb-bag-count');if(el)el.textContent=n}catch(e){}try{var w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');if(w&&w.length){var wi=document.querySelector('.tb-wish');if(wi)wi.classList.add('wish-on')}}catch(e){}})();</script><script src="assets/swipe-nav.js?v=326"></script></body></html>
+</script><script src="assets/mobile-topbar.js?v=321"></script><script>(function(){try{var c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'{}');var n=Array.isArray(c)?c.reduce(function(s,x){return s+(Number(x.q||x.qty||1)||1)},0):Object.values(c||{}).reduce(function(s,q){return s+(Number(q)||0)},0);var el=document.querySelector('.tb-bag-count');if(el)el.textContent=n}catch(e){}try{var w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');if(w&&w.length){var wi=document.querySelector('.tb-wish');if(wi)wi.classList.add('wish-on')}}catch(e){}})();</script><script src="assets/swipe-nav.js?v=328"></script></body></html>

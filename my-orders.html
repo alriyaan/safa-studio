@@ -53,7 +53,7 @@ h1{font-size:24px;margin:4px 0 6px}
 </style>
 <link rel="stylesheet" href="assets/desktop-logo.css?v=269"><link rel="stylesheet" href="assets/desktop-topbar.css?v=270"><link rel="stylesheet" href="assets/home-footer.css?v=271"><style>/* Standard desktop window fit (2026-12-17 user order). Mobile nahi chhera. */
 @media(min-width:761px){main,.wrap{padding-top:12px!important}.sub{margin-bottom:10px!important}.card{padding:13px 16px!important;margin-bottom:10px!important}footer,.footer{padding-top:20px!important;padding-bottom:14px!important}}
-</style><style>@media(min-width:761px){footer.safa-home-footer{padding:18px 0 12px!important;margin-top:0!important}footer.safa-home-footer .footer-top{padding-bottom:12px!important;gap:18px!important}footer.safa-home-footer .copyright{padding-top:9px!important}footer.safa-home-footer ul{gap:5px!important}main{padding-bottom:14px!important}}</style><style>@media(min-width:761px) and (max-height:820px){footer.safa-home-footer{padding:12px 0 8px!important}footer.safa-home-footer .footer-top{padding-bottom:7px!important}}</style><link rel="stylesheet" href="assets/fixed-text-style.css?v=272"><link rel="stylesheet" href="assets/my-orders-markaz.css?v=325"></head>
+</style><style>@media(min-width:761px){footer.safa-home-footer{padding:18px 0 12px!important;margin-top:0!important}footer.safa-home-footer .footer-top{padding-bottom:12px!important;gap:18px!important}footer.safa-home-footer .copyright{padding-top:9px!important}footer.safa-home-footer ul{gap:5px!important}main{padding-bottom:14px!important}}</style><style>@media(min-width:761px) and (max-height:820px){footer.safa-home-footer{padding:12px 0 8px!important}footer.safa-home-footer .footer-top{padding-bottom:7px!important}}</style><link rel="stylesheet" href="assets/fixed-text-style.css?v=272"><link rel="stylesheet" href="assets/my-orders-markaz.css?v=327"></head>
 <body><header class="safa-topbar"><div class="tb-inner"><a class="safa-brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa Studio"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a><nav class="tb-nav" aria-label="Main navigation"><a href="index.html#shop">Shop all</a><a href="index.html?new=1#shop">New arrivals</a><a href="index.html#categories">Categories</a><a href="my-orders.html">My Orders</a><a href="track-order.html">Track order</a><a href="returns.html">Returns &amp; exchanges</a></nav><div class="tb-actions"><a class="tb-icon" href="index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a><a class="tb-icon tb-wish" href="index.html" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a><a class="tb-icon" href="bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="tb-bag-count">0</span></a></div></div></header>
 <header class="legacy-topbar">
 <a class="safa-brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa Studio"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
@@ -135,12 +135,17 @@ var labels={'on-hold':['⏳ Payment pending','st-pending',1],'pending':['⏳ Pay
    Backend status on-hold reh jaye tab bhi tracking wala order
    shipped hi hai. New/Processing baghair tracking pending waisa hi. */
 function moMarker(o){var t=String(o.tracking||'').trim().toUpperCase();
- if(t==='SAFA-SHIPPED')return 'shipped';
- if(t==='SAFA-IN-TRANSIT')return 'in-transit';
  var ps=String(o.panelStatus||o.panel_status||o.display_status||'').toLowerCase().replace(/[ _]+/g,'-');
- if(ps==='shipped'||ps==='in-transit')return ps;
+ /* Panel Delivered sab se upar (2026-12-18 user report): backend
+    jawab status processing + tracking SAFA-SHIPPED + panel_status
+    Delivered ho to purana Shipped nishan Delivered ko daba deta
+    tha, refresh par bhi Delivered show nahi hota tha. */
+ if(ps==='delivered'||ps==='completed')return 'delivered';
+ if(ps==='in-transit'||t==='SAFA-IN-TRANSIT')return 'in-transit';
+ if(ps==='shipped'||t==='SAFA-SHIPPED')return 'shipped';
  return '';}
-function moRealTracking(o){return moMarker(o)?'':String(o.tracking||'');}
+function moRealTracking(o){var t=String(o.tracking||'').trim().toUpperCase();
+ return (t==='SAFA-SHIPPED'||t==='SAFA-IN-TRANSIT')?'':String(o.tracking||'');}
 function moEffectiveStatus(o){var st=String(o.status||'').toLowerCase();
  if(st==='cancelled'||st==='refunded'||st==='failed')return st;
  if(st==='delivered'||st==='completed')return st;
@@ -227,12 +232,19 @@ function moFetchOrder(o,ph){
   return fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id='+encodeURIComponent(o.number)+'&phone='+encodeURIComponent(phone)+'&_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
   .then(function(r){return r.ok?r.json():(r.status===404?{__404:true}:null);});
  }
- return req(ph).then(function(j){
-  var alt=o.customer&&o.customer.alternate;
-  if(j&&j.__404&&alt&&moDigits(alt)&&moDigits(alt)!==moDigits(ph))
-   return req(alt).then(function(j2){if(j2&&!j2.__404)o.phone=alt;return j2;});
-  return j;
- }).then(function(j){if(timer)clearTimeout(timer);return (j&&j.__404)?null:j;},
+ /* Saaray mumkin number bari bari: order phone, customer phone,
+    alternate. Ek bhi billing phone se mil jaye to fresh status
+    aa jata hai, warna purana saved status hi dikhta rehta tha. */
+ var cands=[ph,o.customer&&o.customer.phone,o.customer&&o.customer.alternate]
+  .filter(function(x,i,a){return x&&moDigits(x)&&a.findIndex(function(y){return moDigits(y)===moDigits(x);})===i;});
+ function tryNext(i){
+  return req(cands[i]).then(function(j){
+   if(j&&j.__404&&i+1<cands.length)return tryNext(i+1);
+   if(j&&!j.__404&&i>0)o.phone=cands[i];
+   return j;
+  });
+ }
+ return tryNext(0).then(function(j){if(timer)clearTimeout(timer);return (j&&j.__404)?null:j;},
  function(e){if(timer)clearTimeout(timer);throw e;});
 }
 function moRefreshStatuses(){
