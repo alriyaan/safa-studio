@@ -427,7 +427,7 @@
     updateFilterCount();
     applyRatings();
     const pagination = $('#pagination');
-    if (pagination) pagination.innerHTML = pages > 1 ? `<button type="button" data-page-to="${Math.max(1, currentPage - 1)}" ${currentPage === 1 ? 'disabled' : ''}>Previous</button><span>Page ${currentPage} of ${pages}</span><button type="button" data-page-to="${Math.min(pages, currentPage + 1)}" ${currentPage === pages ? 'disabled' : ''}>Next</button>` : '';
+    if (pagination) pagination.innerHTML = count > 0 ? Array.from({length: pages}, (_, i) => i + 1).map(n => `<button type="button" class="page-number${n === currentPage ? ' is-current' : ''}" data-page-to="${n}" ${n === currentPage ? 'aria-current="page"' : ''} aria-label="Page ${n}">${n}</button>`).join('') + `<button type="button" class="page-next" data-page-to="${Math.min(pages, currentPage + 1)}" ${currentPage === pages ? 'disabled' : ''}>Next</button>` : '';
   }
 
   let ratingsMap = null;
