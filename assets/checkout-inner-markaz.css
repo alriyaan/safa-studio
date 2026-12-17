@@ -635,3 +635,15 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 /* Bayana mobile se bhi khatam (user order 2026-12-17 14:42):
    popup, slider, partial option kahin na dikhe, PC pehle hi band tha. */
 main.checkout-container .bayana,#bayanaPopup{display:none!important}
+
+/* Coupon box ke neeche khaali box khatam (user order 2026-12-17 17:21):
+   mobile par order-card ke andar sab kuch chhupa hota hai (summary,
+   payment line, Bayana), sirf khaali 34px box reh jata tha coupon ke
+   neeche. Ab khaali haalat mein order-card bilkul nahi dikhega.
+   Coupon lagne par "You saved" wali line (voucherSaving) aati hai,
+   tab box wapas dikhega taake woh line sahi nazar aaye. PC par
+   order summary waisa hi hai, PC nahi chhera. */
+@media(max-width:760px){
+ main.checkout-container .order-card{display:none!important}
+ main.checkout-container .order-card:has(#voucherSaving:not([hidden])){display:block!important}
+}
