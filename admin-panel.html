@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-dashboard-profit14 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-topbar-ship15 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-17-dashboard-profit14';
+ var VER='2026-12-17-topbar-ship15';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -760,30 +760,43 @@ body button,body a,body [role="button"],body [onclick]{cursor:pointer}
 .item .thumb{width:54px;height:54px;border-radius:14px}
 .itemthumb{position:relative;overflow:hidden}
 .itemthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.28)}
+/* Items and Total: sirf picture click se item website par khule (2026-12-17) */
+a.itempiclink{display:block;flex:none;border-radius:14px;cursor:pointer}
+a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2px solid #D89C7E;outline-offset:2px}
+/* Ship modal: tracking ID lazmi, baghair ID force confirmation (2026-12-17) */
+.shipwarn{background:#FFF3E0;border:2px solid #D89C7E;border-radius:16px;padding:14px 16px;color:#7a3b00;font-weight:bold;line-height:1.5}
+.reasonfoot .btn.confirmship{background:#7c3aed;color:#fff}
+.reasonfoot .btn.forceship{background:#dc2626;color:#fff}
+.reasonpanel .htitle b{white-space:normal}
 /* mobile dashboard first screen: profit tak saray 9 boxes pehli screen par
    poore clear, us ke baad neeche wala hissa scroll par (2026-12-17 user order).
    PC bilkul waisa hi. */
 @media(max-width:800px){
  main{padding:10px 12px 18px}
- .headwrap{padding:8px 12px;gap:8px}
- .safaword{height:38px;margin-left:0}
- .headright{gap:8px}
- .langswitch button{min-height:36px;padding:6px 4px}
- #myAcctBtn{width:38px;height:38px}
+ /* language patti aur My Account logo top bar ki ek hi line mein,
+    Safa logo ke saath, taake neeche jagah bane aur Net profit
+    pehli screen par upar aa jaye (2026-12-17 user order) */
+ .headwrap{padding:7px 12px;gap:8px;flex-wrap:nowrap}
+ .safaword{height:34px;margin-left:0}
+ .headright{gap:6px;flex-wrap:nowrap;width:auto;margin-left:auto;flex:none}
+ .headright .langswitch{width:auto;flex:none;padding:3px;gap:4px}
+ .headright .langswitch button{width:auto;flex:none;min-height:32px;height:32px;padding:5px 9px;font-size:12px}
+ #myAcctBtn{width:36px;height:36px}
+ #myAcctMenu{top:44px}
  .big{gap:10px;margin-bottom:10px}
- .big button{height:52px;padding:10px 6px;font-size:19px;border-radius:18px}
+ .big button{height:50px;padding:10px 6px;font-size:19px;border-radius:18px}
  .datebar{padding:10px 12px;margin-bottom:10px;border-radius:18px}
  .datebar .dlabel{display:none}
  .datechips{gap:6px}
  .dchip{height:38px;font-size:12.5px;padding:6px 2px}
  #orderCards{gap:8px;margin-bottom:14px}
- #orderCards .card{height:72px;min-height:0;padding:9px 12px;border-radius:18px}
+ #orderCards .card{height:70px;min-height:0;padding:9px 12px;border-radius:18px}
  #orderCards .card small{min-height:0;font-size:12px;line-height:1.2}
  #orderCards .card div{font-size:18.5px;margin-top:2px;line-height:1.15}
  #orderCards .card div.profitnote{font-size:10.5px;margin-top:1px;line-height:1.2}
- #orderCards .card:not(.clickable):not(.profitcard){min-height:0;height:72px}
+ #orderCards .card:not(.clickable):not(.profitcard){min-height:0;height:70px}
  #orderCards .card:not(.clickable):not(.profitcard)>div{margin-top:2px}
- #orderCards .card.profitcard{height:64px;min-height:0}
+ #orderCards .card.profitcard{height:62px;min-height:0}
  #orderCards .card.profitcard div{font-size:20px}
 }
 </style></head><body>
@@ -992,6 +1005,10 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  toastStatus:' status is now: ',toastSuffix:'',
  toastTrackFirst:'First write the tracking number, e.g. 5550001112',toastCourierFirst:'First select a courier from the list',
  toastTrackDone:'Courier and tracking saved — order Shipped',
+ shipTitle:'Ship this order?',shipLead:'Tracking ID is required to ship. Select the courier and write the tracking ID, then press Ship.',
+ shipBtn:'Ship',shipNoTrackTitle:'Ship without tracking ID?',
+ shipNoTrackLead:'You are not giving a tracking ID. Do you still want to confirm and ship this order?',
+ shipForceBtn:'Yes, ship anyway',cancelBtn:'Cancel',
  newProduct:'+ New Product',newProductTitle:'Add a New Product',npName:'Product name',npPrice:'Regular price PKR',npSale:'Sale price PKR',npCost:'Cost price PKR',npStock:'Total stock',npSizesPh:'e.g. S, M, L or 36, 37, 38',npDescPh:'Write the product description here...',npPhoto:'Product picture (a big picture is made light automatically)',npAdd:'Add product',
  productSearch:'Search by name, SKU or category...',
  sortDefault:'Sort: Original order',sortPriceAsc:'Price: low to high',sortPriceDesc:'Price: high to low',sortName:'Name: A to Z',sortStock:'Stock: lowest first',
@@ -1087,6 +1104,10 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  toastStatus:' ka status: ',toastSuffix:'',
  toastTrackFirst:'Pehle tracking number likho, masalan 5550001112',toastCourierFirst:'Pehle list mein se courier chuno',
  toastTrackDone:'Courier aur tracking save ho gaya — order Shipped',
+ shipTitle:'Order ship karein?',shipLead:'Ship karne ke liye tracking ID lazmi hai. Courier chuno aur tracking ID likho, phir Ship dabao.',
+ shipBtn:'Ship karo',shipNoTrackTitle:'Tracking ID ke baghair ship karein?',
+ shipNoTrackLead:'Aap tracking ID nahi de rahe. Kya aap phir bhi confirm karke ye order ship karna chahte hain?',
+ shipForceBtn:'Haan, phir bhi ship karo',cancelBtn:'Cancel',
  newProduct:'+ Naya Product',newProductTitle:'Naya Product Jodo',npName:'Product ka naam',npPrice:'Asal price PKR',npSale:'Sale price PKR',npCost:'Cost price PKR',npStock:'Total stock',npSizesPh:'masalan S, M, L ya 36, 37, 38',npDescPh:'Product ki description yahan likho...',npPhoto:'Product ki tasveer (bari tasveer khud halki ho jayegi)',npAdd:'Product jod do',
  productSearch:'Naam, SKU ya category likh kar dhoondo...',
  sortDefault:'Sort: Asal order',sortPriceAsc:'Price: kam se zyada',sortPriceDesc:'Price: zyada se kam',sortName:'Naam: A se Z',sortStock:'Stock: kam pehle',
@@ -2000,8 +2021,13 @@ function orderDetailInner(o,i){
  var items=o.items.map(function(it){
   var ip=productForItem(it);
   var iimg=it.img||it.image||(ip&&ip.img)||'';
-  return '<div class="item"><div class="thumb itemthumb" style="background:'+(it.color||'#3B0B14')+'">'+esc(String(it.name||'?').charAt(0))
-   +(iimg?'<img src="'+esc(iimg)+'" alt="'+esc(it.name)+'" loading="lazy" onerror="this.remove()">':'')+'</div>'
+  var ipid=(ip&&(ip.id||ip.sku))||it.id||it.sku||'';
+  var ithumb='<div class="thumb itemthumb" style="background:'+(it.color||'#3B0B14')+'">'+esc(String(it.name||'?').charAt(0))
+   +(iimg?'<img src="'+esc(iimg)+'" alt="'+esc(it.name)+'" loading="lazy" onerror="this.remove()">':'')+'</div>';
+  /* sirf picture click se item website par naye tab mein khule,
+     naam ya poori line click se nahi (2026-12-17 user order) */
+  if(ipid)ithumb='<a class="itempiclink" href="product.html?id='+encodeURIComponent(String(ipid).toLowerCase())+'" target="_blank" rel="noopener" title="'+t('viewSite')+'" aria-label="'+t('viewSite')+': '+esc(it.name)+'" onclick="event.stopPropagation()">'+ithumb+'</a>';
+  return '<div class="item">'+ithumb
    +'<div class="grow"><b>'+esc(it.name)+'</b><br><small>'+fmt(it.price)+' × '+it.qty+'</small>'
    +itemStockHtml(it)+itemProfitHtml(it)+'</div>'
    +'<b>'+fmt(it.qty*it.price)+'</b></div>';
@@ -2203,6 +2229,10 @@ function setStatus(i,s){
  var curIdx=(o.status==='Cancelled')?STATUS_FLOW.length:STATUS_FLOW.indexOf(o.status);
  var toIdx=STATUS_FLOW.indexOf(s);
  if(toIdx<curIdx){openMoveBack(i,s);return;}
+ /* Ship par tracking ID lazmi: saved tracking na ho to pehle
+    tracking ID mangne wala box khule, direct ship na ho.
+    Baghair ID force ship par alag confirmation (2026-12-17). */
+ if(s==='Shipped'&&!o.track){openShip(i);return;}
  o.reached=STATUS_FLOW.slice(0,toIdx+1);
  o.status=s;if(s!=='New')o.payCheck=false;
  addHist(o,'status',s,s==='Shipped'?o.courier||'':'',s==='Shipped'?o.track||'':'');
@@ -2218,6 +2248,58 @@ function markDelivered(i){
  if(orderFilter==='Shipped')orderFilter='Delivered';
  persistOrders();
  renderOrders();showToast(t('toastDelivered'));
+}
+var pendingShipCourier='';
+function openShip(i){
+ var o=orders[i];if(!o)return;
+ var curSel=document.getElementById('courierSel');
+ var curTrack=document.getElementById('trackInput');
+ var preCourier=o.courier||(curSel?curSel.value:'');
+ var preTrack=curTrack?curTrack.value.trim():'';
+ var opts='<option value="">'+t('selectCourier')+'</option>'+COURIERS.map(function(c){
+  return '<option value="'+esc(c)+'"'+(preCourier===c?' selected':'')+'>'+esc(c)+'</option>';
+ }).join('');
+ if(preCourier&&COURIERS.indexOf(preCourier)===-1)
+  opts+='<option value="'+esc(preCourier)+'" selected>'+esc(preCourier)+'</option>';
+ reasonShell(t('shipTitle')+' · #'+o.id,esc(o.name)+' · '+stLabel(o.status)+' → '+stLabel('Shipped'),
+  '<p class="rlead">'+t('shipLead')+'</p>'
+  +'<div class="courierpick"><label for="shipCourierSel">'+t('courier').toUpperCase()+'</label>'
+  +'<select id="shipCourierSel">'+opts+'</select></div>'
+  +'<div class="trackrow"><input id="shipTrackInput" placeholder="'+esc(t('trackPlaceholder'))+'" value="'+esc(preTrack)+'"'
+  +' onkeydown="if(event.key===\'Enter\'){event.preventDefault();confirmShip('+i+');}"></div>',
+  '<button type="button" class="btn ghost" onclick="closeReason()">'+t('cancelBtn')+'</button>'
+  +'<button type="button" class="btn confirmship" onclick="confirmShip('+i+')">'+t('shipBtn')+'</button>');
+ var inp=document.getElementById('shipTrackInput');
+ if(inp&&window.matchMedia('(min-width:801px)').matches)inp.focus();
+}
+function confirmShip(i){
+ var sel=document.getElementById('shipCourierSel');
+ var courier=sel?sel.value:'';
+ var el=document.getElementById('shipTrackInput');
+ var v=el?el.value.trim():'';
+ if(v&&!courier){showToast(t('toastCourierFirst'));return;}
+ if(!v){pendingShipCourier=courier;openShipNoTrack(i);return;}
+ doShip(i,courier,v);
+}
+function openShipNoTrack(i){
+ var o=orders[i];if(!o)return;
+ reasonShell(t('shipNoTrackTitle')+' · #'+o.id,esc(o.name)+' · '+stLabel(o.status)+' → '+stLabel('Shipped'),
+  '<div class="shipwarn">'+t('shipNoTrackLead')+'</div>',
+  '<button type="button" class="btn ghost" onclick="closeReason()">'+t('cancelBtn')+'</button>'
+  +'<button type="button" class="btn forceship" onclick="doShip('+i+',pendingShipCourier,\'\')">'+t('shipForceBtn')+'</button>');
+}
+function doShip(i,courier,track){
+ var o=orders[i];if(!o)return;
+ if(courier)o.courier=courier;
+ if(track)o.track=track;
+ o.reached=STATUS_FLOW.slice(0,3);o.status='Shipped';o.payCheck=false;
+ if(orderFilter==='Processing')orderFilter='Shipped';
+ addHist(o,'status','Shipped',o.courier||'',o.track||'');
+ if(track)addHist(o,'tracking',o.courier||'',track);
+ queueConfirmationEmail(o,'Shipped');
+ closeReason();
+ persistOrders();renderOrders();
+ showToast('Order #'+o.id+t('toastStatus')+stLabel('Shipped')+t('toastSuffix'));
 }
 function addTrack(i){
  var sel=document.getElementById('courierSel');
