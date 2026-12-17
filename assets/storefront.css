@@ -1367,3 +1367,13 @@ img,video,svg{max-width:100%}
 @media(min-width:761px){
  .safa-bag .checkout-bar-main .checkout-button#fullBagCheckout{width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;padding:0 27px!important;font-size:18px!important;white-space:nowrap!important}
 }
+
+/* PC home hero area 10px neeche (user order 2026-12-17):
+   hero ke andar ka saamne wala area (Everyday elegance aur
+   jooton ki picture) 10px neeche, padding-top 36 se 46.
+   Is se neeche wala Shop by category bhi 10px neeche chala
+   jata hai aur pehle view mein taskbar ke peeche kata nahi
+   dikhta. Sirf PC home, mobile nahi chhera. */
+@media(min-width:761px){
+ .home-hero{padding-top:46px}
+}
