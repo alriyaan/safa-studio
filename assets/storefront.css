@@ -1410,3 +1410,9 @@ img,video,svg{max-width:100%}
    istemal nahi hua. Rule wahi hai, New marker nahi hai,
    mobile nahi chhera. */
 
+
+/* Home hero picture background hamesha gayab (user order
+   2026-12-17): container aur picture ke peeche koi background
+   box nahi hoga, sirf transparent picture hero ke rang par
+   dikhegi. Layout/size nahi badla. */
+.home-hero-image,.home-hero-image #heroProductImage{background:transparent}
