@@ -350,3 +350,12 @@ main.checkout-container .mkz-payment-line{padding:10px 14px!important}
 }
 .bottom-bar{padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
 .bottom-bar .bottom-amount{align-content:center!important}
+
+/* v14 total chhota FREE delivery style mein us ke saath, figure ke neeche */
+.bottom-bar .bottom-amount{grid-template-columns:34px max-content!important;column-gap:6px!important;row-gap:2px!important}
+.bottom-bar .bottom-amount #bottomSubtotal{grid-column:1!important;grid-row:1!important}
+.bottom-bar .bottom-amount small{grid-column:1!important;grid-row:2!important;font-size:11px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important;color:#64748b!important;transform:none!important}
+.bottom-bar .bottom-amount span{grid-column:2!important;grid-row:2!important;font-size:11px!important;line-height:1.3!important;font-weight:700!important;transform:none!important;margin:0!important}
+@media(max-width:760px){
+ .bottom-bar .bottom-amount small{font-size:11px!important}
+}
