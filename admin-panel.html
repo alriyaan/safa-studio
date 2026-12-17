@@ -3516,6 +3516,7 @@ function syncOrderToBackend(o,fields,fromQueue){
       Ab nishan alag meta route se bhejte hain (Safa shipped marker
       snippet) aur kamyabi sirf tab jab nishan asal mein save ho. */
    var metaBody=JSON.stringify({
+    panel_token:panelToken||'',
     panel_status:o.status,courier:o.courier||'',
     tracking:shipMarkerTracking(o),real_tracking:o.track||'',
     cancel_reason:o.cancelReason||'',
