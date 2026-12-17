@@ -448,3 +448,21 @@ main.checkout-container .mkz-payment-delivery strong{font-size:13.5px!important;
 .bottom-bar .bottom-amount span.free-del{left:auto!important;right:0!important;bottom:0!important}
 .bottom-bar .bottom-amount span.free-del{font-size:11px!important;font-weight:700!important}
 @media(max-width:760px){.bottom-bar .bottom-amount span.free-del{font-size:10.5px!important}}
+
+/* v28 sticky sirf payment nahi, Delivery Information + Return Policy bhi sticky jab right lamba ho (user order 2026-12-17) */
+@media(min-width:761px){
+ main.checkout-container .mkz-delivery.mkz-sticky-stack{position:sticky!important;top:calc(66px + var(--mkz-pay-h,320px) + 8px)!important;z-index:14!important;align-self:flex-start!important;box-shadow:0 10px 28px rgba(8,28,51,.10)!important}
+ main.checkout-container .mkz-return.mkz-sticky-stack{position:sticky!important;top:calc(66px + var(--mkz-pay-h,320px) + 8px + var(--mkz-del-h,120px) + 8px)!important;z-index:13!important;align-self:flex-start!important;box-shadow:0 10px 28px rgba(8,28,51,.10)!important}
+}
+
+/* v29 Markaz screenshot jaisa: TOTAL PKR ke peeche left chhota ek line align, center nahi, aage neeche nahi (user order 2026-12-17) */
+.bottom-bar .bottom-amount{display:grid!important;flex-direction:initial!important;grid-template-columns:auto auto!important;grid-template-rows:auto auto!important;align-items:baseline!important;column-gap:8px!important;row-gap:2px!important;width:max-content!important}
+.bottom-bar .bottom-amount small{order:initial!important;grid-column:1!important;grid-row:1!important;align-self:baseline!important;text-align:left!important;margin:0!important;font-size:14px!important;line-height:1.3!important;font-weight:600!important;letter-spacing:.06em!important;color:#64748b!important}
+.bottom-bar .bottom-amount #bottomSubtotal{order:initial!important;grid-column:2!important;grid-row:1!important;text-align:left!important}
+.bottom-bar .bottom-amount span{position:static!important;grid-column:2!important;grid-row:2!important;justify-self:end!important;text-align:right!important}
+.bottom-bar .bottom-amount span.free-del{font-size:14.5px!important;font-weight:700!important}
+@media(max-width:760px){
+ .bottom-bar .bottom-amount{column-gap:6px!important}
+ .bottom-bar .bottom-amount small{font-size:12.5px!important}
+ .bottom-bar .bottom-amount span.free-del{font-size:13.5px!important}
+}
