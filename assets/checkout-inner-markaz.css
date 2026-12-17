@@ -523,10 +523,14 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 @media(min-width:761px){
 .bottom-bar .mkz-guarantees>span:nth-child(3){gap:3px!important;margin-left:4.5px!important}
 .bottom-bar .mkz-guarantees>span:nth-child(3) .mkz-g-icon{width:13.5px!important;height:13.5px!important;transform:translateY(-1.11px)!important}
-.bottom-bar .bottom-amount{transform:translateY(10px)!important}
+.bottom-bar .bottom-amount{transform:translateY(5px)!important}
 }
 
 /* v38 sirf PC (user order 2026-12-17): user ne khud dekha pehla 5px neeche nazar
    nahi aaya, teeno jahan thay wahi thay. TOTAL, PKR amount aur FREE delivery
    teeno ko 5px AUR neeche kiya hai (translateY 5px -> 10px), teeno saath hilte
    hain alignment waisi hi. Icons bilkul nahi chhere, mobile nahi chhera. */
+
+/* v41 sirf PC (user order 2026-12-17): TOTAL, PKR aur FREE delivery teeno ko
+   wapas 5px upar kiya hai (translateY 10px -> 5px), teeno saath hilte hain
+   alignment waisi hi. Baqi kuch nahi chhera, mobile nahi chhera. */
