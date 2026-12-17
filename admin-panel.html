@@ -3173,7 +3173,7 @@ function wcStatusName(s){
     Shipped backend par Processing + tracking se banta hai,
     customer side tracking dekh kar Shipped dikhata hai. */
  return {'New':'on-hold','Processing':'processing','Shipped':'processing',
-  'Delivered':'completed','Cancelled':'cancelled'}[s]||String(s||'').toLowerCase();
+  'In Transit':'processing','Delivered':'completed','Cancelled':'cancelled'}[s]||'on-hold';
 }
 /* Backend ko bhejne walay naam, tartib se. Har try mein status ke
    saaray field (status/panel_status/wc_status/new_status) ek hi
@@ -3183,11 +3183,15 @@ function wcStatusName(s){
    backend jis naam ko qabool kare wohi chalega, 'shipped'
    kabhi nahi bhejna. */
 function backendStatusTries(s){
- return {'New':['New','on-hold','pending'],
-  'Processing':['Processing','processing'],
-  'Shipped':['Shipped','Processing','processing'],
-  'Delivered':['Delivered','completed'],
-  'Cancelled':['Cancelled','cancelled']}[s]||[s];
+ /* Sirf WooCommerce ke qabool shuda slug naam: 'Shipped'/
+    'shipped' kabhi nahi (400 bad_status). Shipped aur
+    In Transit backend par processing + tracking marker hai. */
+ return {'New':['on-hold'],
+  'Processing':['processing'],
+  'Shipped':['processing'],
+  'In Transit':['processing'],
+  'Delivered':['completed'],
+  'Cancelled':['cancelled']}[s]||['on-hold'];
 }
 function rowTracking(row){
  if(!row)return '';
