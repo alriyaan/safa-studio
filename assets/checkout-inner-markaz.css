@@ -436,3 +436,15 @@ main.checkout-container .mkz-payment-delivery strong{font-size:13.5px!important;
  .bottom-bar .bottom-amount small{font-size:13px!important}
  .bottom-bar .bottom-amount #bottomSubtotal{font-size:24px!important;line-height:25px!important}
 }
+
+/* v27 TOTAL sirf, PKR ke bilkul neeche line align size chhota center nahi (user order 2026-12-17) */
+.bottom-bar .bottom-amount{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:max-content!important;max-width:100%!important}
+.bottom-bar .bottom-amount #bottomSubtotal{order:1!important;display:block!important;text-align:left!important}
+.bottom-bar .bottom-amount small{order:2!important;display:block!important;text-align:left!important;margin:2px 0 0!important;padding:0!important;font-size:11px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:.06em!important;color:#64748b!important}
+.bottom-bar .bottom-amount span{position:absolute!important;right:0!important;bottom:0!important;margin:0!important;text-align:right!important;line-height:1.3!important}
+@media(max-width:760px){
+ .bottom-bar .bottom-amount small{font-size:10.5px!important}
+}
+.bottom-bar .bottom-amount span.free-del{left:auto!important;right:0!important;bottom:0!important}
+.bottom-bar .bottom-amount span.free-del{font-size:11px!important;font-weight:700!important}
+@media(max-width:760px){.bottom-bar .bottom-amount span.free-del{font-size:10.5px!important}}
