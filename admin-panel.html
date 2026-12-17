@@ -3376,8 +3376,17 @@ function bellRetry(number){
    track:x.track||'',cancelReason:x.cancelReason||'',
    cancelCustomerMsg:x.cancelCustomerMsg||'',
    checks:x.checks||{},history:x.history||[]};
+ }else if(o.status!==x.status){
+  /* Purani queue entry current status ko peeche na kare. */
+  syncQueueWrite(syncQueueRead().filter(function(y){
+   return String(y.wcId)!==String(x.wcId)
+    &&String(y.number)!==String(x.number);}));
+  renderSyncBar();
+  showToast('Order #'+x.number+' ka status dobara bhej raha hoon...');
+  syncOrderToBackend(o,orderSyncFields(o),true);
+  return;
  }else{
-  o.status=x.status;o.courier=x.courier||o.courier||'';o.track=x.track||'';
+  o.courier=x.courier||o.courier||'';o.track=x.track||'';
   if(x.cancelReason)o.cancelReason=x.cancelReason;
  }
  showToast('Order #'+x.number+' ka status dobara bhej raha hoon...');
@@ -3407,15 +3416,27 @@ function statusOfRow(row){
     samjhe, warna verify har dafa fail aur bell error rehta. */
  if(st==='Processing'||st==='New'){
   var ds=panelStatusName(row.display_status)||panelStatusName(row.panel_status);
-  if(ds==='Shipped'||ds==='In Transit')return ds;
-  var trk=String(rowTracking(row)||'').trim().toUpperCase();
-  if(trk==='SAFA-IN-TRANSIT')return 'In Transit';
-  if(trk)return 'Shipped';
+  /* Delivered sab se upar (2026-12-18 user report): panel_status
+     Delivered ho to purana SAFA-IN-TRANSIT nishan usay daba kar
+     customer ko In Transit dikha raha tha. */
+  if(ds==='Delivered')return ds;
   var h=row.history;
   if(Array.isArray(h)){
    for(var i=h.length-1;i>=0;i--){
     if(h[i]&&h[i].kind==='status'){
-     if(h[i].a==='Shipped'||h[i].a==='In Transit')return h[i].a;
+     if(h[i].a==='Delivered')return 'Delivered';
+     break;
+    }
+   }
+  }
+  if(ds==='Shipped'||ds==='In Transit')return ds;
+  var trk=String(rowTracking(row)||'').trim().toUpperCase();
+  if(trk==='SAFA-IN-TRANSIT')return 'In Transit';
+  if(trk)return 'Shipped';
+  if(Array.isArray(h)){
+   for(var j=h.length-1;j>=0;j--){
+    if(h[j]&&h[j].kind==='status'){
+     if(h[j].a==='Shipped'||h[j].a==='In Transit')return h[j].a;
      break;
     }
    }
@@ -3451,6 +3472,7 @@ function syncOrderToBackend(o,fields,fromQueue){
    return String(x.wcId)!==key&&String(x.number)!==String(o.id);});
   if(ok){
    orderSnapshot[o.wcId]=fields;
+   o._backendDelivered=(o.status==='Delivered');
    if(fromQueue)showToast('Order #'+o.id+' ka status backend tak pohanch gaya.');
   }else{
    q.push({wcId:o.wcId,number:o.id,fields:fields,
@@ -3571,11 +3593,23 @@ function flushSyncQueue(){
     track:x.track||'',cancelReason:x.cancelReason||'',
     cancelCustomerMsg:x.cancelCustomerMsg||'',
     checks:x.checks||{},history:x.history||[]};
+  }else if(o.status!==x.status){
+   /* Purani queue naye status ko peeche na kare (2026-12-18
+      user report): In Transit wali pending entry baad mein
+      flush ho kar Delivered order ko wapas In Transit kar
+      deti thi, customer ko bhi In Transit dikhta tha. Queue
+      entry superseded hai, asal current status bhejo. */
+   syncQueueWrite(syncQueueRead().filter(function(y){
+    return String(y.wcId)!==String(x.wcId)
+     &&String(y.number)!==String(x.number);}));
+   renderSyncBar();
+   syncOrderToBackend(o,orderSyncFields(o),true);
+   return;
   }else{
    /* pehle se change kiya hua status panel mein waisa hi dikhe
       aur backend tak dobara bheja jaye, purana backend status
       usay daba na de */
-   o.status=x.status;o.courier=x.courier||o.courier||'';o.track=x.track||'';
+   o.courier=x.courier||o.courier||'';o.track=x.track||'';
    if(x.cancelReason)o.cancelReason=x.cancelReason;
   }
   syncOrderToBackend(o,x.fields||orderSyncFields(o),true);
@@ -3594,8 +3628,9 @@ setInterval(function(){
     Nishan maujood ho to dobara nahi bhejte (2026-12-18). */
  if(panelToken&&panelRole&&typeof orders!=='undefined')
   orders.forEach(function(o){
-   if(o.wcId&&(o.status==='Shipped'||o.status==='In Transit')
+   if(o.wcId&&(((o.status==='Shipped'||o.status==='In Transit')
      &&!o.track&&!o._shipMarker)
+     ||(o.status==='Delivered'&&!o._backendDelivered)))
     syncOrderToBackend(o,orderSyncFields(o),true);
   });
 },45000);
@@ -3802,6 +3837,23 @@ function loadBackendOrdersOnce(){
     'processing':'Processing','shipped':'Shipped','in-transit':'In Transit','delivered':'Delivered',
     'completed':'Delivered','complete':'Delivered',
     'cancelled':'Cancelled','canceled':'Cancelled','refunded':'Cancelled'})[bs]||'New';
+   o._backendDelivered=(bs==='completed'||bs==='delivered'||bs==='complete');
+   /* Panel_status/history Delivered sab se upar (2026-12-18
+      user report): Woo processing + purana SAFA-IN-TRANSIT
+      nishan panel ko In Transit bana deta tha, history ka
+      Delivered parha hi nahi jata tha. */
+   if(o.status==='Processing'||o.status==='New'){
+    var _pds=panelStatusName(o.display_status)||panelStatusName(o.panel_status);
+    if(_pds==='Delivered')o.status='Delivered';
+    else if(Array.isArray(o.history)){
+     for(var _dhi=o.history.length-1;_dhi>=0;_dhi--){
+      if(o.history[_dhi]&&o.history[_dhi].kind==='status'){
+       if(o.history[_dhi].a==='Delivered')o.status='Delivered';
+       break;
+      }
+     }
+    }
+   }
    /* Tracking/courier backend jis naam se bhi bheje panel ke
       track/courier mein lao. Backend par Shipped Processing +
       tracking hota hai (Woo mein shipped status nahi, live
@@ -3917,8 +3969,9 @@ function loadBackendOrdersOnce(){
      jaye, dobara status change na karna pare. Nishan maujood ho
      to dobara nahi bhejte. */
   orders.forEach(function(o){
-   if(o.wcId&&(o.status==='Shipped'||o.status==='In Transit')
+   if(o.wcId&&(((o.status==='Shipped'||o.status==='In Transit')
      &&!o.track&&!o._shipMarker)
+     ||(o.status==='Delivered'&&!o._backendDelivered)))
     syncOrderToBackend(o,orderSyncFields(o),true);
   });
   flushSyncQueue();

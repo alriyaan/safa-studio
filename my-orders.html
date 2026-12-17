@@ -53,7 +53,7 @@ h1{font-size:24px;margin:4px 0 6px}
 </style>
 <link rel="stylesheet" href="assets/desktop-logo.css?v=269"><link rel="stylesheet" href="assets/desktop-topbar.css?v=270"><link rel="stylesheet" href="assets/home-footer.css?v=271"><style>/* Standard desktop window fit (2026-12-17 user order). Mobile nahi chhera. */
 @media(min-width:761px){main,.wrap{padding-top:12px!important}.sub{margin-bottom:10px!important}.card{padding:13px 16px!important;margin-bottom:10px!important}footer,.footer{padding-top:20px!important;padding-bottom:14px!important}}
-</style><style>@media(min-width:761px){footer.safa-home-footer{padding:18px 0 12px!important;margin-top:0!important}footer.safa-home-footer .footer-top{padding-bottom:12px!important;gap:18px!important}footer.safa-home-footer .copyright{padding-top:9px!important}footer.safa-home-footer ul{gap:5px!important}main{padding-bottom:14px!important}}</style><style>@media(min-width:761px) and (max-height:820px){footer.safa-home-footer{padding:12px 0 8px!important}footer.safa-home-footer .footer-top{padding-bottom:7px!important}}</style><link rel="stylesheet" href="assets/fixed-text-style.css?v=272"><link rel="stylesheet" href="assets/my-orders-markaz.css?v=327"></head>
+</style><style>@media(min-width:761px){footer.safa-home-footer{padding:18px 0 12px!important;margin-top:0!important}footer.safa-home-footer .footer-top{padding-bottom:12px!important;gap:18px!important}footer.safa-home-footer .copyright{padding-top:9px!important}footer.safa-home-footer ul{gap:5px!important}main{padding-bottom:14px!important}}</style><style>@media(min-width:761px) and (max-height:820px){footer.safa-home-footer{padding:12px 0 8px!important}footer.safa-home-footer .footer-top{padding-bottom:7px!important}}</style><link rel="stylesheet" href="assets/fixed-text-style.css?v=272"><link rel="stylesheet" href="assets/my-orders-markaz.css?v=329"></head>
 <body><header class="safa-topbar"><div class="tb-inner"><a class="safa-brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa Studio"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a><nav class="tb-nav" aria-label="Main navigation"><a href="index.html#shop">Shop all</a><a href="index.html?new=1#shop">New arrivals</a><a href="index.html#categories">Categories</a><a href="my-orders.html">My Orders</a><a href="track-order.html">Track order</a><a href="returns.html">Returns &amp; exchanges</a></nav><div class="tb-actions"><a class="tb-icon" href="index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a><a class="tb-icon tb-wish" href="index.html" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a><a class="tb-icon" href="bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="tb-bag-count">0</span></a></div></div></header>
 <header class="legacy-topbar">
 <a class="safa-brand" href="index.html" aria-label="Safa Studio home"><img src="assets/safa-rose-wordmark.png" alt="Safa Studio"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
@@ -146,13 +146,61 @@ function moMarker(o){var t=String(o.tracking||'').trim().toUpperCase();
  return '';}
 function moRealTracking(o){var t=String(o.tracking||'').trim().toUpperCase();
  return (t==='SAFA-SHIPPED'||t==='SAFA-IN-TRANSIT')?'':String(o.tracking||'');}
+function moHistoryDelivered(o){
+ var sd=o.stage_dates||o.stageDates||{};
+ if(sd&&sd.delivered)return true;
+ var h=Array.isArray(o.history)?o.history:[];
+ for(var i=h.length-1;i>=0;i--){
+  if(h[i]&&h[i].kind==='status')return h[i].a==='Delivered';
+ }
+ return false;}
 function moEffectiveStatus(o){var st=String(o.status||'').toLowerCase();
  if(st==='cancelled'||st==='refunded'||st==='failed')return st;
  if(st==='delivered'||st==='completed')return st;
- var mk=moMarker(o);if(mk)return mk;
+ /* Delivered sab se upar (2026-12-18 user report): panel_status
+    Delivered, stage date ya history Delivered ho to purana
+    SAFA-IN-TRANSIT nishan usay daba nahi sakta. */
+ var mk=moMarker(o);if(mk==='delivered')return mk;
+ if(moHistoryDelivered(o))return 'delivered';
+ if(mk)return mk;
  if(st==='shipped')return st;
  if(o.tracking&&(st==='on-hold'||st==='pending'||st==='processing'||!st))return 'shipped';
  return st;}
+function moStageRank(eff){
+ return {'cancelled':0,'refunded':0,'failed':0,'pending':1,'on-hold':1,
+  'processing':2,'shipped':3,'in-transit':4,'delivered':5,'completed':5}[eff]||1;}
+/* Do fetch ek saath chalte hain (track + my-orders) aur dono
+   partial fields se ek doosre ko overwrite karte thay: ek jawab
+   mein panel_status/tracking khaali ho to Delivered ki maloomat
+   mit jati thi aur doosre jawab ka purana In Transit jeet jata
+   tha (2026-12-18 user report, mobile par Delivered ki jagah
+   In Transit). Ab khaali field purani maloomat nahi mitata, aur
+   Delivered se neeche wala status Delivered ko downgrade nahi
+   karta. Cancelled asal ho to wohi dikhega. */
+function moApplyIncoming(o,inc){
+ var curEff=moEffectiveStatus(o);
+ var cand={status:inc.status||o.status||'',
+  tracking:(inc.tracking!==undefined&&inc.tracking!=='')?inc.tracking:(o.tracking||''),
+  panelStatus:inc.panelStatus||o.panelStatus||'',
+  stage_dates:inc.stage_dates||o.stage_dates,history:inc.history||o.history};
+ var incEff=moEffectiveStatus(cand);
+ var terminal=(incEff==='cancelled'||incEff==='refunded'||incEff==='failed');
+ if(curEff==='delivered'||curEff==='completed'){
+  if(!terminal&&moStageRank(incEff)<5){
+   if(inc.total)o.total=inc.total;
+   return;
+  }
+ }
+ if(inc.status)o.status=inc.status;
+ if(inc.panelStatus)o.panelStatus=inc.panelStatus;
+ if(inc.tracking!==undefined&&(inc.tracking!==''||terminal
+   ||incEff==='delivered'||incEff==='completed'))o.tracking=inc.tracking;
+ if(inc.courier!==undefined&&inc.courier!=='')o.courier=inc.courier;
+ if(inc.tracking_url!==undefined&&inc.tracking_url!=='')o.tracking_url=inc.tracking_url;
+ if(inc.stage_dates)o.stage_dates=inc.stage_dates;
+ if(inc.history)o.history=inc.history;
+ if(inc.total)o.total=inc.total;
+}
 /* Courier ki asal tracking website, number URL mein dala hua
    (2026-12-17 user order). PostEx number URL se khud bhar leta
    hai (?cn=). TCS/Leopards par number URL mein jata hai, website
@@ -262,7 +310,10 @@ function moRefreshStatuses(){
   moFetchOrder(o,ph).then(function(j){
     if(j&&j.status){
       var before=[o.status,o.total,o.courier,o.tracking,o.tracking_url,o.panelStatus].join('|');
-      o.status=j.status;if(j.total)o.total=j.total;o.courier=j.courier||'';o.tracking=j.tracking||'';o.tracking_url=j.tracking_url||'';o.panelStatus=j.panel_status||j.display_status||j.panelStatus||'';
+      moApplyIncoming(o,{status:j.status,total:j.total,courier:j.courier||'',
+       tracking:j.tracking||'',tracking_url:j.tracking_url||'',
+       panelStatus:j.panel_status||j.display_status||j.panelStatus||'',
+       stage_dates:j.stage_dates||j.stageDates,history:j.history});
       if(j.customer||j.customer_name||j.address){o.customer=moCustomer({customer:j.customer||{},customerName:j.customer_name||'',phone:j.phone||o.phone,alternate:(o.customer&&o.customer.alternate)||j.alternate||'',address:j.address||'',area:j.area||'',city:j.city||''});if(!o.customer.name&&j.customer_name)o.customer.name=j.customer_name}
       if([o.status,o.total,o.courier,o.tracking,o.tracking_url,o.panelStatus].join('|')!==before)changed=true;
       try{localStorage.setItem('safa-my-orders-v1',JSON.stringify(orders))}catch(e){}}
@@ -312,17 +363,19 @@ function moMergeBackend(list){
    orders.push({number:num,total:Number(b.total)||0,method:b.method||'',phone:b.phone||(cust&&cust.phone)||'',
     customer:cust,items:moFillItemImages(Array.isArray(b.items)?b.items:[]),date:b.date||'',
     status:b.status||'',tracking:b.tracking||'',courier:b.courier||'',tracking_url:b.tracking_url||'',
-    panelStatus:b.panel_status||b.display_status||''});
+    panelStatus:b.panel_status||b.display_status||'',
+    stage_dates:b.stage_dates||b.stageDates,history:b.history});
    changed=true;return;
   }
   var before=[ex.status,ex.total,ex.method,ex.date,ex.tracking,ex.courier,ex.panelStatus,
     JSON.stringify(ex.items||[]),JSON.stringify(ex.customer||{})].join('|');
-  if(b.status)ex.status=b.status;
-  if(b.total)ex.total=Number(b.total)||ex.total;
   if(b.method)ex.method=b.method;
   if(b.date)ex.date=b.date;
-  ex.tracking=b.tracking||'';ex.courier=b.courier||'';ex.tracking_url=b.tracking_url||'';
-  ex.panelStatus=b.panel_status||b.display_status||'';
+  moApplyIncoming(ex,{status:b.status||'',total:Number(b.total)||0,
+   courier:b.courier||'',tracking:b.tracking||'',
+   tracking_url:b.tracking_url||'',
+   panelStatus:b.panel_status||b.display_status||'',
+   stage_dates:b.stage_dates||b.stageDates,history:b.history});
   if(Array.isArray(b.items)&&b.items.length)ex.items=moFillItemImages(b.items);
   if(cust&&(cust.name||cust.phone||cust.address))ex.customer=moCustomer({customer:cust,phone:b.phone||ex.phone});
   if([ex.status,ex.total,ex.method,ex.date,ex.tracking,ex.courier,ex.panelStatus,
