@@ -607,3 +607,18 @@ main.checkout-container #paymentCard.mkz-payment-sticky,main.checkout-container 
 @media(min-width:761px){
  .bottom-bar #bottomAction{width:202px!important;min-width:202px!important;max-width:202px!important;flex:0 0 202px!important}
 }
+
+/* Checkout button Continue to Confirm, text Pay Now jitna bara
+   (user order 2026-12-17): PC text 14 se 18px Pay Now barabar,
+   chaudi text ke hisaab se khud banti hai (padding 27 dono taraf,
+   golai 25.5 ke baad seedhi jagah takreeban 2.5px), text kata
+   nahi. Unchai 51, right/neeche jagah waisi hi.
+   Mobile text 13px waisa hi, sirf chaudi text ke hisaab se
+   (padding 26.5, golai 24 ke baad seedhi jagah 2.5px), unchai
+   48 aur jagah waisi hi. Bag/final button nahi chhera. */
+@media(min-width:761px){
+ .bottom-bar #bottomAction{width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;padding:0 27px!important;font-size:18px!important;white-space:nowrap!important}
+}
+@media(max-width:760px){
+ body .bottom-bar .bottom-controls #bottomAction{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0 26.5px!important;white-space:nowrap!important}
+}
