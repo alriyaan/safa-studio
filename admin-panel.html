@@ -3227,23 +3227,46 @@ function syncOrderToBackend(o,fields,fromQueue){
   syncQueueWrite(q);
  };
  var postTo=function(id){
+  /* Panel naam pehle: backend ka status map panel naam
+     (Processing/Shipped) qabool karta hai. Woo naam
+     (processing/shipped) backend khamoshi se ignore karke
+     ok bhej sakta hai, status badalta hi nahi, aur panel
+     jhooti kamyabi par queue saaf kar deta tha. Isi liye
+     #1272 refresh/login ke baad bhi aage nahi gaya.
+     Har POST ke baad GET se asal status verify karo, sirf
+     ok par kabhi bharosa nahi. */
   var tries=[
-   syncMinimalPayload(o,wcStatusName(o.status)),
    syncMinimalPayload(o,o.status),
    syncPayload(o,o.status),
+   syncMinimalPayload(o,wcStatusName(o.status)),
    syncPayload(o,wcStatusName(o.status))
   ];
+  var verifyNow=function(){
+   /* GET kabhi internal id se, kabhi display number se milta hai,
+      dono se verify karo */
+   var one=function(x){
+    return panelFetch('/orders/'+x).then(function(data){
+     var row=orderRowOf(data);
+     return row?panelStatusName(row.status):'';
+    },function(){return '';});
+   };
+   return one(id).then(function(now){
+    if(now||String(o.id)===String(id))return now;
+    return one(o.id);
+   });
+  };
   var attempt=function(i){
    if(i>=tries.length)return Promise.reject(lastErr||new Error('Backend se jawab nahi aaya'));
    return panelFetch('/orders/'+id+'/status',{method:'POST',body:tries[i]})
    .then(function(data){
     var row=orderRowOf(data);
     var got=row?panelStatusName(row.status):'';
-    if(got&&got!==o.status){
-     lastErr=new Error('Backend par status abhi '+got+' hai');
+    if(got===o.status)return data;
+    return verifyNow().then(function(now){
+     if(now===o.status)return data;
+     lastErr=new Error('Backend par status abhi '+(now||got||'purana')+' hai');
      return attempt(i+1);
-    }
-    return data;
+    });
    },function(err){
     lastErr=err;
     if(err&&(err.network||err.status===401||err.status===403||err.status===404))
@@ -3262,19 +3285,44 @@ function syncOrderToBackend(o,fields,fromQueue){
    if(num!==null&&String(num)!==String(o.id)){
     var e=new Error('Order nahi mila');e.status=404;throw e;
    }
-   return id;
+   /* jawab mein asal internal wcId mile to wohi sab se pehle
+      try karo: kuch backend GET display number se order
+      dhoondte hain lekin status internal id par lete hain */
+   var ids=[];
+   if(row&&row.wcId)ids.push(row.wcId);
+   if(row&&row.wc_id)ids.push(row.wc_id);
+   ids.push(id);
+   return ids;
   });
  };
+ var tryIds=function(ids){
+  var seen={},list=[];
+  ids.forEach(function(x){
+   if(x===undefined||x===null||x==='')return;
+   if(seen[String(x)])return;seen[String(x)]=1;list.push(x);
+  });
+  var go=function(i){
+   if(i>=list.length)return Promise.reject(lastErr||new Error('Order nahi mila'));
+   return postTo(list[i]).then(function(d){o.wcId=list[i];return d;},
+   function(err){
+    lastErr=err;
+    if(err&&err.status===404&&i+1<list.length)return go(i+1);
+    throw err;
+   });
+  };
+  return go(0);
+ };
  var firstId=o.wcId||o.id;
- verifyId(firstId).then(function(id){return postTo(id);},function(err){
+ verifyId(firstId).then(function(ids){
+  if(String(o.id)!==String(firstId))ids.push(o.id);
+  return tryIds(ids);
+ },function(err){
   lastErr=err;
   if(err&&(err.network||err.status===401||err.status===403))throw err;
   if(String(o.id)===String(firstId))throw err;
-  /* wcId se order nahi mila: display number wali id verify karke dekho */
-  return verifyId(o.id).then(function(id){
-   o.wcId=id;
-   return postTo(id);
-  });
+  /* wcId se order nahi mila: display number wali id verify karke dekho,
+     jawab wala wcId bhi candidate hoga */
+  return verifyId(o.id).then(function(ids){return tryIds(ids);});
  }).then(function(){done(true);},function(err){lastErr=err||lastErr;done(false);});
 }
 function flushSyncQueue(){
@@ -3700,6 +3748,7 @@ function enterPanel(me){
  if(me.role==='owner'&&tab==='users')tab='orders';
  applyView();
  var jobs=[];
+ flushSyncQueue();
  if(me.role==='owner'||me.role==='orders')jobs.push(loadBackendOrders());
  if(me.role==='owner'||me.role==='products')jobs.push(loadBackendProducts());
  return Promise.all(jobs);
