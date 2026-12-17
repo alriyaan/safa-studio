@@ -210,7 +210,9 @@ render();
 orders.forEach(function(o){
  var ph=o.phone||(o.customer&&o.customer.phone)||'';
  if(!o.number||!ph)return;
- fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id='+encodeURIComponent(o.number)+'&phone='+encodeURIComponent(ph))
+ /* Har dafa backend se fresh status, browser ki purani copy
+    status ko daba na sake (2026-12-18 user report). */
+ fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id='+encodeURIComponent(o.number)+'&phone='+encodeURIComponent(ph)+'&_='+Date.now(),{cache:'no-store'})
  .then(function(r){return r.ok?r.json():null}).then(function(j){
    if(j&&j.status){o.status=j.status;if(j.total)o.total=j.total;o.courier=j.courier||'';o.tracking=j.tracking||'';o.tracking_url=j.tracking_url||'';o.panelStatus=j.panel_status||j.display_status||j.panelStatus||'';if(j.customer||j.customer_name||j.address){o.customer=moCustomer({customer:j.customer||{},customerName:j.customer_name||'',phone:j.phone||o.phone,address:j.address||'',area:j.area||'',city:j.city||''});if(!o.customer.name&&j.customer_name)o.customer.name=j.customer_name}
      try{localStorage.setItem('safa-my-orders-v1',JSON.stringify(orders))}catch(e){}

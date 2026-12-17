@@ -3406,13 +3406,16 @@ function statusOfRow(row){
     ya history ka aakhri status Shipped ho to panel Shipped hi
     samjhe, warna verify har dafa fail aur bell error rehta. */
  if(st==='Processing'||st==='New'){
-  if(panelStatusName(row.display_status)==='Shipped')return 'Shipped';
-  if(rowTracking(row))return 'Shipped';
+  var ds=panelStatusName(row.display_status)||panelStatusName(row.panel_status);
+  if(ds==='Shipped'||ds==='In Transit')return ds;
+  var trk=String(rowTracking(row)||'').trim().toUpperCase();
+  if(trk==='SAFA-IN-TRANSIT')return 'In Transit';
+  if(trk)return 'Shipped';
   var h=row.history;
   if(Array.isArray(h)){
    for(var i=h.length-1;i>=0;i--){
     if(h[i]&&h[i].kind==='status'){
-     if(h[i].a==='Shipped')return 'Shipped';
+     if(h[i].a==='Shipped'||h[i].a==='In Transit')return h[i].a;
      break;
     }
    }
@@ -3505,20 +3508,39 @@ function syncOrderToBackend(o,fields,fromQueue){
   return panelFetch('/orders/'+id+'/status',
    {method:'POST',body:payloadFor(tries[tryIdx])})
   .then(function(data){
-   var got=statusOfRow(orderRowOf(data));
-   if(got===o.status){o.wcId=id;return data;}
-   return verifyNow().then(function(now){
-    if(now===o.status){o.wcId=id;return data;}
-    /* Shipped backend par Processing + tracking hai. POST ok
-       aaya (bad_status nahi) aur list mein Processing hai to
-       yehi asal kamyabi hai, tracking customer ko Shipped
-       dikhayegi. Baghair tracking force-ship par bhi yehi. */
-    if(o.status==='Shipped'&&(now==='Processing'||got==='Processing')){
+   /* Asal wajah (2026-12-18, user report): backend status handler
+      sirf Woo status badalta hai, tracking/courier nishan save hi
+      nahi karta. Isi liye Ship ke baad backend processing + khaali
+      tracking rehta tha aur My Orders par Shipped kabhi nahi aata
+      tha, panel jhooti kamyabi maan kar queue saaf kar deta tha.
+      Ab nishan alag meta route se bhejte hain (Safa shipped marker
+      snippet) aur kamyabi sirf tab jab nishan asal mein save ho. */
+   var metaBody=JSON.stringify({
+    panel_status:o.status,courier:o.courier||'',
+    tracking:shipMarkerTracking(o),real_tracking:o.track||'',
+    cancel_reason:o.cancelReason||'',
+    stage_dates:stageDatesPayload(o),history:o.history||[]});
+   return panelFetch('/orders/'+id+'/meta',
+    {method:'POST',body:metaBody}).then(function(m){
+    var wantTrk=shipMarkerTracking(o);
+    if(m&&String(m.tracking||'')===String(wantTrk||'')){
      o.wcId=id;return data;
     }
-    lastErr=new Error('Backend par status abhi "'+(now||got||'purana')
-     +'" hai, "'+o.status+'" nahi hua (id '+id+', status naam "'
-     +tries[tryIdx]+'")');
+    return verifyNow().then(function(now){
+     if(now===o.status){o.wcId=id;return data;}
+     lastErr=new Error('Shipped ka nishan backend par save nahi hua'
+      +' (id '+id+'), customer ko Shipped nahi dikhega');
+     return attempt(idIdx,tryIdx+1);
+    });
+   },function(merr){
+    if(merr&&(merr.network||merr.status===401||merr.status===403))throw merr;
+    if(merr&&merr.status===404){
+     lastErr=new Error('Backend par shipped nishan wala hissa abhi'
+      +' nahi laga (Safa shipped marker snippet), is liye Shipped'
+      +' customer tak nahi pohanch raha');
+     throw lastErr;
+    }
+    lastErr=merr;
     return attempt(idIdx,tryIdx+1);
    });
   },function(err){
@@ -3787,7 +3809,7 @@ function loadBackendOrdersOnce(){
    if(o.status==='Processing'&&Array.isArray(o.history)){
     for(var hi=o.history.length-1;hi>=0;hi--){
      if(o.history[hi]&&o.history[hi].kind==='status'){
-      if(o.history[hi].a==='Shipped')o.status='Shipped';
+      if(o.history[hi].a==='Shipped'||o.history[hi].a==='In Transit')o.status=o.history[hi].a;
       break;
      }
     }

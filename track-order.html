@@ -90,7 +90,7 @@ document.getElementById('trackForm').addEventListener('submit', async function (
   title.textContent = 'Checking your order…';
   body.textContent = 'One moment please.';
   try {
-    var response = await fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id=' + encodeURIComponent(orderId) + '&phone=' + encodeURIComponent(phone));
+    var response = await fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/track?order_id=' + encodeURIComponent(orderId) + '&phone=' + encodeURIComponent(phone) + '&_=' + Date.now(), { cache: 'no-store' });
     if (response.status === 404) {
       reset();
       heading.textContent = 'Order not found';
