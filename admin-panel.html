@@ -37,7 +37,7 @@ header{border-bottom:1px solid #f3e7de;position:relative;z-index:80;background:#
 .headright{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .roleswitch,.langswitch{display:flex;gap:6px;background:#FAF7F4;border:2px solid #ecd9ca;border-radius:24px;padding:4px}
 .roleswitch button,.langswitch button{border:0;background:transparent;padding:8px 4px;border-radius:20px;font-weight:bold;color:#3B0B14;cursor:pointer;font-size:13px;height:44px;white-space:nowrap;text-align:center}
-.langswitch button{width:118px;flex:none}
+.langswitch button{width:auto;flex:none;padding:8px 16px}
 .roleswitch button{width:132px;flex:none}
 .roleswitch button.on{background:#3B0B14;color:#fff}
 .langswitch{border-color:#D89C7E;background:#fff8f4}
@@ -799,6 +799,10 @@ a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2p
  #orderCards .card.profitcard{height:62px;min-height:0}
  #orderCards .card.profitcard div{font-size:20px}
 }
+#syncBar{background:#fdf0ec;border-bottom:2px solid #e8b4a0;color:#7a1f12;padding:8px 14px;font-size:13px;line-height:1.45}
+#syncBar .syncrow{max-width:1280px;margin:0 auto}
+#syncBar b{color:#5c1408}
+@media(max-width:800px){#syncBar{padding:7px 12px;font-size:12.5px}}
 </style></head><body>
 <div id="loginOverlay">
 <div class="logincard">
@@ -816,7 +820,7 @@ a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2p
 <div class="headright">
 <div class="langswitch" id="langSwitch" role="group" aria-label="Language">
 <button data-lang="en" class="on">English</button>
-<button data-lang="ur">Roman Urdu</button>
+<button data-lang="ur">Urdu</button>
 </div>
 <div class="myacct hidden" id="myAcct">
 <button id="myAcctBtn" aria-label="My Account" title="My Account"><span id="myAcctInitial">S</span></button>
@@ -830,6 +834,7 @@ a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2p
 <input type="file" id="myAcctFile" accept="image/*" class="hidden">
 </div>
 </div></div></header>
+<div id="syncBar" class="hidden" role="alert"></div>
 <main>
 
 <div class="big" id="bigTabs">
@@ -946,7 +951,7 @@ a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2p
 </div>
 <p id="setMsg" class="hidden" style="margin-top:12px;font-weight:600"></p>
 <p style="margin-top:22px">Panel ki language chuno.</p>
-<div class="langswitch" id="settingsLang"><button data-lang="en">English</button><button data-lang="ur">Roman Urdu</button></div>
+<div class="langswitch" id="settingsLang"><button data-lang="en">English</button><button data-lang="ur">Urdu</button></div>
 </div></section>
 </main><div id="mobileDetail" class="hidden" role="dialog" aria-modal="true"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -3197,12 +3202,57 @@ function syncErrorText(o,err){
  if(err&&err.network)return head+'Internet check karo.';
  if(err&&(err.status===401||err.status===403))
   return head+'Login khatam ho gaya lagta hai, dobara login karo.';
- if(err&&err.status===404)
-  return head+'Backend par ye order nahi mila ('+(err.message||'404')+').';
  if(err&&err.message)
-  return head+'Backend ne kaha: '+err.message+(err.status?' ('+err.status+')':'');
+  return head+'Wajah: '+err.message
+   +(err.code?' ['+err.code+']':'')+(err.status?' ('+err.status+')':'');
  return head+'Backend se jawab nahi aaya.';
 }
+/* Notification bar (2026-12-17 user order): jin orders ka status
+   backend tak nahi pohanchay un ka error panel ke upar order number
+   ke saath show ho, saare ek saath. Error khatam to bar se hat
+   jaye, koi error na ho to bar hi ghayab. Wajah mein backend ka
+   asal error code/message lazmi, taake screenshot se wajah pakri
+   ja sake. */
+function renderSyncBar(){
+ var bar=document.getElementById('syncBar');
+ if(!bar)return;
+ var q=syncQueueRead();
+ if(!q.length){bar.classList.add('hidden');bar.innerHTML='';return;}
+ bar.innerHTML=q.map(function(x){
+  var why=x.lastError||'Backend se jawab nahi aaya';
+  var code=x.lastCode?' ['+x.lastCode+']':'';
+  var http=x.lastStatus?' ('+x.lastStatus+')':'';
+  return '<div class="syncrow">⚠ <b>Order #'+x.number+'</b> ka status "'
+   +(x.status||'')+'" backend tak nahi gaya. Wajah: '
+   +String(why).replace(/</g,'&lt;')+code+http
+   +'. Dobara try khud hoga.</div>';
+ }).join('');
+ bar.classList.remove('hidden');
+}
+function statusOfRow(row){
+ if(!row)return '';
+ var v=row.status;
+ if(v&&typeof v==='object')v=v.slug||v.name||v.label||v.value||'';
+ return panelStatusName(v)||panelStatusName(row.panel_status)
+  ||panelStatusName(row.wc_status)||panelStatusName(row.new_status)||'';
+}
+/* Asal wajah jo pichli do fixes mein reh gayi (2026-12-17 raat):
+   panel POST se pehle GET /orders/{id} se id verify karta tha.
+   Wo single-order jawab ki shakal panel ke andazay se alag ho
+   (number field mein internal id, ya wcId par 404) to panel khud
+   hi ruk jata tha, status POST hota hi nahi tha, aur banner wahi
+   "backend tak nahi gaya" aa jata tha. Ab:
+   - koi pre-verify rukawat nahi, seedha POST, pehle wcId phir
+     display number.
+   - payload mein status ke saaray naam ek saath (panel naam,
+     Woo naam, panel_status, wc_status), backend jis naam ko
+     parhta hai wohi mil jayega; status field pehle panel naam
+     phir Woo naam, dono try.
+   - verify orders LIST se, jis ki shakal panel pehle hi sahi
+     parhta hai (orders screen par dikhte hain), single-order
+     jawab ke andazay par nahi.
+   - fail ho to asal error code/message queue mein save aur
+     notification bar mein show, khamoshi kabhi nahi. */
 function syncOrderToBackend(o,fields,fromQueue){
  var key=String(o.wcId||o.id);
  if(syncInFlight[key]===fields)return;
@@ -3221,109 +3271,68 @@ function syncOrderToBackend(o,fields,fromQueue){
     cancelReason:o.cancelReason||'',cancelCustomerMsg:o.cancelCustomerMsg||'',
     checks:o.checks||{},history:o.history||[],at:Date.now(),
     lastError:lastErr?String(lastErr.message||lastErr):'',
+    lastCode:(lastErr&&lastErr.code)||'',
     lastStatus:(lastErr&&lastErr.status)||0});
    showToast(syncErrorText(o,lastErr));
   }
   syncQueueWrite(q);
+  renderSyncBar();
  };
- var postTo=function(id){
-  /* Panel naam pehle: backend ka status map panel naam
-     (Processing/Shipped) qabool karta hai. Woo naam
-     (processing/shipped) backend khamoshi se ignore karke
-     ok bhej sakta hai, status badalta hi nahi, aur panel
-     jhooti kamyabi par queue saaf kar deta tha. Isi liye
-     #1272 refresh/login ke baad bhi aage nahi gaya.
-     Har POST ke baad GET se asal status verify karo, sirf
-     ok par kabhi bharosa nahi. */
-  var tries=[
-   syncMinimalPayload(o,o.status),
-   syncPayload(o,o.status),
-   syncMinimalPayload(o,wcStatusName(o.status)),
-   syncPayload(o,wcStatusName(o.status))
-  ];
-  var verifyNow=function(){
-   /* GET kabhi internal id se, kabhi display number se milta hai,
-      dono se verify karo */
-   var one=function(x){
-    return panelFetch('/orders/'+x).then(function(data){
-     var row=orderRowOf(data);
-     return row?panelStatusName(row.status):'';
-    },function(){return '';});
-   };
-   return one(id).then(function(now){
-    if(now||String(o.id)===String(id))return now;
-    return one(o.id);
-   });
-  };
-  var attempt=function(i){
-   if(i>=tries.length)return Promise.reject(lastErr||new Error('Backend se jawab nahi aaya'));
-   return panelFetch('/orders/'+id+'/status',{method:'POST',body:tries[i]})
-   .then(function(data){
-    var row=orderRowOf(data);
-    var got=row?panelStatusName(row.status):'';
-    if(got===o.status)return data;
-    return verifyNow().then(function(now){
-     if(now===o.status)return data;
-     lastErr=new Error('Backend par status abhi '+(now||got||'purana')+' hai');
-     return attempt(i+1);
-    });
-   },function(err){
-    lastErr=err;
-    if(err&&(err.network||err.status===401||err.status===403||err.status===404))
-     throw err;
-    return attempt(i+1);
-   });
-  };
-  return attempt(0);
+ var payloadFor=function(statusValue){
+  return JSON.stringify({
+   status:statusValue,panel_status:o.status,wc_status:wcStatusName(o.status),
+   new_status:statusValue,
+   courier:o.courier||'',courier_name:o.courier||'',
+   tracking:o.track||'',tracking_number:o.track||'',
+   cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
+   cancelCustomerMsg:o.cancelCustomerMsg||'',
+   checks:o.checks||{},history:o.history||[]
+  });
  };
- var verifyId=function(id){
-  return panelFetch('/orders/'+id).then(function(data){
-   var row=orderRowOf(data);
-   var num=orderRowNumber(row);
-   /* number mile aur display number se alag ho to ye kisi aur
-      order ki id hai, is par status kabhi na bhejo */
-   if(num!==null&&String(num)!==String(o.id)){
-    var e=new Error('Order nahi mila');e.status=404;throw e;
+ var verifyNow=function(){
+  return panelFetch('/orders').then(function(data){
+   var rows=(data&&data.orders)||[];
+   for(var i=0;i<rows.length;i++){
+    var r=rows[i]||{};
+    var num=orderRowNumber(r);
+    var rid=r.wcId||r.wc_id||r.order_id||r.id;
+    if(String(num)===String(o.id)||String(rid)===String(o.wcId||o.id))
+     return statusOfRow(r);
    }
-   /* jawab mein asal internal wcId mile to wohi sab se pehle
-      try karo: kuch backend GET display number se order
-      dhoondte hain lekin status internal id par lete hain */
-   var ids=[];
-   if(row&&row.wcId)ids.push(row.wcId);
-   if(row&&row.wc_id)ids.push(row.wc_id);
-   ids.push(id);
-   return ids;
-  });
+   return '';
+  },function(){return '';});
  };
- var tryIds=function(ids){
-  var seen={},list=[];
-  ids.forEach(function(x){
-   if(x===undefined||x===null||x==='')return;
-   if(seen[String(x)])return;seen[String(x)]=1;list.push(x);
-  });
-  var go=function(i){
-   if(i>=list.length)return Promise.reject(lastErr||new Error('Order nahi mila'));
-   return postTo(list[i]).then(function(d){o.wcId=list[i];return d;},
-   function(err){
-    lastErr=err;
-    if(err&&err.status===404&&i+1<list.length)return go(i+1);
-    throw err;
+ var ids=[];
+ [o.wcId,o.id].forEach(function(x){
+  if(x===undefined||x===null||x==='')return;
+  if(ids.map(String).indexOf(String(x))<0)ids.push(x);
+ });
+ var tries=[o.status,wcStatusName(o.status)];
+ var attempt=function(idIdx,tryIdx){
+  if(idIdx>=ids.length)
+   return Promise.reject(lastErr||new Error('Backend se jawab nahi aaya'));
+  if(tryIdx>=tries.length)return attempt(idIdx+1,0);
+  var id=ids[idIdx];
+  return panelFetch('/orders/'+id+'/status',
+   {method:'POST',body:payloadFor(tries[tryIdx])})
+  .then(function(data){
+   var got=statusOfRow(orderRowOf(data));
+   if(got===o.status){o.wcId=id;return data;}
+   return verifyNow().then(function(now){
+    if(now===o.status){o.wcId=id;return data;}
+    lastErr=new Error('Backend par status abhi "'+(now||got||'purana')
+     +'" hai, "'+o.status+'" nahi hua (id '+id+', status naam "'
+     +tries[tryIdx]+'")');
+    return attempt(idIdx,tryIdx+1);
    });
-  };
-  return go(0);
+  },function(err){
+   lastErr=err;
+   if(err&&(err.network||err.status===401||err.status===403))throw err;
+   return attempt(idIdx,tryIdx+1);
+  });
  };
- var firstId=o.wcId||o.id;
- verifyId(firstId).then(function(ids){
-  if(String(o.id)!==String(firstId))ids.push(o.id);
-  return tryIds(ids);
- },function(err){
-  lastErr=err;
-  if(err&&(err.network||err.status===401||err.status===403))throw err;
-  if(String(o.id)===String(firstId))throw err;
-  /* wcId se order nahi mila: display number wali id verify karke dekho,
-     jawab wala wcId bhi candidate hoga */
-  return verifyId(o.id).then(function(ids){return tryIds(ids);});
- }).then(function(){done(true);},function(err){lastErr=err||lastErr;done(false);});
+ attempt(0,0).then(function(){done(true);},
+  function(err){lastErr=err||lastErr;done(false);});
 }
 function flushSyncQueue(){
  if(!panelToken||!panelRole)return;
@@ -3348,6 +3357,7 @@ function flushSyncQueue(){
  });
 }
 window.addEventListener('online',function(){flushSyncQueue();});
+renderSyncBar();
 document.addEventListener('visibilitychange',function(){
  if(!document.hidden)flushSyncQueue();
 });
