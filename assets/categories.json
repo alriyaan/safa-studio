@@ -25,13 +25,13 @@
     "slug": "beauty-products"
   },
   {
-    "id": "nails",
-    "name": "Nails & Accessories",
-    "slug": "nails-accessories"
-  },
-  {
     "id": "fashion",
     "name": "Fashion Accessories",
     "slug": "fashion-accessories"
+  },
+  {
+    "id": "nails",
+    "name": "Nails & Accessories",
+    "slug": "nails-accessories"
   }
 ]
