@@ -18,7 +18,7 @@ if(type==='back_forward'){var y=0;try{y=parseFloat(sessionStorage.getItem(key))|
 if(type!=='reload'&&location.hash&&location.hash.length>1)return;
 apply(0);
 }catch(e){}})();
-</script><meta name="safa-page-version" content="20261218-status-live1"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Track your order — Safa Studio</title><style>
+</script><meta name="safa-page-version" content="20261218-ship-shipped-antar1"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Track your order — Safa Studio</title><style>
 :root{--wine:#3B0B14;--copper:#9c573e;--muted:#796a63;--paper:#FAF7F4;--border:#e9dcd2}*{box-sizing:border-box}body{margin:0;color:#332d2a;background:var(--paper);font:15px/1.45 Arial,sans-serif}.wrap{max-width:1220px;margin:auto}.top{height:77px;border-bottom:1px solid var(--border);background:#fffdf9}.top .wrap{height:100%;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}.logo{width:85px;height:65px;object-fit:contain;object-position:left}.toplabel{text-align:center;color:#7b6d67;font-size:11px;font-weight:bold;letter-spacing:.16em}.toplabel i{font-style:normal;color:var(--copper);margin:0 12px}.home{text-align:right;font-size:13px;color:var(--wine);text-decoration:underline;text-underline-offset:4px}
 .hero{height:238px;overflow:hidden;position:relative;background:linear-gradient(108deg,#fbf0e5,#f0d8ca 52%,#e4c2b7);padding:46px 10.2%;isolation:isolate}.hero:before,.hero:after{content:'';position:absolute;z-index:-1;border-radius:50%}.hero:before{width:370px;height:370px;top:-236px;left:0;background:radial-gradient(circle at 65% 65%,#f7e6d7,#D89C7E 58%,#a25f4e)}.hero:after{width:370px;height:370px;right:-18px;top:-218px;background:radial-gradient(circle at 35% 35%,#f7e9df,#D89C7E 39%,#6b1828)}.eyebrow{font-size:10px;letter-spacing:.19em;font-weight:700;color:var(--copper)}h1{margin:13px 0 8px;color:var(--wine);font:400 55px/.96 Georgia,serif;letter-spacing:-.035em}h1 em{color:#9b573f;font-weight:400}.hero p{color:#5f4a43;margin:12px 0 0}.hero-badge{position:absolute;right:12%;top:85px;width:150px;height:150px;border:1px solid rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--wine);transform:rotate(-10deg);font:italic 19px/1.25 Georgia,serif;background:#f8eae4aa}.hero-badge span{font:700 8px/1.2 Arial;letter-spacing:.18em;display:block;margin-bottom:8px;color:#995c48}
 .content{padding:28px 0 54px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}.card{background:white;border:1px solid var(--border);border-radius:17px;box-shadow:0 5px 18px rgba(72,45,31,.045)}.form{padding:26px 28px;display:flex;flex-direction:column}.form form{width:100%}.form .help{margin-top:22px}.form h2{font:400 27px/1.15 Georgia;margin:0 0 9px;color:var(--wine)}.intro{color:#756d68;line-height:1.55;margin:0 0 26px;font-size:14px}.field{display:block;margin:0 0 18px;font-size:13px;font-weight:700;color:#3c474d}.field span{color:#bb6e5b}.field input{display:block;margin-top:8px;width:100%;height:47px;border:1px solid #dce3e4;border-radius:10px;background:#fcfefe;padding:0 12px;color:#38454a;font:14px Arial}.field input::placeholder{color:#929c9e}.form button{cursor:pointer;margin-top:3px;width:100%;height:50px;border:0;border-radius:30px;color:white;background:#631525;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.help{margin-top:22px;padding-top:18px;border-top:1px solid #eee6e1;color:#77706c;font-size:13px;line-height:1.55}.help a{color:var(--wine);text-decoration:underline;text-underline-offset:3px}.form .note{font-size:12px;margin:-8px 0 21px;color:#8c817c;line-height:1.5}
@@ -144,8 +144,24 @@ async function safaTrackRun(silent) {
          history/asal tracking usay daba nahi sakta, peeche
          Processing/New par bhi nahi. History/stage-date
          Delivered sirf baghair panel_status walay order par. */
+      /* History ka aakhri faisla sab se upar (2026-12-18 antar
+         fix): Ship+tracking par backend In Transit bana deta tha
+         aur panel_status processing website ko Ship dikhane nahi
+         deta tha, history Shipped thi. Manual In Transit par
+         history bhi In Transit, moveback par wahi stage. */
+      var _histStage = '';
+      if (Array.isArray(order.history)) {
+        for (var _hj = order.history.length - 1; _hj >= 0; _hj--) {
+          var _he2 = order.history[_hj];
+          if (_he2 && _he2.kind === 'moveback' && _he2.b) { _histStage = String(_he2.b).toLowerCase().replace(/[ _]+/g, '-'); break; }
+          if (_he2 && _he2.kind === 'status' && _he2.a) { _histStage = String(_he2.a).toLowerCase().replace(/[ _]+/g, '-'); break; }
+        }
+      }
       if (_ps === 'cancelled') order.status = 'cancelled';
       else if (_ps === 'delivered' || _ps === 'completed') order.status = 'delivered';
+      else if (_histStage) order.status = (_histStage === 'new' ? 'pending' : _histStage);
+      else if (_mk === 'SAFA-IN-TRANSIT') order.status = 'in-transit';
+      else if (_mk === 'SAFA-SHIPPED') order.status = 'shipped';
       else if (_ps === 'processing') order.status = 'processing';
       else if (_ps === 'new' || _ps === 'pending' || _ps === 'on-hold') order.status = 'pending';
       else if (_ps === 'in-transit') order.status = 'in-transit';
@@ -307,7 +323,7 @@ async function safaTrackRun(silent) {
    purana status code chala raha tha. Har minute version check,
    naya mile to ek dafa khud reload, order/phone wapas bhar kar
    status khud fetch ho jata hai. */
-(function(){var VER='20261218-status-live1';
+(function(){var VER='20261218-ship-shipped-antar1';
  function check(){if(location.protocol.indexOf('http')!==0)return;
   fetch(location.pathname+'?_vcheck='+Date.now(),{cache:'no-store'})
   .then(function(r){return r.ok?r.text():'';})

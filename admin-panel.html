@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-intransit-9efcff-settings-backup1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-ship-shipped-antar1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-intransit-9efcff-settings-backup1';
+ var VER='2026-12-18-ship-shipped-antar1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -2213,8 +2213,16 @@ function stageDateLabel(o,s){
 }
 function stageDatesPayload(o){
  var map={'New':'placed','Processing':'processing','Shipped':'shipped','In Transit':'in_transit','Delivered':'delivered','Cancelled':'cancelled'};
+ var flow=['New','Processing','Shipped','In Transit','Delivered'];
+ var cur=(o.status==='Cancelled')?flow.length:flow.indexOf(o.status);
  var out={};
- Object.keys(map).forEach(function(s){var at=stageDateAt(o,s);if(at)out[map[s]]=at;});
+ /* Sirf current stage tak ki dates (2026-12-18 antar fix): purani
+    in_transit date Ship/Processing ke saath ja kar backend ko
+    In Transit samjha deti thi. History poori rehti hai. */
+ Object.keys(map).forEach(function(s){
+  if(s!=='Cancelled'&&flow.indexOf(s)>cur)return;
+  if(s==='Cancelled'&&o.status!=='Cancelled')return;
+  var at=stageDateAt(o,s);if(at)out[map[s]]=at;});
  return out;
 }
 function statusStripHtml(o,i){
@@ -2757,7 +2765,10 @@ function doShip(i,courier,track){
  o.reached=STATUS_FLOW.slice(0,3);o.status='Shipped';o.payCheck=false;checksOf(o).pay=true;
  if(orderFilter==='Processing')orderFilter='Shipped';
  addHist(o,'status','Shipped',o.courier||'',o.track||'');
- if(track)addHist(o,'tracking',o.courier||'',track);
+ /* Alag tracking event nahi (2026-12-18 antar fix): Shipped
+    event mein courier/tracking pehle hi hai, backend tracking
+    event ko In Transit samajh kar Ship ke baad khud agla stage
+    bana deta tha. */
  queueConfirmationEmail(o,'Shipped');
  closeReason();
  persistOrders();renderOrders();
@@ -3633,7 +3644,10 @@ function shipMarkerTracking(o){
     customer ko Shipped dikhega panel In Transit ke bawajood.
     Asal number payload ke courier_tracking_number mein jata hai. */
  if(o.status==='In Transit')return 'SAFA-IN-TRANSIT';
- if(o.track)return o.track;
+ /* Shipped par hamesha SAFA-SHIPPED nishan (2026-12-18 antar
+    fix): asal tracking jaane par backend usay In Transit bana
+    deta tha aur website panel_status processing dekh kar Ship
+    dikhati hi nahi thi. Asal number real_tracking mein jata hai. */
  if(o.status==='Shipped')return 'SAFA-SHIPPED';
  return '';
 }
@@ -3644,6 +3658,7 @@ function syncPayload(o,statusValue){
   new_status:statusValue,
   courier:o.courier||'',courier_name:o.courier||'',courierName:o.courier||'',
   tracking:trk,tracking_number:trk,track:trk,trackingNumber:trk,
+  real_tracking:o.track||'',courier_tracking_number:o.track||'',
   cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
   cancelCustomerMsg:o.cancelCustomerMsg||'',
   checks:o.checks||{},history:o.history||[],stage_dates:stageDatesPayload(o)
@@ -3785,6 +3800,19 @@ function statusOfRow(row){
     panel_status marker/history se upar, peeche Processing/New
     par bhi. Woo Delivered/Cancelled phir bhi sab se upar. */
  var ds=panelStatusName(row.display_status)||panelStatusName(row.panel_status);
+ /* History ka aakhri faisla panel_status se upar (2026-12-18
+    antar fix): backend Ship+tracking ko In Transit bana deta
+    tha jabke history ka aakhri status Shipped tha, aur
+    panel_status processing website ko Ship dikhane nahi deta
+    tha. Moveback bhi faisla hai, peeche Processing par purana
+    Shipped/In Transit wapas nahi aayega. */
+ if(st!=='Delivered'&&st!=='Cancelled'&&Array.isArray(row.history)){
+  for(var _hi2=row.history.length-1;_hi2>=0;_hi2--){
+   var _he=row.history[_hi2];
+   if(_he&&_he.kind==='moveback'&&_he.b)return _he.b;
+   if(_he&&_he.kind==='status'&&_he.a)return _he.a;
+  }
+ }
  if(ds&&st!=='Delivered'&&st!=='Cancelled')return ds;
  if(st==='Processing'||st==='New'){
   var h=row.history;
@@ -3855,6 +3883,7 @@ function syncOrderToBackend(o,fields,fromQueue){
    new_status:statusValue,
    courier:o.courier||'',courier_name:o.courier||'',courierName:o.courier||'',
    tracking:trk,tracking_number:trk,track:trk,trackingNumber:trk,
+  real_tracking:o.track||'',courier_tracking_number:o.track||'',
    cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
    cancelCustomerMsg:o.cancelCustomerMsg||'',
    checks:o.checks||{},history:o.history||[],stage_dates:stageDatesPayload(o)
@@ -4206,6 +4235,17 @@ function loadBackendOrdersOnce(){
    var _pds=panelStatusName(o.display_status)||panelStatusName(o.panel_status);
    var _explicitPanel=!!_pds&&o.status!=='Delivered'&&o.status!=='Cancelled';
    if(_explicitPanel)o.status=_pds;
+   /* History ka aakhri faisla backend display se upar (2026-12-18
+      antar fix): Ship ke baad backend In Transit dikha raha tha,
+      history Shipped thi. Manual In Transit par history bhi
+      In Transit hogi, moveback par wahi stage hoga. */
+   if(o.status!=='Delivered'&&o.status!=='Cancelled'&&Array.isArray(o.history)){
+    for(var _hh=o.history.length-1;_hh>=0;_hh--){
+     var _hev=o.history[_hh];
+     if(_hev&&_hev.kind==='moveback'&&_hev.b){o.status=_hev.b;break;}
+     if(_hev&&_hev.kind==='status'&&_hev.a){o.status=_hev.a;break;}
+    }
+   }
    else if(o.status==='Processing'||o.status==='New'){
     if(Array.isArray(o.history)){
      for(var _dhi=o.history.length-1;_dhi>=0;_dhi--){

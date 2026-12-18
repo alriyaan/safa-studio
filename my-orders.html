@@ -21,7 +21,7 @@ if(type!=='reload'&&location.hash&&location.hash.length>1)return;
 apply(0);
 }catch(e){}})();
 </script>
-<meta name="safa-page-version" content="20261218-status-live1"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="safa-page-version" content="20261218-ship-shipped-antar1"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Orders — Safa Studio</title>
 <link rel="icon" href="assets/safa-favicon.png?v=331">
 <style>
@@ -147,12 +147,24 @@ function moMarker(o){var t=String(o.tracking||'').trim().toUpperCase();
     1279: panel Processing, website In Transit dikha rahi thi). */
  if(ps==='cancelled')return 'cancelled';
  if(ps==='delivered'||ps==='completed')return 'delivered';
+ /* History ka aakhri faisla sab se upar (2026-12-18 antar fix):
+    Ship+tracking par backend In Transit bana deta tha aur
+    panel_status processing website ko Ship dikhane nahi deta
+    tha, jabke history ka aakhri status Shipped tha. Manual
+    In Transit par history bhi In Transit hogi, moveback
+    Processing par wahi hoga, purana stage wapas nahi aayega. */
+ var _h=Array.isArray(o.history)?o.history:[];
+ for(var _i=_h.length-1;_i>=0;_i--){
+  var _e=_h[_i];
+  if(_e&&_e.kind==='moveback'&&_e.b){var _mb=String(_e.b).toLowerCase().replace(/[ _]+/g,'-');return _mb==='new'?'pending':_mb;}
+  if(_e&&_e.kind==='status'&&_e.a){var _sa=String(_e.a).toLowerCase().replace(/[ _]+/g,'-');return _sa==='new'?'pending':_sa;}
+ }
+ if(t==='SAFA-IN-TRANSIT')return 'in-transit';
+ if(t==='SAFA-SHIPPED')return 'shipped';
  if(ps==='processing')return 'processing';
  if(ps==='new'||ps==='pending'||ps==='on-hold')return 'pending';
  if(ps==='in-transit')return 'in-transit';
  if(ps==='shipped')return 'shipped';
- if(t==='SAFA-IN-TRANSIT')return 'in-transit';
- if(t==='SAFA-SHIPPED')return 'shipped';
  return '';}
 function moRealTracking(o){var t=String(o.tracking||'').trim().toUpperCase();
  return (t==='SAFA-SHIPPED'||t==='SAFA-IN-TRANSIT')?'':String(o.tracking||'');}
@@ -452,7 +464,7 @@ window.addEventListener('pageshow',function(){moRefreshStatuses();moSyncFromBack
    status code purana chala raha tha, fix live honay ke baad bhi
    purana status dikhta raha. Har minute page ka version check,
    naya mile to ek dafa khud reload, tab/search/scroll wapas. */
-(function(){var VER='20261218-status-live1';
+(function(){var VER='20261218-ship-shipped-antar1';
  try{var rs=JSON.parse(sessionStorage.getItem('safa-mo-restore')||'null');
   if(rs){sessionStorage.removeItem('safa-mo-restore');
    if(rs.tab){var b=document.querySelector('.mo-tab[data-tab="'+rs.tab+'"]');if(b)b.click();}
