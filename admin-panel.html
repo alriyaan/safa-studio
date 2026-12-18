@@ -86,7 +86,7 @@ tr.detail td{background:#fff;border:2px solid #f3e7de;border-radius:22px;padding
 .shotlight img{max-width:min(94vw,520px);max-height:92vh;border-radius:18px;display:block}
 .shotlight .shotclose{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#3B0B14;font-size:22px;font-weight:bold;cursor:pointer}
 .status{padding:6px 14px;border-radius:16px;font-weight:bold;font-size:13px;display:inline-block;white-space:nowrap}
-.st-New{background:#dbeafe;color:#1d4ed8}.st-Processing{background:#fef3c7;color:#b45309}.st-Shipped{background:#ede9fe;color:#6d28d9}.st-Delivered,.st-Complete{background:#dcfce7;color:#15803d}.st-Cancelled{background:#fee2e2;color:#b91c1c}
+.st-New{background:#dbeafe;color:#1d4ed8}.st-Processing{background:#fef3c7;color:#b45309}.st-Shipped{background:#ede9fe;color:#6d28d9}.st-InTransit{background:#ccfbf1;color:#0f766e}.st-Delivered,.st-Complete{background:#dcfce7;color:#15803d}.st-Cancelled{background:#fee2e2;color:#b91c1c}
 .thumb{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:22px;flex:none}
 .thumb.big{width:150px;height:150px;border-radius:24px;font-size:56px}
 img.thumb{object-fit:cover;background:#FAF7F4}
@@ -597,6 +597,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .dactions .stbtn.reached.stbtn-New{background:#2563eb;border-color:#2563eb;color:#fff}
 .dactions .stbtn.reached.stbtn-Processing{background:#d97706;border-color:#d97706;color:#fff}
 .dactions .stbtn.reached.stbtn-Shipped{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.dactions .stbtn.reached.stbtn-InTransit{background:#0f766e;border-color:#0f766e;color:#fff}
 .dactions .stbtn.reached.stbtn-Delivered{background:#16a34a;border-color:#16a34a;color:#fff}
 .dactions .stbtn.reached.stbtn-Cancelled{background:#dc2626;border-color:#dc2626;color:#fff}
 .dactions .stbtn.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 10px rgba(59,11,20,.28)}
@@ -649,7 +650,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .histitem{position:relative;padding:9px 0 9px 34px}
 .histdot{position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:50%;background:#D89C7E;border:3px solid #FAF7F4;box-shadow:0 0 0 2px #ecd9ca}
 .histitem.st-New .histdot{background:#2563eb}.histitem.st-Processing .histdot{background:#d97706}
-.histitem.st-Shipped .histdot{background:#7c3aed}.histitem.st-Delivered .histdot{background:#16a34a}
+.histitem.st-Shipped .histdot{background:#7c3aed}.histitem.st-InTransit .histdot{background:#0f766e}.histitem.st-Delivered .histdot{background:#16a34a}
 .histitem.st-Cancelled .histdot{background:#dc2626}.histitem.note .histdot{background:#3B0B14}
 .histitem.moveback .histdot{background:#b45309}
 .histitem.check .histdot{background:#176b2e}.histitem.uncheck .histdot{background:#a08b7d}
@@ -665,6 +666,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .statusstrip-New{background:#eff6ff;border-color:#bfdbfe;border-left-color:#2563eb;color:#1e3a8a}
 .statusstrip-Processing{background:#fffbeb;border-color:#fde68a;border-left-color:#d97706;color:#92400e}
 .statusstrip-Shipped{background:#f5f3ff;border-color:#ddd6fe;border-left-color:#7c3aed;color:#4c1d95}
+.statusstrip-InTransit{background:#f0fdfa;border-color:#99f6e4;border-left-color:#0f766e;color:#134e4a}
 .statusstrip-Delivered{background:#f0fdf4;border-color:#bbf7d0;border-left-color:#16a34a;color:#14532d}
 .statusstrip-Cancelled{background:#fff5f5;border-color:#f3c2c2;border-left-color:#dc2626;color:#7f1d1d}
 .reasonlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:96;display:flex;align-items:center;justify-content:center;padding:18px}
@@ -763,7 +765,19 @@ html.has-session #loginOverlay{display:none!important}html.booting main,html.boo
 #orderCards .card.bottomcard>div{margin-top:4px!important}
 .ordcheck{width:24px;height:24px;accent-color:#3B0B14;cursor:pointer;flex:none;margin:0;vertical-align:middle}
 .deskcell .ordcheck{margin-right:8px}
-.btn.deleteorders{background:#dc2626;color:#fff;margin-left:auto}
+.btn.deleteorders{background:#dc2626;color:#fff}
+.ownertools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.ownertools .btn{margin-left:0;min-height:44px}
+.btn.markorders{background:#3B0B14;color:#fff}
+.btn.markorders.on{background:#0f766e}
+.btn.backuporders{background:#fff;color:#3B0B14;border:2px solid #D89C7E}
+.btn.deleteorders:disabled,.btn.backuporders:disabled{opacity:.45;cursor:not-allowed}
+.selcountpill{background:#3B0B14;color:#fff;border-radius:999px;padding:7px 12px;font-size:13px}
+.backuplist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.backuprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px solid #ecd9ca;border-radius:16px;padding:12px;background:#fff}
+.backuprow .grow{flex:1 1 220px;min-width:0}
+.backuprow small{color:#8a6a5f;display:block;margin-top:3px;line-height:1.4}
+@media(max-width:800px){.ownertools{margin-left:0;width:100%}.ownertools .btn{flex:1 1 42%}}
 .filternote .btn.deleteorders{margin-left:auto}
 .reasonfoot .btn.confirmdelete{background:#dc2626;color:#fff}
 /* poori panel page cursor qanoon (2026-12-17): kahin typing cursor nahi, sirf asal likhne walay khano mein */
@@ -1028,7 +1042,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  histMovedBack:'Moved back: {from} to {to}',histReason:'Reason: {x}',
  crItemIssue:'Item issue',crCustomerRequest:'Customer request',custWillSee:'CUSTOMER WILL SEE THIS:',custMsgLbl:'MESSAGE FOR THE CUSTOMER (REQUIRED)',
  customerMessage:'Message for the customer',sendOnWhatsApp:'Send on WhatsApp',
- stripNew:'New order received',stripProcessing:'Order is being processed',stripShipped:'Order shipped',stripDelivered:'Order delivered successfully',
+ stripNew:'New order received',stripProcessing:'Order is being processed',stripShipped:'Order shipped',stripInTransit:'Order is in transit',stripDelivered:'Order delivered successfully',
  histCancelMsgReady:'Cancellation reason prepared for the customer: {x}',histCancelWa:'Cancellation message opened on WhatsApp',
  histEmailReady:'Confirmation email ready: {x} \u2014 {email}',histEmailNoAddress:'Confirmation email cannot be sent: {x} \u2014 no email address for this order',emailNoAddressWarn:'No email address \u2014 confirmation email cannot be sent',
  checkTitle:'BEFORE PROCESSING — CHECKLIST',
@@ -1127,7 +1141,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  histMovedBack:'Peeche le gaye: {from} se {to}',histReason:'Wajah: {x}',
  crItemIssue:'Item mein masla hai',crCustomerRequest:'Customer ne cancel kaha',custWillSee:'CUSTOMER KO YE DIKHEGA:',custMsgLbl:'CUSTOMER KE LIYE MESSAGE (LAZMI)',
  customerMessage:'Customer ke liye message',sendOnWhatsApp:'WhatsApp par bhejo',
- stripNew:'Naya order aa gaya hai',stripProcessing:'Order tayyar ho raha hai',stripShipped:'Order bhej diya gaya hai',stripDelivered:'Order kamyabi se deliver ho gaya hai',
+ stripNew:'Naya order aa gaya hai',stripProcessing:'Order tayyar ho raha hai',stripShipped:'Order bhej diya gaya hai',stripInTransit:'Order raste mein hai',stripDelivered:'Order kamyabi se deliver ho gaya hai',
  histCancelMsgReady:'Customer ke liye cancel ki wajah tayyar ki gayi: {x}',histCancelWa:'Cancel wala message WhatsApp par khola gaya',
  histEmailReady:'Confirmation email tayyar hai: {x} \u2014 {email}',histEmailNoAddress:'Confirmation email nahi ja sakegi: {x} \u2014 is order ka email address nahi hai',emailNoAddressWarn:'Email address nahi hai \u2014 confirmation email nahi ja sakegi',
  checkTitle:'PROCESSING SE PEHLE — CHECKLIST',
@@ -1514,7 +1528,7 @@ function queueConfirmationEmail(o,status){
 function historyListHtml(o){
  var list=ensureHistory(o,true).slice().reverse();
  return '<ul class="histlist">'+list.map(function(e){
-  var cls=(e.kind==='status'?' st-'+e.a:'')+(e.kind==='note'?' note':'')
+  var cls=(e.kind==='status'?' st-'+String(e.a).replace(/\s+/g,''):'')+(e.kind==='note'?' note':'')
    +(e.kind==='check'?' check':'')+(e.kind==='uncheck'?' uncheck':'')+(e.kind==='moveback'?' moveback':'')+((e.kind==='cancelmsg'||e.kind==='cancelwa')?' note':'')+(e.kind==='emailready'?' check':'')+(e.kind==='emailnoaddress'?' moveback':'');
   return '<li class="histitem'+cls+'"><span class="histdot"></span>'
    +'<div class="histtext">'+histText(o,e)+'</div>'
@@ -2199,12 +2213,18 @@ function statusStripHtml(o,i){
   if(o.courier)bits.push(t('courier')+': '+o.courier);
   if(o.track)bits.push(t('trackingNo')+': '+o.track);
   if(bits.length)txt+=' \u00b7 '+esc(bits.join(' \u00b7 '));
+ }else if(st==='In Transit'){
+  txt='<b>'+t('stripInTransit')+'</b>';
+  var bits2=[];
+  if(o.courier)bits2.push(t('courier')+': '+o.courier);
+  if(o.track)bits2.push(t('trackingNo')+': '+o.track);
+  if(bits2.length)txt+=' \u00b7 '+esc(bits2.join(' \u00b7 '));
  }else if(st==='Processing'){
   txt='<b>'+t('stripProcessing')+'</b>';
  }else{
   txt='<b>'+t('stripNew')+'</b>';
  }
- return '<div class="statusstrip statusstrip-'+st+(st==='Cancelled'?' cancelreasonline':'')+'"><span class="crtext">'+txt+'</span>'+extra+'</div>';
+ return '<div class="statusstrip statusstrip-'+String(st).replace(/\s+/g,'')+(st==='Cancelled'?' cancelreasonline':'')+'"><span class="crtext">'+txt+'</span>'+extra+'</div>';
 }
 function orderDetailHtml(o,i){
  return '<tr class="detail"><td colspan="7">'+orderDetailInner(o,i)+'</td></tr>';
@@ -2220,12 +2240,36 @@ function sortOrdersByNumber(){
    ||((+b.wcId||0)-(+a.wcId||0));
  });
 }
-/* Order selection: tick karo to Delete button aaye, selection na
-   ho to button ghayab. Detail mein alag button nahi. */
+/* ===== Owner-only Mark / Backup / Delete / Restore (2026-12-18) =====
+   User order: Orders mein Mark karke delete, delete par backup,
+   backup se wapas restore, aur ye settings sirf Owner ke paas.
+   Orders-only / Products-only ko buttons dikhte hi nahi aur har
+   action function khud bhi role check karta hai.
+   Backend order delete sirf backup-delete endpoint se hota hai:
+   pehle server par poora snapshot, phir order Woo trash mein.
+   Endpoint na mile to backend order delete NAHI hota, taake koi
+   order backup ke baghair hamesha ke liye na ude. Seed/panel
+   orders ka snapshot is browser ke backup vault mein banta hai. */
+var markMode=false;
 var selectedOrderKeys={};
+var BACKUP_KEY='safa-panel-order-backups-v1';
+function isOwnerTools(){return panelRole==='owner';}
+function ownerOnlyGuard(){
+ if(isOwnerTools())return true;
+ selectedOrderKeys={};markMode=false;
+ showToast('Ye setting sirf Owner ke paas hai');
+ return false;
+}
 function orderKey(o){return o.wcId?('wc'+o.wcId):('seed'+o.id);}
 function selectedOrders(){return orders.filter(function(o){return selectedOrderKeys[orderKey(o)];});}
+function toggleMarkMode(){
+ if(!ownerOnlyGuard()){renderOrders();return;}
+ markMode=!markMode;
+ if(!markMode)selectedOrderKeys={};
+ renderOrders();
+}
 function toggleOrderSelect(key,checked){
+ if(!ownerOnlyGuard()||!markMode){renderOrders();return;}
  if(checked)selectedOrderKeys[key]=1;else delete selectedOrderKeys[key];
  renderOrders();
 }
@@ -2237,23 +2281,106 @@ function rememberDeletedSeed(id){
  if(ids.indexOf(id)===-1)ids.push(id);
  try{localStorage.setItem('safa-panel-deleted-seeds-v1',JSON.stringify(ids));}catch(e){}
 }
-function askDeleteSelected(){
+function forgetDeletedSeed(id){
+ var ids=deletedSeedIds().filter(function(x){return String(x)!==String(id);});
+ try{localStorage.setItem('safa-panel-deleted-seeds-v1',JSON.stringify(ids));}catch(e){}
+}
+function backupVaultRead(){
+ try{var v=JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]');return Array.isArray(v)?v:[];}
+ catch(e){return [];}
+}
+function backupVaultWrite(list){
+ try{localStorage.setItem(BACKUP_KEY,JSON.stringify(list.slice(0,300)));return true;}
+ catch(e){return false;}
+}
+function makeLocalBackup(o,reason){
+ ensureHistory(o);
+ var snap=JSON.parse(JSON.stringify(o));
+ delete snap._sortTime;
+ return {
+  backup_id:'local-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),
+  created_at:new Date().toISOString(),
+  reason:reason||'manual',
+  source:o.wcId?'backend':'panel',
+  order_number:o.id,
+  wc_id:o.wcId||null,
+  status:o.status||'',
+  total:orderTotal(o),
+  order:snap
+ };
+}
+function saveLocalBackups(list,reason){
+ var vault=backupVaultRead();
+ var made=list.map(function(o){return makeLocalBackup(o,reason);});
+ vault=made.concat(vault);
+ if(!backupVaultWrite(vault))return null;
+ return made;
+}
+function downloadJson(filename,data){
+ var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=filename;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function backupStamp(){
+ var d=new Date(),p=function(n){return ('0'+n).slice(-2);};
+ return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes());
+}
+function backupSelectedOrders(){
+ if(!ownerOnlyGuard())return;
  var list=selectedOrders();
- if(!list.length)return;
+ if(!list.length){showToast('Pehle Mark karke order select karo');return;}
+ var made=saveLocalBackups(list,'manual');
+ if(!made){showToast('Backup save nahi hua, browser storage bhara hai');return;}
+ var backend=list.filter(function(o){return o.wcId;});
+ var finish=function(serverMsg){
+  downloadJson('safa-orders-backup-'+backupStamp()+'.json',
+   {kind:'safa-order-backup',version:1,created_at:new Date().toISOString(),backups:made});
+  showToast(list.length+' order ka backup ban gaya'+(serverMsg?' · '+serverMsg:''));
+  renderOrders();
+ };
+ if(!backend.length){finish('');return;}
+ panelFetch('/orders/backup',{method:'POST',body:JSON.stringify({
+  ids:backend.map(function(o){return o.wcId;}),panel_token:panelToken})})
+ .then(function(){finish('backend par bhi save');},
+  function(){finish('sirf is browser + file mein, backend backup hissa abhi nahi laga');});
+}
+function askDeleteSelected(){
+ if(!ownerOnlyGuard())return;
+ var list=selectedOrders();
+ if(!list.length){showToast('Pehle Mark karke order select karo');return;}
  var nums=list.map(function(o){return '#'+o.id;}).join(', ');
  reasonShell('Delete orders','Selected: '+list.length,
-  '<p class="rlead">Pakka delete karna hai? Ye orders hamesha ke liye delete ho jayenge: <b>'+esc(nums)+'</b></p>',
+  '<p class="rlead">Pakka delete karna hai? Pehle in orders ka <b>backup</b> banega, phir ye delete honge: <b>'+esc(nums)+'</b></p>'
+  +'<p class="rlead">Backend walay order Woo <b>trash</b> mein jayenge aur Backup button se wapas restore ho sakenge. Backup na bane to delete ruk jayega.</p>',
   '<button type="button" class="btn ghost" onclick="closeReason()">'+t('back')+'</button>'
-  +'<button type="button" class="btn confirmdelete" id="confirmDeleteBtn" onclick="confirmDeleteSelected()">Delete</button>');
+  +'<button type="button" class="btn confirmdelete" id="confirmDeleteBtn" onclick="confirmDeleteSelected()">Backup + Delete</button>');
 }
 function confirmDeleteSelected(){
+ if(!ownerOnlyGuard()){closeReason();return;}
  var list=selectedOrders();
  if(!list.length){closeReason();return;}
  var btn=document.getElementById('confirmDeleteBtn');
- if(btn){btn.disabled=true;btn.textContent='Deleting...';}
+ if(btn){btn.disabled=true;btn.textContent='Backup ban raha hai...';}
+ /* Lazmi pehla qadam: local snapshot. Ye fail ho to kuch delete nahi. */
+ var made=saveLocalBackups(list,'delete');
+ if(!made){
+  if(btn){btn.disabled=false;btn.textContent='Backup + Delete';}
+  showToast('Backup save nahi hua, is liye delete rok diya');
+  return;
+ }
  var jobs=list.map(function(o){
   if(o.wcId){
-   return panelFetch('/orders/'+o.wcId,{method:'DELETE'}).then(function(){return {o:o,ok:true};},function(e){return {o:o,ok:false,err:e};});
+   /* Sirf backup-delete: server snapshot + trash. Purana seedha
+      DELETE route ab istemal nahi hota. */
+   return panelFetch('/orders/backup-delete',{method:'POST',body:JSON.stringify({
+     ids:[o.wcId],panel_token:panelToken})})
+    .then(function(data){
+      var r=(data&&data.results&&data.results[0])||{};
+      if(r.ok===false)throw new Error(r.message||'Backend backup/delete nahi hua');
+      return {o:o,ok:true};
+    },function(e){return {o:o,ok:false,err:e};});
   }
   rememberDeletedSeed(o.id);
   return Promise.resolve({o:o,ok:true});
@@ -2271,9 +2398,174 @@ function confirmDeleteSelected(){
   persistOrders();
   closeReason();
   renderOrders();
-  if(failed.length)showToast(done.length+' delete ho gaye, '+failed.length+' nahi hue');
-  else showToast(done.length+' order delete ho gaye');
+  if(failed.length){
+   var why=failed[0].err&&failed[0].err.status===404
+    ?'backend backup wala hissa abhi nahi laga, is liye wo order delete nahi hue'
+    :'kuch order delete nahi hue, backup mehfooz hai';
+   showToast('TOTAL '+list.length+' / HO GAYE '+done.length+' delete / REHTE '+failed.length+' — '+why);
+  }else{
+   showToast('TOTAL '+list.length+' / HO GAYE '+done.length+' backup + delete / REHTE 0');
+  }
  });
+}
+function backupRowHtml(b,source){
+ var when=b.created_at?new Date(b.created_at):null;
+ var whenTxt=(when&&!isNaN(when))?when.toLocaleString('en-GB'):'';
+ var label=(b.reason==='delete'?'Delete backup':'Manual backup')
+  +' · '+(source==='backend'?'Backend':'Is browser');
+ return '<div class="backuprow"><div class="grow"><b>Order #'+esc(b.order_number)+'</b>'
+  +' · '+esc(b.status||'')+' · '+fmt(+b.total||0)
+  +'<small>'+esc(label)+(whenTxt?' · '+esc(whenTxt):'')+'</small></div>'
+  +'<button type="button" class="btn dark" onclick="restoreOneBackup(\''+esc(b.backup_id)+'\',\''+source+'\')">Restore</button></div>';
+}
+function openBackupPanel(){
+ if(!ownerOnlyGuard())return;
+ var local=backupVaultRead();
+ var body='<p class="rlead">Delete kiye hue order yahan se wapas restore honge. Jo order pehle se list mein hai wo dobara nahi banega, skip ho jayega.</p>'
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+  +'<button type="button" class="btn backuporders" onclick="downloadAllBackups()">Backup file download</button>'
+  +'<label class="btn backuporders" style="display:inline-flex;align-items:center">Backup file se restore'
+  +'<input type="file" id="backupImportFile" accept=".json,application/json" class="hidden" onchange="importBackupFile(this)"></label></div>'
+  +'<div class="backuplist" id="backupList">'
+  +(local.length?local.map(function(b){return backupRowHtml(b,'local');}).join('')
+    :'<p class="rlead">Is browser mein abhi koi backup nahi hai.</p>')
+  +'</div><p class="rlead" id="backupServerNote">Backend backups check ho rahe hain...</p>';
+ reasonShell('Order Backup / Restore','Sirf Owner',body,
+  '<button type="button" class="btn ghost" onclick="closeReason()">'+t('back')+'</button>');
+ panelFetch('/orders/backups',{method:'GET'}).then(function(data){
+  var rows=(data&&data.backups)||[];
+  var note=document.getElementById('backupServerNote');
+  var listEl=document.getElementById('backupList');
+  if(!note||!listEl)return;
+  if(rows.length){
+   var localIds={};
+   backupVaultRead().forEach(function(b){localIds[b.backup_id]=1;});
+   var extra=rows.filter(function(b){return !localIds[b.backup_id];});
+   if(extra.length)listEl.innerHTML+=extra.map(function(b){return backupRowHtml(b,'backend');}).join('');
+   note.textContent='Backend par '+rows.length+' backup hain.';
+  }else note.textContent='Backend par abhi koi backup nahi hai.';
+ },function(e){
+  var note=document.getElementById('backupServerNote');
+  if(note)note.textContent=(e&&e.status===404)
+   ?'Backend backup wala hissa abhi nahi laga. Is browser walay backup aur file restore kaam karenge, backend order restore us hissay ke baad hoga.'
+   :'Backend backups abhi nahi milay. Is browser walay backup neeche hain.';
+ });
+}
+function downloadAllBackups(){
+ if(!ownerOnlyGuard())return;
+ var local=backupVaultRead();
+ if(!local.length){showToast('Download karne ke liye koi backup nahi hai');return;}
+ downloadJson('safa-orders-backup-'+backupStamp()+'.json',
+  {kind:'safa-order-backup',version:1,created_at:new Date().toISOString(),backups:local});
+ showToast(local.length+' backup ki file download ho gayi');
+}
+function activeOrderNumbers(){
+ var set={};
+ orders.forEach(function(o){set[String(o.id)]=1;});
+ return set;
+}
+function restoreLocalBackup(b){
+ var snap=b&&b.order;
+ if(!snap)return {ok:false,why:'backup khaali hai'};
+ if(activeOrderNumbers()[String(b.order_number)])
+  return {ok:false,skip:true,why:'order pehle se list mein hai'};
+ if(b.wc_id||snap.wcId)return {ok:false,backend:true,why:'backend restore chahiye'};
+ forgetDeletedSeed(b.order_number);
+ var copy=JSON.parse(JSON.stringify(snap));
+ ensureHistory(copy);
+ orders.push(copy);
+ panelOrders.push(copy);
+ return {ok:true};
+}
+function restoreBackendBackups(items){
+ /* items: [{backup_id} ya {snapshot}] — server duplicate number
+    par skip karta hai, overwrite kabhi nahi. */
+ return panelFetch('/orders/backups/restore',{method:'POST',body:JSON.stringify({
+   items:items,panel_token:panelToken})});
+}
+function finishRestore(total,done,skipped,failed,msg){
+ snapshotOrders();persistOrders();renderOrders();
+ showToast('TOTAL '+total+' / HO GAYE '+done+' restore / REHTE '+(skipped+failed)
+  +(skipped?' ('+skipped+' pehle se thay, skip)':'')+(msg?' — '+msg:''));
+ if(done&&typeof loadBackendOrders==='function')loadBackendOrders();
+}
+function restoreOneBackup(backupId,source){
+ if(!ownerOnlyGuard())return;
+ if(source==='backend'){
+  restoreBackendBackups([{backup_id:backupId}]).then(function(data){
+   closeReason();
+   finishRestore(1,+(data&&data.restored)||0,+(data&&data.skipped)||0,+(data&&data.failed)||0,'');
+  },function(e){
+   showToast('TOTAL 1 / HO GAYE 0 restore / REHTE 1 — '+((e&&e.message)||'backend restore nahi hua'));
+  });
+  return;
+ }
+ var b=backupVaultRead().filter(function(x){return x.backup_id===backupId;})[0];
+ if(!b){showToast('Backup nahi mila');return;}
+ var r=restoreLocalBackup(b);
+ if(r.ok){closeReason();finishRestore(1,1,0,0,'');return;}
+ if(r.skip){showToast('TOTAL 1 / HO GAYE 0 restore / REHTE 1 — order pehle se list mein hai, skip');return;}
+ if(r.backend){
+  restoreBackendBackups([{snapshot:b}]).then(function(data){
+   closeReason();
+   finishRestore(1,+(data&&data.restored)||0,+(data&&data.skipped)||0,+(data&&data.failed)||0,'');
+  },function(e){
+   showToast('TOTAL 1 / HO GAYE 0 restore / REHTE 1 — '+((e&&e.status===404)
+    ?'backend backup wala hissa abhi nahi laga':((e&&e.message)||'backend restore nahi hua')));
+  });
+  return;
+ }
+ showToast('TOTAL 1 / HO GAYE 0 restore / REHTE 1 — '+r.why);
+}
+function importBackupFile(input){
+ if(!ownerOnlyGuard())return;
+ var file=input&&input.files&&input.files[0];
+ if(!file)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  var data;
+  try{data=JSON.parse(String(reader.result||''));}
+  catch(e){showToast('Backup file theek nahi hai');return;}
+  var list=Array.isArray(data)?data:(data.backups||[]);
+  if(!list.length){showToast('Backup file mein koi order nahi hai');return;}
+  var done=0,skipped=0,failed=0,backendItems=[];
+  list.forEach(function(b){
+   var r=restoreLocalBackup(b);
+   if(r.ok)done++;
+   else if(r.skip)skipped++;
+   else if(r.backend)backendItems.push({snapshot:b});
+   else failed++;
+  });
+  if(!backendItems.length){
+   closeReason();finishRestore(list.length,done,skipped,failed,'');return;
+  }
+  restoreBackendBackups(backendItems).then(function(data){
+   closeReason();
+   finishRestore(list.length,done+(+(data&&data.restored)||0),
+    skipped+(+(data&&data.skipped)||0),failed+(+(data&&data.failed)||0),'');
+  },function(e){
+   closeReason();
+   finishRestore(list.length,done,skipped,failed+backendItems.length,
+    (e&&e.status===404)?'backend backup wala hissa abhi nahi laga':'backend restore nahi hua');
+  });
+ };
+ reader.readAsText(file);
+}
+function ownerToolsHtml(){
+ if(!isOwnerTools())return '';
+ var sel=selectedOrders().length;
+ var h='<span class="ownertools">'
+  +'<button type="button" class="btn markorders'+(markMode?' on':'')+'" onclick="toggleMarkMode()">'
+  +(markMode?'Mark band karo':'Mark')+'</button>'
+  +'<button type="button" class="btn backuporders" onclick="openBackupPanel()">Backup / Restore</button>';
+ if(markMode){
+  h+='<span class="selcountpill">'+sel+' select</span>'
+   +'<button type="button" class="btn backuporders" '+(sel?'':'disabled ')
+   +'onclick="backupSelectedOrders()">Backup selected</button>'
+   +'<button type="button" class="btn deleteorders" '+(sel?'':'disabled ')
+   +'onclick="askDeleteSelected()">Delete selected ('+sel+')</button>';
+ }
+ return h+'</span>';
 }
 function renderOrders(){
  sortOrdersByNumber();
@@ -2291,11 +2583,11 @@ function renderOrders(){
   }
   shown++;
   var okey=orderKey(o);
-  var chk='<input type="checkbox" class="ordcheck" aria-label="Select order #'+o.id+'" '+(selectedOrderKeys[okey]?'checked ':'')+'onclick="event.stopPropagation()" onchange="toggleOrderSelect(\''+okey+'\',this.checked)">';
+  var chk=(isOwnerTools()&&markMode)?'<input type="checkbox" class="ordcheck" aria-label="Mark order #'+o.id+'" '+(selectedOrderKeys[okey]?'checked ':'')+'onclick="event.stopPropagation()" onchange="toggleOrderSelect(\''+okey+'\',this.checked)">':'';
   h+='<tr class="row'+(openOrder===i?' open':'')+'" onclick="toggleOrder('+i+')"><td><span class="deskcell">'+chk+'<b>#'+o.id+'</b><br><small style="color:#a08b7d">'+dateLabel(orderDate(o))+' · '+o.time+'</small></span>'
-   +'<span class="msum">'+chk+'<span class="mid">#'+o.id+'</span><span class="mname">'+esc(o.name)+'</span><span class="mamt">'+fmt(orderTotal(o))+'</span>'+(payNeedsCheck(o)?'<span class="mpay" title="'+t('cardPayCheck')+'"></span>':'')+'<span class="status st-'+o.status+'">'+stLabel(o.status)+'</span><span class="mchev">›</span></span></td>'
+   +'<span class="msum">'+chk+'<span class="mid">#'+o.id+'</span><span class="mname">'+esc(o.name)+'</span><span class="mamt">'+fmt(orderTotal(o))+'</span>'+(payNeedsCheck(o)?'<span class="mpay" title="'+t('cardPayCheck')+'"></span>':'')+'<span class="status st-'+String(o.status).replace(/\s+/g,'')+'">'+stLabel(o.status)+'</span><span class="mchev">›</span></span></td>'
    +'<td>'+esc(o.name)+'<br>'+esc(o.phone)+'</td><td>'+esc(o.city)+'</td><td><b>'+fmt(orderTotal(o))+'</b></td><td>'+esc(payLabel(o.pay))+payBadgeHtml(o)+'</td>'
-   +'<td><span class="status st-'+o.status+'">'+stLabel(o.status)+'</span></td>'
+   +'<td><span class="status st-'+String(o.status).replace(/\s+/g,'')+'">'+stLabel(o.status)+'</span></td>'
    +'<td><button class="btn small">'+(openOrder===i?t('close'):t('detail'))+'</button></td></tr>';
  });
  document.getElementById('ordersBody').innerHTML=h;
@@ -2304,8 +2596,7 @@ function renderOrders(){
     mein, taake mark karke check ho sake. Is filter mein kitne
     dikh rahe hain aur kul kitne hain, dono number saath. */
  var kulOrders=rangeOrders().length;
- var selCount=selectedOrders().length;
- var deleteHtml=selCount?'<button class="btn deleteorders" onclick="askDeleteSelected()">Delete ('+selCount+')</button>':'';
+ var deleteHtml=ownerToolsHtml();
  var counterHtml='<span><b>'+shown+'</b> / <b>'+kulOrders+'</b> orders</span>';
  if(orderFilter!=='All'){
   var flabel=(orderFilter==='PayCheck')?t('cardPayCheck'):stLabel(orderFilter);
@@ -4008,6 +4299,7 @@ var origApplyView=applyView;
 applyView=function(){
  origApplyView();
  var isOwner=(panelRole==='owner');
+ if(!isOwner){markMode=false;selectedOrderKeys={};}
  document.getElementById('bigTabs').classList.toggle('hidden',!isOwner);
  document.getElementById('tabUsers').classList.add('hidden');
  document.getElementById('menuSettings').classList.toggle('hidden',!isOwner);
