@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-payclear-silent-intransit1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-intransit-9efcff-settings-backup1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-payclear-silent-intransit1';
+ var VER='2026-12-18-intransit-9efcff-settings-backup1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -86,7 +86,7 @@ tr.detail td{background:#fff;border:2px solid #f3e7de;border-radius:22px;padding
 .shotlight img{max-width:min(94vw,520px);max-height:92vh;border-radius:18px;display:block}
 .shotlight .shotclose{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#3B0B14;font-size:22px;font-weight:bold;cursor:pointer}
 .status{padding:6px 14px;border-radius:16px;font-weight:bold;font-size:13px;display:inline-block;white-space:nowrap}
-.st-New{background:#dbeafe;color:#1d4ed8}.st-Processing{background:#fef3c7;color:#b45309}.st-Shipped{background:#ede9fe;color:#6d28d9}.st-InTransit{background:#cffafe;color:#0891b2}.st-Delivered,.st-Complete{background:#dcfce7;color:#15803d}.st-Cancelled{background:#fee2e2;color:#b91c1c}
+.st-New{background:#dbeafe;color:#1d4ed8}.st-Processing{background:#fef3c7;color:#b45309}.st-Shipped{background:#ede9fe;color:#6d28d9}.st-InTransit{background:#9EFCFF;color:#155e75;border:1.5px solid #67e8f9}.st-Delivered,.st-Complete{background:#dcfce7;color:#15803d}.st-Cancelled{background:#fee2e2;color:#b91c1c}
 .thumb{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:22px;flex:none}
 .thumb.big{width:150px;height:150px;border-radius:24px;font-size:56px}
 img.thumb{object-fit:cover;background:#FAF7F4}
@@ -600,7 +600,8 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .dactions .stbtn.reached.stbtn-Shipped{background:#7c3aed;border-color:#7c3aed;color:#fff}
 /* In Transit andar har haal mein cyan-teal (2026-12-18 user screen:
    reached na ho to white dikhta tha, user ko teal nazar nahi aaya) */
-.dactions .stbtn.stbtn-InTransit{background:#0891b2;border-color:#0891b2;color:#fff}
+.dactions .stbtn.stbtn-InTransit{background:#9EFCFF;border-color:#06b6d4;color:#155e75}
+.dactions .stbtn.stbtn-InTransit.on{box-shadow:inset 0 0 0 2px rgba(21,94,117,.55),0 3px 10px rgba(59,11,20,.28)}
 .dactions .stbtn.reached.stbtn-Delivered{background:#16a34a;border-color:#16a34a;color:#fff}
 .dactions .stbtn.reached.stbtn-Cancelled{background:#dc2626;border-color:#dc2626;color:#fff}
 .dactions .stbtn.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 10px rgba(59,11,20,.28)}
@@ -653,7 +654,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .histitem{position:relative;padding:9px 0 9px 34px}
 .histdot{position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:50%;background:#D89C7E;border:3px solid #FAF7F4;box-shadow:0 0 0 2px #ecd9ca}
 .histitem.st-New .histdot{background:#2563eb}.histitem.st-Processing .histdot{background:#d97706}
-.histitem.st-Shipped .histdot{background:#7c3aed}.histitem.st-InTransit .histdot{background:#0891b2}.histitem.st-Delivered .histdot{background:#16a34a}
+.histitem.st-Shipped .histdot{background:#7c3aed}.histitem.st-InTransit .histdot{background:#9EFCFF;border-color:#06b6d4}.histitem.st-Delivered .histdot{background:#16a34a}
 .histitem.st-Cancelled .histdot{background:#dc2626}.histitem.note .histdot{background:#3B0B14}
 .histitem.moveback .histdot{background:#b45309}
 .histitem.check .histdot{background:#176b2e}.histitem.uncheck .histdot{background:#a08b7d}
@@ -669,7 +670,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .statusstrip-New{background:#eff6ff;border-color:#bfdbfe;border-left-color:#2563eb;color:#1e3a8a}
 .statusstrip-Processing{background:#fffbeb;border-color:#fde68a;border-left-color:#d97706;color:#92400e}
 .statusstrip-Shipped{background:#f5f3ff;border-color:#ddd6fe;border-left-color:#7c3aed;color:#4c1d95}
-.statusstrip-InTransit{background:#ecfeff;border-color:#a5f3fc;border-left-color:#0891b2;color:#155e75}
+.statusstrip-InTransit{background:#9EFCFF;border-color:#67e8f9;border-left-color:#06b6d4;color:#155e75}
 .statusstrip-Delivered{background:#f0fdf4;border-color:#bbf7d0;border-left-color:#16a34a;color:#14532d}
 .statusstrip-Cancelled{background:#fff5f5;border-color:#f3c2c2;border-left-color:#dc2626;color:#7f1d1d}
 .reasonlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:96;display:flex;align-items:center;justify-content:center;padding:18px}
@@ -777,6 +778,14 @@ html.has-session #loginOverlay{display:none!important}html.booting main,html.boo
 .btn.deleteorders:disabled,.btn.backuporders:disabled{opacity:.45;cursor:not-allowed}
 .selcountpill{background:#3B0B14;color:#fff;border-radius:999px;padding:7px 12px;font-size:13px}
 .backuplist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.cloudtoggle{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #ecd9ca;border-radius:16px;padding:12px 14px;font-weight:bold;color:#3B0B14;cursor:pointer;margin:0 0 12px}
+.cloudtoggle input{width:24px;height:24px;accent-color:#0f766e;flex:none;margin:0}
+.cloudtoggle small{display:block;color:#8a6a5f;font-weight:normal;margin-top:2px;line-height:1.4}
+.settingsbackuptools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.settingsbackuptools .btn{min-height:44px}
+.settingsbackuprow{display:flex;gap:10px;align-items:center;border:2px solid #ecd9ca;border-radius:16px;padding:10px 12px;background:#fff}
+.settingsbackuprow .grow{flex:1 1 180px;min-width:0}
+.settingsbackuprow small{color:#8a6a5f;display:block;margin-top:2px}
 .backuprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px solid #ecd9ca;border-radius:16px;padding:12px;background:#fff}
 .backuprow .grow{flex:1 1 220px;min-width:0}
 .backuprow small{color:#8a6a5f;display:block;margin-top:3px;line-height:1.4}
@@ -1007,6 +1016,17 @@ a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2p
 <p id="setMsg" class="hidden" style="margin-top:12px;font-weight:600"></p>
 <p style="margin-top:22px">Panel ki language chuno.</p>
 <div class="langswitch" id="settingsLang"><button data-lang="en">English</button><button data-lang="ur">Urdu</button></div>
+</div>
+<div class="usersbox" id="orderBackupBox"><h3>Order Backup</h3>
+<p>Sirf Owner. Orders Mark karo, phir Backup ya Delete karo. Restore se backup file ya cloud backup wapas lagega.</p>
+<label class="cloudtoggle"><input type="checkbox" id="cloudBackupToggle" onchange="toggleCloudBackup(this.checked)"><span>Cloud backup<small>On ho to Backup backend cloud par bhi save hoga. Off ho to sirf file aur is browser mein backup hoga. Delete par hamesha pehle backup banta hai.</small></span></label>
+<div class="settingsbackuptools">
+<span class="selcountpill" id="settingsSelCount">0 select</span>
+<button type="button" class="btn backuporders" id="settingsBackupBtn" onclick="backupSelectedOrders()">Backup</button>
+<button type="button" class="btn backuporders" onclick="openBackupPanel()">Restore</button>
+<button type="button" class="btn deleteorders" id="settingsDeleteBtn" onclick="askDeleteSelected()">Delete selected</button>
+</div>
+<div class="backuplist" id="settingsBackupOrders"></div>
 </div></section>
 </main><div id="mobileDetail" class="hidden" role="dialog" aria-modal="true"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -2254,6 +2274,43 @@ function sortOrdersByNumber(){
 var markMode=false;
 var selectedOrderKeys={};
 var BACKUP_KEY='safa-panel-order-backups-v1';
+var CLOUD_BACKUP_KEY='safa-panel-cloud-backup-v1';
+function cloudBackupOn(){
+ try{return localStorage.getItem(CLOUD_BACKUP_KEY)!=='0';}catch(e){return true;}
+}
+function toggleCloudBackup(on){
+ if(!ownerOnlyGuard()){renderSettingsBackup();return;}
+ try{localStorage.setItem(CLOUD_BACKUP_KEY,on?'1':'0');}catch(e){}
+ renderSettingsBackup();
+}
+function renderSettingsBackup(){
+ var box=document.getElementById('orderBackupBox');
+ if(!box)return;
+ box.classList.toggle('hidden',!isOwnerTools());
+ if(!isOwnerTools())return;
+ var tg=document.getElementById('cloudBackupToggle');
+ if(tg)tg.checked=cloudBackupOn();
+ var sel=selectedOrders().length;
+ var cnt=document.getElementById('settingsSelCount');
+ if(cnt)cnt.textContent=sel+' select';
+ var bb=document.getElementById('settingsBackupBtn');
+ if(bb)bb.disabled=!sel;
+ var db=document.getElementById('settingsDeleteBtn');
+ if(db)db.disabled=!sel;
+ var listEl=document.getElementById('settingsBackupOrders');
+ if(!listEl)return;
+ var rows=orders.slice().sort(function(a,b){return (+b.id||0)-(+a.id||0);});
+ listEl.innerHTML=rows.length?rows.map(function(o){
+  var okey=orderKey(o);
+  return '<div class="settingsbackuprow">'
+   +'<input type="checkbox" class="ordcheck" aria-label="Mark order #'+o.id+'" '
+   +(selectedOrderKeys[okey]?'checked ':'')
+   +'onchange="toggleOrderSelect(\''+okey+'\',this.checked,true)">'
+   +'<div class="grow"><b>Order #'+o.id+'</b> · '+esc(o.name)
+   +'<small>'+esc(stLabel(o.status))+' · '+fmt(orderTotal(o))+'</small></div>'
+   +'<span class="status st-'+String(o.status).replace(/\s+/g,'')+'">'+stLabel(o.status)+'</span></div>';
+ }).join(''):'<p>Abhi koi order nahi hai.</p>';
+}
 function isOwnerTools(){return panelRole==='owner';}
 function ownerOnlyGuard(){
  if(isOwnerTools())return true;
@@ -2267,12 +2324,12 @@ function toggleMarkMode(){
  if(!ownerOnlyGuard()){renderOrders();return;}
  markMode=!markMode;
  if(!markMode)selectedOrderKeys={};
- renderOrders();
+ renderOrders();renderSettingsBackup();
 }
-function toggleOrderSelect(key,checked){
- if(!ownerOnlyGuard()||!markMode){renderOrders();return;}
+function toggleOrderSelect(key,checked,fromSettings){
+ if(!ownerOnlyGuard()||(!markMode&&!fromSettings)){renderOrders();renderSettingsBackup();return;}
  if(checked)selectedOrderKeys[key]=1;else delete selectedOrderKeys[key];
- renderOrders();
+ renderOrders();renderSettingsBackup();
 }
 function deletedSeedIds(){
  try{return JSON.parse(localStorage.getItem('safa-panel-deleted-seeds-v1')||'[]');}catch(e){return [];}
@@ -2339,13 +2396,14 @@ function backupSelectedOrders(){
   downloadJson('safa-orders-backup-'+backupStamp()+'.json',
    {kind:'safa-order-backup',version:1,created_at:new Date().toISOString(),backups:made});
   showToast(list.length+' order ka backup ban gaya'+(serverMsg?' · '+serverMsg:''));
-  renderOrders();
+  renderOrders();renderSettingsBackup();
  };
  if(!backend.length){finish('');return;}
+ if(!cloudBackupOn()){finish('cloud off hai, sirf file + browser backup');return;}
  panelFetch('/orders/backup',{method:'POST',body:JSON.stringify({
   ids:backend.map(function(o){return o.wcId;}),panel_token:panelToken})})
- .then(function(){finish('backend par bhi save');},
-  function(){finish('sirf is browser + file mein, backend backup hissa abhi nahi laga');});
+ .then(function(){finish('cloud backend par bhi save');},
+  function(){finish('cloud backup nahi hua, sirf is browser + file mein save hai');});
 }
 function askDeleteSelected(){
  if(!ownerOnlyGuard())return;
@@ -2398,7 +2456,7 @@ function confirmDeleteSelected(){
   snapshotOrders();
   persistOrders();
   closeReason();
-  renderOrders();
+  renderOrders();renderSettingsBackup();
   if(failed.length){
    var why=failed[0].err&&failed[0].err.status===404
     ?'backend backup wala hissa abhi nahi laga, is liye wo order delete nahi hue'
@@ -2485,7 +2543,7 @@ function restoreBackendBackups(items){
    items:items,panel_token:panelToken})});
 }
 function finishRestore(total,done,skipped,failed,msg){
- snapshotOrders();persistOrders();renderOrders();
+ snapshotOrders();persistOrders();renderOrders();renderSettingsBackup();
  showToast('TOTAL '+total+' / HO GAYE '+done+' restore / REHTE '+(skipped+failed)
   +(skipped?' ('+skipped+' pehle se thay, skip)':'')+(msg?' — '+msg:''));
  if(done&&typeof loadBackendOrders==='function')loadBackendOrders();
@@ -2555,14 +2613,14 @@ function importBackupFile(input){
 function ownerToolsHtml(){
  if(!isOwnerTools())return '';
  var sel=selectedOrders().length;
+ /* Backup/Restore button orders list par nahi, Settings ke Order
+    Backup section mein hai (2026-12-18 user order). Yahan sirf
+    Mark aur Delete selected rehta hai. */
  var h='<span class="ownertools">'
   +'<button type="button" class="btn markorders'+(markMode?' on':'')+'" onclick="toggleMarkMode()">'
-  +(markMode?'Mark band karo':'Mark')+'</button>'
-  +'<button type="button" class="btn backuporders" onclick="openBackupPanel()">Backup / Restore</button>';
+  +(markMode?'Mark band karo':'Mark')+'</button>';
  if(markMode){
   h+='<span class="selcountpill">'+sel+' select</span>'
-   +'<button type="button" class="btn backuporders" '+(sel?'':'disabled ')
-   +'onclick="backupSelectedOrders()">Backup selected</button>'
    +'<button type="button" class="btn deleteorders" '+(sel?'':'disabled ')
    +'onclick="askDeleteSelected()">Delete selected ('+sel+')</button>';
  }
@@ -4476,7 +4534,7 @@ document.getElementById('safaHome').onclick=function(){
 };
 document.getElementById('menuSettings').onclick=function(){
  document.getElementById('myAcctMenu').classList.add('hidden');
- tab='settings';applyView();
+ tab='settings';applyView();renderSettingsBackup();
  document.getElementById('setCurrentId').value=panelName||'';
  document.getElementById('setNewId').value=panelName||'';
  document.querySelectorAll('#settingsLang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===lang);});
