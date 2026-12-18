@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-19-pc-sticky-bottom5 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-19-shipped-colour-refresh6 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-19-pc-sticky-bottom5';
+ var VER='2026-12-19-shipped-colour-refresh6';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -4158,7 +4158,74 @@ function rowTracking(row){
  if(!row)return '';
  var bk=row.booking||{};
  return row.track||row.tracking||row.tracking_number||row.trackingNumber
-  ||bk.tracking||bk.track||bk.tracking_number||'';
+  ||row.courier_tracking_number||row.tracking_no||row.trackNo
+  ||bk.tracking||bk.track||bk.tracking_number||bk.courier_tracking_number
+  ||bk.tracking_no||bk.trackingNumber||'';
+}
+/* Shipped saboot (2026-12-19 #1285 refresh bug): Ship click par
+   button rangdaar ho jata tha, refresh ke baad Shipped button
+   phir white. Wajah: backend row mein shipped nishan jis field
+   mein bhi aaye, panel sirf chand field naam parhta tha, aur
+   stage_dates / shipped email ka saboot status ke liye parha
+   hi nahi jata tha. Ab saboot har jagah se: marker kisi bhi
+   tracking field mein, stage date, shipped email ka waqt,
+   history ki Email sent entry. Moveback ya us ke baad wala
+   Processing faisla saboot se naya ho to saboot nahi jeetay
+   ga, order peeche hi rahega. */
+function shippedEvidence(row){
+ if(!row)return null;
+ var best=null;
+ function consider(stage,at){
+  var ms=at?new Date(at).getTime():0;
+  if(isNaN(ms))ms=0;
+  if(!best||(stage==='In Transit'&&best.stage!=='In Transit')
+   ||(stage===best.stage&&ms>best.at))best={stage:stage,at:ms};
+ }
+ [row,row.booking,row.meta,row.tracking_info].forEach(function(src){
+  if(!src||typeof src!=='object')return;
+  Object.keys(src).forEach(function(k){
+   var v=src[k];
+   if(typeof v!=='string')return;
+   var u=v.trim().toUpperCase();
+   if(u==='SAFA-IN-TRANSIT')consider('In Transit',null);
+   else if(u==='SAFA-SHIPPED')consider('Shipped',null);
+  });
+ });
+ if(typeof stageDateValue==='function'){
+  var sdI=stageDateValue(row,'In Transit');
+  if(sdI)consider('In Transit',sdI);
+  var sdS=stageDateValue(row,'Shipped');
+  if(sdS)consider('Shipped',sdS);
+ }
+ if(typeof emailSentValue==='function'){
+  var emI=emailSentValue(row,'In Transit');
+  if(emI)consider('In Transit',emI);
+  var emS=emailSentValue(row,'Shipped');
+  if(emS)consider('Shipped',emS);
+ }
+ if(Array.isArray(row.history))row.history.forEach(function(e){
+  if(e&&e.kind==='emailsent'&&(e.a==='Shipped'||e.a==='In Transit'))
+   consider(e.a,e.at);
+ });
+ return best;
+}
+function evidenceBeatsDecision(row,ev){
+ if(!ev)return false;
+ if(!Array.isArray(row.history))return true;
+ for(var i=row.history.length-1;i>=0;i--){
+  var e=row.history[i];
+  if(!e)continue;
+  if(e.kind==='moveback'&&e.b){
+   var mt=e.at?new Date(e.at).getTime():0;
+   return ev.at>0&&(!mt||ev.at>mt);
+  }
+  if(e.kind==='status'&&e.a){
+   if(e.a==='Shipped'||e.a==='In Transit')return true;
+   var st=e.at?new Date(e.at).getTime():0;
+   return !ev.at||!st||ev.at>=st;
+  }
+ }
+ return true;
 }
 /* Shipped ka backend nishan (2026-12-17 raat, #1272 website par
    Processing dikh raha tha): Woo mein shipped status nahi, backend
@@ -4363,9 +4430,9 @@ function statusOfRow(row){
  }
  /* Nishan saboot hai (#1285): panel_status processing shipped
     nishan ko na dabaye, warna sync verify fail/bell error. */
- var _trk0=String(rowTracking(row)||'').trim().toUpperCase();
- if(st!=='Delivered'&&st!=='Cancelled'&&_trk0==='SAFA-IN-TRANSIT')return 'In Transit';
- if(st!=='Delivered'&&st!=='Cancelled'&&_trk0==='SAFA-SHIPPED')return 'Shipped';
+ var _ev0=shippedEvidence(row);
+ if(st!=='Delivered'&&st!=='Cancelled'&&_ev0
+  &&evidenceBeatsDecision(row,_ev0))return _ev0.stage;
  if(st!=='Delivered'&&st!=='Cancelled'&&Array.isArray(row.history)){
   for(var _hi3=row.history.length-1;_hi3>=0;_hi3--){
    var _he3=row.history[_hi3];
@@ -4910,8 +4977,18 @@ function loadBackendOrdersOnce(){
       Delivered/Cancelled phir bhi sab se upar. */
    if(o.track==='SAFA-SHIPPED'||o.track==='SAFA-IN-TRANSIT'){
     o._shipMarker=o.track;o.track='';
-    if(!_movedBack&&(o.status==='Processing'||o.status==='New'))
-     o.status=(o._shipMarker==='SAFA-IN-TRANSIT'?'In Transit':'Shipped');
+   }
+   /* Refresh par bhi Shipped rangdaar (2026-12-19 #1285):
+      marker kahin bhi ho, stage date ya shipped email saboot
+      ho, to fresh load par stage wahi bane jo Ship click par
+      bana tha. Moveback saboot se naya ho to peeche hi rahe. */
+   var _ev=shippedEvidence(o);
+   if(_ev&&!_movedBack&&(o.status==='Processing'||o.status==='New')
+    &&evidenceBeatsDecision(o,_ev)){
+    o.status=_ev.stage;
+    if(!o._shipMarker)
+     o._shipMarker=(_ev.stage==='In Transit'?'SAFA-IN-TRANSIT':'SAFA-SHIPPED');
+    if(o.track==='SAFA-SHIPPED'||o.track==='SAFA-IN-TRANSIT')o.track='';
    }
    if(!o.courier)o.courier=o.courier_name||o.courierName
     ||(o.booking&&(o.booking.courier||o.booking.courier_name))||'';
