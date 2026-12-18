@@ -614,6 +614,13 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .stockbadge.miss{background:#fee2e2;color:#991b1b;border-color:#f87171}
 /* order history: detail ke upar full-screen overlay, cross se wapas usi order par */
 .dactions .histbtn{margin-left:auto;flex:none}
+/* Change Status box sticky (2026-12-18 user order): scroll karte
+   hue stage buttons + Cancel neeche saamne rahen, neeche ja kar
+   tap na karna pade. Apni jagah flow mein bhi rehta hai taake
+   aakhir mein content cover na ho. */
+.statussticky{position:sticky;bottom:0;z-index:30;background:#FAF7F4;margin-top:16px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #f0e2d8;box-shadow:0 -8px 20px rgba(59,11,20,.10)}
+.statussticky .dactions{margin-top:0!important}
+.statussticky .dactions.cancelrow{margin-top:10px!important}
 /* Cancel button stages line se bahar, neeche full width Order History
    button jitna size; 5 stage buttons poori width mein phailte hain
    (2026-12-18 user order) */
@@ -2129,10 +2136,11 @@ function orderDetailInner(o,i){
   +orderProfitHtml(o)
   +bayanaHtml
   +'</div></div>'
-  +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns
+  +statusStripHtml(o,i)
+  +'<div class="statussticky"><div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns
   +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
   +'<div class="dactions cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+'</button></div>'
-  +statusStripHtml(o,i);
+  +'</div>';
 }
 
 /* Har stage ke saath date (2026-12-18 user order): asal history

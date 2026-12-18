@@ -193,13 +193,15 @@ async function safaTrackRun(silent) {
       if (at === null || at === undefined || at === '') return null;
       if (typeof at === 'number') { var dn = new Date(at < 1e12 ? at * 1000 : at); return isNaN(dn) ? null : dn; }
       var s = String(at).trim();
-      var d = new Date(s); if (!isNaN(d)) return d;
       /* Backend kabhi '2026-12-18 10:30:00' (space wala, Pakistan
-         time) bhejta hai jo kuch browser parse nahi karte. */
+         time) bhejta hai: pehle ye format, warna browser apne
+         timezone mein parh kar waqt aage peeche kar deta hai. */
       var m = s.match(/^(\d{4})-(\d{2})-(\d{2})[ ](\d{2}):(\d{2})(?::(\d{2}))?$/);
+      var d;
       if (m) { d = new Date(m[1]+'-'+m[2]+'-'+m[3]+'T'+m[4]+':'+m[5]+':'+(m[6]||'00')+'+05:00'); if (!isNaN(d)) return d; }
       m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ](\d{1,2}):(\d{2}))?/);
       if (m) { d = new Date(m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2)+'T'+('0'+(m[4]||'0')).slice(-2)+':'+(m[5]||'00')+':00+05:00'); if (!isNaN(d)) return d; }
+      d = new Date(s); if (!isNaN(d)) return d;
       return null;
     }
     function _fmtStage(at) {
