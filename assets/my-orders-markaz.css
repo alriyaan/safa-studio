@@ -29,9 +29,14 @@
   #list .ord{font-size:11px!important;letter-spacing:.1em;text-transform:uppercase;color:#a77268;font-weight:700}
   #list .ord b{display:block;font-size:19px;letter-spacing:0;text-transform:none;color:#3B0B14;margin-top:2px}
   #list .date{font-size:12.5px!important;color:#9a857c!important;margin-top:3px}
-  #list .status{font-size:12px!important;padding:7px 14px!important;border:1px solid #eadfd9;background:#fff!important;color:#56363b!important}
-  #list .st-completed{color:#15803d!important;border-color:#b9dfc5!important}
-  #list .st-cancelled{color:#b91c1c!important;border-color:#fecaca!important}
+  /* Panel walay exact rang PC par bhi (2026-12-19 user order) */
+  #list .status{font-size:12px!important;padding:7px 14px!important;border:1px solid transparent}
+  #list .st-new,#list .st-pending{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
+  #list .st-processing{background:#d97706!important;color:#fff!important;border-color:#d97706!important}
+  #list .st-shipped{background:#7c3aed!important;color:#fff!important;border-color:#7c3aed!important}
+  #list .st-intransit{background:#9EFCFF!important;color:#155e75!important;border-color:#06b6d4!important}
+  #list .st-delivered,#list .st-completed{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
+  #list .st-cancelled{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}
   .mo-panel{display:grid!important;grid-template-columns:1fr 1fr;gap:18px;background:#fbf6f1;border-radius:16px;padding:14px 18px;margin:14px 0 4px}
   .mo-panel small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#b76e4f;font-weight:800;margin-bottom:4px}
   .mo-panel strong{font-size:14px;color:#3B0B14}
