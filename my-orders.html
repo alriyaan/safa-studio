@@ -21,7 +21,7 @@ if(type!=='reload'&&location.hash&&location.hash.length>1)return;
 apply(0);
 }catch(e){}})();
 </script>
-<meta name="safa-page-version" content="20261218-pay-method-mobile1"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="safa-page-version" content="20261219-myorders-refresh1"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Orders — Safa Studio</title>
 <link rel="icon" href="assets/safa-favicon.png?v=331">
 <style>
@@ -143,7 +143,10 @@ function tabOf(o){/* Effective status pehle (2026-12-18 fix): SAFA-SHIPPED
  if(st==='completed'||st==='delivered')return 'delivered';
  if(st.indexOf('return')>-1&&st.indexOf('request')>-1)return 'return-request';
  if(st==='refunded'||st==='returned'||st==='return')return 'return';
- if(st.indexOf('advice')>-1||st.indexOf('problem')>-1||st==='shipped'||st==='in-transit'||st.indexOf('out-for-delivery')>-1||st.indexOf('on-its-way')>-1)return 'advice';
+ /* Shipped/In Transit bhi In progress mein (2026-12-19 #1285:
+   Ship hotay hi order default tab se gayab ho jata tha, user ko
+   record mein nahi milta tha). Advice sirf asal advice/problem. */
+ if(st.indexOf('advice')>-1||st.indexOf('problem')>-1)return 'advice';
  return 'progress';}
 var moEmpty={'progress':['No orders in progress','Orders you place will show here while they are being prepared and delivered.'],'advice':["No shipper's advice needed",'If the courier needs your advice about a delivery, it will show here.'],'delivered':['No delivered orders yet','Orders that reach you will show here.'],'return':['No returns yet','Returned or refunded orders will show here.'],'return-request':['No return requests yet','If you request a return, it will show here.'],'cancelled':['No cancelled orders','Cancelled orders will show here.']};
 var labels={'on-hold':['⏳ Payment pending','st-pending',1],'pending':['⏳ Payment pending','st-pending',1],'processing':['📦 Processing','st-processing',2],'shipped':['🚚 Shipped','st-completed',3],'in-transit':['🚚 In Transit','st-completed',4],'delivered':['✅ Delivered successfully','st-completed',5],'completed':['✅ Delivered successfully','st-completed',5],'cancelled':['✕ Cancelled','st-cancelled',0],'refunded':['↩ Refunded','st-cancelled',0],'failed':['✕ Failed','st-cancelled',0]};
@@ -351,32 +354,6 @@ function moFetchOrder(o,ph){
  return tryNext(0).then(function(j){if(timer)clearTimeout(timer);return (j&&j.__404)?null:j;},
  function(e){if(timer)clearTimeout(timer);throw e;});
 }
-function moRefreshStatuses(){
- if(moRefreshing)return;moRefreshing=true;
- var pending=0,changed=false;
- function done(){if(--pending<=0){moRefreshing=false;
-   if(changed){var y=window.scrollY||0;render();
-     try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}}}
- orders.forEach(function(o){
-  var ph=o.phone||(o.customer&&o.customer.phone)||'';
-  if(!o.number||!ph)return;
-  pending++;
-  /* Har dafa backend se fresh status, browser ki purani copy
-     status ko daba na sake (2026-12-18 user report). */
-  moFetchOrder(o,ph).then(function(j){
-    if(j&&j.status){moUpdateNote(false);
-      var before=[o.status,o.total,o.courier,o.tracking,o.tracking_url,o.panelStatus,JSON.stringify(o.stage_dates||{}),JSON.stringify(o.history||[])].join('|');
-      moApplyIncoming(o,{status:j.status,total:j.total,courier:j.courier||'',
-       tracking:j.tracking||'',tracking_url:j.tracking_url||'',
-       panelStatus:j.panel_status||j.display_status||j.panelStatus||'',
-       stage_dates:j.stage_dates||j.stageDates,history:j.history});
-      if(j.customer||j.customer_name||j.address){o.customer=moCustomer({customer:j.customer||{},customerName:j.customer_name||'',phone:j.phone||o.phone,alternate:(o.customer&&o.customer.alternate)||j.alternate||'',address:j.address||'',area:j.area||'',city:j.city||''});if(!o.customer.name&&j.customer_name)o.customer.name=j.customer_name}
-      if([o.status,o.total,o.courier,o.tracking,o.tracking_url,o.panelStatus,JSON.stringify(o.stage_dates||{}),JSON.stringify(o.history||[])].join('|')!==before)changed=true;
-      try{localStorage.setItem('safa-my-orders-v1',JSON.stringify(orders))}catch(e){}}
-  }).catch(function(){moUpdateNote(true);}).then(done);
- });
- if(!pending)moRefreshing=false;
-}
 /* Backend se naye orders (2026-12-18 user report, PC 1247 par
    atka, Delivered zero): My Orders sirf isi device ke saved
    orders dikhata tha. Naya order phone se laga ho to PC ko woh
@@ -392,10 +369,10 @@ var moSyncing=false,moLastSync=0;
 function moKnownPhones(){
  var out=[],seen={};
  function add(p){var d=moDigits(p);if(d.length===10&&!seen[d]){seen[d]=1;out.push(String(p));}}
- orders.forEach(function(o){add(o.phone);if(o.customer){add(o.customer.phone);add(o.customer.alternate);}});
+ orders.slice().sort(function(a,b){return (Number(b.number)||0)-(Number(a.number)||0);}).forEach(function(o){add(o.phone);if(o.customer){add(o.customer.phone);add(o.customer.alternate);}});
  var book=[];try{book=JSON.parse(localStorage.getItem('safa-local-address-book-v1')||'[]')}catch(e){}
  if(Array.isArray(book))book.forEach(function(a){if(a){add(a.phone);add(a.alternate);}});
- return out.slice(0,4);
+ return out.slice(0,6);
 }
 function moFillItemImages(items){
  if(!Array.isArray(items))return items;
@@ -446,39 +423,87 @@ function moMergeBackend(list){
  }
  return changed;
 }
-function moSyncFromBackend(force){
- var now=Date.now();
- if(moSyncing)return;
- if(!force&&now-moLastSync<20000)return;
- var phones=moKnownPhones();
- if(!phones.length)return;
- moSyncing=true;moLastSync=now;
- var pending=phones.length,changed=false;
- phones.forEach(function(ph){
+/* Refresh error asal wajah + fix (2026-12-19 user report, har
+   refresh par centre mein "Couldn't update just now"): pehle do
+   system ek saath bhagte thay, har saved order ka alag track
+   fetch (darjanon parallel) + phone-sync, aur EK bhi fetch
+   reject ho to error note aa jata tha, baqi kamyab hon tab bhi.
+   Ab ek hi cycle: pehle phone-sync (bari bari), phir sirf wo
+   orders jin ka status sync se nahi aaya, ek waqt mein 3, har
+   nakam fetch ek dafa dobara. Error note sirf tab jab saari
+   koshishen retry ke baad bhi nakam hon. Normal refresh par
+   koi error nahi. */
+var moCycleRunning=false,moCycleQueued=false,moLastCycle=0;
+function moDelay(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function moWithRetry(fn){return fn().catch(function(){return moDelay(800).then(fn);});}
+function moSyncOnePhone(ph){
+ return moWithRetry(function(){
   var ctl=window.AbortController?new AbortController():null;
   var timer=ctl?setTimeout(function(){ctl.abort();},10000):null;
-  fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/my-orders?phone='+encodeURIComponent(ph)+'&_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
-  .then(function(r){return r.ok?r.json():null;})
-  .then(function(j){
-   if(timer)clearTimeout(timer);
-   var list=Array.isArray(j)?j:(j&&Array.isArray(j.orders)?j.orders:null);
-   if(list){moUpdateNote(false);if(moMergeBackend(list))changed=true;}
-  })
-  .catch(function(){if(timer)clearTimeout(timer);moUpdateNote(true);})
-  .then(function(){
-   if(--pending<=0){moSyncing=false;
-    if(changed){var y=window.scrollY||0;render();
-     try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}}
-  });
+  return fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/my-orders?phone='+encodeURIComponent(ph)+'&_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
+  .then(function(r){if(timer)clearTimeout(timer);return r.ok?r.json():null;},
+        function(e){if(timer)clearTimeout(timer);throw e;});
  });
 }
-moRefreshStatuses();
-moSyncFromBackend(true);
+function moUpdateCycle(force){
+ var now=Date.now();
+ if(moCycleRunning){if(force)moCycleQueued=true;return;}
+ if(!force&&now-moLastCycle<20000)return;
+ moCycleRunning=true;moLastCycle=now;
+ var attempts=0,answered=0,changed=false,covered={};
+ var phones=moKnownPhones();
+ var chain=Promise.resolve();
+ phones.forEach(function(ph){
+  chain=chain.then(function(){
+   attempts++;
+   return moSyncOnePhone(ph).then(function(j){
+    answered++;
+    var list=Array.isArray(j)?j:(j&&Array.isArray(j.orders)?j.orders:null);
+    if(list){list.forEach(function(b){if(b&&b.number)covered[String(b.number)]=1;});
+     if(moMergeBackend(list))changed=true;}
+   }).catch(function(){});
+  });
+ });
+ chain.then(function(){
+  var todo=orders.filter(function(o){
+   var ph=o.phone||(o.customer&&o.customer.phone)||'';
+   return o.number&&ph&&!covered[String(o.number)];});
+  var idx=0;
+  function worker(){
+   if(idx>=todo.length)return Promise.resolve();
+   var o=todo[idx++];attempts++;
+   var ph=o.phone||(o.customer&&o.customer.phone)||'';
+   return moWithRetry(function(){return moFetchOrder(o,ph);}).then(function(j){
+    answered++;
+    if(j&&j.status){
+     var before=[o.status,o.total,o.courier,o.tracking,o.tracking_url,o.panelStatus,JSON.stringify(o.stage_dates||{}),JSON.stringify(o.history||[])].join('|');
+     moApplyIncoming(o,{status:j.status,total:j.total,courier:j.courier||'',
+      tracking:j.tracking||'',tracking_url:j.tracking_url||'',
+      panelStatus:j.panel_status||j.display_status||j.panelStatus||'',
+      stage_dates:j.stage_dates||j.stageDates,history:j.history});
+     if(j.customer||j.customer_name||j.address){o.customer=moCustomer({customer:j.customer||{},customerName:j.customer_name||'',phone:j.phone||o.phone,alternate:(o.customer&&o.customer.alternate)||j.alternate||'',address:j.address||'',area:j.area||'',city:j.city||''});if(!o.customer.name&&j.customer_name)o.customer.name=j.customer_name}
+     if([o.status,o.total,o.courier,o.tracking,o.tracking_url,o.panelStatus,JSON.stringify(o.stage_dates||{}),JSON.stringify(o.history||[])].join('|')!==before)changed=true;
+     try{localStorage.setItem('safa-my-orders-v1',JSON.stringify(orders))}catch(e){}
+    }
+   }).catch(function(){}).then(worker);
+  }
+  return Promise.all([worker(),worker(),worker()]);
+ }).then(function(){
+  moCycleRunning=false;
+  moUpdateNote(attempts>0&&answered===0);
+  if(changed){var y=window.scrollY||0;render();
+   try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}
+  if(moCycleQueued){moCycleQueued=false;moLastCycle=0;moUpdateCycle(true);}
+ });
+}
+function moRefreshStatuses(){moUpdateCycle(false);}
+function moSyncFromBackend(force){moUpdateCycle(!!force);}
+moUpdateCycle(true);
 /* Hidden tab par bhi interval skip nahi (2026-12-18 fix): user
    backend wale tab mein status badal kar wapas aaye to page pehle
    se fresh ho. Browser hidden timer slow kar sakta hai, is liye
    visible/focus/pageshow par foran ek dafa bhi. */
-setInterval(function(){moRefreshStatuses();moSyncFromBackend(true);},30000);
+setInterval(function(){moUpdateCycle(true);},30000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){moRefreshStatuses();moSyncFromBackend();}});
 window.addEventListener('focus',function(){moRefreshStatuses();moSyncFromBackend();});
 window.addEventListener('pageshow',function(){moRefreshStatuses();moSyncFromBackend();});
@@ -488,7 +513,7 @@ window.addEventListener('pageshow',function(){moRefreshStatuses();moSyncFromBack
    status code purana chala raha tha, fix live honay ke baad bhi
    purana status dikhta raha. Har minute page ka version check,
    naya mile to ek dafa khud reload, tab/search/scroll wapas. */
-(function(){var VER='20261218-pay-method-mobile1';
+(function(){var VER='20261219-myorders-refresh1';
  try{var rs=JSON.parse(sessionStorage.getItem('safa-mo-restore')||'null');
   if(rs){sessionStorage.removeItem('safa-mo-restore');
    if(rs.tab){var b=document.querySelector('.mo-tab[data-tab="'+rs.tab+'"]');if(b)b.click();}

@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-19-shipped-marker-refresh1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-19-pc-sticky-bottom5 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-19-shipped-marker-refresh1';
+ var VER='2026-12-19-pc-sticky-bottom5';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -780,19 +780,19 @@ button,input,select,textarea{font-family:Arial,sans-serif}
    button apne text jitna chhota bara tha, Cancelled neeche
    khiska hua tha. Sirf PC order detail, mobile waisa hi. */
 @media(min-width:801px){
- #mobileDetail.pcorder .mdbody>.dactions{flex-wrap:nowrap;align-items:stretch;gap:10px}
- #mobileDetail.pcorder .mdbody>.dactions>.lbl{flex:none;align-self:center;margin-right:2px;white-space:nowrap}
- #mobileDetail.pcorder .mdbody>.dactions>.stbtn,
- #mobileDetail.pcorder .mdbody>.dactions>.cancelrow,
- #mobileDetail.pcorder .mdbody>.dactions>.histbtn{flex:1 1 0%;min-width:0;margin-left:0;margin-top:0}
+ #mobileDetail.pcorder .mdbody .dactions{flex-wrap:nowrap;align-items:stretch;gap:10px}
+ #mobileDetail.pcorder .mdbody .dactions>.lbl{flex:none;align-self:center;margin-right:2px;white-space:nowrap}
+ #mobileDetail.pcorder .mdbody .dactions>.stbtn,
+ #mobileDetail.pcorder .mdbody .dactions>.cancelrow,
+ #mobileDetail.pcorder .mdbody .dactions>.histbtn{flex:1 1 0%;min-width:0;margin-left:0;margin-top:0}
  /* Cancelled wrapper span ke paas button wali padding+border
     (16px) nahi, is liye basis mein wohi 16px jod kar sab
     button bilkul barabar width ke hote hain. */
- #mobileDetail.pcorder .mdbody>.dactions>.cancelrow{display:flex;flex:1 1 16px}
- #mobileDetail.pcorder .mdbody>.dactions>.cancelrow>.cancelbig{flex:1 1 0;width:100%;min-width:0;margin:0}
- #mobileDetail.pcorder .mdbody>.dactions>.stbtn,
- #mobileDetail.pcorder .mdbody>.dactions>.cancelrow>.cancelbig,
- #mobileDetail.pcorder .mdbody>.dactions>.histbtn{height:47px;min-height:47px;padding:0 6px;font-size:14.5px;line-height:1.15;white-space:nowrap;text-align:center;box-sizing:border-box}
+ #mobileDetail.pcorder .mdbody .dactions>.cancelrow{display:flex;flex:1 1 16px}
+ #mobileDetail.pcorder .mdbody .dactions>.cancelrow>.cancelbig{flex:1 1 0;width:100%;min-width:0;margin:0}
+ #mobileDetail.pcorder .mdbody .dactions>.stbtn,
+ #mobileDetail.pcorder .mdbody .dactions>.cancelrow>.cancelbig,
+ #mobileDetail.pcorder .mdbody .dactions>.histbtn{height:47px;min-height:47px;padding:0 6px;font-size:14.5px;line-height:1.15;white-space:nowrap;text-align:center;box-sizing:border-box}
 }
 /* PC order detail page scroll khatam (2026-12-18 23:52 user
    order): 1280x720 laptop par poori detail ek screen mein,
@@ -818,7 +818,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #mobileDetail.pcorder .mdbody .trackrow{margin-top:7px}
  #mobileDetail.pcorder .mdbody .trackrow input,#mobileDetail.pcorder .mdbody .trackrow .btn{height:38px;min-height:38px}
  #mobileDetail.pcorder .mdbody .deliveredbtn{margin-top:8px;padding:10px 16px;min-height:44px;font-size:16px}
- #mobileDetail.pcorder .mdbody>.dactions{margin-top:10px}
+ #mobileDetail.pcorder .mdbody .dactions{margin-top:10px}
  #mobileDetail.pcorder .mdbody .statusstrip{margin-top:8px;padding:5px 9px 5px 13px;font-size:14px}
 }
 /* PC scroll asal orders par bhi khatam (2026-12-18 23:56 user
@@ -849,7 +849,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #mobileDetail.pcorder .mdbody .trackrow{margin-top:5px}
  #mobileDetail.pcorder .mdbody .trackrow input,#mobileDetail.pcorder .mdbody .trackrow .btn{height:34px;min-height:34px}
  #mobileDetail.pcorder .mdbody .deliveredbtn{margin-top:6px;padding:8px 14px;min-height:40px;font-size:15px}
- #mobileDetail.pcorder .mdbody>.dactions{margin-top:7px}
+ #mobileDetail.pcorder .mdbody .dactions{margin-top:7px}
  #mobileDetail.pcorder .mdbody .statusstrip{margin-top:6px;padding:4px 8px 4px 12px;font-size:13px}
  #mobileDetail.pcorder .mdend{padding:4px 10px 0;font-size:12px}
 }
@@ -866,11 +866,38 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  #mobileDetail.pcorder .mdbody .item{padding:2px 0;font-size:12.5px}
  #mobileDetail.pcorder .mdbody .total-line{padding:1.5px 0;font-size:12.5px;line-height:1.24}
  #mobileDetail.pcorder .mdbody .total-line.grand{font-size:15px}
- #mobileDetail.pcorder .mdbody>.dactions{margin-top:5px}
- #mobileDetail.pcorder .mdbody>.dactions>.stbtn,
- #mobileDetail.pcorder .mdbody>.dactions>.cancelrow>.cancelbig,
- #mobileDetail.pcorder .mdbody>.dactions>.histbtn{height:40px;min-height:40px;font-size:13.5px}
+ #mobileDetail.pcorder .mdbody .dactions{margin-top:5px}
+ #mobileDetail.pcorder .mdbody .dactions>.stbtn,
+ #mobileDetail.pcorder .mdbody .dactions>.cancelrow>.cancelbig,
+ #mobileDetail.pcorder .mdbody .dactions>.histbtn{height:40px;min-height:40px;font-size:13.5px}
  #mobileDetail.pcorder .mdbody .statusstrip{margin-top:4px;font-size:12.5px}
+}
+
+/* PC order detail fixed pattern (2026-12-19 00:10 user order):
+   poora order page window ke andar fixed, page scroll nahi.
+   Button wali line sab se end par, bottom ke saath touch,
+   har status mein ek hi jagah (New ho ya Delivered/Cancelled).
+   Status text line (Delivered successfully / courier) button
+   line ke seedha upar. Sirf items wala pane zyada items par
+   andar scroll hota hai, baqi panes fixed. Mobile untouched. */
+@media(min-width:801px){
+ /* Scroll correction (2026-12-19 00:11 user): items pane ke
+    andar scroll nahi. Normal order poora window mein, scroll
+    zero, button line bottom touch. Items bohat zyada hon to
+    page khud-ba-khud scroll hoga (majboori), button line
+    content ke sab se end par. */
+ #mobileDetail.pcorder{display:flex;flex-direction:column;overflow-y:auto;height:100dvh}
+ #mobileDetail.pcorder .mdhead{flex:none}
+ #mobileDetail.pcorder .mdbody{flex:1 0 auto;display:flex;flex-direction:column;padding-bottom:0!important}
+ #mobileDetail.pcorder .mdbody .chkbox{flex:none}
+ #mobileDetail.pcorder .mdbody .dgrid{flex:1 0 auto;align-items:stretch}
+ #mobileDetail.pcorder .mdbody .dbox{overflow:visible}
+ /* Button line hamesha stuck (2026-12-19 00:12 user): status
+    line + button line ek sticky block, bottom se chipka,
+    page scroll ho tab bhi nahi hilta. */
+ #mobileDetail.pcorder .mdbody .pcstickybottom{flex:none;position:sticky;bottom:0;z-index:3;background:#FAF7F4;margin-top:10px;padding:2px 0 10px}
+ #mobileDetail.pcorder .mdbody .pcstickybottom .statusstrip{margin-top:0}
+ #mobileDetail.pcorder .mdbody .pcstickybottom .dactions{margin-top:8px}
 }
 .histlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:95;display:flex;align-items:center;justify-content:center;padding:18px}
 .histpanel{background:#FAF7F4;width:min(760px,100%);max-height:94vh;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(59,11,20,.35)}
@@ -1486,35 +1513,12 @@ function badgeLabel(b){if(b==='New')return t('badgeNew');if(b==='Popular')return
 /* ================= DATA ================= */
 /* daysAgo: 0 = today. Dates are worked out from the real today,
    so every date-filter range always has orders in it. */
-var orders=[
- {id:1098,name:'Fatima Noor',phone:'0300 1234567',alt:'0321 5554433',email:'fatima.noor@example.com',house:'House 12, Street 4',area:'Madina Town',city:'Faisalabad',landmarkEn:'Near Madina Town clock tower',landmarkUr:'Madina Town clock tower ke paas',daysAgo:0,time:'6:42 PM',pay:'JazzCash',bayana:0,shot:true,shotImg:'payment-shot-1098.png',payCheck:true,courier:'',track:'',status:'New',delivery:199,discount:0,
-  items:[{name:'Two-Tone Slides',qty:1,price:4900,cost:4083,color:'#b07d5f'}]},
- {id:1097,name:'Hira Shahid',phone:'0312 4567890',alt:'',email:'hira.shahid@example.com',house:'Flat 8-B, Block C',area:'Gulberg III',city:'Lahore',landmarkEn:'Opposite Liberty Market',landmarkUr:'Liberty Market ke saamne',daysAgo:0,time:'5:15 PM',pay:'Easypaisa',bayana:0,shot:true,shotImg:'payment-shot-1097.png',payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
-  items:[{name:'Rose Nail Polish Set',qty:1,price:1850,cost:1542,color:'#c47a8a'},{name:'Pearl Hair Clip Set',qty:2,price:900,cost:750,color:'#a08b7d'}]},
- {id:1096,name:'Ayesha Khan',phone:'0321 7654321',alt:'0300 1112233',email:'ayesha.khan@example.com',house:'House 45, Street 12, Block C, Lane 2, Phase 5 Extension, near the main boulevard service road',area:'DHA Phase 5, near Khayaban-e-Ittehad',city:'Karachi',landmarkEn:'DHA library street, opposite the community park main gate, near the water tank and the main masjid',landmarkUr:'DHA library wali gali, community park ke main gate ke saamne, paani wali tanki aur bari masjid ke paas',daysAgo:0,time:'2:03 PM',pay:'COD',bayana:2500,shot:true,shotImg:'payment-shot-1096.png',payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
-  items:[{name:'Blue City Handbag',sku:'HANDBAGS-01',qty:1,price:12500,cost:10417,color:'#8a5a6b'}]},
- {id:1093,name:'Zainab Tariq',phone:'0345 9998887',alt:'0311 7776655',email:'zainab.tariq@example.com',house:'House 3, Block R',area:'Johar Town',city:'Lahore',landmarkEn:'Behind Emporium Mall',landmarkUr:'Emporium Mall ke peeche',daysAgo:0,time:'12:40 PM',pay:'Bank',bayana:0,shot:true,shotImg:'payment-shot-1093.png',payCheck:true,courier:'',track:'',status:'New',delivery:0,discount:0,
-  items:[{name:'Blue City Handbag',sku:'HANDBAGS-01',qty:1,price:12500,cost:10417,color:'#8a5a6b'},{name:'Green Crystal Earrings',sku:'JEWELLERY-01',qty:1,price:2450,cost:2042,color:'#5f7d5a'}]},
- {id:1087,name:'Rabia Aslam',phone:'0307 4445566',alt:'0320 1119900',email:'rabia.aslam@example.com',house:'House 22, Mohalla Sharifpura',area:'Jhang Road',city:'Faisalabad',landmarkEn:'Near Jhang Road chowk',landmarkUr:'Jhang Road chowk ke paas',daysAgo:0,time:'10:30 AM',pay:'U Paisa',bayana:0,shot:true,shotImg:'payment-shot-1087.png',payCheck:true,courier:'',track:'',status:'New',delivery:199,discount:0,
-  items:[{name:'Classic Black Sunglasses',sku:'FASHION-01',qty:1,price:2900,cost:2417,color:'#2b2b2b'}]},
- {id:1095,name:'Maryam Ali',phone:'0333 1112223',alt:'0345 2223344',email:'maryam.ali@example.com',house:'House 7, Mohalla Islam Nagar',area:'Satiana Road',city:'Faisalabad',landmarkEn:'Behind Satiana Road petrol pump',landmarkUr:'Satiana Road petrol pump ke peeche',daysAgo:1,time:'11:27 AM',pay:'COD',bayana:0,shot:false,shotImg:'payment-shot-1095.png',payCheck:false,courier:'',track:'',status:'Processing',delivery:199,discount:0,
-  items:[{name:'Green Crystal Earrings',sku:'JEWELLERY-01',qty:1,price:2450,cost:2042,color:'#5f7d5a'},{name:'Pearl Hair Clip Set',qty:1,price:900,cost:750,color:'#a08b7d'}]},
- {id:1094,name:'Noor Fatima',phone:'0301 9876543',alt:'',email:'noor.fatima@example.com',house:'House 21, Street 9',area:'F-10 Markaz',city:'Islamabad',landmarkEn:'Near F-10 park',landmarkUr:'F-10 park ke qareeb',daysAgo:1,time:'9:50 AM',pay:'COD',bayana:0,shot:false,shotImg:'payment-shot-1094.png',payCheck:false,courier:'Leopards',track:'LPD 778899001',status:'Shipped',delivery:0,discount:500,
-  items:[{name:'Silver Dial Dress Watch',sku:'FASHION-06',qty:1,price:13800,cost:11500,color:'#6b6f7d'}]},
- {id:1092,name:'Amna Riaz',phone:'0322 3344556',alt:'',email:'amna.riaz@example.com',house:'House 18, Street 1',area:'Cantt',city:'Multan',landmarkEn:'Near Cantt gate',landmarkUr:'Cantt gate ke paas',daysAgo:5,time:'4:36 PM',pay:'Advance',bayana:1960,shot:true,shotImg:'payment-shot-1092.png',payCheck:false,courier:'TCS',track:'1122334455',status:'Shipped',delivery:0,discount:0,
-  items:[{name:'Two-Tone Slides',qty:2,price:4900,cost:4083,color:'#b07d5f'}]},
- {id:1091,name:'Sana Iqbal',phone:'0305 6677889',alt:'0334 9988776',email:'sana.iqbal@example.com',house:'House 9, Mohalla Farooqabad',area:'Susan Road',city:'Faisalabad',landmarkEn:'Opposite Susan Road bank',landmarkUr:'Susan Road bank ke saamne',daysAgo:6,time:'1:22 PM',pay:'COD',bayana:0,shot:false,shotImg:'payment-shot-1091.png',payCheck:false,courier:'',track:'',status:'Cancelled',delivery:199,discount:0,
-  items:[{name:'Rose Nail Polish Set',qty:1,price:1850,cost:1542,color:'#c47a8a'}]},
- {id:1090,name:'Iqra Bibi',phone:'0313 2223344',alt:'',email:'iqra.bibi@example.com',house:'House 30, Street 6',area:'Peoples Colony',city:'Faisalabad',landmarkEn:'Near D-Ground',landmarkUr:'D-Ground ke paas',daysAgo:10,time:'3:40 PM',pay:'JazzCash',bayana:0,shot:true,shotImg:'payment-shot-1090.png',payCheck:false,courier:'TCS',track:'2233445566',status:'Delivered',delivery:0,discount:0,
-  items:[{name:'Black Pointed Heels',sku:'SHOES-01',qty:1,price:4900,cost:4083,color:'#3B0B14'}]},
- {id:1089,name:'Mahnoor Fatima',phone:'0324 5556677',alt:'0309 8889900',email:'mahnoor.fatima@example.com',house:'House 14, Block D',area:'Model Town',city:'Lahore',landmarkEn:'Near Model Town park',landmarkUr:'Model Town park ke paas',daysAgo:14,time:'12:05 PM',pay:'COD',bayana:0,shot:false,shotImg:'payment-shot-1089.png',payCheck:false,courier:'Leopards',track:'LPD 112233445',status:'Delivered',delivery:0,discount:1000,
-  items:[{name:'Structured Rose Tote',sku:'HANDBAGS-03',qty:1,price:18500,cost:15417,color:'#c47a8a'}]},
- {id:1088,name:'Kiran Shahzadi',phone:'0346 7778899',alt:'',email:'kiran.shahzadi@example.com',house:'House 5, Street 11',area:'G-9 Markaz',city:'Islamabad',landmarkEn:'Opposite G-9 bus stop',landmarkUr:'G-9 bus stop ke saamne',daysAgo:20,time:'7:18 PM',pay:'Easypaisa',bayana:0,shot:true,shotImg:'payment-shot-1088.png',payCheck:false,courier:'TCS',track:'3344556677',status:'Delivered',delivery:0,discount:0,
-  items:[{name:'Velvet Red Lipstick',sku:'BEAUTY-04',qty:2,price:1450,cost:1208,color:'#a11'}]},
- {id:1086,name:'Shazia Parveen',phone:'0335 6667788',alt:'',email:'shazia.parveen@example.com',house:'House 41, Street 3',area:'Clifton Block 5',city:'Karachi',landmarkEn:'Near Clifton beach road',landmarkUr:'Clifton beach road ke paas',daysAgo:40,time:'4:52 PM',pay:'Bank',bayana:0,shot:true,shotImg:'payment-shot-1086.png',payCheck:false,courier:'TCS',track:'5566778899',status:'Delivered',delivery:0,discount:0,
-  items:[{name:'Moonphase Bracelet Watch',sku:'FASHION-07',qty:1,price:19500,cost:16250,color:'#6b6f7d'}]}
-];
-var SEED_ORDERS=JSON.parse(JSON.stringify(orders));
+/* Demo/seed orders khatam (2026-12-19 user order, do dafa confirm:
+   "purane demo orders ka har tarah ka record hi khatam kar do").
+   Panel mein ab sirf backend ke asal orders aate hain; load par
+   demo flash ya purani saved list kabhi nahi dikhti. */
+var orders=[];
+var SEED_ORDERS=[];
 var SITE_PRODUCTS=[{"id": "shoes-01", "name": "Black Pointed Heels", "sku": "SHOES-01", "cat": "Shoes", "price": 4900, "sale": 4900, "cost": 4083, "stock": 3, "img": "assets/products/shoes-01.webp", "badge": "Popular", "visible": true, "desc": "Black Pointed Heels.", "colors": ["Black", "Red", "Brown", "Beige", "White"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-02", "name": "Sculpted Heel Pumps", "sku": "SHOES-02", "cat": "Shoes", "price": 8900, "sale": 8900, "cost": 7417, "stock": 10, "img": "assets/products/shoes-02.webp", "badge": "New", "visible": true, "desc": "Sculpted Heel Pumps.", "colors": ["Black", "Red", "Brown", "Beige", "White"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-03", "name": "Golden Evening Heels", "sku": "SHOES-03", "cat": "Shoes", "price": 10500, "sale": 10500, "cost": 8750, "stock": 17, "img": "assets/products/shoes-03.webp", "badge": "", "visible": true, "desc": "Golden Evening Heels.", "colors": ["Gold", "Black", "Red", "Brown", "Beige"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-04", "name": "Blush Occasion Sandals", "sku": "SHOES-04", "cat": "Shoes", "price": 7450, "sale": 7450, "cost": 6208, "stock": 24, "img": "assets/products/shoes-04.webp", "badge": "", "visible": true, "desc": "Blush Occasion Sandals.", "colors": ["Pink", "Black", "Red", "Brown", "Beige"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-05", "name": "Ruby Pointed Pumps", "sku": "SHOES-05", "cat": "Shoes", "price": 9800, "sale": 9800, "cost": 8167, "stock": 3, "img": "assets/products/shoes-05.webp", "badge": "", "visible": true, "desc": "Ruby Pointed Pumps.", "colors": ["Red", "Black", "Brown", "Beige", "White"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-06", "name": "Black Satin Vintage Pumps", "sku": "SHOES-06", "cat": "Shoes", "price": 11800, "sale": 11800, "cost": 9833, "stock": 0, "img": "assets/products/shoes-06.webp", "badge": "New", "visible": true, "desc": "Black Satin Vintage Pumps.", "colors": ["Black", "Red", "Brown", "Beige", "White"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-07", "name": "Dusky Rose Cork-Wedge Heels", "sku": "SHOES-07", "cat": "Shoes", "price": 12900, "sale": 12900, "cost": 10750, "stock": 3, "img": "assets/products/shoes-07.webp", "badge": "", "visible": true, "desc": "Dusky Rose Cork-Wedge Heels.", "colors": ["Rose", "Black", "Red", "Brown", "Beige"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-08", "name": "Polka Dot Court Shoes", "sku": "SHOES-08", "cat": "Shoes", "price": 6900, "sale": 6900, "cost": 5750, "stock": 10, "img": "assets/products/shoes-08.webp", "badge": "", "visible": true, "desc": "Polka Dot Court Shoes.", "colors": ["Black", "Red", "Brown", "Beige", "White"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-09", "name": "Classic High-Heel Pair", "sku": "SHOES-09", "cat": "Shoes", "price": 8200, "sale": 8200, "cost": 6833, "stock": 17, "img": "assets/products/shoes-09.webp", "badge": "", "visible": true, "desc": "Classic High-Heel Pair.", "colors": ["Black", "Red", "Brown", "Beige", "White"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "shoes-10", "name": "Soft Satin Occasion Heels", "sku": "SHOES-10", "cat": "Shoes", "price": 9250, "sale": 9250, "cost": 7708, "stock": 24, "img": "assets/products/shoes-10.webp", "badge": "", "visible": true, "desc": "Soft Satin Occasion Heels.", "colors": ["Black", "Red", "Brown", "Beige", "White"], "sizes": ["36", "37", "38", "39", "40"]}, {"id": "handbags-01", "name": "Blue City Handbag", "sku": "HANDBAGS-01", "cat": "Handbags", "price": 12500, "sale": 12500, "cost": 10417, "stock": 31, "img": "assets/products/handbags-01.webp", "badge": "Popular", "visible": true, "desc": "Blue City Handbag.", "colors": ["Blue", "Black", "Brown", "Beige", "Red"], "sizes": []}, {"id": "handbags-02", "name": "Soft Leather Shoulder Bag", "sku": "HANDBAGS-02", "cat": "Handbags", "price": 14800, "sale": 14800, "cost": 12333, "stock": 38, "img": "assets/products/handbags-02.webp", "badge": "New", "visible": true, "desc": "Soft Leather Shoulder Bag.", "colors": ["Black", "Brown", "Beige", "Red", "Pink"], "sizes": []}, {"id": "handbags-03", "name": "Structured Rose Tote", "sku": "HANDBAGS-03", "cat": "Handbags", "price": 18500, "sale": 18500, "cost": 15417, "stock": 3, "img": "assets/products/handbags-03.webp", "badge": "", "visible": true, "desc": "Structured Rose Tote.", "colors": ["Rose", "Black", "Brown", "Beige", "Red"], "sizes": []}, {"id": "handbags-04", "name": "Ivory Mini Backpack", "sku": "HANDBAGS-04", "cat": "Handbags", "price": 8900, "sale": 8900, "cost": 7417, "stock": 3, "img": "assets/products/handbags-04.webp", "badge": "", "visible": true, "desc": "Ivory Mini Backpack.", "colors": ["Ivory", "Black", "Brown", "Beige", "Red"], "sizes": []}, {"id": "handbags-05", "name": "Black Everyday Satchel", "sku": "HANDBAGS-05", "cat": "Handbags", "price": 10900, "sale": 10900, "cost": 9083, "stock": 17, "img": "assets/products/handbags-05.webp", "badge": "", "visible": true, "desc": "Black Everyday Satchel.", "colors": ["Black", "Brown", "Beige", "Red", "Pink"], "sizes": []}, {"id": "handbags-06", "name": "Leather Day Tote", "sku": "HANDBAGS-06", "cat": "Handbags", "price": 13200, "sale": 13200, "cost": 11000, "stock": 24, "img": "assets/products/handbags-06.webp", "badge": "New", "visible": true, "desc": "Leather Day Tote.", "colors": ["Black", "Brown", "Beige", "Red", "Pink"], "sizes": []}, {"id": "handbags-07", "name": "Mini Evening Purse", "sku": "HANDBAGS-07", "cat": "Handbags", "price": 8400, "sale": 8400, "cost": 7000, "stock": 31, "img": "assets/products/handbags-07.webp", "badge": "", "visible": true, "desc": "Mini Evening Purse.", "colors": ["Black", "Brown", "Beige", "Red", "Pink"], "sizes": []}, {"id": "handbags-08", "name": "Pink Boutique Handbag", "sku": "HANDBAGS-08", "cat": "Handbags", "price": 11700, "sale": 11700, "cost": 9750, "stock": 38, "img": "assets/products/handbags-08.webp", "badge": "", "visible": true, "desc": "Pink Boutique Handbag.", "colors": ["Pink", "Black", "Brown", "Beige", "Red"], "sizes": []}, {"id": "handbags-09", "name": "Vintage Frame Handbag", "sku": "HANDBAGS-09", "cat": "Handbags", "price": 16900, "sale": 16900, "cost": 14083, "stock": 3, "img": "assets/products/handbags-09.webp", "badge": "", "visible": true, "desc": "Vintage Frame Handbag.", "colors": ["Black", "Brown", "Beige", "Red", "Pink"], "sizes": []}, {"id": "handbags-10", "name": "Purple Leather Clutch", "sku": "HANDBAGS-10", "cat": "Handbags", "price": 9800, "sale": 9800, "cost": 8167, "stock": 10, "img": "assets/products/handbags-10.webp", "badge": "", "visible": true, "desc": "Purple Leather Clutch.", "colors": ["Purple", "Black", "Brown", "Beige", "Red"], "sizes": []}, {"id": "jewellery-01", "name": "Green Crystal Drop Earrings", "sku": "JEWELLERY-01", "cat": "Jewellery", "price": 2450, "sale": 2450, "cost": 2042, "stock": 17, "img": "assets/products/jewellery-01.webp", "badge": "Popular", "visible": true, "desc": "Green Crystal Drop Earrings.", "colors": ["Green", "Gold", "Silver", "Rose Gold", "Red"], "sizes": []}, {"id": "jewellery-02", "name": "Oval Greenstone Earrings", "sku": "JEWELLERY-02", "cat": "Jewellery", "price": 1850, "sale": 1850, "cost": 1542, "stock": 24, "img": "assets/products/jewellery-02.webp", "badge": "New", "visible": true, "desc": "Oval Greenstone Earrings.", "colors": ["Green", "Gold", "Silver", "Rose Gold", "Red"], "sizes": []}, {"id": "jewellery-03", "name": "Tropical Bloom Earrings", "sku": "JEWELLERY-03", "cat": "Jewellery", "price": 3200, "sale": 3200, "cost": 2667, "stock": 0, "img": "assets/products/jewellery-03.webp", "badge": "", "visible": true, "desc": "Tropical Bloom Earrings.", "colors": ["Gold", "Silver", "Rose Gold", "Red", "Green"], "sizes": []}, {"id": "jewellery-04", "name": "Briolette Fashion Earrings", "sku": "JEWELLERY-04", "cat": "Jewellery", "price": 3750, "sale": 3750, "cost": 3125, "stock": 38, "img": "assets/products/jewellery-01.webp", "badge": "", "visible": true, "desc": "Briolette Fashion Earrings.", "colors": ["Gold", "Silver", "Rose Gold", "Red", "Green"], "sizes": []}, {"id": "jewellery-05", "name": "Purple Crystal Stud Earrings", "sku": "JEWELLERY-05", "cat": "Jewellery", "price": 2900, "sale": 2900, "cost": 2417, "stock": 3, "img": "assets/products/jewellery-05.webp", "badge": "", "visible": true, "desc": "Purple crystal stud earrings.", "colors": ["Purple", "Gold", "Silver", "Rose Gold", "Red"], "sizes": []}, {"id": "jewellery-06", "name": "Crystal Bridal Earrings", "sku": "JEWELLERY-06", "cat": "Jewellery", "price": 4250, "sale": 4250, "cost": 3542, "stock": 10, "img": "assets/products/jewellery-06.webp", "badge": "New", "visible": true, "desc": "Crystal Bridal Earrings.", "colors": ["Gold", "Silver", "Rose Gold", "Red", "Green"], "sizes": []}, {"id": "jewellery-07", "name": "Ruby Cluster Earrings", "sku": "JEWELLERY-07", "cat": "Jewellery", "price": 3450, "sale": 3450, "cost": 2875, "stock": 17, "img": "assets/products/jewellery-07.webp", "badge": "", "visible": true, "desc": "Ruby Cluster Earrings.", "colors": ["Red", "Gold", "Silver", "Rose Gold", "Green"], "sizes": []}, {"id": "jewellery-08", "name": "Briolette Layered Necklace", "sku": "JEWELLERY-08", "cat": "Jewellery", "price": 3900, "sale": 3900, "cost": 3250, "stock": 24, "img": "assets/products/jewellery-08.webp", "badge": "", "visible": true, "desc": "Briolette Layered Necklace.", "colors": ["Red", "Gold", "Silver", "Rose Gold", "Green"], "sizes": []}, {"id": "jewellery-09", "name": "Vintage Cameo Brooch", "sku": "JEWELLERY-09", "cat": "Jewellery", "price": 2650, "sale": 2650, "cost": 2208, "stock": 31, "img": "assets/products/jewellery-09.webp", "badge": "", "visible": true, "desc": "Vintage Cameo Brooch.", "colors": ["Gold", "Silver", "Rose Gold", "Red", "Green"], "sizes": []}, {"id": "jewellery-10", "name": "Rose Tone Bracelet", "sku": "JEWELLERY-10", "cat": "Jewellery", "price": 2250, "sale": 2250, "cost": 1875, "stock": 38, "img": "assets/products/jewellery-10.webp", "badge": "", "visible": true, "desc": "Rose Tone Bracelet.", "colors": ["Rose", "Gold", "Silver", "Rose Gold", "Red"], "sizes": []}, {"id": "clothing-01", "name": "Black Evening Gown", "sku": "CLOTHING-01", "cat": "Clothing", "price": 12900, "sale": 12900, "cost": 10750, "stock": 3, "img": "assets/products/clothing-01.webp", "badge": "Popular", "visible": true, "desc": "Black Evening Gown.", "colors": ["Black", "Red", "Pink", "Blue", "White"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-02", "name": "Corset & Skirt Set", "sku": "CLOTHING-02", "cat": "Clothing", "price": 11900, "sale": 11900, "cost": 9917, "stock": 3, "img": "assets/products/clothing-02.webp", "badge": "New", "visible": true, "desc": "Corset & Skirt Set.", "colors": ["Black", "Red", "Pink", "Blue", "White"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-03", "name": "Black Corset Midi Set", "sku": "CLOTHING-03", "cat": "Clothing", "price": 10900, "sale": 10900, "cost": 9083, "stock": 17, "img": "assets/products/clothing-03.webp", "badge": "", "visible": true, "desc": "Black Corset Midi Set.", "colors": ["Black", "Red", "Pink", "Blue", "White"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-04", "name": "Soft Tailored Dress", "sku": "CLOTHING-04", "cat": "Clothing", "price": 9800, "sale": 9800, "cost": 8167, "stock": 24, "img": "assets/products/clothing-04.webp", "badge": "", "visible": true, "desc": "Soft Tailored Dress.", "colors": ["Red", "Black", "Pink", "Blue", "White"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-05", "name": "Crimson Formal Suit", "sku": "CLOTHING-05", "cat": "Clothing", "price": 15800, "sale": 15800, "cost": 13167, "stock": 31, "img": "assets/products/clothing-05.webp", "badge": "", "visible": true, "desc": "Crimson Formal Suit.", "colors": ["Red", "Black", "Pink", "Blue", "White"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-06", "name": "Blue Frock", "sku": "CLOTHING-06", "cat": "Clothing", "price": 6500, "sale": 6500, "cost": 5417, "stock": 38, "img": "assets/products/clothing-06.webp", "badge": "New", "visible": true, "desc": "Blue Frock.", "colors": ["Blue", "Black", "Red", "Pink", "White"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-07", "name": "Summer Day Dress", "sku": "CLOTHING-07", "cat": "Clothing", "price": 7200, "sale": 7200, "cost": 6000, "stock": 3, "img": "assets/products/clothing-07.webp", "badge": "", "visible": true, "desc": "Summer Day Dress.", "colors": ["Black", "Red", "Pink", "Blue", "White"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-08", "name": "Grey Occasion Dress", "sku": "CLOTHING-08", "cat": "Clothing", "price": 8900, "sale": 8900, "cost": 7417, "stock": 10, "img": "assets/products/clothing-08.webp", "badge": "", "visible": true, "desc": "Grey Occasion Dress.", "colors": ["Grey", "Black", "Red", "Pink", "Blue"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-09", "name": "Short Party Frock", "sku": "CLOTHING-09", "cat": "Clothing", "price": 6950, "sale": 6950, "cost": 5792, "stock": 17, "img": "assets/products/clothing-09.webp", "badge": "", "visible": true, "desc": "Short Party Frock.", "colors": ["Black", "Red", "Pink", "Blue", "White"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "clothing-10", "name": "Tartan Shirt Dress", "sku": "CLOTHING-10", "cat": "Clothing", "price": 9400, "sale": 9400, "cost": 7833, "stock": 0, "img": "assets/products/clothing-10.webp", "badge": "", "visible": true, "desc": "Tartan Shirt Dress.", "colors": ["Black", "Red", "Pink", "Blue", "White"], "sizes": ["XS", "S", "M", "L", "XL"]}, {"id": "beauty-01", "name": "Lash Defining Mascara", "sku": "BEAUTY-01", "cat": "Beauty", "price": 1850, "sale": 1850, "cost": 1542, "stock": 3, "img": "assets/products/beauty-01.webp", "badge": "Popular", "visible": true, "desc": "Lash Defining Mascara.", "colors": ["Red", "Pink", "Rose", "Brown", "Beige"], "sizes": []}, {"id": "beauty-02", "name": "Rose Mirror Eyeshadow Palette", "sku": "BEAUTY-02", "cat": "Beauty", "price": 2850, "sale": 2850, "cost": 2375, "stock": 38, "img": "assets/products/beauty-02.webp", "badge": "New", "visible": true, "desc": "Rose Mirror Eyeshadow Palette.", "colors": ["Rose", "Red", "Pink", "Brown", "Beige"], "sizes": []}, {"id": "beauty-03", "name": "Soft Finish Face Powder", "sku": "BEAUTY-03", "cat": "Beauty", "price": 2100, "sale": 2100, "cost": 1750, "stock": 3, "img": "assets/products/beauty-03.webp", "badge": "", "visible": true, "desc": "Soft Finish Face Powder.", "colors": ["Red", "Pink", "Rose", "Brown", "Beige"], "sizes": []}, {"id": "beauty-04", "name": "Velvet Red Lipstick", "sku": "BEAUTY-04", "cat": "Beauty", "price": 1450, "sale": 1450, "cost": 1208, "stock": 10, "img": "assets/products/beauty-04.webp", "badge": "", "visible": true, "desc": "Velvet Red Lipstick.", "colors": ["Red", "Pink", "Rose", "Brown", "Beige"], "sizes": []}, {"id": "beauty-05", "name": "Ruby Nail Colour", "sku": "BEAUTY-05", "cat": "Beauty", "price": 950, "sale": 950, "cost": 792, "stock": 17, "img": "assets/products/beauty-05.webp", "badge": "", "visible": true, "desc": "Ruby Nail Colour.", "colors": ["Red", "Pink", "Rose", "Brown", "Beige"], "sizes": []}, {"id": "beauty-06", "name": "Fresh Citrus Eau de Parfum", "sku": "BEAUTY-06", "cat": "Beauty", "price": 5400, "sale": 5400, "cost": 4500, "stock": 24, "img": "assets/products/beauty-06.webp", "badge": "New", "visible": true, "desc": "Fresh Citrus Eau de Parfum.", "colors": ["Red", "Pink", "Rose", "Brown", "Beige"], "sizes": []}, {"id": "beauty-07", "name": "Noir Evening Fragrance", "sku": "BEAUTY-07", "cat": "Beauty", "price": 8900, "sale": 8900, "cost": 7417, "stock": 31, "img": "assets/products/beauty-07.webp", "badge": "", "visible": true, "desc": "Noir Evening Fragrance.", "colors": ["Red", "Pink", "Rose", "Brown", "Beige"], "sizes": []}, {"id": "beauty-08", "name": "Floral Gold Perfume", "sku": "BEAUTY-08", "cat": "Beauty", "price": 7200, "sale": 7200, "cost": 6000, "stock": 38, "img": "assets/products/beauty-08.webp", "badge": "", "visible": true, "desc": "Floral Gold Perfume.", "colors": ["Red", "Pink", "Rose", "Brown", "Beige"], "sizes": []}, {"id": "beauty-09", "name": "Dolce Bloom Eau de Toilette", "sku": "BEAUTY-09", "cat": "Beauty", "price": 6800, "sale": 6800, "cost": 5667, "stock": 3, "img": "assets/products/beauty-09.webp", "badge": "", "visible": true, "desc": "Dolce Bloom Eau de Toilette.", "colors": ["Red", "Pink", "Rose", "Brown", "Beige"], "sizes": []}, {"id": "beauty-10", "name": "Petal Garden Eau de Parfum", "sku": "BEAUTY-10", "cat": "Beauty", "price": 7500, "sale": 7500, "cost": 6250, "stock": 3, "img": "assets/products/beauty-10.webp", "badge": "", "visible": true, "desc": "Petal Garden Eau de Parfum.", "colors": ["Pink", "Red", "Rose", "Brown", "Beige"], "sizes": []}, {"id": "nails-01", "name": "Sea Glass Nail Lacquer Collection", "sku": "NAILS-01", "cat": "Nails", "price": 1250, "sale": 1250, "cost": 1042, "stock": 17, "img": "assets/products/nails-01.webp", "badge": "Popular", "visible": true, "desc": "A colorful wall of nail lacquer shades.", "colors": ["Teal", "Red", "Pink", "Blue", "Purple"], "sizes": []}, {"id": "nails-02", "name": "Classic Two-Shade Polish Set", "sku": "NAILS-02", "cat": "Nails", "price": 1750, "sale": 1750, "cost": 1458, "stock": 24, "img": "assets/products/nails-02.webp", "badge": "New", "visible": true, "desc": "Classic Two-Shade Polish Set.", "colors": ["Red", "Pink", "Blue", "Purple", "Teal"], "sizes": []}, {"id": "nails-03", "name": "Glitter Finish Nail Polish", "sku": "NAILS-03", "cat": "Nails", "price": 1450, "sale": 1450, "cost": 1208, "stock": 31, "img": "assets/products/nails-03.webp", "badge": "", "visible": true, "desc": "Glitter Finish Nail Polish.", "colors": ["Red", "Pink", "Blue", "Purple", "Teal"], "sizes": []}, {"id": "nails-04", "name": "Everyday Colour Duo", "sku": "NAILS-04", "cat": "Nails", "price": 1650, "sale": 1650, "cost": 1375, "stock": 38, "img": "assets/products/nails-04.webp", "badge": "", "visible": true, "desc": "Everyday Colour Duo.", "colors": ["Red", "Pink", "Blue", "Purple", "Teal"], "sizes": []}, {"id": "nails-05", "name": "Cosmic Sparkle Lacquer", "sku": "NAILS-05", "cat": "Nails", "price": 1850, "sale": 1850, "cost": 1542, "stock": 3, "img": "assets/products/nails-05.webp", "badge": "", "visible": true, "desc": "Cosmic Sparkle Lacquer.", "colors": ["Red", "Pink", "Blue", "Purple", "Teal"], "sizes": []}, {"id": "nails-06", "name": "Neon Melon Polish", "sku": "NAILS-06", "cat": "Nails", "price": 950, "sale": 950, "cost": 792, "stock": 10, "img": "assets/products/nails-06.webp", "badge": "New", "visible": true, "desc": "Neon Melon Polish.", "colors": ["Red", "Pink", "Blue", "Purple", "Teal"], "sizes": []}, {"id": "nails-07", "name": "Daredevil Red Polish", "sku": "NAILS-07", "cat": "Nails", "price": 950, "sale": 950, "cost": 792, "stock": 0, "img": "assets/products/nails-07.webp", "badge": "", "visible": true, "desc": "Daredevil Red Polish.", "colors": ["Red", "Pink", "Blue", "Purple", "Teal"], "sizes": []}, {"id": "nails-08", "name": "Petal Pink Nail Polish", "sku": "NAILS-08", "cat": "Nails", "price": 900, "sale": 900, "cost": 750, "stock": 24, "img": "assets/products/nails-08.webp", "badge": "", "visible": true, "desc": "Petal Pink Nail Polish.", "colors": ["Pink", "Red", "Blue", "Purple", "Teal"], "sizes": []}, {"id": "nails-09", "name": "Ruby Ruby Nail Polish", "sku": "NAILS-09", "cat": "Nails", "price": 1050, "sale": 1050, "cost": 875, "stock": 3, "img": "assets/products/nails-09.webp", "badge": "", "visible": true, "desc": "Ruby Ruby Nail Polish.", "colors": ["Red", "Pink", "Blue", "Purple", "Teal"], "sizes": []}, {"id": "nails-10", "name": "Cinderella Shimmer Polish", "sku": "NAILS-10", "cat": "Nails", "price": 1150, "sale": 1150, "cost": 958, "stock": 38, "img": "assets/products/nails-10.webp", "badge": "", "visible": true, "desc": "Cinderella Shimmer Polish.", "colors": ["Red", "Pink", "Blue", "Purple", "Teal"], "sizes": []}, {"id": "fashion-01", "name": "Classic Black Sunglasses", "sku": "FASHION-01", "cat": "Fashion", "price": 2900, "sale": 2900, "cost": 2417, "stock": 3, "img": "assets/products/fashion-01.webp", "badge": "Popular", "visible": true, "desc": "Classic Black Sunglasses.", "colors": ["Black", "Brown", "Silver", "Gold", "Rose Gold"], "sizes": []}, {"id": "fashion-02", "name": "Sculpted Tortoise Sunglasses", "sku": "FASHION-02", "cat": "Fashion", "price": 3200, "sale": 3200, "cost": 2667, "stock": 10, "img": "assets/products/fashion-02.webp", "badge": "New", "visible": true, "desc": "Sculpted Tortoise Sunglasses.", "colors": ["Black", "Brown", "Silver", "Gold", "Rose Gold"], "sizes": []}, {"id": "fashion-03", "name": "Olive Frame Sunglasses", "sku": "FASHION-03", "cat": "Fashion", "price": 3500, "sale": 3500, "cost": 2917, "stock": 17, "img": "assets/products/fashion-03.webp", "badge": "", "visible": true, "desc": "Olive Frame Sunglasses.", "colors": ["Olive", "Black", "Brown", "Silver", "Gold"], "sizes": []}, {"id": "fashion-04", "name": "Party Rose Sunglasses", "sku": "FASHION-04", "cat": "Fashion", "price": 2400, "sale": 2400, "cost": 2000, "stock": 24, "img": "assets/products/fashion-04.webp", "badge": "", "visible": true, "desc": "Party Rose Sunglasses.", "colors": ["Rose", "Black", "Brown", "Silver", "Gold"], "sizes": []}, {"id": "fashion-05", "name": "Everyday Square Sunglasses", "sku": "FASHION-05", "cat": "Fashion", "price": 2750, "sale": 2750, "cost": 2292, "stock": 31, "img": "assets/products/fashion-05.webp", "badge": "", "visible": true, "desc": "Everyday Square Sunglasses.", "colors": ["Black", "Brown", "Silver", "Gold", "Rose Gold"], "sizes": []}, {"id": "fashion-06", "name": "Silver Dial Dress Watch", "sku": "FASHION-06", "cat": "Fashion", "price": 13800, "sale": 13800, "cost": 11500, "stock": 38, "img": "assets/products/fashion-06.webp", "badge": "New", "visible": true, "desc": "Silver Dial Dress Watch.", "colors": ["Silver", "Black", "Brown", "Gold", "Rose Gold"], "sizes": []}, {"id": "fashion-07", "name": "Moonphase Bracelet Watch", "sku": "FASHION-07", "cat": "Fashion", "price": 19500, "sale": 19500, "cost": 16250, "stock": 3, "img": "assets/products/fashion-07.webp", "badge": "", "visible": true, "desc": "Moonphase Bracelet Watch.", "colors": ["Black", "Brown", "Silver", "Gold", "Rose Gold"], "sizes": []}, {"id": "fashion-08", "name": "Classic Date Watch", "sku": "FASHION-08", "cat": "Fashion", "price": 16700, "sale": 16700, "cost": 13917, "stock": 3, "img": "assets/products/fashion-08.webp", "badge": "", "visible": true, "desc": "Classic Date Watch.", "colors": ["Black", "Brown", "Silver", "Gold", "Rose Gold"], "sizes": []}, {"id": "fashion-09", "name": "Rose Gold Mesh Watch", "sku": "FASHION-09", "cat": "Fashion", "price": 8900, "sale": 8900, "cost": 7417, "stock": 17, "img": "assets/products/fashion-09.webp", "badge": "", "visible": true, "desc": "Rose Gold Mesh Watch.", "colors": ["Rose Gold", "Black", "Brown", "Silver", "Gold"], "sizes": []}, {"id": "fashion-10", "name": "Slim Leather Strap Watch", "sku": "FASHION-10", "cat": "Fashion", "price": 6500, "sale": 6500, "cost": 5417, "stock": 24, "img": "assets/products/fashion-10.webp", "badge": "", "visible": true, "desc": "Slim Leather Strap Watch.", "colors": ["Black", "Brown", "Silver", "Gold", "Rose Gold"], "sizes": []}];
 var products=[];
 function fmt(n){return 'PKR '+n.toLocaleString('en-US');}
@@ -1603,7 +1607,7 @@ var orderFilterList=['All','New','PayCheck','Processing','Shipped','In Transit',
 var COURIERS=['TCS','Leopards','PostEx','Pakistan Post'];
 var ORDERS_KEY='safa-admin-panel-orders-v2';
 var ORDERS_KEY_OLD='safa-admin-panel-orders-v1';
-function persistOrders(){try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders));}catch(e){}}
+function persistOrders(){try{localStorage.removeItem(ORDERS_KEY);localStorage.removeItem(ORDERS_KEY_OLD);}catch(e){}}
 /* ================= ORDER HISTORY =================
    Har order ka poora record: kab kya hua, client se baat ka note,
    order kahan kahan tak gaya. Cancel honay par bhi history rehti hai,
@@ -2056,123 +2060,26 @@ function confirmMoveBack(i,to){
  persistOrders();renderOrders();
 }
 function loadOrders(){
+ /* Demo record safai (2026-12-19): purani saved/demo list, seed
+    nishan aur demo backup entries is browser se bhi khatam.
+    Asal orders sirf backend se aate hain, loading overlay ke
+    peeche; backend na mile to saaf banner + retry, demo nahi. */
+ orders=[];
  try{
-  var stored=JSON.parse(localStorage.getItem(ORDERS_KEY)||localStorage.getItem(ORDERS_KEY_OLD)||'null');
-  if(stored&&stored.length&&stored[0]&&stored[0].id&&stored[0].items){
-   /* one-time: current saved order items get cost = price/1.2 (profit = 20% of cost) */
-   /* status name: Complete is now called Delivered everywhere */
-   stored.forEach(function(o){if(o.status==='Complete')o.status='Delivered';});
-   stored.forEach(function(o){(o.items||[]).forEach(function(it){
-    if(!it.costSeeded20){if(!(it.cost!==null&&it.cost!==undefined&&isFinite(+it.cost)))it.cost=Math.round(it.price/1.2);it.costSeeded20=1;}
-   });});
-   /* one-time: Payment to check shows 5 orders, one of every style -
-      JazzCash, Easypaisa, U Paisa, Bank and a Bayana advance COD
-      order over PKR 10,000. Screenshot payments and Bayana advances
-      are always checked before Processing. */
-   if(!localStorage.getItem('safa-admin-panel-paycheck5-v1')){
-    var pc5={1098:{pay:'JazzCash',bayana:0},1097:{pay:'Easypaisa',bayana:0},
-             1096:{pay:'COD',bayana:2500},1093:{pay:'Bank',bayana:0},
-             1087:{pay:'U Paisa',bayana:0}};
-    stored.forEach(function(o){
-     var c=pc5[o.id];
-     if(c){o.pay=c.pay;o.bayana=c.bayana;o.daysAgo=0;o.shot=true;o.payCheck=true;
-      o.status='New';o.reached=['New'];o.courier='';o.track='';if(o.checks)o.checks.pay=false;}
-     else o.payCheck=false;
-    });
-    /* the 5 Payment to check orders first, newest time first */
-    var pcOrder=[1098,1097,1096,1093,1087];
-    stored.sort(function(a,b){
-     var ia=pcOrder.indexOf(a.id),ib=pcOrder.indexOf(b.id);
-     if(ia!==-1&&ib!==-1)return ia-ib;
-     if(ia!==-1)return -1;
-     if(ib!==-1)return 1;
-     return 0;
-    });
-    localStorage.setItem('safa-admin-panel-paycheck5-v1','1');
-   }
-   /* one-time: clear old checklist ticks on New / Payment to check
-      orders so every order opens with all 4 checks empty and the
-      user ticks them after checking. Payment to check stays on
-      screenshot / Bayana orders until the Payment tick is done. */
-   if(!localStorage.getItem('safa-admin-panel-checkclear-v1')){
-    stored.forEach(function(o){
-     if(o.status==='New'||o.payCheck){
-      o.checks={pay:false,stock:false,address:false,confirm:false};
-      o.payCheck=!!o.shot;
-     }
-    });
-    localStorage.setItem('safa-admin-panel-checkclear-v1','1');
-   }
-   /* payment picture har order mein: saved orders ko bhi unki
-      apni receipt picture mil jaye (shot flag waisa hi rehta hai,
-      Payment to check / checklist logic nahi badalti) */
-   var shotIds=[1098,1097,1096,1093,1087,1095,1094,1092,1091,1090,1089,1088,1086];
-   stored.forEach(function(o){if(!o.shotImg&&shotIds.indexOf(o.id)!==-1)o.shotImg='payment-shot-'+o.id+'.png';});
-   /* lamba address: sirf tab update ho jab purani known short value ho,
-      user ki apni badli hui value aur baaki saved changes mehfooz rahen */
-   stored.forEach(function(o){
-    if(o.id===1096&&o.house==='House 45, Lane 2'){
-     o.house='House 45, Street 12, Block C, Lane 2, Phase 5 Extension, near the main boulevard service road';
-     o.area='DHA Phase 5, near Khayaban-e-Ittehad';
-     o.landmarkEn='DHA library street, opposite the community park main gate, near the water tank and the main masjid';
-     o.landmarkUr='DHA library wali gali, community park ke main gate ke saamne, paani wali tanki aur bari masjid ke paas';
-    }
-   });
-   var emailSeed={1098:'fatima.noor@example.com',1097:'hira.shahid@example.com',1096:'ayesha.khan@example.com',1093:'zainab.tariq@example.com',1087:'rabia.aslam@example.com',1095:'maryam.ali@example.com',1094:'noor.fatima@example.com',1092:'amna.riaz@example.com',1091:'sana.iqbal@example.com',1090:'iqra.bibi@example.com',1089:'mahnoor.fatima@example.com',1088:'kiran.shahzadi@example.com',1086:'shazia.parveen@example.com'};
-   stored.forEach(function(o){if(!o.email&&emailSeed[o.id])o.email=emailSeed[o.id];});
-   stored.forEach(function(o){ensureHistory(o);});
-   /* Self-heal: login/backend rounds mein agar browser ki saved copy se
-      panel ke asal orders ghayab ho gaye hon to seed se wapas lao.
-      User ki apni badli hui copy (status, ticks, history) mehfooz rahe,
-      sirf ghayab order wapas aaye, duplicate kabhi na bane. */
-   var seedIds={},storedById={};
-   SEED_ORDERS.forEach(function(o){seedIds[o.id]=1;});
-   stored.forEach(function(o){
-    /* Sirf seed orders: backend/manual/undefined extra orders saved
-       copy mein reh gaye hon to yahin khatam, list ke neeche bhi
-       kabhi na dikhen. persistOrders saaf copy save kar dega. */
-    if(!o.wcId&&seedIds[o.id]&&!storedById[o.id])storedById[o.id]=o;
-   });
-   /* Sakht seed qanoon: 13 testing orders, un ke items, rakam aur
-      income hamesha seed jitne ya zyada. Browser ki bigri saved copy
-      (ghalat status, khaali items, zero rakam) seed ko daba nahi sakti.
-      User ki pehchan wali badli cheezen mehfooz: ticks, history,
-      courier, tracking, cancel wajah, aur status jab wo income na giraye. */
-   orders=SEED_ORDERS.filter(function(seed){return deletedSeedIds().indexOf(seed.id)===-1;}).map(function(seed){
-    var copy=JSON.parse(JSON.stringify(seed));
-    var keep=storedById[seed.id];
-    if(keep){
-     if(keep.checks)copy.checks=keep.checks;
-     if(keep.history&&keep.history.length)copy.history=keep.history;
-     if(keep.courier)copy.courier=keep.courier;
-     if(keep.track)copy.track=keep.track;
-     if(keep.cancelReason)copy.cancelReason=keep.cancelReason;
-     if(keep.cancelCustomerMsg)copy.cancelCustomerMsg=keep.cancelCustomerMsg;
-     if(typeof keep.payCheck==='boolean')copy.payCheck=keep.payCheck;
-     if(keep.status&&!(keep.status==='Cancelled'&&seed.status!=='Cancelled')){
-      copy.status=keep.status;
-      if(keep.reached&&keep.reached.length)copy.reached=keep.reached;
-     }
-    }
-    ensureHistory(copy);return copy;
-   });
-   persistOrders();
-   try{localStorage.removeItem(ORDERS_KEY_OLD);}catch(e){}
-  }else{
-   /* seed data pehle se nayi state mein hai, purani one-time migrations
-      refresh par status/ticks reset na karein */
-   localStorage.setItem('safa-admin-panel-paycheck5-v1','1');
-   localStorage.setItem('safa-admin-panel-checkclear-v1','1');
-   orders=JSON.parse(JSON.stringify(SEED_ORDERS)).filter(function(o){return deletedSeedIds().indexOf(o.id)===-1;});
-   orders.forEach(function(o){ensureHistory(o);});
-   persistOrders();
-   try{localStorage.removeItem(ORDERS_KEY_OLD);}catch(e){}
+  [ORDERS_KEY,ORDERS_KEY_OLD,'safa-admin-panel-paycheck5-v1',
+   'safa-admin-panel-checkclear-v1','safa-panel-deleted-seeds-v1']
+   .forEach(function(k){localStorage.removeItem(k);});
+  var bk='safa-panel-order-backups-v1';
+  var bv=JSON.parse(localStorage.getItem(bk)||'[]');
+  if(Array.isArray(bv)){
+   var demoIds={1086:1,1087:1,1088:1,1089:1,1090:1,1091:1,1092:1,
+    1093:1,1094:1,1095:1,1096:1,1097:1,1098:1};
+   var kept=bv.filter(function(b){
+    return !(b&&demoIds[Number(b.order_number)]&&!b.wc_id);});
+   if(kept.length!==bv.length)localStorage.setItem(bk,JSON.stringify(kept));
   }
- }catch(e){
-  orders=JSON.parse(JSON.stringify(SEED_ORDERS)).filter(function(o){return deletedSeedIds().indexOf(o.id)===-1;});
- }
+ }catch(e){}
 }
-loadOrders();
 orders.forEach(function(o){ensureHistory(o);});
 function courierHtmlFor(o,i){
  /* Tracking is added when the parcel is handed to the courier,
@@ -2720,10 +2627,10 @@ function orderDetailInner(o,i){
     +'<div class="dactions cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+'</button>'
     +'<button class="btn ghost histbtn histbtn-mobile" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
     +'</div></div>'
-   :'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns
+   :'<div class="pcstickybottom">'+statusStripHtml(o,i)
+    +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns
     +'<span class="cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+'</button></span>'
-    +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
-    +statusStripHtml(o,i));
+    +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div></div>');
 }
 
 /* Har stage ke saath date (2026-12-18 user order): asal history
@@ -4678,7 +4585,7 @@ setInterval(function(){
 },45000);
 persistOrders=function(){
  /* panel orders ki changes isi browser mein save rahen, pehle ki tarah */
- try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders.filter(function(o){return !o.wcId;})));}catch(e){}
+ try{localStorage.removeItem(ORDERS_KEY);localStorage.removeItem(ORDERS_KEY_OLD);}catch(e){}
  if(!panelToken||!panelRole)return;
  orders.forEach(function(o){
   if(!o.wcId)return;
@@ -5407,7 +5314,7 @@ applyMyPicture();
    jate thay, user ko do panel chalte lagte thay. Ab session ho to
    profile picture, data aur number sab tayyar karke ek hi dafa
    page dikhta hai, beech mein khaali/badli haalat kabhi nahi. */
-orders=panelOrders.slice();snapshotOrders();renderOrders();renderProducts();
+loadOrders();orders=panelOrders.slice();snapshotOrders();renderOrders();renderProducts();
 function revealPanel(){
  var img=document.querySelector('#myAcctBtn img');
  function go(){requestAnimationFrame(function(){
