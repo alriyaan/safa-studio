@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-19-shipped-colour-refresh6 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-19-email-processing-cancel1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-19-shipped-colour-refresh6';
+ var VER='2026-12-19-email-processing-cancel1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -1826,6 +1826,7 @@ function queueConfirmationEmail(o,status){
 function sendStepEmail(o){
  var ev=o._emailEvent;
  if(!ev||!o.wcId||typeof panelFetch!=='function')return;
+ if(ev._sending)return;ev._sending=true;
  var body=JSON.stringify({panel_token:(typeof panelToken!=='undefined'?panelToken:''),
   step:ev.step,event_id:ev.id,courier:o.courier||'',
   real_tracking:o.track||'',cancel_reason:o.cancelReason||'',
@@ -1865,7 +1866,7 @@ function saveEmailHistory(o){
  var metaBody=JSON.stringify({panel_token:(typeof panelToken!=='undefined'?panelToken:''),
   panel_status:o.status,courier:o.courier||'',
   tracking:(typeof shipMarkerTracking==='function'?shipMarkerTracking(o):''),
-  real_tracking:o.track||'',cancel_reason:o.cancelReason||'',
+  real_tracking:o.track||'',cancel_reason:o.cancelReason||'',cancel_customer_msg:o.cancelCustomerMsg||'',
   stage_dates:(typeof stageDatesPayload==='function'?stageDatesPayload(o):{}),
   history:historyForBackend(o)});
  panelFetch('/orders/'+o.wcId+'/meta',{method:'POST',body:metaBody})
@@ -1934,8 +1935,9 @@ function addOrderNote(i){
 }
 /* Cancel reason aur status peeche le jaane ki wajah: dono lazmi,
    baghair wajah confirm band rehta hai, cross se kuch nahi badalta. */
-/* andar wali wajah aur customer ko jaane wali wajah alag hain:
-   sakht internal wajah par customer ko polite generic message jata hai */
+/* Customer ko asal wajah (2026-12-19 user order): jo reason
+   select ki wahi saaf sentence email mein jaye, generic
+   "sorry, could not complete" nahi. */
 var CANCEL_GENERIC='Your order has been cancelled. Please contact us if you have any questions.';
 var CANCEL_REASONS=[
  ['crOutOfStock','Out of stock','The item is currently unavailable, so we could not dispatch your order.'],
@@ -1944,8 +1946,8 @@ var CANCEL_REASONS=[
  ['crPayment','Payment issue','We could not confirm your payment, so we could not dispatch your order.'],
  ['crCustomerRequest','Customer request','Your order has been cancelled as requested.'],
  ['crDuplicate','Duplicate order','Your order was a duplicate order, so it has been cancelled.'],
- ['crRefused','Customer refused',CANCEL_GENERIC],
- ['crNoResponse','Customer not responding',CANCEL_GENERIC],
+ ['crRefused','Customer refused','This order has been cancelled because you refused to accept it.'],
+ ['crNoResponse','Customer not responding','This order has been cancelled because we could not reach you to confirm it.'],
  ['crOther','Other','']];
 function closeReason(){var d=document.getElementById('reasonLight');if(d)d.remove();}
 function reasonShell(title,sub,bodyHtml,footHtml){
@@ -2057,7 +2059,9 @@ function confirmMoveBack(i,to){
  addHist(o,'moveback',from,to,reason);
  queueConfirmationEmail(o,to);
  closeReason();
- persistOrders();renderOrders();
+ persistOrders();
+ if(to==='Processing')sendStepEmail(o);
+ renderOrders();
 }
 function loadOrders(){
  /* Demo record safai (2026-12-19): purani saved/demo list, seed
@@ -3236,6 +3240,15 @@ function setStatus(i,s){
  addHist(o,'status',s,s==='Shipped'?o.courier||'':'',s==='Shipped'?o.track||'':'');
  queueConfirmationEmail(o,s);
  persistOrders();
+ /* Processing email (2026-12-19 user report): backend status
+    hook New email ke 15 minute andar Processing email rok deta
+    hai (COD duplicate guard), is liye panel Processing move par
+    khud email-step call karta hai fresh event_id ke saath.
+    Wohi event_id sync-done par dobara nahi jayega kyunke
+    sendStepEmail _emailEvent saaf kar deta hai; dobara
+    Processing dabane par status same hai, setStatus ruk jata
+    hai, aur backend same-step guard duplicate rokta hai. */
+ if(s==='Processing')sendStepEmail(o);
  renderOrders();
 }
 function markDelivered(i){
@@ -4261,7 +4274,7 @@ function syncPayload(o,statusValue){
   tracking:trk,tracking_number:trk,track:trk,trackingNumber:trk,
   real_tracking:o.track||'',courier_tracking_number:o.track||'',
   cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
-  cancelCustomerMsg:o.cancelCustomerMsg||'',
+  cancelCustomerMsg:o.cancelCustomerMsg||'',cancel_customer_msg:o.cancelCustomerMsg||'',
   checks:o.checks||{},history:historyForBackend(o),stage_dates:stageDatesPayload(o)
  });
 }
@@ -4291,7 +4304,8 @@ function syncMinimalPayload(o,statusValue){
  return JSON.stringify({status:statusValue,
   courier:o.courier||'',tracking:o.track||'',
   tracking_number:o.track||'',
-  cancel_reason:o.cancelReason||'',cancelReason:o.cancelReason||''});
+  cancel_reason:o.cancelReason||'',cancelReason:o.cancelReason||'',
+  cancel_customer_msg:o.cancelCustomerMsg||''});
 }
 function orderRowOf(data){
  if(!data)return null;
@@ -4491,7 +4505,7 @@ function syncOrderToBackend(o,fields,fromQueue){
   }else{
    q.push({wcId:o.wcId,number:o.id,fields:fields,
     status:o.status,courier:o.courier||'',track:o.track||'',
-    cancelReason:o.cancelReason||'',cancelCustomerMsg:o.cancelCustomerMsg||'',
+    cancelReason:o.cancelReason||'',cancelCustomerMsg:o.cancelCustomerMsg||'',cancel_customer_msg:o.cancelCustomerMsg||'',
     checks:o.checks||{},history:o.history||[],at:Date.now(),
     emailEvent:o._emailEvent||null,
     lastError:lastErr?String(lastErr.message||lastErr):'',
@@ -4514,7 +4528,7 @@ function syncOrderToBackend(o,fields,fromQueue){
    tracking:trk,tracking_number:trk,track:trk,trackingNumber:trk,
   real_tracking:o.track||'',courier_tracking_number:o.track||'',
    cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
-   cancelCustomerMsg:o.cancelCustomerMsg||'',
+   cancelCustomerMsg:o.cancelCustomerMsg||'',cancel_customer_msg:o.cancelCustomerMsg||'',
    checks:o.checks||{},history:historyForBackend(o),stage_dates:stageDatesPayload(o)
   });
  };
@@ -4556,7 +4570,7 @@ function syncOrderToBackend(o,fields,fromQueue){
     panel_token:panelToken||'',
     panel_status:o.status,courier:o.courier||'',
     tracking:shipMarkerTracking(o),real_tracking:o.track||'',
-    cancel_reason:o.cancelReason||'',
+    cancel_reason:o.cancelReason||'',cancel_customer_msg:o.cancelCustomerMsg||'',
     stage_dates:stageDatesPayload(o),history:historyForBackend(o)});
    return panelFetch('/orders/'+id+'/meta',
     {method:'POST',body:metaBody}).then(function(m){
