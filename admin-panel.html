@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-settings-backup-simple1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-sticky-stock-address-auto1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-settings-backup-simple1';
+ var VER='2026-12-18-sticky-stock-address-auto1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -150,8 +150,13 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .stbtn:disabled{background:#eee;color:#999;border-color:#e3e3e3;cursor:not-allowed}
 .chkbox{margin:0 0 16px;background:#FFF8F1;border:2px solid #D89C7E;border-radius:20px;padding:14px 20px}
 .paybadge{display:inline-block;margin-top:4px;background:#B3261E;color:#fff;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:999px;min-width:142px;text-align:center;white-space:nowrap}
-.paybadge.ok{background:#176b2e}
-.paybadge.payclear{background:#16a34a;color:#ffffff;border:1px solid #16a34a;font-weight:800}
+.paybadge.ok{background:#25D366!important;color:#ffffff!important}
+/* Payment clear simple green, text white, koi override nahi (2026-12-18 user order dobara) */
+.paybadge.payclear{background:#25D366!important;color:#ffffff!important;border:1px solid #25D366;font-weight:800}
+/* Payment not cleared: red background, safed text saaf parha jaye */
+.paybadge:not(.ok){background:#dc2626!important;color:#ffffff!important;border:1px solid #dc2626;font-weight:800}
+/* Amount to check bhi WhatsApp green, white text (2026-12-18 user order) */
+.amtcheck{display:inline-block;background:#25D366!important;color:#ffffff!important;font-weight:800;padding:3px 12px;border-radius:999px;white-space:nowrap}
 .card.clickable{cursor:pointer}
 .card.clickable:hover{border-color:#D89C7E}
 .card.clickable.active{background:#3B0B14;border-color:#3B0B14}
@@ -625,6 +630,27 @@ button,input,select,textarea{font-family:Arial,sans-serif}
    aakhir mein content cover na ho. */
 .statussticky{position:sticky;bottom:0;z-index:30;background:#FAF7F4;margin-top:16px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #f0e2d8;box-shadow:0 -8px 20px rgba(59,11,20,.10)}
 .statussticky .dactions{margin-top:0!important}
+/* Sticky bar right side Stock (2026-12-18 user order) */
+.statushead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.statushead .lbl{color:#a08b7d;font-weight:bold;font-size:13px;letter-spacing:1px;padding-top:8px}
+.stickystock{flex:0 1 300px;min-width:230px;border:1.5px solid #eadfd4;border-radius:14px;padding:8px 11px;background:#fff;align-self:flex-start}
+.stickystock h4{margin:0 0 5px;font-size:12px;letter-spacing:1px;color:#a08b7d}
+.stickystock .sline{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:1.45}
+.stickystock .sname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3B0B14}
+.stickystock .snum{flex:none;font-weight:800;color:#3B0B14}
+.stickystock .sverdict{margin-top:5px;font-size:13px;font-weight:800}
+.stickystock .sverdict.ok{color:#15803d}
+.stickystock .sverdict.bad{color:#dc2626}
+.chkitem.auto{opacity:.92}
+.chkitem.auto input{accent-color:#16a34a}
+.chkwarn{margin-top:6px;font-size:13px;font-weight:700;color:#dc2626;line-height:1.45}
+@media(max-width:700px){
+ .stickystock{flex-basis:136px;padding:7px 8px}
+ .stickystock .sline{font-size:11.5px}
+ .stickystock .sverdict{font-size:11.5px}
+ .statushead{gap:7px}
+ .stickystock{flex-basis:196px}
+}
 .statussticky .dactions.cancelrow{margin-top:10px!important}
 /* Cancel button stages line se bahar, neeche full width Order History
    button jitna size; 5 stage buttons poori width mein phailte hain
@@ -1104,7 +1130,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  pCardTotal:'Total products',pCardCats:'Categories',pCardVisible:'Site stock showing',pCardHidden:'Hidden',
  pCardSale:'On sale',pCardLow:'Low stock',pCardOut:'Out of stock',pCardAvg:'Average price',
  outOfStock:'Out of stock',lowStock:'Low stock',inStock:'In stock',showingSite:'Showing',hiddenSite:'Hidden',
- stockIn:'In stock',stockLow:'Low stock',stockOut:'Out of stock',stockNotEnough:'Not enough stock',stockCounts:'Ordered: {q} \u00b7 Stock: {n} available',stockNotFound:'Stock: not found \u00b7 Ordered: {q}',
+ stockIn:'In stock',stockLow:'Low stock',stockOut:'Out of stock',stockNotEnough:'Not enough stock',stockCounts:'Ordered: {q} \u00b7 Stock: {n} available',stockNotFound:'Stock: not found \u00b7 Ordered: {q}',stickyStock:'STOCK',stockAvail:'{n} available',stockOrderQty:'order {q}',stockShortBy:'{n} short',stockUnknown:'Stock not known',stockVerified:'\u2713 Available',stockNotVerified:'\u2717 Not available',addrMissing:'Address incomplete: {x}',fName:'name',fPhone:'phone',fCity:'city',fArea:'area',fHouse:'full address',autoTick:'auto',
  countLine:'Showing {n} of {total} products',countCat:' — category: ',
  realPhoto:'Safa Studio',colour:'Colour: ',size:'Size: ',
  detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Regular price',salePrice:'Sale price',
@@ -1203,7 +1229,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  pCardTotal:'Kul products',pCardCats:'Categories',pCardVisible:'Site par show stock',pCardHidden:'Chhupe hue',
  pCardSale:'Sale walay',pCardLow:'Stock kam walay',pCardOut:'Khatam stock',pCardAvg:'Average price',
  outOfStock:'Khatam',lowStock:'Kam',inStock:'In stock',showingSite:'Dikh raha',hiddenSite:'Chhupa hai',
- stockIn:'Stock mein hai',stockLow:'Stock kam hai',stockOut:'Stock khatam hai',stockNotEnough:'Stock poora nahi hai',stockCounts:'Order: {q} \u00b7 Stock: {n} maujood',stockNotFound:'Stock: nahi mila \u00b7 Order: {q}',
+ stockIn:'Stock mein hai',stockLow:'Stock kam hai',stockOut:'Stock khatam hai',stockNotEnough:'Stock poora nahi hai',stockCounts:'Order: {q} \u00b7 Stock: {n} maujood',stockNotFound:'Stock: nahi mila \u00b7 Order: {q}',stickyStock:'STOCK',stockAvail:'{n} maujood',stockOrderQty:'order {q}',stockShortBy:'{n} kam',stockUnknown:'Stock maloom nahi',stockVerified:'\u2713 Available hai',stockNotVerified:'\u2717 Available nahi',addrMissing:'Address adhoora hai: {x}',fName:'naam',fPhone:'phone',fCity:'city',fArea:'area',fHouse:'poora address',autoTick:'auto',
  countLine:'{total} mein se {n} products dikh rahe hain',countCat:' — category: ',
  realPhoto:'Safa Studio',colour:'Rang: ',size:'Size: ',
  detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Asal price',salePrice:'Sale price',
@@ -2046,15 +2072,82 @@ function orderProfitHtml(o){
 }
 var CHECK_KEYS=['pay','stock','address','confirm'];
 function checksOf(o){if(!o.checks||typeof o.checks!=='object')o.checks={};return o.checks;}
+/* Stock auto verify (2026-12-18 user order): asal product stock
+   SKU/id/name se join, ek hi product ki lines jama kar ke order
+   qty se muqabla. Stock data na mile to jhoota tick nahi. */
+function stockStateOf(o){
+ var rows=[],byKey={};
+ (o.items||[]).forEach(function(it){
+  var p=productForItem(it);
+  var key=p?('p:'+String(p.sku||p.id||p.name).toLowerCase()):('x:'+String(it.name||'').toLowerCase());
+  if(!byKey[key]){
+   var known=!!p&&p.stock!==null&&p.stock!==undefined&&p.stock!==''&&isFinite(+p.stock);
+   byKey[key]={name:String(it.name||''),qty:0,known:known,
+    stock:known?Math.max(0,Math.round(+p.stock)):null};
+   rows.push(byKey[key]);
+  }
+  byKey[key].qty+=Math.max(0,+it.qty||0);
+ });
+ var ok=rows.length>0,short=0,unknown=0;
+ rows.forEach(function(r){
+  if(!r.known){ok=false;unknown++;}
+  else if(r.stock<r.qty){ok=false;short+=r.qty-r.stock;}
+ });
+ return {rows:rows,ok:ok,short:short,unknown:unknown};
+}
+/* Address auto verify (2026-12-18 user order): naam, phone,
+   city, area aur poora address maujood aur theek shakal mein
+   hon to khud tick, kuch kam ho to kya kam hai saaf. */
+function addressStateOf(o){
+ var missing=[];
+ var name=String(o.name||'').trim();
+ if(name.length<3||!/[A-Za-z]/.test(name))missing.push(t('fName'));
+ var digits=String(o.phone||'').replace(/\D/g,'');
+ if(!(/^(03\d{9}|923\d{9})$/.test(digits)))missing.push(t('fPhone'));
+ var city=String(o.city||'').trim();
+ if(city.length<2||city==='-'||/^unknown$/i.test(city))missing.push(t('fCity'));
+ var area=String(o.area||'').trim();
+ if(area.length<2||area==='-'||/^unknown$/i.test(area))missing.push(t('fArea'));
+ var house=String(o.house||o.address||'').trim();
+ if(house.length<8)missing.push(t('fHouse'));
+ return {ok:missing.length===0,missing:missing};
+}
+/* Sirf Stock aur Address auto hain. Payment aur Customer
+   manual hain, ye function un ko kabhi haath nahi lagata. */
+function autoChecks(o){
+ var st=stockStateOf(o),ad=addressStateOf(o);
+ if(o.status==='New'){var c=checksOf(o);c.stock=!!st.ok;c.address=!!ad.ok;}
+ return {stock:st,address:ad};
+}
+function stickyStockHtml(o){
+ var st=stockStateOf(o);
+ var lines=st.rows.map(function(r){
+  var nm=r.name.length>24?r.name.slice(0,23)+'\u2026':r.name;
+  var num=r.known?t('stockAvail').replace('{n}',r.stock):t('stockUnknown');
+  if(st.rows.length===1)
+   return '<div class="sline"><span class="sname">'+esc(nm)+'</span><span class="snum">'
+    +(r.known?r.stock+' available':num)+'</span></div>'
+    +'<div class="sline"><span class="sname">'+t('stockOrderQty').replace('{q}',r.qty)+'</span></div>';
+  return '<div class="sline"><span class="sname" title="'+esc(r.name)+'">'+esc(nm)
+   +'</span><span class="snum">'+(r.known?r.stock+' / '+r.qty:num)+'</span></div>';
+ }).join('');
+ var verdict=st.ok
+  ?'<div class="sverdict ok">'+t('stockVerified')+'</div>'
+  :'<div class="sverdict bad">'+t('stockNotVerified')
+   +(st.short?' \u00b7 '+t('stockShortBy').replace('{n}',st.short):'')
+   +(st.unknown?' \u00b7 '+t('stockUnknown'):'')+'</div>';
+ return '<div class="stickystock"><h4>'+t('stickyStock')+'</h4>'+lines+verdict+'</div>';
+}
 /* Ship ho jaye to payment clear (2026-12-17 user order): chahe
    payment tick clear ki ho ya nahi, Shipped/Delivered order ka
    payment status Pending/Payment to check kabhi nahi dikhega,
    na ginti mein aayega. New/Processing par pending waisa hi. */
 function payIsClear(o){return o.status==='Shipped'||o.status==='In Transit'||o.status==='Delivered';}
 function payNeedsCheck(o){return !!o.payCheck&&!payIsClear(o);}
-function checksLeft(o){var c=checksOf(o);return CHECK_KEYS.filter(function(k){return !c[k];}).length;}
+function checksLeft(o){autoChecks(o);var c=checksOf(o);return CHECK_KEYS.filter(function(k){return !c[k];}).length;}
 function toggleCheck(i,k,v){
  var o=orders[i],c=checksOf(o);
+ if(k==='stock'||k==='address'){autoChecks(o);persistOrders();renderOrders();return;}
  if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'',k==='pay'?payCheckKind(o):'');
  c[k]=!!v;if(k==='pay')o.payCheck=v?false:!!o.shot;
  persistOrders();renderOrders();
@@ -2062,14 +2155,17 @@ function toggleCheck(i,k,v){
 function toggleAllChecks(i,v){
  var o=orders[i],c=checksOf(o);
  CHECK_KEYS.forEach(function(k){
+  if(k==='stock'||k==='address')return;
   if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'',k==='pay'?payCheckKind(o):'');
   c[k]=!!v;
  });
+ autoChecks(o);
  o.payCheck=v?false:!!o.shot;
  persistOrders();renderOrders();
 }
 function checklistHtml(o,i){
  if(o.status!=='New')return '';
+ var auto=autoChecks(o);
  var c=checksOf(o);
  var payLbl=(o.pay==='COD'&&!(o.bayana>0))?t('chkPayCod'):(o.bayana>0?t('chkPayAdv'):t('chkPay'));
  var payShort=(o.pay==='COD'&&!(o.bayana>0))?t('chkShortCod'):(o.bayana>0?t('chkShortAdv'):t('chkShortPay'));
@@ -2077,9 +2173,17 @@ function checklistHtml(o,i){
  var shorts={pay:payShort,stock:t('chkShortStock'),address:t('chkShortAddress'),confirm:t('chkShortConfirm')};
  var left=checksLeft(o);
  var items=CHECK_KEYS.map(function(k){
-  return '<label class="chkitem'+(c[k]?' done':'')+'" title="'+esc(labels[k])+'"><input type="checkbox"'+(c[k]?' checked':'')
-   +' onchange="toggleCheck('+i+',\''+k+'\',this.checked)"><span>'+shorts[k]+'</span></label>';
+  var isAuto=(k==='stock'||k==='address');
+  return '<label class="chkitem'+(c[k]?' done':'')+(isAuto?' auto':'')+'" title="'+esc(labels[k])+'"><input type="checkbox"'+(c[k]?' checked':'')
+   +(isAuto?' disabled':' onchange="toggleCheck('+i+',\''+k+'\',this.checked)"')
+   +'><span>'+shorts[k]+(isAuto?(c[k]?' \u2713':' \u2717'):'')+'</span></label>';
  }).join('');
+ var warns='';
+ if(!auto.stock.ok)warns+='<div class="chkwarn">'+t('stockNotVerified')
+  +(auto.stock.short?' \u00b7 '+t('stockShortBy').replace('{n}',auto.stock.short):'')
+  +(auto.stock.unknown?' \u00b7 '+t('stockUnknown'):'')+'</div>';
+ if(!auto.address.ok)warns+='<div class="chkwarn">'
+  +t('addrMissing').replace('{x}',auto.address.missing.join(', '))+'</div>';
  return '<div class="chkbox"><h3>'+t('checkTitle')+'</h3>'
   +'<div class="chkline">'
   +'<label class="chkitem selectall'+(left?'':' done')+'"><input type="checkbox"'+(left?'':' checked')
@@ -2088,6 +2192,7 @@ function checklistHtml(o,i){
   +'<button class="stbtn'+(left?'':' ready')+'"'+(left?' disabled':'')
   +' onclick="setStatus('+i+',\'Processing\')">'+stLabel('Processing')+'</button>'
   +'</div>'
+  +warns
   +'<div class="chknote'+(left?'':' ok')+'">'
   +(left?t('chkLeft').replace('{n}',left):t('chkDone'))+'</div></div>';
 }
@@ -2155,7 +2260,7 @@ function orderDetailInner(o,i){
   +'<div class="kv"><span>'+t('email')+'</span><b>'+(o.email?esc(o.email):'<span class="red">'+t('emailNoAddressWarn')+'</span>')+'</b></div>'
   +'<div class="kv"><span>'+t('orderDate')+'</span><b>'+dateLabel(orderDate(o))+', '+o.time+'</b></div>'
   +'<div class="kv"><span>'+t('payment')+'</span><b>'+esc(payLabel(o.pay))+payBadgeHtml(o)+'</b></div>'
-  +(o.shot&&o.status==='New'?'<div class="kv"><span>'+t('amountToCheck')+'</span><b class="'+(o.payCheck?'red':'green')+'">'+fmt(o.bayana>0?o.bayana:orderTotal(o))+'</b></div>':'')
+  +(o.shot&&o.status==='New'?'<div class="kv"><span>'+t('amountToCheck')+'</span><b><span class="amtcheck">'+fmt(o.bayana>0?o.bayana:orderTotal(o))+'</span></b></div>':'')
   +(o.shot||o.shotImg?'<div class="kv"><span>'+t('screenshot')+'</span><b><button class="btn ghost shotbtn" onclick="'+(o.shotImg?'openShot(\''+o.shotImg+'\','+i+')':'showToast(t(\'toastShot\'))')+'">'+t('view')+'</button></b></div>'
         +(o.shotImg?'<img class="shotimg" src="'+o.shotImg+'" alt="'+t('screenshot')+'" onclick="openShot(\''+o.shotImg+'\','+i+')">':'')
          :'<div class="kv"><span>'+t('screenshot')+'</span><b>—</b></div>')
@@ -2177,10 +2282,10 @@ function orderDetailInner(o,i){
   +bayanaHtml
   +'</div></div>'
   +statusStripHtml(o,i)
-  +'<div class="statussticky"><div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns
+  +'<div class="statussticky"><div class="statushead"><span class="lbl">'+t('changeStatus')+'</span>'+stickyStockHtml(o)+'</div><div class="dactions">'+statusBtns
   +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
   +'<div class="dactions cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+'</button></div>'
-  +'</div>';
+  +'</div></div>';
 }
 
 /* Har stage ke saath date (2026-12-18 user order): asal history
