@@ -21,7 +21,7 @@ if(type!=='reload'&&location.hash&&location.hash.length>1)return;
 apply(0);
 }catch(e){}})();
 </script>
-<meta name="safa-page-version" content="20261219-myorders-panelcolours2"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="safa-page-version" content="20261219-myorders-pc-click-1285"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Orders — Safa Studio</title>
 <link rel="icon" href="assets/safa-favicon.png?v=331">
 <style>
@@ -374,10 +374,18 @@ var moSyncing=false,moLastSync=0;
 function moKnownPhones(){
  var out=[],seen={};
  function add(p){var d=moDigits(p);if(d.length===10&&!seen[d]){seen[d]=1;out.push(String(p));}}
- orders.slice().sort(function(a,b){return (Number(b.number)||0)-(Number(a.number)||0);}).forEach(function(o){add(o.phone);if(o.customer){add(o.customer.phone);add(o.customer.alternate);}});
+ /* Address book pehle (2026-12-19 #1285 PC par show nahi):
+    pehle saved orders ke phone pehle aate thay aur slice(0,6)
+    address book wala asal billing phone kaat deta tha, to
+    backend merge us phone par chalta hi nahi tha aur naya
+    COD order list mein aata hi nahi tha. Ab apna saved
+    address/checkout phone sab se pehle, phir orders, kul 12. */
  var book=[];try{book=JSON.parse(localStorage.getItem('safa-local-address-book-v1')||'[]')}catch(e){}
  if(Array.isArray(book))book.forEach(function(a){if(a){add(a.phone);add(a.alternate);}});
- return out.slice(0,6);
+ try{var st=JSON.parse(sessionStorage.getItem('safa-checkout-preview-state-v1')||'null');
+  if(st&&st.address){add(st.address.phone);add(st.address.alternate);}}catch(e){}
+ orders.slice().sort(function(a,b){return (Number(b.number)||0)-(Number(a.number)||0);}).forEach(function(o){add(o.phone);if(o.customer){add(o.customer.phone);add(o.customer.alternate);}});
+ return out.slice(0,12);
 }
 function moFillItemImages(items){
  if(!Array.isArray(items))return items;
@@ -518,7 +526,7 @@ window.addEventListener('pageshow',function(){moRefreshStatuses();moSyncFromBack
    status code purana chala raha tha, fix live honay ke baad bhi
    purana status dikhta raha. Har minute page ka version check,
    naya mile to ek dafa khud reload, tab/search/scroll wapas. */
-(function(){var VER='20261219-myorders-refresh1';
+(function(){var VER='20261219-myorders-pc-click-1285';
  try{var rs=JSON.parse(sessionStorage.getItem('safa-mo-restore')||'null');
   if(rs){sessionStorage.removeItem('safa-mo-restore');
    if(rs.tab){var b=document.querySelector('.mo-tab[data-tab="'+rs.tab+'"]');if(b)b.click();}
