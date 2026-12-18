@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-stock-box-chhota1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-lowstock-red-trackinfo1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-mobile-stock-box-chhota1';
+ var VER='2026-12-18-mobile-lowstock-red-trackinfo1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -657,14 +657,19 @@ button,input,select,textarea{font-family:Arial,sans-serif}
    PC par purana lamba box waisa hi, mobile box PC par hidden. */
 .stickystockm{display:none}
 .itemname-mobile{display:none}
+.trackinfo-mobile{display:none}
 @media(max-width:800px){
  .stickystock-pc{display:none}
  .stickystockm{display:block;flex:0 1 auto;min-width:0;border:1.5px solid #eadfd4;border-radius:12px;padding:6px 10px;background:#fff;align-self:flex-start}
  .stickystockm .smline{display:flex;gap:6px;align-items:baseline;font-size:12.5px;font-weight:800;white-space:nowrap;line-height:1.35}
  .stickystockm .smname{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#3B0B14;font-weight:600}
  .stickystockm .ok{color:#15803d}
- .stickystockm .low{color:#b45309}
+ .stickystockm .low{color:#dc2626;background:#fee2e2;border-radius:999px;padding:1px 8px}
  .stickystockm .bad{color:#dc2626}
+ .courierkv{display:none}
+ .delivereddone{display:none}
+ .trackinfo-mobile{display:block;margin-top:10px;border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5;color:#14532d;font-weight:700;word-break:break-word}
+ .trackinfo-mobile .ti-sub{font-weight:800;color:#3B0B14}
  .itemname-pc{display:none}
  .itemname-mobile{display:inline;color:#3B0B14;text-decoration:underline;text-underline-offset:2px}
 }
@@ -1102,7 +1107,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  detail:'View detail',viewSite:'View on site',close:'Close',back:'Back',detailEnd:'— End — press Back or ✕ to return to the list',
  customer:'CUSTOMER',name:'Name',phone:'Phone',altPhone:'Second phone',email:'Email',notProvided:'Not provided',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'View',courier:'Courier',notShipped:'Not shipped yet',trackingNo:'Tracking number',
- trackPlaceholder:'Tracking number, e.g. 5550001112',addTrack:'Save tracking',selectCourier:'Select courier',markDelivered:'Mark Delivered',toastDelivered:'Delivered successfully',
+ trackPlaceholder:'Tracking number, e.g. 5550001112',addTrack:'Save tracking',selectCourier:'Select courier',markDelivered:'Mark Delivered',toastDelivered:'Delivered successfully',deliveredNoTrack:'Delivered successfully without tracking',shippedNoTrack:'Shipped without tracking',
  address:'ADDRESS',house:'House',area:'Area',city:'City',landmark:'Nearest landmark',whatsapp:'WhatsApp the customer',
  itemsCalc:'ITEMS AND TOTAL',subtotal:'Items subtotal',deliveryFee:'Delivery fee',free:'FREE',discount:'Discount',
  costNotSet:'Cost not set',writeCostHint:'write cost in Products, profit will show here',itemsProfit:'Items profit',profitAfterDiscount:'Profit after discount',netProfit:'Net profit',missingCostNote:'{n} item(s) cost not set',notInProducts:'item not in Products list',
@@ -1201,7 +1206,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  detail:'Detail dekho',viewSite:'Site par dekho',close:'Band karo',back:'Wapas',detailEnd:'— Khatam — list par wapas jaane ke liye Back ya ✕ dabao',
  customer:'CUSTOMER',name:'Naam',phone:'Phone',altPhone:'Doosra phone',email:'Email',notProvided:'Nahi di gayi',orderDate:'Order date',payment:'Payment',
  screenshot:'Payment screenshot',view:'Dekho',courier:'Courier',notShipped:'Abhi nahi bheja',trackingNo:'Tracking number',
- trackPlaceholder:'Tracking number, masalan 5550001112',addTrack:'Tracking save karo',selectCourier:'Courier chuno',markDelivered:'Deliver ho gaya',toastDelivered:'Kamyabi se deliver ho gaya',
+ trackPlaceholder:'Tracking number, masalan 5550001112',addTrack:'Tracking save karo',selectCourier:'Courier chuno',markDelivered:'Deliver ho gaya',toastDelivered:'Kamyabi se deliver ho gaya',deliveredNoTrack:'Without tracking kamyabi se deliver ho gaya',shippedNoTrack:'Without tracking ship ho gaya',
  address:'ADDRESS',house:'Ghar',area:'Area',city:'City',landmark:'Qareebi nishani',whatsapp:'Customer ko WhatsApp',
  itemsCalc:'ITEMS AUR HISAAB',subtotal:'Items subtotal',deliveryFee:'Delivery fee',free:'FREE',discount:'Discount',
  costNotSet:'Cost nahi likhi',writeCostHint:'Products mein cost likho, profit yahan aa jayega',itemsProfit:'Items ka profit',profitAfterDiscount:'Discount ke baad profit',netProfit:'Net profit',missingCostNote:'{n} item(s) ki cost nahi likhi',notInProducts:'item Products list mein nahi hai',
@@ -1891,7 +1896,7 @@ orders.forEach(function(o){ensureHistory(o);});
 function courierHtmlFor(o,i){
  /* Tracking is added when the parcel is handed to the courier,
     so New orders do not show it. Saved tracking always shows. */
- var show=!!o.track||o.status==='Processing'||o.status==='Shipped'||o.status==='Delivered';
+ var show=!!o.track||o.status==='Processing'||o.status==='Shipped'||o.status==='In Transit'||o.status==='Delivered';
  if(!show)return '';
  var opts='<option value="">'+t('selectCourier')+'</option>'+COURIERS.map(function(c){
   return '<option value="'+esc(c)+'"'+(o.courier===c?' selected':'')+'>'+esc(c)+'</option>';
@@ -1900,8 +1905,23 @@ function courierHtmlFor(o,i){
   opts+='<option value="'+esc(o.courier)+'" selected>'+esc(o.courier)+'</option>';
  var h='';
  if(o.track){
-  h+='<div class="kv"><span>'+t('courier')+'</span><b>'+esc(o.courier)+'</b></div>'
-    +'<div class="kv"><span>'+t('trackingNo')+'</span><b>'+esc(o.track)+'</b></div>';
+  h+='<div class="kv courierkv"><span>'+t('courier')+'</span><b>'+esc(o.courier)+'</b></div>'
+    +'<div class="kv courierkv"><span>'+t('trackingNo')+'</span><b>'+esc(o.track)+'</b></div>';
+ }
+ /* Mobile order page (2026-12-18 user order, SIRF mobile):
+    shipped/in-transit/delivered par courier + tracking saaf
+    ek box mein; delivered without tracking ho to wo bhi
+    saaf likha aaye. PC par ye box hidden hai, PC unchanged. */
+ var shippedLike=(o.status==='Shipped'||o.status==='In Transit'||o.status==='Delivered');
+ if(shippedLike&&o.track){
+  h+='<div class="trackinfo-mobile">'
+   +(o.status==='Delivered'?'\u2713 '+t('toastDelivered')+'<br>':'')
+   +'<span class="ti-sub">'+t('courier')+':</span> '+esc(o.courier||'\u2014')
+   +' \u00b7 <span class="ti-sub">Tracking:</span> '+esc(o.track)+'</div>';
+ }else if(o.status==='Delivered'&&!o.track){
+  h+='<div class="trackinfo-mobile">\u2713 '+t('deliveredNoTrack')+'</div>';
+ }else if(shippedLike&&!o.track){
+  h+='<div class="trackinfo-mobile">'+t('shippedNoTrack')+'</div>';
  }
  h+='<div class="courierpick"><label for="courierSel">'+t('courier').toUpperCase()+'</label>'
   +'<select id="courierSel" onchange="courierPicked(this)">'+opts+'</select></div>'
