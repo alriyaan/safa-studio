@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-pc-scroll-livefix1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-19-shipped-marker-refresh1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-pc-scroll-livefix1';
+ var VER='2026-12-19-shipped-marker-refresh1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -24,7 +24,7 @@ try{
  if(localStorage.getItem('safa-panel-token')||/(?:^|; )safa_panel_token=/.test(document.cookie))
   document.documentElement.className+=' has-session';
  document.documentElement.className+=' booting';
- setTimeout(function(){document.documentElement.classList.remove('booting');},6000);
+ setTimeout(function(){document.documentElement.classList.remove('booting');},20000);
 }catch(e){}
 </script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}body{margin:0;background:#ffffff;color:#2b2b2b}
@@ -946,7 +946,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 
 
 /* login + users (2026-12-17) */
-html.has-session #loginOverlay{display:none!important}html.booting main,html.booting header{opacity:0}main,header{transition:opacity .12s}#loginOverlay{position:fixed;inset:0;z-index:200;background:#FAF7F4;display:flex;align-items:center;justify-content:center;padding:20px}
+html.has-session #loginOverlay{display:none!important}html.booting main,html.booting header{opacity:0}html.booting body::after{content:'Loading orders\2026';position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#FAF7F4;color:#3B0B14;font-weight:bold;font-size:17px;z-index:190}main,header{transition:opacity .12s}#loginOverlay{position:fixed;inset:0;z-index:200;background:#FAF7F4;display:flex;align-items:center;justify-content:center;padding:20px}
 .logincard{background:#fff;border:1px solid #f3e7de;border-radius:24px;padding:36px 32px;width:100%;max-width:380px;box-shadow:0 18px 50px rgba(59,11,20,.12);text-align:center}
 .logincard img{height:44px;margin-bottom:8px}
 .logincard h2{color:#3B0B14;margin:6px 0 4px;font-size:24px}
@@ -1543,7 +1543,12 @@ function showToast(msg){
 /* ================= DATES ================= */
 var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function startOfDay(d){var x=new Date(d);x.setHours(0,0,0,0);return x;}
-function orderDate(o){var d=startOfDay(new Date());d.setDate(d.getDate()-o.daysAgo);return d;}
+function orderDate(o){
+ /* Asal Pakistan tareekh maujood ho to wohi, daysAgo se andaza nahi. */
+ if(o&&o._pktDateMs){var p=new Date(o._pktDateMs);
+  return new Date(p.getUTCFullYear(),p.getUTCMonth(),p.getUTCDate());}
+ var d=startOfDay(new Date());d.setDate(d.getDate()-(o?o.daysAgo||0:0));return d;
+}
 function dateLabel(d){return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
 function isoDate(d){var m=('0'+(d.getMonth()+1)).slice(-2),day=('0'+d.getDate()).slice(-2);return d.getFullYear()+'-'+m+'-'+day;}
 var dateRange='last30'; /* today | yesterday | last7 | last15 | last30 | custom */
@@ -3284,12 +3289,22 @@ function renderOrders(){
  }else{
   note.innerHTML='<span>'+t('all')+' orders</span>'+counterHtml+deleteHtml;
  }
+ if(backendLoadFailed){
+  note.innerHTML='<span style="color:#b3261e"><b>Backend se orders nahi aaye.</b> Neeche purani saved list hai, asal record nahi.</span>'
+   +'<button class="btn" onclick="retryBackendOrders()">Dobara try karo</button>';
+ }
  note.classList.remove('hidden');
  var emptyEl=document.getElementById('ordersEmpty');
  emptyEl.innerHTML='<div>'+t('ordersEmpty')+'</div>'
   +'<button class="btn" onclick="clearOrderFilters()">'+t('showAllOrders')+'</button>';
  emptyEl.classList.toggle('hidden',shown>0);
  syncMobileDetail();
+}
+function retryBackendOrders(){
+ backendLoadFailed=false;
+ document.documentElement.classList.add('booting');
+ loadBackendOrders().then(function(){document.documentElement.classList.remove('booting');},
+  function(){document.documentElement.classList.remove('booting');renderOrders();});
 }
 function toggleOrder(i){openMobileDetail('order',i);}
 function setStatus(i,s){
@@ -4436,7 +4451,18 @@ function statusOfRow(row){
   for(var _hi2=row.history.length-1;_hi2>=0;_hi2--){
    var _he=row.history[_hi2];
    if(_he&&_he.kind==='moveback'&&_he.b)return _he.b;
-   if(_he&&_he.kind==='status'&&_he.a)return _he.a;
+   if(_he&&_he.kind==='status')break;
+  }
+ }
+ /* Nishan saboot hai (#1285): panel_status processing shipped
+    nishan ko na dabaye, warna sync verify fail/bell error. */
+ var _trk0=String(rowTracking(row)||'').trim().toUpperCase();
+ if(st!=='Delivered'&&st!=='Cancelled'&&_trk0==='SAFA-IN-TRANSIT')return 'In Transit';
+ if(st!=='Delivered'&&st!=='Cancelled'&&_trk0==='SAFA-SHIPPED')return 'Shipped';
+ if(st!=='Delivered'&&st!=='Cancelled'&&Array.isArray(row.history)){
+  for(var _hi3=row.history.length-1;_hi3>=0;_hi3--){
+   var _he3=row.history[_hi3];
+   if(_he3&&_he3.kind==='status'&&_he3.a)return _he3.a;
   }
  }
  if(ds&&st!=='Delivered'&&st!=='Cancelled')return ds;
@@ -4682,6 +4708,7 @@ function loadBackendProducts(){
  return Promise.resolve();
 }
 var backendOrdersLoading=null;
+var backendLoadedOnce=false,backendLoadFailed=false;
 function loadBackendOrders(){
  /* Ek waqt mein ek hi load: tab click aur login dono ek saath
     load kar dein to bhi list dobara nahi judegi. */
@@ -4807,7 +4834,14 @@ function loadBackendOrdersOnce(){
    if(num!==null&&isFinite(+num))o.id=+num;
    if(o.id===undefined||o.id===null)o.id=o.wcId;
    var rawDate=o.dateISO||o.date_created||o.dateCreated||o.date||o.createdAt||o.created_at||o.created||'';
-   var d=rawDate?new Date(String(rawDate).length<=10?String(rawDate)+'T12:00:00':rawDate):null;
+   /* Zone baghair tareekh Pakistan wall time hai (#1285 header
+      19 Dec dikha raha tha, asal 18 Dec 11:37 PM PKT). Zone na
+      ho to +05:00 lagao, warna browser apni marzi se din aage
+      peeche kar deta hai. */
+   var _rd=String(rawDate||'');
+   if(_rd.length>10&&!/([zZ]|[+-]\d\d:?\d\d)$/.test(_rd.trim()))
+    _rd=_rd.trim().replace(' ','T')+'+05:00';
+   var d=rawDate?new Date(_rd.length<=10?_rd+'T12:00:00+05:00':_rd):null;
    /* Data kahan se aa raha tha: backend (WooCommerce) mein mahino ke
       purane test orders pare hain. Panel pehle wo saaray seed data ke
       saath jod deta tha, is liye refresh par pehle 12 orders/90,000
@@ -4874,9 +4908,17 @@ function loadBackendOrdersOnce(){
    o._oldBackend=false;
    if(!d||isNaN(d))d=new Date();
    o._sortTime=d.getTime();
+   /* Din ki ginti Pakistan calendar se, browser zone se nahi. */
+   var _pktDay=function(x){
+    try{var pp=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(x);
+     var vv={};pp.forEach(function(z){vv[z.type]=z.value;});
+     return Date.UTC(+vv.year,+vv.month-1,+vv.day);
+    }catch(e){return startOfDay(x).getTime();}
+   };
+   o._pktDateMs=_pktDay(d);
    o.daysAgo=(o.daysAgo!==undefined&&o.daysAgo!==null&&isFinite(+o.daysAgo)&&rawDate==='')
     ?Math.max(0,+o.daysAgo)
-    :Math.max(0,Math.round((startOfDay(new Date())-startOfDay(d))/86400000));
+    :Math.max(0,Math.round((_pktDay(new Date())-o._pktDateMs)/86400000));
    o.items=(o.items||[]).map(function(it){
     it=it||{};
     it.qty=+it.qty||+it.quantity||1;
@@ -4925,10 +4967,11 @@ function loadBackendOrdersOnce(){
       antar fix): Ship ke baad backend In Transit dikha raha tha,
       history Shipped thi. Manual In Transit par history bhi
       In Transit hogi, moveback par wahi stage hoga. */
+   var _movedBack=false;
    if(o.status!=='Delivered'&&o.status!=='Cancelled'&&Array.isArray(o.history)){
     for(var _hh=o.history.length-1;_hh>=0;_hh--){
      var _hev=o.history[_hh];
-     if(_hev&&_hev.kind==='moveback'&&_hev.b){o.status=_hev.b;break;}
+     if(_hev&&_hev.kind==='moveback'&&_hev.b){o.status=_hev.b;_movedBack=true;break;}
      if(_hev&&_hev.kind==='status'&&_hev.a){o.status=_hev.a;break;}
     }
    }
@@ -4952,15 +4995,21 @@ function loadBackendOrdersOnce(){
       liye tracking walay Processing/New order ko panel Shipped
       dikhaye, refresh par wapas Processing na ban jaye. */
    if(!o.track)o.track=rowTracking(o);
+   /* Shipped nishan asal saboot hai (2026-12-19 #1285): sync
+      panel_status mein bhi Woo slug 'processing' bhejta hai, is
+      liye explicit Processing nishan ko daba deta tha aur shipped
+      order Processing/Shipped-tab se ghayab rehta tha. Nishan
+      Processing/New se upar hai; moveback (peeche le jana) aur
+      Delivered/Cancelled phir bhi sab se upar. */
    if(o.track==='SAFA-SHIPPED'||o.track==='SAFA-IN-TRANSIT'){
     o._shipMarker=o.track;o.track='';
-    if(!_explicitPanel&&(o.status==='Processing'||o.status==='New'))
+    if(!_movedBack&&(o.status==='Processing'||o.status==='New'))
      o.status=(o._shipMarker==='SAFA-IN-TRANSIT'?'In Transit':'Shipped');
    }
    if(!o.courier)o.courier=o.courier_name||o.courierName
     ||(o.booking&&(o.booking.courier||o.booking.courier_name))||'';
-   if(!_explicitPanel&&(o.status==='Processing'||o.status==='New')&&o.track)o.status='Shipped';
-   if(!_explicitPanel&&o.status==='Processing'&&Array.isArray(o.history)){
+   if(!_movedBack&&(o.status==='Processing'||o.status==='New')&&o.track)o.status='Shipped';
+   if(!_movedBack&&o.status==='Processing'&&Array.isArray(o.history)){
     for(var hi=o.history.length-1;hi>=0;hi--){
      if(o.history[hi]&&o.history[hi].kind==='moveback'&&o.history[hi].b){
       o.status=o.history[hi].b;break;
@@ -5093,12 +5142,15 @@ function loadBackendOrdersOnce(){
     syncOrderToBackend(o,orderSyncFields(o),true);
   });
   flushSyncQueue();
+  backendLoadedOnce=true;backendLoadFailed=false;
   renderOrders();
   mobilePayVerify();
  }).catch(function(err){
-  /* backend na mile to bhi panel ka data dikhta rahe, khaali na ho */
+  /* Backend na mile to seed orders asal record ban kar na dikhen
+     (2026-12-19 user: refresh par halka error + purani list).
+     Saaf banner + dobara try, list ke upar. */
+  backendLoadedOnce=true;backendLoadFailed=true;
   orders=panelOrders.slice();snapshotOrders();renderOrders();
-  /* khamosh: seed data screen par hai */
  });
 }
 /* --- teen hisse: Owner dono + Users, staff sirf apna, top bars nahi --- */
@@ -5218,8 +5270,14 @@ document.getElementById('loginBtn').onclick=function(){
    document.getElementById('loginPass').value='';
    /* Login kamyab hai. Andar ki koi UI ghalti ho bhi jaye to wapas login
       par technical error ke saath na phenko, panel khula rakho. */
-   try{enterPanel(data);}
-   catch(e){console.error(e);hideLogin();showToast('Panel khul gaya hai, koi cheez na dikhe to page refresh kar lo');}
+   try{
+    document.documentElement.classList.add('booting');
+    var _ep=enterPanel(data);
+    var _rv=function(){document.documentElement.classList.remove('booting');};
+    if(_ep&&_ep.then)_ep.then(_rv,_rv);else _rv();
+    setTimeout(_rv,15000);
+   }
+   catch(e){console.error(e);hideLogin();document.documentElement.classList.remove('booting');showToast('Panel khul gaya hai, koi cheez na dikhe to page refresh kar lo');}
   },function(err){
    var m=(err&&err.message)||'';
    if(!/invalid id or password|server se rabta|too many|try again later/i.test(m))
@@ -5373,11 +5431,11 @@ if(panelToken){
  applyMyPicture();
  var revealed=false;
  function revealOnce(){if(!revealed){revealed=true;revealPanel();}}
- /* Panel foran khule, data baad mein aaye: seed orders aur profile
-    pehle se render hain, is liye screen backend ke jawab ka
-    intezaar nahi karegi. Pehle /me aur orders aanay tak page
-    chhupa rehta tha, refresh par bari dair lagti thi. */
- revealOnce();
+ /* Refresh par seed/demo flash khatam (2026-12-19 user): pehle
+    12 seed orders dikhte thay, phir asal 112 aa jate thay aur
+    sequence ghalat lagti thi. Ab backend orders settle honay
+    tak sirf Loading, phir ek hi dafa asal list. */
+ setTimeout(revealOnce,15000);
  panelFetch('/me').then(function(me){
    var p;
    try{p=enterPanel(me);}catch(e){console.error(e);hideLogin();}

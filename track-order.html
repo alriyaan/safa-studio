@@ -149,19 +149,21 @@ async function safaTrackRun(silent) {
          aur panel_status processing website ko Ship dikhane nahi
          deta tha, history Shipped thi. Manual In Transit par
          history bhi In Transit, moveback par wahi stage. */
-      var _histStage = '';
+      var _histStage = '', _movedBack = false;
       if (Array.isArray(order.history)) {
         for (var _hj = order.history.length - 1; _hj >= 0; _hj--) {
           var _he2 = order.history[_hj];
-          if (_he2 && _he2.kind === 'moveback' && _he2.b) { _histStage = String(_he2.b).toLowerCase().replace(/[ _]+/g, '-'); break; }
+          if (_he2 && _he2.kind === 'moveback' && _he2.b) { _histStage = String(_he2.b).toLowerCase().replace(/[ _]+/g, '-'); _movedBack = true; break; }
           if (_he2 && _he2.kind === 'status' && _he2.a) { _histStage = String(_he2.a).toLowerCase().replace(/[ _]+/g, '-'); break; }
         }
       }
       if (_ps === 'cancelled') order.status = 'cancelled';
       else if (_ps === 'delivered' || _ps === 'completed') order.status = 'delivered';
+      /* Nishan saboot hai (2026-12-19 #1285): purana Processing
+         history/panel_status shipped nishan ko na dabaye. */
+      else if (!_movedBack && _mk === 'SAFA-IN-TRANSIT') order.status = 'in-transit';
+      else if (!_movedBack && _mk === 'SAFA-SHIPPED') order.status = 'shipped';
       else if (_histStage) order.status = (_histStage === 'new' ? 'pending' : _histStage);
-      else if (_mk === 'SAFA-IN-TRANSIT') order.status = 'in-transit';
-      else if (_mk === 'SAFA-SHIPPED') order.status = 'shipped';
       else if (_ps === 'processing') order.status = 'processing';
       else if (_ps === 'new' || _ps === 'pending' || _ps === 'on-hold') order.status = 'pending';
       else if (_ps === 'in-transit') order.status = 'in-transit';

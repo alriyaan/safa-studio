@@ -174,10 +174,17 @@ function moMarker(o){var t=String(o.tracking||'').trim().toUpperCase();
  for(var _i=_h.length-1;_i>=0;_i--){
   var _e=_h[_i];
   if(_e&&_e.kind==='moveback'&&_e.b){var _mb=String(_e.b).toLowerCase().replace(/[ _]+/g,'-');return _mb==='new'?'pending':_mb;}
-  if(_e&&_e.kind==='status'&&_e.a){var _sa=String(_e.a).toLowerCase().replace(/[ _]+/g,'-');return _sa==='new'?'pending':_sa;}
+  if(_e&&_e.kind==='status')break;
  }
+ /* Nishan saboot hai (2026-12-19 #1285): history ka purana
+    Processing aur panel_status processing shipped nishan ko
+    na dabayen. Moveback upar jeet chuka hai. */
  if(t==='SAFA-IN-TRANSIT')return 'in-transit';
  if(t==='SAFA-SHIPPED')return 'shipped';
+ for(var _j=_h.length-1;_j>=0;_j--){
+  var _e2=_h[_j];
+  if(_e2&&_e2.kind==='status'&&_e2.a){var _sa=String(_e2.a).toLowerCase().replace(/[ _]+/g,'-');return _sa==='new'?'pending':_sa;}
+ }
  if(ps==='processing')return 'processing';
  if(ps==='new'||ps==='pending'||ps==='on-hold')return 'pending';
  if(ps==='in-transit')return 'in-transit';
