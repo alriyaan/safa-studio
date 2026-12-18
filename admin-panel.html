@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-tick-stagecolor1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-stickybar-wapas1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-mobile-tick-stagecolor1';
+ var VER='2026-12-18-mobile-stickybar-wapas1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -702,6 +702,15 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .cancelrow .cancelbig.on{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}
  .dactions .stbtn:disabled{background:#fff!important;color:#a08b7d!important;border-color:#eadfd4!important;box-shadow:none!important}
  .stockbadge.miss{display:none}
+ /* Mobile sticky bar wapas (2026-12-18 user shikayat, SIRF mobile):
+    Change Status + Stock bar scroll par gayab ho rahi thi.
+    position:sticky bottom kuch phone browsers mein is fixed
+    scroll dabbe ke andar chipakti nahi, is liye mobile par bar
+    fixed bottom hai, hamesha screen par chipki rahegi. Neeche
+    padding is liye zyada hai taake aakhri content bar ke peeche
+    na chhupe. PC bilkul unchanged. */
+ .mdbody:has(.statussticky){padding-bottom:calc(205px + env(safe-area-inset-bottom,0px))}
+ .statussticky{position:fixed;left:0;right:0;bottom:0;z-index:40;margin-top:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#FAF7F4}
 }
 .histlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:95;display:flex;align-items:center;justify-content:center;padding:18px}
 .histpanel{background:#FAF7F4;width:min(760px,100%);max-height:94vh;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(59,11,20,.35)}
