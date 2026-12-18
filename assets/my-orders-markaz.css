@@ -138,3 +138,13 @@
 }
 #list .mo-order-card:active{opacity:.97}
 #list .mo-item-pic{cursor:pointer}
+
+/* PC card anchor khatam (2026-12-19 user order): card cursor/hover
+   aam, sirf Track button aur item picture/name clickable. */
+@media(min-width:761px){
+  #list .mo-order-card{cursor:default}
+  #list .mo-order-card:hover{border-color:#f0e4dc!important;box-shadow:0 6px 22px rgba(59,11,20,.06)!important}
+  #list .mo-order-card:active{opacity:1}
+  #list .mo-item-name{color:inherit;text-decoration:none;cursor:pointer}
+  #list .mo-item-name:hover{text-decoration:underline}
+}
