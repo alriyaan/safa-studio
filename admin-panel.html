@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-intransit-cyan1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-payclear-silent-intransit1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-intransit-cyan1';
+ var VER='2026-12-18-payclear-silent-intransit1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -151,6 +151,7 @@ img.thumb{object-fit:cover;background:#FAF7F4}
 .chkbox{margin:0 0 16px;background:#FFF8F1;border:2px solid #D89C7E;border-radius:20px;padding:14px 20px}
 .paybadge{display:inline-block;margin-top:4px;background:#B3261E;color:#fff;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:999px;min-width:142px;text-align:center;white-space:nowrap}
 .paybadge.ok{background:#176b2e}
+.paybadge.payclear{background:#16a34a;color:#ffffff;border:1px solid #16a34a;font-weight:800}
 .card.clickable{cursor:pointer}
 .card.clickable:hover{border-color:#D89C7E}
 .card.clickable.active{background:#3B0B14;border-color:#3B0B14}
@@ -597,7 +598,9 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .dactions .stbtn.reached.stbtn-New{background:#2563eb;border-color:#2563eb;color:#fff}
 .dactions .stbtn.reached.stbtn-Processing{background:#d97706;border-color:#d97706;color:#fff}
 .dactions .stbtn.reached.stbtn-Shipped{background:#7c3aed;border-color:#7c3aed;color:#fff}
-.dactions .stbtn.reached.stbtn-InTransit{background:#0891b2;border-color:#0891b2;color:#fff}
+/* In Transit andar har haal mein cyan-teal (2026-12-18 user screen:
+   reached na ho to white dikhta tha, user ko teal nazar nahi aaya) */
+.dactions .stbtn.stbtn-InTransit{background:#0891b2;border-color:#0891b2;color:#fff}
 .dactions .stbtn.reached.stbtn-Delivered{background:#16a34a;border-color:#16a34a;color:#fff}
 .dactions .stbtn.reached.stbtn-Cancelled{background:#dc2626;border-color:#dc2626;color:#fff}
 .dactions .stbtn.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 10px rgba(59,11,20,.28)}
@@ -1641,7 +1644,6 @@ function confirmCancel(i){
  queueConfirmationEmail(o,'Cancelled');
  closeReason();
  persistOrders();renderOrders();
- showToast('Order #'+o.id+t('toastStatus')+stLabel('Cancelled')+t('toastSuffix'));
 }
 function waCancelMessage(i){
  var o=orders[i];if(!o||!o.cancelCustomerMsg)return;
@@ -1692,7 +1694,6 @@ function confirmMoveBack(i,to){
  queueConfirmationEmail(o,to);
  closeReason();
  persistOrders();renderOrders();
- showToast('Order #'+o.id+t('toastStatus')+stLabel(to)+t('toastSuffix'));
 }
 function loadOrders(){
  try{
@@ -2066,9 +2067,9 @@ function checklistHtml(o,i){
   +(left?t('chkLeft').replace('{n}',left):t('chkDone'))+'</div></div>';
 }
 function payBadgeHtml(o){
- if(payIsClear(o))return '<br><span class="paybadge ok">✓ '+t('payClear')+'</span>';
+ if(payIsClear(o))return '<br><span class="paybadge ok payclear">✓ '+t('payClear')+'</span>';
  if(o.status==='Processing'){
-  if(checksOf(o).pay)return '<br><span class="paybadge ok">✓ '+t('payClear')+'</span>';
+  if(checksOf(o).pay)return '<br><span class="paybadge ok payclear">✓ '+t('payClear')+'</span>';
   if(o.payCheck)return '<br><span class="paybadge">'+t('cardPayCheck')+'</span>';
   return '';
  }
@@ -2615,7 +2616,7 @@ function renderOrders(){
 function toggleOrder(i){openMobileDetail('order',i);}
 function setStatus(i,s){
  var o=orders[i];
- if(o.status===s){showToast('Order #'+o.id+t('toastStatus')+stLabel(s)+t('toastSuffix'));return;}
+ if(o.status===s)return;
  if(s==='Cancelled'){openCancelReason(i);return;}
  if(s==='Processing'&&o.status==='New'&&checksLeft(o)>0){
   showToast(t('chkLeft').replace('{n}',checksLeft(o)));return;
@@ -2635,7 +2636,7 @@ function setStatus(i,s){
  addHist(o,'status',s,s==='Shipped'?o.courier||'':'',s==='Shipped'?o.track||'':'');
  queueConfirmationEmail(o,s);
  persistOrders();
- renderOrders();showToast('Order #'+o.id+t('toastStatus')+stLabel(s)+t('toastSuffix'));
+ renderOrders();
 }
 function markDelivered(i){
  if(orders[i].status==='Delivered')return;
@@ -2644,7 +2645,7 @@ function markDelivered(i){
  queueConfirmationEmail(orders[i],'Delivered');
  if(orderFilter==='Shipped'||orderFilter==='In Transit')orderFilter='Delivered';
  persistOrders();
- renderOrders();showToast(t('toastDelivered'));
+ renderOrders();
 }
 var pendingShipCourier='';
 function openShip(i){
@@ -2702,7 +2703,6 @@ function doShip(i,courier,track){
  queueConfirmationEmail(o,'Shipped');
  closeReason();
  persistOrders();renderOrders();
- showToast('Order #'+o.id+t('toastStatus')+stLabel('Shipped')+t('toastSuffix'));
 }
 function addTrack(i){
  var sel=document.getElementById('courierSel');
@@ -2724,7 +2724,7 @@ function addTrack(i){
  }
  if(orders[i].status==='Shipped')queueConfirmationEmail(orders[i],'Shipped');
  persistOrders();
- renderOrders();showToast(t('toastTrackDone'));
+ renderOrders();
 }
 document.getElementById('orderSearch').addEventListener('input',renderOrders);
 
@@ -3639,7 +3639,10 @@ function syncErrorText(o,err){
    +(err.code?' ['+err.code+']':'')+(err.status?' ('+err.status+')':'');
  return head+'Backend se jawab nahi aaya.';
 }
-/* Notification bell (2026-12-17 user order, purani error patti
+/* Silent success (2026-12-18 user order): status backend tak
+   normally pohanch jaye to screen par koi toast/banner/message
+   nahi. Sirf fail order bell mein number + asal wajah ke saath.
+   Notification bell (2026-12-17 user order, purani error patti
    ki jagah): jin orders ka status backend tak nahi pohanchay un
    ki ginti bell par badge, bell dabane par list mein har error
    order number + asal wajah ke saath. Dobara try aur saaf karne
@@ -3691,14 +3694,12 @@ function bellRetry(number){
    return String(y.wcId)!==String(x.wcId)
     &&String(y.number)!==String(x.number);}));
   renderSyncBar();
-  showToast('Order #'+x.number+' ka status dobara bhej raha hoon...');
   syncOrderToBackend(o,orderSyncFields(o),true);
   return;
  }else{
   o.courier=x.courier||o.courier||'';o.track=x.track||'';
   if(x.cancelReason)o.cancelReason=x.cancelReason;
  }
- showToast('Order #'+x.number+' ka status dobara bhej raha hoon...');
  syncOrderToBackend(o,x.fields||orderSyncFields(o),true);
 }
 function bellClear(number){
@@ -3711,7 +3712,6 @@ function bellClear(number){
  if(x&&x.wcId&&x.fields)orderSnapshot[x.wcId]=x.fields;
  syncQueueWrite(q.filter(function(y){return String(y.number)!==String(number);}));
  renderSyncBar();
- showToast('Notification saaf ho gayi. Order #'+number+' ka status change nahi hua.');
 }
 function statusOfRow(row){
  if(!row)return '';
@@ -3774,7 +3774,6 @@ function syncOrderToBackend(o,fields,fromQueue){
   if(ok){
    orderSnapshot[o.wcId]=fields;
    o._backendDelivered=(o.status==='Delivered');
-   if(fromQueue)showToast('Order #'+o.id+' ka status backend tak pohanch gaya.');
   }else{
    q.push({wcId:o.wcId,number:o.id,fields:fields,
     status:o.status,courier:o.courier||'',track:o.track||'',
@@ -3783,7 +3782,6 @@ function syncOrderToBackend(o,fields,fromQueue){
     lastError:lastErr?String(lastErr.message||lastErr):'',
     lastCode:(lastErr&&lastErr.code)||'',
     lastStatus:(lastErr&&lastErr.status)||0});
-   if(!fromQueue)showToast('Order #'+o.id+' ka status backend tak nahi gaya. Upar bell mein dekho.');
   }
   syncQueueWrite(q);
   renderSyncBar();
