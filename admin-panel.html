@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-pay-method1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-pc-kal-current-step1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-mobile-pay-method1';
+ var VER='2026-12-18-pc-kal-current-step1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -709,7 +709,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
    Delivered ke baad saare steps colorful, koi white nahi.
    Cancelled alag red hi rahega. PC unchanged. */
 @media(max-width:800px){
- .dactions .stbtn,.cancelrow .cancelbig{background:#fff!important;border-color:#e5d5c8!important;color:#3B0B14!important;box-shadow:none!important}
+ .dactions .stbtn,.dactions .stbtn.reached:not(.on),.cancelrow .cancelbig,.cancelrow .cancelbig.reached:not(.on){background:#fff!important;border-color:#e5d5c8!important;color:#3B0B14!important;box-shadow:none!important}
  .dactions .stbtn.reached.stbtn-New,.dactions .stbtn.on.stbtn-New{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
  .dactions .stbtn.reached.stbtn-Processing,.dactions .stbtn.on.stbtn-Processing{background:#d97706!important;border-color:#d97706!important;color:#fff!important}
  .dactions .stbtn.reached.stbtn-Shipped,.dactions .stbtn.on.stbtn-Shipped{background:#7c3aed!important;border-color:#7c3aed!important;color:#fff!important}
@@ -741,6 +741,37 @@ button,input,select,textarea{font-family:Arial,sans-serif}
     na chhupe. PC bilkul unchanged. */
  .mdbody:has(.statussticky){padding-bottom:calc(265px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(265px + env(safe-area-inset-bottom,0px))}
  .statussticky{position:fixed;left:0;right:0;bottom:0;z-index:40;margin-top:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#FAF7F4}
+}
+/* SIRF current step colorful (2026-12-18 23:45 user order, PC +
+   mobile): jo step chal raha hai sirf wohi rangdar, complete ho
+   chuke steps bhi white, aane walay bhi white. Ye 16:22 walay
+   "complete hamesha colorful" rule ko badal deta hai, latest
+   order hi chalega. Cancelled order par Cancelled hi red.
+   Stage rang wohi puranay, In Transit #9EFCFF dark text. */
+.dactions .stbtn,.dactions .stbtn.reached:not(.on),.cancelrow .cancelbig,.cancelrow .cancelbig.reached:not(.on){background:#fff!important;border-color:#e5d5c8!important;color:#3B0B14!important;box-shadow:none!important}
+.dactions .stbtn.on.stbtn-New{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+.dactions .stbtn.on.stbtn-Processing{background:#d97706!important;border-color:#d97706!important;color:#fff!important}
+.dactions .stbtn.on.stbtn-Shipped{background:#7c3aed!important;border-color:#7c3aed!important;color:#fff!important}
+.dactions .stbtn.on.stbtn-InTransit{background:#9EFCFF!important;border-color:#06b6d4!important;color:#155e75!important}
+.dactions .stbtn.on.stbtn-Delivered{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+.cancelrow .cancelbig.on{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}
+.dactions .stbtn:disabled{background:#fff!important;color:#a08b7d!important;border-color:#eadfd4!important;box-shadow:none!important}
+/* PC kal wali setting wapas (2026-12-18 23:46 user order):
+   PC par sirf wohi jo woh bole, baqi nahi. Aaj mobile setup
+   PC par leak ho gaya tha, wo sab PC se wapas: sticky bar
+   nahi, stock box nahi, stage button phailay hue nahi,
+   payment badge kal walay rang, amount plain. Mobile bilkul
+   waisa hi. PC par sirf do cheezen nayi: sirf current step
+   colorful (upar) aur payment method ka asal naam. */
+@media(min-width:801px){
+ .statussticky{position:static;background:transparent;margin-top:0;padding:0;border-top:0;box-shadow:none}
+ .stickystock-pc{display:none!important}
+ .statushead .lbl{padding-top:0}
+ .dactions .stbtn{flex:none}
+ .paybadge{background:#B3261E!important;color:#fff!important;border:0!important;font-weight:bold!important}
+ .paybadge.ok,.paybadge.payclear{background:#176b2e!important;color:#fff!important;border:0!important}
+ .amtcheck{background:transparent!important;color:#3B0B14!important;padding:0!important;border-radius:0!important}
+ .cancelrow .cancelbig{width:auto}
 }
 .histlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:95;display:flex;align-items:center;justify-content:center;padding:18px}
 .histpanel{background:#FAF7F4;width:min(760px,100%);max-height:94vh;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(59,11,20,.35)}
@@ -2456,7 +2487,9 @@ function checklistHtml(o,i){
  var shorts={pay:payShort,stock:t('chkShortStock'),address:t('chkShortAddress'),confirm:t('chkShortConfirm')};
  var left=checksLeft(o);
  var items=CHECK_KEYS.map(function(k){
-  var isAuto=(k==='stock'||k==='address');
+  /* Auto tick sirf mobile (PC kal wali manual checklist) */
+  var isAuto=(k==='stock'||k==='address')
+   &&typeof isMobilePanel==='function'&&isMobilePanel();
   return '<label class="chkitem'+(c[k]?' done':'')+(isAuto?' auto':'')+'" title="'+esc(labels[k])+'"><input type="checkbox"'+(c[k]?' checked':'')
    +(isAuto?' disabled':' onchange="toggleCheck('+i+',\''+k+'\',this.checked)"')
    +'><span>'+shorts[k]+(isAuto?(c[k]?' \u2713':' \u2717'):'')+'</span></label>';
@@ -2543,7 +2576,10 @@ function orderDetailInner(o,i){
   +'<div class="dbox"><h3>'+t('customer')+'</h3>'
   +'<div class="kv"><span>'+t('name')+'</span><b>'+esc(o.name)+'</b></div>'
   +'<div class="kv"><span>'+t('phone')+'</span><b>'+esc(o.phone)+'</b></div>'
-  +'<div class="kv"><span>'+t('altPhone')+'</span><b>'+(o.alt?esc(o.alt):'—')+'</b></div>'
+  /* Doosra phone panel customer area se hata diya (2026-12-18
+     23:48 user order, mobile + PC): ek phone aur email kafi
+     hai. Data save rehta hai, checkout/website/backend aur
+     saved address bilkul nahi chhera. */
   +'<div class="kv"><span>'+t('email')+'</span><b>'+(o.email?esc(o.email):'<span class="red">'+t('emailNoAddressWarn')+'</span>')+'</b></div>'
   +'<div class="kv"><span>'+t('orderDate')+'</span><b>'+dateLabel(orderDate(o))+', '+o.time+'</b></div>'
   +'<div class="kv"><span>'+t('payment')+'</span><b>'+esc(payLabel(o.pay))+payBadgeHtml(o)+'</b></div>'
@@ -2568,12 +2604,22 @@ function orderDetailInner(o,i){
   +orderProfitHtml(o)
   +bayanaHtml
   +'</div></div>'
-  +statusStripHtml(o,i)
-  +'<div class="statussticky"><div class="statushead"><span class="lbl">'+t('changeStatus')+'</span>'+stickyStockHtml(o)+'</div><div class="dactions">'+statusBtns
-  +'<button class="btn ghost histbtn histbtn-pc" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
-  +'<div class="dactions cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+'</button>'
-  +'<button class="btn ghost histbtn histbtn-mobile" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
-  +'</div></div>';
+  /* PC kal wali setting (2026-12-18 23:46 user order): PC par
+     CHANGE STATUS label, stage buttons aur Cancelled ek hi
+     line mein, Order History right par, koi sticky bar ya
+     stock box nahi. Mobile setup waisa ka waisa: sticky bar,
+     stock box, Cancel/Order History half half. */
+  +((typeof isMobilePanel==='function'&&isMobilePanel())
+   ?statusStripHtml(o,i)
+    +'<div class="statussticky"><div class="statushead"><span class="lbl">'+t('changeStatus')+'</span>'+stickyStockHtml(o)+'</div><div class="dactions">'+statusBtns
+    +'<button class="btn ghost histbtn histbtn-pc" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
+    +'<div class="dactions cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+'</button>'
+    +'<button class="btn ghost histbtn histbtn-mobile" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
+    +'</div></div>'
+   :'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns
+    +'<span class="cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+'</button></span>'
+    +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
+    +statusStripHtml(o,i));
 }
 
 /* Har stage ke saath date (2026-12-18 user order): asal history
@@ -3813,7 +3859,7 @@ function mobileDetailHeadHtml(){
   title=p.name;
   sub=p.sku+' · '+p.cat+' · '+fmt(p.sale);
  }
- return '<div class="mdhead"><button type="button" class="mdback" onclick="closeMobileDetail(false)">'+(mobileDetail.type==='order'?'':'← ')+t('back')+'</button>'
+ return '<div class="mdhead"><button type="button" class="mdback" onclick="closeMobileDetail(false)">'+((mobileDetail.type==='order'&&typeof isMobilePanel==='function'&&isMobilePanel())?'':'← ')+t('back')+'</button>'
   +'<div class="mdtitle"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div>'
   +'<button type="button" class="mdclose" aria-label="'+t('close')+'" title="'+t('close')+'" onclick="closeMobileDetail(false)">✕</button></div>';
 }
