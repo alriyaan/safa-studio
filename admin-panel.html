@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-17-error-wajah-id19 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-intransit-cyan1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-17-ship-pay-sync17';
+ var VER='2026-12-18-intransit-cyan1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -86,7 +86,7 @@ tr.detail td{background:#fff;border:2px solid #f3e7de;border-radius:22px;padding
 .shotlight img{max-width:min(94vw,520px);max-height:92vh;border-radius:18px;display:block}
 .shotlight .shotclose{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#3B0B14;font-size:22px;font-weight:bold;cursor:pointer}
 .status{padding:6px 14px;border-radius:16px;font-weight:bold;font-size:13px;display:inline-block;white-space:nowrap}
-.st-New{background:#dbeafe;color:#1d4ed8}.st-Processing{background:#fef3c7;color:#b45309}.st-Shipped{background:#ede9fe;color:#6d28d9}.st-InTransit{background:#ccfbf1;color:#0f766e}.st-Delivered,.st-Complete{background:#dcfce7;color:#15803d}.st-Cancelled{background:#fee2e2;color:#b91c1c}
+.st-New{background:#dbeafe;color:#1d4ed8}.st-Processing{background:#fef3c7;color:#b45309}.st-Shipped{background:#ede9fe;color:#6d28d9}.st-InTransit{background:#cffafe;color:#0891b2}.st-Delivered,.st-Complete{background:#dcfce7;color:#15803d}.st-Cancelled{background:#fee2e2;color:#b91c1c}
 .thumb{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:22px;flex:none}
 .thumb.big{width:150px;height:150px;border-radius:24px;font-size:56px}
 img.thumb{object-fit:cover;background:#FAF7F4}
@@ -597,7 +597,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .dactions .stbtn.reached.stbtn-New{background:#2563eb;border-color:#2563eb;color:#fff}
 .dactions .stbtn.reached.stbtn-Processing{background:#d97706;border-color:#d97706;color:#fff}
 .dactions .stbtn.reached.stbtn-Shipped{background:#7c3aed;border-color:#7c3aed;color:#fff}
-.dactions .stbtn.reached.stbtn-InTransit{background:#0f766e;border-color:#0f766e;color:#fff}
+.dactions .stbtn.reached.stbtn-InTransit{background:#0891b2;border-color:#0891b2;color:#fff}
 .dactions .stbtn.reached.stbtn-Delivered{background:#16a34a;border-color:#16a34a;color:#fff}
 .dactions .stbtn.reached.stbtn-Cancelled{background:#dc2626;border-color:#dc2626;color:#fff}
 .dactions .stbtn.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 10px rgba(59,11,20,.28)}
@@ -650,7 +650,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .histitem{position:relative;padding:9px 0 9px 34px}
 .histdot{position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:50%;background:#D89C7E;border:3px solid #FAF7F4;box-shadow:0 0 0 2px #ecd9ca}
 .histitem.st-New .histdot{background:#2563eb}.histitem.st-Processing .histdot{background:#d97706}
-.histitem.st-Shipped .histdot{background:#7c3aed}.histitem.st-InTransit .histdot{background:#0f766e}.histitem.st-Delivered .histdot{background:#16a34a}
+.histitem.st-Shipped .histdot{background:#7c3aed}.histitem.st-InTransit .histdot{background:#0891b2}.histitem.st-Delivered .histdot{background:#16a34a}
 .histitem.st-Cancelled .histdot{background:#dc2626}.histitem.note .histdot{background:#3B0B14}
 .histitem.moveback .histdot{background:#b45309}
 .histitem.check .histdot{background:#176b2e}.histitem.uncheck .histdot{background:#a08b7d}
@@ -666,7 +666,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .statusstrip-New{background:#eff6ff;border-color:#bfdbfe;border-left-color:#2563eb;color:#1e3a8a}
 .statusstrip-Processing{background:#fffbeb;border-color:#fde68a;border-left-color:#d97706;color:#92400e}
 .statusstrip-Shipped{background:#f5f3ff;border-color:#ddd6fe;border-left-color:#7c3aed;color:#4c1d95}
-.statusstrip-InTransit{background:#f0fdfa;border-color:#99f6e4;border-left-color:#0f766e;color:#134e4a}
+.statusstrip-InTransit{background:#ecfeff;border-color:#a5f3fc;border-left-color:#0891b2;color:#155e75}
 .statusstrip-Delivered{background:#f0fdf4;border-color:#bbf7d0;border-left-color:#16a34a;color:#14532d}
 .statusstrip-Cancelled{background:#fff5f5;border-color:#f3c2c2;border-left-color:#dc2626;color:#7f1d1d}
 .reasonlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:96;display:flex;align-items:center;justify-content:center;padding:18px}
