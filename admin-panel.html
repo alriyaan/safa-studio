@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-cancel-history-mobile-only1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-stock-box-chhota1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-cancel-history-mobile-only1';
+ var VER='2026-12-18-mobile-stock-box-chhota1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -650,6 +650,23 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .stickystock .sverdict{font-size:11.5px}
  .statushead{gap:7px}
  .stickystock{flex-basis:196px}
+}
+
+/* Mobile stock box chhota (2026-12-18 user order, SIRF mobile):
+   sirf Available/Low stock/Not available + count, ek line.
+   PC par purana lamba box waisa hi, mobile box PC par hidden. */
+.stickystockm{display:none}
+.itemname-mobile{display:none}
+@media(max-width:800px){
+ .stickystock-pc{display:none}
+ .stickystockm{display:block;flex:0 1 auto;min-width:0;border:1.5px solid #eadfd4;border-radius:12px;padding:6px 10px;background:#fff;align-self:flex-start}
+ .stickystockm .smline{display:flex;gap:6px;align-items:baseline;font-size:12.5px;font-weight:800;white-space:nowrap;line-height:1.35}
+ .stickystockm .smname{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#3B0B14;font-weight:600}
+ .stickystockm .ok{color:#15803d}
+ .stickystockm .low{color:#b45309}
+ .stickystockm .bad{color:#dc2626}
+ .itemname-pc{display:none}
+ .itemname-mobile{display:inline;color:#3B0B14;text-decoration:underline;text-underline-offset:2px}
 }
 .statussticky .dactions.cancelrow{margin-top:10px!important}
 /* PC purani layout: Order History stage buttons wali line mein,
@@ -2142,7 +2159,17 @@ function stickyStockHtml(o){
   :'<div class="sverdict bad">'+t('stockNotVerified')
    +(st.short?' \u00b7 '+t('stockShortBy').replace('{n}',st.short):'')
    +(st.unknown?' \u00b7 '+t('stockUnknown'):'')+'</div>';
- return '<div class="stickystock"><h4>'+t('stickyStock')+'</h4>'+lines+verdict+'</div>';
+ var mlines=st.rows.map(function(r){
+  var cls,lab;
+  if(!r.known){cls='low';lab='Stock ?';}
+  else if(r.stock===0||r.stock<r.qty){cls='bad';lab='Not available \u00b7 '+r.stock;}
+  else if(r.stock<=10){cls='low';lab='Low stock \u00b7 '+r.stock;}
+  else{cls='ok';lab='Available \u00b7 '+r.stock;}
+  var nm2=r.name.length>18?r.name.slice(0,17)+'\u2026':r.name;
+  return '<div class="smline"><span class="smname">'+(st.rows.length>1?esc(nm2)+' ':'')+'</span><span class="'+cls+'">'+lab+'</span></div>';
+ }).join('');
+ return '<div class="stickystock stickystock-pc"><h4>'+t('stickyStock')+'</h4>'+lines+verdict+'</div>'
+  +'<div class="stickystockm">'+mlines+'</div>';
 }
 /* Ship ho jaye to payment clear (2026-12-17 user order): chahe
    payment tick clear ki ho ya nahi, Shipped/Delivered order ka
@@ -2238,8 +2265,11 @@ function orderDetailInner(o,i){
   /* sirf picture click se item website par naye tab mein khule,
      naam ya poori line click se nahi (2026-12-17 user order) */
   if(ipid)ithumb='<a class="itempiclink" href="product.html?id='+encodeURIComponent(String(ipid).toLowerCase())+'" target="_blank" rel="noopener" title="'+t('viewSite')+'" aria-label="'+t('viewSite')+': '+esc(it.name)+'" onclick="event.stopPropagation()">'+ithumb+'</a>';
+  var iname='<b class="itemname-pc">'+esc(it.name)+'</b>'
+   +(ipid?'<a class="itemname-mobile" href="product.html?id='+encodeURIComponent(String(ipid).toLowerCase())+'" target="_blank" rel="noopener" onclick="event.stopPropagation()"><b>'+esc(it.name)+'</b></a>'
+         :'<b class="itemname-mobile">'+esc(it.name)+'</b>');
   return '<div class="item">'+ithumb
-   +'<div class="grow"><b>'+esc(it.name)+'</b><br><small>'+fmt(it.price)+' × '+it.qty+'</small>'
+   +'<div class="grow">'+iname+'<br><small>'+fmt(it.price)+' × '+it.qty+'</small>'
    +itemStockHtml(it)+itemProfitHtml(it)+'</div>'
    +'<b>'+fmt(it.qty*it.price)+'</b></div>';
  }).join('');
