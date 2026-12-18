@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-back-arrow-hatao1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-settings-backup-simple1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-back-arrow-hatao1';
+ var VER='2026-12-18-settings-backup-simple1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -786,6 +786,12 @@ html.has-session #loginOverlay{display:none!important}html.booting main,html.boo
 .settingsbackuprow{display:flex;gap:10px;align-items:center;border:2px solid #ecd9ca;border-radius:16px;padding:10px 12px;background:#fff}
 .settingsbackuprow .grow{flex:1 1 180px;min-width:0}
 .settingsbackuprow small{color:#8a6a5f;display:block;margin-top:2px}
+.backuppage{position:fixed;inset:0;background:#FAF7F4;z-index:120;overflow:auto;padding:16px}
+.backuppageinner{max-width:760px;margin:0 auto}
+.backuppagehead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.backuppagehead h3{margin:0;flex:1;color:#3B0B14}
+.backuppage .settingsbackuptools{position:sticky;bottom:0;background:#FAF7F4;padding:12px 0}
+.lastautobackup{color:#8a6a5f;font-size:13px;margin:0 0 12px}
 .backuprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px solid #ecd9ca;border-radius:16px;padding:12px;background:#fff}
 .backuprow .grow{flex:1 1 220px;min-width:0}
 .backuprow small{color:#8a6a5f;display:block;margin-top:3px;line-height:1.4}
@@ -1018,17 +1024,16 @@ a.itempiclink:hover .itemthumb,a.itempiclink:focus-visible .itemthumb{outline:2p
 <div class="langswitch" id="settingsLang"><button data-lang="en">English</button><button data-lang="ur">Urdu</button></div>
 </div>
 <div class="usersbox" id="orderBackupBox"><h3>Order Backup</h3>
-<p>Sirf Owner. Orders Mark karo, phir Backup ya Delete karo. Restore se backup file ya cloud backup wapas lagega.</p>
-<label class="cloudtoggle"><input type="checkbox" id="cloudBackupToggle" onchange="toggleCloudBackup(this.checked)"><span>Cloud backup<small>On ho to Backup backend cloud par bhi save hoga. Off ho to sirf file aur is browser mein backup hoga. Delete par hamesha pehle backup banta hai.</small></span></label>
+<p>Sirf Owner. Backup dabao to saare orders wala simple page khulega, wahan select karke backup banao. Restore se cloud ya file backup wapas lagega.</p>
+<label class="cloudtoggle"><input type="checkbox" id="cloudBackupToggle" onchange="toggleCloudBackup(this.checked)"><span>Cloud backup<small>On ho to backup file ke saath cloud par bhi upload hoga. Off ho to sirf file aur is browser mein rahega.</small></span></label>
+<label class="cloudtoggle"><input type="checkbox" id="autoBackupToggle" onchange="toggleAutoBackup(this.checked)"><span>Auto backup<small>On ho to panel khulne par roz ek dafa saare orders ka cloud backup khud ban jayega.</small></span></label>
+<p class="lastautobackup" id="lastAutoBackup"></p>
 <div class="settingsbackuptools">
-<span class="selcountpill" id="settingsSelCount">0 select</span>
-<button type="button" class="btn backuporders" id="settingsBackupBtn" onclick="backupSelectedOrders()">Backup</button>
+<button type="button" class="btn backuporders" onclick="openBackupPage()">Backup</button>
 <button type="button" class="btn backuporders" onclick="openBackupPanel()">Restore</button>
-<button type="button" class="btn deleteorders" id="settingsDeleteBtn" onclick="askDeleteSelected()">Delete selected</button>
 </div>
-<div class="backuplist" id="settingsBackupOrders"></div>
 </div></section>
-</main><div id="mobileDetail" class="hidden" role="dialog" aria-modal="true"></div><div id="toast" role="status" aria-live="polite"></div>
+</main><div id="mobileDetail" class="hidden" role="dialog" aria-modal="true"></div><div id="backupPage" class="backuppage hidden" role="dialog" aria-modal="true"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* ================= LANGUAGE ================= */
 var lang='en';
@@ -2283,6 +2288,10 @@ var markMode=false;
 var selectedOrderKeys={};
 var BACKUP_KEY='safa-panel-order-backups-v1';
 var CLOUD_BACKUP_KEY='safa-panel-cloud-backup-v1';
+var AUTO_BACKUP_KEY='safa-panel-auto-backup-v1';
+var LAST_AUTO_BACKUP_KEY='safa-panel-last-auto-backup-v1';
+var backupPageKeys={};
+var autoBackupRunning=false;
 function cloudBackupOn(){
  try{return localStorage.getItem(CLOUD_BACKUP_KEY)!=='0';}catch(e){return true;}
 }
@@ -2291,6 +2300,21 @@ function toggleCloudBackup(on){
  try{localStorage.setItem(CLOUD_BACKUP_KEY,on?'1':'0');}catch(e){}
  renderSettingsBackup();
 }
+function autoBackupOn(){
+ try{return localStorage.getItem(AUTO_BACKUP_KEY)!=='0';}catch(e){return true;}
+}
+function toggleAutoBackup(on){
+ if(!ownerOnlyGuard()){renderSettingsBackup();return;}
+ try{localStorage.setItem(AUTO_BACKUP_KEY,on?'1':'0');}catch(e){}
+ renderSettingsBackup();
+ if(on)maybeAutoBackup();
+}
+function lastAutoBackupText(){
+ var v='';try{v=localStorage.getItem(LAST_AUTO_BACKUP_KEY)||'';}catch(e){}
+ if(!v)return 'Aakhri auto backup: abhi nahi hua.';
+ var d=new Date(v);
+ return 'Aakhri auto backup: '+(isNaN(d)?v:d.toLocaleString('en-GB'));
+}
 function renderSettingsBackup(){
  var box=document.getElementById('orderBackupBox');
  if(!box)return;
@@ -2298,26 +2322,59 @@ function renderSettingsBackup(){
  if(!isOwnerTools())return;
  var tg=document.getElementById('cloudBackupToggle');
  if(tg)tg.checked=cloudBackupOn();
- var sel=selectedOrders().length;
- var cnt=document.getElementById('settingsSelCount');
- if(cnt)cnt.textContent=sel+' select';
- var bb=document.getElementById('settingsBackupBtn');
- if(bb)bb.disabled=!sel;
- var db=document.getElementById('settingsDeleteBtn');
- if(db)db.disabled=!sel;
- var listEl=document.getElementById('settingsBackupOrders');
- if(!listEl)return;
+ var ag=document.getElementById('autoBackupToggle');
+ if(ag)ag.checked=autoBackupOn();
+ var last=document.getElementById('lastAutoBackup');
+ if(last)last.textContent=lastAutoBackupText();
+}
+function openBackupPage(){
+ if(!ownerOnlyGuard())return;
+ backupPageKeys={};
+ renderBackupPage();
+}
+function closeBackupPage(){
+ var pg=document.getElementById('backupPage');
+ if(pg){pg.classList.add('hidden');pg.innerHTML='';}
+ backupPageKeys={};
+ renderSettingsBackup();
+}
+function toggleBackupPageSelect(key,checked){
+ if(checked)backupPageKeys[key]=1;else delete backupPageKeys[key];
+ renderBackupPage(true);
+}
+function renderBackupPage(keepScroll){
+ var pg=document.getElementById('backupPage');
+ if(!pg)return;
+ var scroll=keepScroll?pg.scrollTop:0;
  var rows=orders.slice().sort(function(a,b){return (+b.id||0)-(+a.id||0);});
- listEl.innerHTML=rows.length?rows.map(function(o){
-  var okey=orderKey(o);
-  return '<div class="settingsbackuprow">'
-   +'<input type="checkbox" class="ordcheck" aria-label="Mark order #'+o.id+'" '
-   +(selectedOrderKeys[okey]?'checked ':'')
-   +'onchange="toggleOrderSelect(\''+okey+'\',this.checked,true)">'
-   +'<div class="grow"><b>Order #'+o.id+'</b> · '+esc(o.name)
-   +'<small>'+esc(stLabel(o.status))+' · '+fmt(orderTotal(o))+'</small></div>'
-   +'<span class="status st-'+String(o.status).replace(/\s+/g,'')+'">'+stLabel(o.status)+'</span></div>';
- }).join(''):'<p>Abhi koi order nahi hai.</p>';
+ var sel=rows.filter(function(o){return backupPageKeys[orderKey(o)];}).length;
+ pg.innerHTML='<div class="backuppageinner">'
+  +'<div class="backuppagehead"><button type="button" class="btn backuporders" onclick="closeBackupPage()">Back</button>'
+  +'<h3>Backup</h3><span class="selcountpill">'+sel+' select</span></div>'
+  +'<label class="cloudtoggle"><input type="checkbox" '+(cloudBackupOn()?'checked ':'')
+  +'onchange="toggleCloudBackup(this.checked);renderBackupPage(true)"><span>Cloud par upload<small>On ho to file ke saath cloud backup bhi banega, Restore cloud se bhi hoga.</small></span></label>'
+  +'<div class="backuplist">'
+  +(rows.length?rows.map(function(o){
+   var okey=orderKey(o);
+   return '<div class="settingsbackuprow">'
+    +'<input type="checkbox" class="ordcheck" aria-label="Select order #'+o.id+'" '
+    +(backupPageKeys[okey]?'checked ':'')
+    +'onchange="toggleBackupPageSelect(\''+okey+'\',this.checked)">'
+    +'<div class="grow"><b>Order #'+o.id+'</b> · '+esc(o.name)
+    +'<small>'+esc(stLabel(o.status))+' · '+fmt(orderTotal(o))+'</small></div>'
+    +'<span class="status st-'+String(o.status).replace(/\s+/g,'')+'">'+stLabel(o.status)+'</span></div>';
+  }).join(''):'<p>Abhi koi order nahi hai.</p>')
+  +'</div><div class="settingsbackuptools">'
+  +'<button type="button" class="btn dark" '+(sel?'':'disabled ')+'onclick="backupPageSelected()">Backup selected</button>'
+  +'</div></div>';
+ pg.classList.remove('hidden');
+ pg.scrollTop=scroll;
+}
+function backupPageSelected(){
+ if(!ownerOnlyGuard())return;
+ var list=orders.filter(function(o){return backupPageKeys[orderKey(o)];});
+ if(!list.length){showToast('Pehle order select karo');return;}
+ backupSelectedOrders(list);
 }
 function isOwnerTools(){return panelRole==='owner';}
 function ownerOnlyGuard(){
@@ -2393,9 +2450,9 @@ function backupStamp(){
  var d=new Date(),p=function(n){return ('0'+n).slice(-2);};
  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes());
 }
-function backupSelectedOrders(){
+function backupSelectedOrders(listOverride){
  if(!ownerOnlyGuard())return;
- var list=selectedOrders();
+ var list=listOverride||selectedOrders();
  if(!list.length){showToast('Pehle Mark karke order select karo');return;}
  var made=saveLocalBackups(list,'manual');
  if(!made){showToast('Backup save nahi hua, browser storage bhara hai');return;}
@@ -2412,6 +2469,23 @@ function backupSelectedOrders(){
   ids:backend.map(function(o){return o.wcId;}),panel_token:panelToken})})
  .then(function(){finish('cloud backend par bhi save');},
   function(){finish('cloud backup nahi hua, sirf is browser + file mein save hai');});
+}
+function maybeAutoBackup(){
+ if(!isOwnerTools()||!autoBackupOn()||!cloudBackupOn()||autoBackupRunning)return;
+ var last='';try{last=localStorage.getItem(LAST_AUTO_BACKUP_KEY)||'';}catch(e){}
+ var today=new Date().toDateString();
+ if(last&&new Date(last).toDateString()===today)return;
+ var backend=orders.filter(function(o){return o.wcId;});
+ if(!backend.length)return;
+ autoBackupRunning=true;
+ saveLocalBackups(orders.slice(),'auto');
+ panelFetch('/orders/backup',{method:'POST',body:JSON.stringify({
+  ids:backend.map(function(o){return o.wcId;}),panel_token:panelToken})})
+ .then(function(){
+  autoBackupRunning=false;
+  try{localStorage.setItem(LAST_AUTO_BACKUP_KEY,new Date().toISOString());}catch(e){}
+  renderSettingsBackup();
+ },function(){autoBackupRunning=false;});
 }
 function askDeleteSelected(){
  if(!ownerOnlyGuard())return;
@@ -2478,7 +2552,7 @@ function confirmDeleteSelected(){
 function backupRowHtml(b,source){
  var when=b.created_at?new Date(b.created_at):null;
  var whenTxt=(when&&!isNaN(when))?when.toLocaleString('en-GB'):'';
- var label=(b.reason==='delete'?'Delete backup':'Manual backup')
+ var label=(b.reason==='delete'?'Delete backup':(b.reason==='auto'?'Auto backup':'Manual backup'))
   +' · '+(source==='backend'?'Backend':'Is browser');
  return '<div class="backuprow"><div class="grow"><b>Order #'+esc(b.order_number)+'</b>'
   +' · '+esc(b.status||'')+' · '+fmt(+b.total||0)
@@ -4057,7 +4131,7 @@ function loadBackendOrders(){
     load kar dein to bhi list dobara nahi judegi. */
  if(backendOrdersLoading)return backendOrdersLoading;
  backendOrdersLoading=loadBackendOrdersOnce().then(function(r){
-  backendOrdersLoading=null;return r;
+  backendOrdersLoading=null;if(typeof maybeAutoBackup==='function')maybeAutoBackup();return r;
  },function(e){backendOrdersLoading=null;throw e;});
  return backendOrdersLoading;
 }
