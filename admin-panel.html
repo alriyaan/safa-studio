@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-item-row1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-pay-method1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-har-step-email1';
+ var VER='2026-12-18-mobile-pay-method1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -4555,6 +4555,62 @@ function loadBackendOrders(){
    detail mein show hoga, naya ho ya purana. (2026-12-17 user
    report: old order par screenshot nahi dikh raha tha) */
 var proofMapCache=null;
+/* Mobile payment naam backend se pakka (2026-12-18 user order):
+   panel row ka pay naam kabhi default JazzCash aa jata tha,
+   halanke backend Woo order mein asal method sahi record hai
+   (1287 JazzCash, 1288 Easypaisa, 1289 U Paisa). Mobile par
+   taaza backend orders ka method public my-orders record se
+   number mila kar theek karo, list/detail/history teeno jagah
+   wohi asal naam. Sirf parhna hai, order status/data change
+   nahi hota. PC par ye bilkul nahi chalta. */
+var mobilePayVerifyBusy=false;
+function mobilePayVerify(){
+ if(typeof isMobilePanel!=='function'||!isMobilePanel())return;
+ if(mobilePayVerifyBusy)return;
+ var byPhone={},phones=[];
+ orders.slice(0,40).forEach(function(o){
+  if(!o||!o.wcId)return;
+  var ph=String(o.phone||(o.customer&&o.customer.phone)||'').replace(/\D/g,'');
+  if(ph.length<10)return;
+  if(!byPhone[ph]){byPhone[ph]=[];phones.push(ph);}
+  byPhone[ph].push(o);
+ });
+ if(!phones.length)return;
+ mobilePayVerifyBusy=true;
+ var pending=phones.length,changed=false;
+ function done(){
+  if(--pending>0)return;
+  mobilePayVerifyBusy=false;
+  if(changed)renderOrders();
+ }
+ phones.forEach(function(ph){
+  fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com'
+   +'/wp-json/safa/v1/my-orders?phone='+encodeURIComponent(ph)
+   +'&_='+Date.now(),{cache:'no-store'})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){
+   var list=Array.isArray(j)?j:(j&&Array.isArray(j.orders)?j.orders:null);
+   if(!list)return;
+   var byNum={};
+   list.forEach(function(b){if(b&&b.number&&b.method)byNum[String(b.number)]=String(b.method);});
+   byPhone[ph].forEach(function(o){
+    var raw=String(byNum[String(o.id)]||'').toLowerCase(),real='';
+    if(raw.indexOf('jazz')>=0)real='JazzCash';
+    else if(raw.indexOf('easy')>=0)real='Easypaisa';
+    else if(raw.indexOf('upaisa')>=0||raw.indexOf('u paisa')>=0
+     ||raw.indexOf('u-paisa')>=0)real='U Paisa';
+    else if(raw.indexOf('bank')>=0||raw.indexOf('bacs')>=0)real='Bank';
+    else if(raw.indexOf('cod')>=0||raw.indexOf('cash')>=0)real='COD';
+    if(!real||o.pay===real)return;
+    o.pay=real;changed=true;
+    if(Array.isArray(o.history))o.history.forEach(function(e){
+     if(e&&e.kind==='paymethod')e.a=real;
+    });
+    if(o.status==='New'&&real!=='COD')o.payCheck=true;
+   });
+  }).catch(function(){}).then(done);
+ });
+}
 function loadProofMap(){
  /* Cache hamesha ke liye nahi: panel khula rehne par naya
     screenshot bhi aana chahiye, is liye har orders load par
@@ -4771,6 +4827,30 @@ function loadBackendOrdersOnce(){
     }
    }
    if(!o.pay)o.pay=o.paymentMethod||o.payment_method||'COD';
+   /* Payment method ka asal naam (2026-12-18 user order, mobile):
+      buyer ne jis method se payment ki, har jagah wohi dikhe.
+      Backend row mein asal method jis field mein bhi aaye
+      (payment_method_title/method/payment_method/booking) woh
+      o.pay se upar hai, warna har manual order par JazzCash
+      chipak jata tha (1287 JazzCash, 1288 Easypaisa, 1289
+      U Paisa backend mein sahi record hain). PC par purana
+      behaviour waisa ka waisa, ye sirf mobile hai. */
+   if(typeof isMobilePanel==='function'&&isMobilePanel()){
+    var payCands=[o.payment_method_title,o.method,o.paymentMethod,
+     o.payment_method,o.pay_method,
+     o.booking&&(o.booking.method||o.booking.payment_method
+      ||o.booking.payment_method_title),o.pay];
+    for(var pci=0;pci<payCands.length;pci++){
+     var pcRaw=String(payCands[pci]||'').toLowerCase();
+     if(!pcRaw)continue;
+     if(pcRaw.indexOf('jazz')>=0){o.pay='JazzCash';break;}
+     if(pcRaw.indexOf('easy')>=0){o.pay='Easypaisa';break;}
+     if(pcRaw.indexOf('upaisa')>=0||pcRaw.indexOf('u paisa')>=0
+      ||pcRaw.indexOf('u-paisa')>=0){o.pay='U Paisa';break;}
+     if(pcRaw.indexOf('bank')>=0||pcRaw.indexOf('bacs')>=0){o.pay='Bank';break;}
+     if(pcRaw.indexOf('cod')>=0||pcRaw.indexOf('cash')>=0){o.pay='COD';break;}
+    }
+   }
    /* Manual payment walay order (JazzCash, Easypaisa, U Paisa, Bank,
       Bayana) backend mein on-hold status mein hote hain, upar wo
       New ban chuke hain. Un ka payment naam saaf karo aur Payment
@@ -4869,6 +4949,7 @@ function loadBackendOrdersOnce(){
   });
   flushSyncQueue();
   renderOrders();
+  mobilePayVerify();
  }).catch(function(err){
   /* backend na mile to bhi panel ka data dikhta rahe, khaali na ho */
   orders=panelOrders.slice();snapshotOrders();renderOrders();

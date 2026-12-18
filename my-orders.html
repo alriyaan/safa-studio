@@ -21,7 +21,7 @@ if(type!=='reload'&&location.hash&&location.hash.length>1)return;
 apply(0);
 }catch(e){}})();
 </script>
-<meta name="safa-page-version" content="20261218-ship-shipped-antar1"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="safa-page-version" content="20261218-pay-method-mobile1"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Orders — Safa Studio</title>
 <link rel="icon" href="assets/safa-favicon.png?v=331">
 <style>
@@ -114,6 +114,23 @@ function moCustomer(o){
 }
 orders.forEach(function(o){o.customer=moCustomer(o)});
 function money(n){return 'PKR '+Math.round(Number(n)||0).toLocaleString('en-PK')}
+/* Payment naam mobile par asal wala (2026-12-18 user order):
+   buyer ne jis method se payment ki, package ke neeche aur
+   date line mein wohi dikhe. Device saved copy mein method
+   kabhi chhota key (easypaisa/upaisa) hota hai, backend se
+   "Easypaisa (manual)" aata hai, dono ka saaf asal naam banao,
+   default JazzCash kabhi nahi. PC par purana raw naam waisa hi. */
+function moMethodLabel(o){
+ var raw=String((o&&o.method)||'');
+ if(moPC())return raw;
+ var r=raw.toLowerCase();
+ if(r.indexOf('jazz')>-1)return 'JazzCash (manual)';
+ if(r.indexOf('easy')>-1)return 'Easypaisa (manual)';
+ if(r.indexOf('upaisa')>-1||r.indexOf('u paisa')>-1||r.indexOf('u-paisa')>-1)return 'U Paisa (manual)';
+ if(r.indexOf('bank')>-1||r.indexOf('bacs')>-1)return 'Bank transfer (manual)';
+ if(r.indexOf('cash')>-1||r.indexOf('cod')>-1)return 'Cash on Delivery';
+ return raw;
+}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var moTab='progress',moQuery='';
 function moPC(){return window.matchMedia&&matchMedia('(min-width:761px)').matches}
@@ -263,9 +280,9 @@ function render(){
      sirf red Cancelled label, steps line bilkul nahi. */
   var steps=(effSt==='cancelled'||effSt==='refunded'||effSt==='failed')?''
    :'<div class="steps">'+['Order Placed','Processing','Shipped','In Transit','Delivered'].map(function(t,j){return '<div class="step'+(j<st[2]?' on':'')+'"><i></i>'+t+'</div>'}).join('')+'</div>';
-  return '<div class="card mo-order-card" data-track-order="'+esc(o.number||'')+'" data-track-phone="'+esc(o.phone||(o.customer&&o.customer.phone)||'')+'" title="Track your order"><div class="row"><div><div class="ord">Order <b>#'+esc(o.number)+'<span class="mo-pkg"> (1/1)</span></b></div><div class="date">'+esc(o.date||'')+(o.method?' · '+esc(o.method):'')+'</div></div><span class="status '+st[1]+'">'+st[0]+'</span></div>'
+  return '<div class="card mo-order-card" data-track-order="'+esc(o.number||'')+'" data-track-phone="'+esc(o.phone||(o.customer&&o.customer.phone)||'')+'" title="Track your order"><div class="row"><div><div class="ord">Order <b>#'+esc(o.number)+'<span class="mo-pkg"> (1/1)</span></b></div><div class="date">'+esc(o.date||'')+(o.method?' · '+esc(moMethodLabel(o)):'')+'</div></div><span class="status '+st[1]+'">'+st[0]+'</span></div>'
   +(function(){var cu=o.customer||{};var addr=[cu.address,cu.area,cu.city].filter(Boolean).join(', ');var cust=(cu.name||cu.phone||addr)?('<strong class="mo-cust-name">'+esc(cu.name||'Customer')+'</strong>'+(cu.phone?'<p class="mo-cust-phone">'+esc(cu.phone)+(cu.alternate?' · '+esc(cu.alternate):'')+'</p>':'')+(addr?'<p class="mo-cust-addr">'+esc(addr)+(cu.landmark?' · Nearest landmark: '+esc(cu.landmark):'')+'</p>':'')):'<strong>Delivery details</strong><p>Customer name, number and address will appear here for orders placed from this device.</p>';
-  return '<div class="mo-panel"><div><small>Safa Studio</small><strong>Package 1 of 1</strong><p>'+esc(o.method||'Payment on delivery')+'</p><p>'+esc(o.courier||'Delivery in 3–5 working days')+(moRealTracking(o)?' · Tracking number: '+esc(moRealTracking(o)):'')+'</p></div><div><small>Customer</small>'+cust+'</div></div>';})()
+  return '<div class="mo-panel"><div><small>Safa Studio</small><strong>Package 1 of 1</strong><p>'+esc(moMethodLabel(o)||'Payment on delivery')+'</p><p>'+esc(o.courier||'Delivery in 3–5 working days')+(moRealTracking(o)?' · Tracking number: '+esc(moRealTracking(o)):'')+'</p></div><div><small>Customer</small>'+cust+'</div></div>';})()
   +'<div class="items">'+(Array.isArray(o.items)?o.items.map(function(it){var pid=it.id;if(!pid&&window.SAFA_PRODUCTS){var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name});if(f)pid=f.id}var link=pid?'product.html?id='+encodeURIComponent(pid):'index.html#shop';return '<div class="item">'+(it.image?'<a class="mo-item-pic" href="'+link+'" aria-label="Open '+esc(it.name)+'"><img src="'+esc(it.image)+'" alt=""></a>':'')+'<div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+esc(it.qty)+'</div></div></div>'}).join(''):esc(o.items||''))+'</div>'
   +'<div class="row total-row"><span class="tl" style="color:#8a6a5f;font-size:13px"><span class="mo-mob">Total</span><span class="mo-pc">Total amount</span></span><span class="total">'+money(o.total)+'</span></div>'
   +(moRealTracking(o)?'<div style="border-top:1px solid #f0e4dc;margin-top:12px;padding-top:12px"><div style="font-weight:700;color:#3B0B14">Courier: '+esc(o.courier||'TCS')+'</div><div style="color:#8a6a5f;font-size:13px;margin:3px 0 6px">Tracking number: '+esc(o.tracking)+'</div><div style="color:#5a4a44;font-size:13px;margin:0 0 10px">Your parcel is with '+esc(o.courier||'TCS')+'. See where your parcel is, live on the courier website:</div><a href="'+esc(moCourierUrl(o.courier,o.tracking,o.tracking_url))+'" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:30px;background:#3B0B14;color:#fff;text-decoration:none;font-weight:700">Track on '+esc(o.courier||'TCS')+' · '+esc(o.tracking)+'</a></div>':'')
@@ -464,7 +481,7 @@ window.addEventListener('pageshow',function(){moRefreshStatuses();moSyncFromBack
    status code purana chala raha tha, fix live honay ke baad bhi
    purana status dikhta raha. Har minute page ka version check,
    naya mile to ek dafa khud reload, tab/search/scroll wapas. */
-(function(){var VER='20261218-ship-shipped-antar1';
+(function(){var VER='20261218-pay-method-mobile1';
  try{var rs=JSON.parse(sessionStorage.getItem('safa-mo-restore')||'null');
   if(rs){sessionStorage.removeItem('safa-mo-restore');
    if(rs.tab){var b=document.querySelector('.mo-tab[data-tab="'+rs.tab+'"]');if(b)b.click();}
