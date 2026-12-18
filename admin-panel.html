@@ -1660,6 +1660,11 @@ function confirmMoveBack(i,to){
  var o=orders[i],from=o.status;
  o.reached=STATUS_FLOW.slice(0,STATUS_FLOW.indexOf(to)+1);
  o.status=to;
+ /* Peeche Processing/New par purana Shipped/In Transit nishan
+    saaf (2026-12-18 user rule): asal courier number o.track
+    mein rehta hai, sirf marker jata hai. */
+ if(to==='Processing'||to==='New'){o._shipMarker='';
+  if(o.track==='SAFA-SHIPPED'||o.track==='SAFA-IN-TRANSIT')o.track='';}
  if(to==='New')o.payCheck=!!o.shot&&!checksOf(o).pay;else o.payCheck=false;
  if(from==='Cancelled'){o.cancelReason='';o.cancelCustomerMsg='';}
  addHist(o,'moveback',from,to,reason);
@@ -2090,9 +2095,10 @@ function orderDetailInner(o,i){
  var statusBtns=['New','Processing','Shipped','In Transit','Delivered'].map(function(s){
   var dis=(s==='Processing'&&procLocked);
   var ready=(s==='Processing'&&o.status==='New'&&!procLocked);
-  var _sd=stageDateLabel(o,s);
+  /* Stage buttons saaf, dates nahi (2026-12-18 user order):
+     har stage ki date/time Order History mein record rehti hai. */
   return '<button class="stbtn stbtn-'+String(s).replace(/\s+/g,'')+(reached.indexOf(s)!==-1?' reached':'')+(s===o.status?' on':'')+(ready?' ready':'')+'"'+(dis?' disabled':'')
-   +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+(_sd?'<span class="stdate">'+esc(_sd)+'</span>':'')+'</button>';
+   +' onclick="setStatus('+i+',\''+s+'\')">'+stLabel(s)+'</button>';
  }).join('');
  return checklistHtml(o,i)+'<div class="dgrid">'
   +'<div class="dbox"><h3>'+t('customer')+'</h3>'
@@ -2125,7 +2131,7 @@ function orderDetailInner(o,i){
   +'</div></div>'
   +'<div class="dactions"><span class="lbl">'+t('changeStatus')+'</span>'+statusBtns
   +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
-  +'<div class="dactions cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+(stageDateLabel(o,'Cancelled')?'<span class="stdate">'+esc(stageDateLabel(o,'Cancelled'))+'</span>':'')+'</button></div>'
+  +'<div class="dactions cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+'</button></div>'
   +statusStripHtml(o,i);
 }
 
@@ -3262,6 +3268,9 @@ function rowTracking(row){
    panel mein bhi number nahi banta. Asal tracking ho to wohi jati
    hai. In Transit stage aaye to isi tareeke se SAFA-IN-TRANSIT. */
 function shipMarkerTracking(o){
+ /* Processing/New/Cancelled par marker hamesha khaali bhejo,
+    asal number real_tracking mein alag jata hai. */
+ if(o.status==='Processing'||o.status==='New'||o.status==='Cancelled')return '';
  /* In Transit ka nishan asal tracking par bhi jeetay, warna
     customer ko Shipped dikhega panel In Transit ke bawajood.
     Asal number payload ke courier_tracking_number mein jata hai. */
@@ -3414,33 +3423,25 @@ function statusOfRow(row){
     hota hai (Woo mein shipped status nahi). Tracking maujood ho
     ya history ka aakhri status Shipped ho to panel Shipped hi
     samjhe, warna verify har dafa fail aur bell error rehta. */
+ /* Backend jo kare wahi live (2026-12-18 user rule): explicit
+    panel_status marker/history se upar, peeche Processing/New
+    par bhi. Woo Delivered/Cancelled phir bhi sab se upar. */
+ var ds=panelStatusName(row.display_status)||panelStatusName(row.panel_status);
+ if(ds&&st!=='Delivered'&&st!=='Cancelled')return ds;
  if(st==='Processing'||st==='New'){
-  var ds=panelStatusName(row.display_status)||panelStatusName(row.panel_status);
-  /* Delivered sab se upar (2026-12-18 user report): panel_status
-     Delivered ho to purana SAFA-IN-TRANSIT nishan usay daba kar
-     customer ko In Transit dikha raha tha. */
-  if(ds==='Delivered')return ds;
   var h=row.history;
   if(Array.isArray(h)){
    for(var i=h.length-1;i>=0;i--){
+    if(h[i]&&h[i].kind==='moveback'&&h[i].b)return h[i].b;
     if(h[i]&&h[i].kind==='status'){
-     if(h[i].a==='Delivered')return 'Delivered';
+     if(h[i].a==='Delivered'||h[i].a==='Shipped'||h[i].a==='In Transit')return h[i].a;
      break;
     }
    }
   }
-  if(ds==='Shipped'||ds==='In Transit')return ds;
   var trk=String(rowTracking(row)||'').trim().toUpperCase();
   if(trk==='SAFA-IN-TRANSIT')return 'In Transit';
   if(trk)return 'Shipped';
-  if(Array.isArray(h)){
-   for(var j=h.length-1;j>=0;j--){
-    if(h[j]&&h[j].kind==='status'){
-     if(h[j].a==='Shipped'||h[j].a==='In Transit')return h[j].a;
-     break;
-    }
-   }
-  }
  }
  return st;
 }
@@ -3842,11 +3843,19 @@ function loadBackendOrdersOnce(){
       user report): Woo processing + purana SAFA-IN-TRANSIT
       nishan panel ko In Transit bana deta tha, history ka
       Delivered parha hi nahi jata tha. */
-   if(o.status==='Processing'||o.status==='New'){
-    var _pds=panelStatusName(o.display_status)||panelStatusName(o.panel_status);
-    if(_pds==='Delivered')o.status='Delivered';
-    else if(Array.isArray(o.history)){
+   /* Backend jo kare wahi live (2026-12-18 user rule): explicit
+      panel_status marker/history se upar, peeche Processing/New
+      par bhi, warna panel reload par In Transit wapas zinda ho
+      jata tha. Woo Delivered/Cancelled phir bhi sab se upar. */
+   var _pds=panelStatusName(o.display_status)||panelStatusName(o.panel_status);
+   var _explicitPanel=!!_pds&&o.status!=='Delivered'&&o.status!=='Cancelled';
+   if(_explicitPanel)o.status=_pds;
+   else if(o.status==='Processing'||o.status==='New'){
+    if(Array.isArray(o.history)){
      for(var _dhi=o.history.length-1;_dhi>=0;_dhi--){
+      if(o.history[_dhi]&&o.history[_dhi].kind==='moveback'&&o.history[_dhi].b){
+       o.status=o.history[_dhi].b;break;
+      }
       if(o.history[_dhi]&&o.history[_dhi].kind==='status'){
        if(o.history[_dhi].a==='Delivered')o.status='Delivered';
        break;
@@ -3863,14 +3872,17 @@ function loadBackendOrdersOnce(){
    if(!o.track)o.track=rowTracking(o);
    if(o.track==='SAFA-SHIPPED'||o.track==='SAFA-IN-TRANSIT'){
     o._shipMarker=o.track;o.track='';
-    if(o.status==='Processing'||o.status==='New')
+    if(!_explicitPanel&&(o.status==='Processing'||o.status==='New'))
      o.status=(o._shipMarker==='SAFA-IN-TRANSIT'?'In Transit':'Shipped');
    }
    if(!o.courier)o.courier=o.courier_name||o.courierName
     ||(o.booking&&(o.booking.courier||o.booking.courier_name))||'';
-   if((o.status==='Processing'||o.status==='New')&&o.track)o.status='Shipped';
-   if(o.status==='Processing'&&Array.isArray(o.history)){
+   if(!_explicitPanel&&(o.status==='Processing'||o.status==='New')&&o.track)o.status='Shipped';
+   if(!_explicitPanel&&o.status==='Processing'&&Array.isArray(o.history)){
     for(var hi=o.history.length-1;hi>=0;hi--){
+     if(o.history[hi]&&o.history[hi].kind==='moveback'&&o.history[hi].b){
+      o.status=o.history[hi].b;break;
+     }
      if(o.history[hi]&&o.history[hi].kind==='status'){
       if(o.history[hi].a==='Shipped'||o.history[hi].a==='In Transit')o.status=o.history[hi].a;
       break;
