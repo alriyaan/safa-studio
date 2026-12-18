@@ -2140,15 +2140,16 @@ function orderDetailInner(o,i){
    status change ka record kiya hua waqt (at). Record na ho to
    khaali. Pakistan time, maslan 18 Dec, 12:57 AM. */
 function stageDateAt(o,s){
- if(s==='New'){
-  var pl=null;
-  if(Array.isArray(o.history))o.history.forEach(function(e){if(e.kind==='placed'&&e.at)pl=e;});
-  if(pl)return pl.at;
-  return null;
- }
+ /* Aakhri activity jeetay, purani entry overwrite nahi hoti:
+    Processing->Shipped->Processing dobara ho to Processing ki
+    date peeche aane wale waqt ki hogi, history mein teeno
+    entries apni apni date/time ke saath rehti hain. */
  var ev=null;
  if(Array.isArray(o.history))o.history.forEach(function(e){
-  if(e.kind==='status'&&e.a===s&&e.at)ev=e;
+  if(!e||!e.at)return;
+  if(e.kind==='status'&&e.a===s)ev=e;
+  else if(e.kind==='moveback'&&e.b===s)ev=e;
+  else if(s==='New'&&e.kind==='placed')ev=e;
  });
  return ev?ev.at:null;
 }
