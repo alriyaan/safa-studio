@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-stickybar-wapas1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-stock-expand1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-mobile-stickybar-wapas1';
+ var VER='2026-12-18-mobile-stock-expand1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -660,12 +660,26 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .trackinfo-mobile{display:none}
 @media(max-width:800px){
  .stickystock-pc{display:none}
- .stickystockm{display:block;flex:0 1 auto;min-width:0;border:1.5px solid #eadfd4;border-radius:12px;padding:6px 10px;background:#fff;align-self:flex-start}
- .stickystockm .smline{display:flex;gap:6px;align-items:baseline;font-size:12.5px;font-weight:800;white-space:nowrap;line-height:1.35}
- .stickystockm .smname{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#3B0B14;font-weight:600}
+ /* Mobile stock box expand (2026-12-18 user order, SIRF mobile):
+    band box size fixed, items badhne se box/bar bada nahi hota.
+    Box par click to list upar khulti hai, har item ka stock aur
+    naam par asal anchor link product page ka. List ke andar
+    scroll hai. PC purana box waisa hi. */
+ .stickystockm{display:flex;align-items:center;position:relative;flex:0 0 176px;width:176px;height:34px;min-width:0;border:1.5px solid #eadfd4;border-radius:12px;padding:6px 10px;background:#fff;align-self:flex-start;cursor:pointer}
+ .stickystockm .smline{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:800;white-space:nowrap;line-height:1.35;width:100%}
+ .stickystockm .smsum{min-width:0;overflow:hidden;text-overflow:ellipsis}
+ .stickystockm .smchev{margin-left:auto;flex:none;color:#a08b7d;font-size:11px}
  .stickystockm .ok{color:#15803d}
  .stickystockm .low{color:#dc2626;background:#fee2e2;border-radius:999px;padding:1px 8px}
  .stickystockm .bad{color:#dc2626}
+ .stickystockm .smlist{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:min(330px,86vw);max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1.5px solid #eadfd4;border-radius:14px;box-shadow:0 14px 34px rgba(59,11,20,.22);padding:6px;z-index:60;cursor:default}
+ .stickystockm.open .smlist{display:block}
+ .stickystockm .smrow{display:flex;align-items:center;gap:8px;padding:7px 6px;border-bottom:1px solid #f5ece3;font-size:13px}
+ .stickystockm .smrow:last-child{border-bottom:0}
+ .stickystockm .smitemname{flex:1;min-width:0;color:#3B0B14;font-weight:700;text-decoration:underline;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .stickystockm .smstock{flex:none;font-size:12px;font-weight:800;white-space:nowrap}
+ .stickystockm .smstock.ok{color:#15803d}
+ .stickystockm .smstock.low,.stickystockm .smstock.bad{color:#fff;background:#dc2626;border-radius:999px;padding:2px 9px}
  .courierkv{display:none}
  .delivereddone{display:none}
  .trackinfo-mobile{display:block;margin-top:10px;border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5;color:#14532d;font-weight:700;word-break:break-word}
@@ -2181,7 +2195,7 @@ function stockStateOf(o){
   if(!byKey[key]){
    var mv=mob?stockValueMobile(p,it):null;
    var known=mob?(mv!==null):(!!p&&p.stock!==null&&p.stock!==undefined&&p.stock!==''&&isFinite(+p.stock));
-   byKey[key]={name:String(it.name||''),qty:0,known:known,
+   byKey[key]={name:String(it.name||''),qty:0,known:known,pid:String((p&&(p.id||p.sku))||it.id||it.sku||''),
     stock:known?(mob?mv:Math.max(0,Math.round(+p.stock))):null};
    rows.push(byKey[key]);
   }
@@ -2227,6 +2241,22 @@ function autoChecks(o){
  if(o.status==='New'){var c=checksOf(o);c.stock=!!st.ok;c.address=!!ad.ok;}
  return {stock:st,address:ad};
 }
+/* Mobile stock box click: list upar khule/band ho, bahar click
+   par band. Item anchor link par click list band nahi karega,
+   product page naye tab mein khulega. */
+function toggleStockList(ev){
+ var box=ev.currentTarget;
+ if(ev.target.closest&&ev.target.closest('a'))return;
+ ev.stopPropagation();
+ box.classList.toggle('open');
+ if(!window.__stockOutside){
+  window.__stockOutside=1;
+  document.addEventListener('click',function(e){
+   document.querySelectorAll('.stickystockm.open').forEach(function(b){
+    if(!b.contains(e.target))b.classList.remove('open');});
+  });
+ }
+}
 function stickyStockHtml(o){
  var st=stockStateOf(o);
  var lines=st.rows.map(function(r){
@@ -2244,17 +2274,33 @@ function stickyStockHtml(o){
   :'<div class="sverdict bad">'+t('stockNotVerified')
    +(st.short?' \u00b7 '+t('stockShortBy').replace('{n}',st.short):'')
    +(st.unknown?' \u00b7 '+t('stockUnknown'):'')+'</div>';
- var mlines=st.rows.map(function(r){
-  var cls,lab;
-  if(!r.known){cls='ok';lab='Available';}
-  else if(r.stock===0||r.stock<r.qty){cls='bad';lab='Not available \u00b7 '+r.stock;}
-  else if(r.stock<=10){cls='low';lab='Low stock \u00b7 '+r.stock;}
-  else{cls='ok';lab='Available \u00b7 '+r.stock;}
-  var nm2=r.name.length>18?r.name.slice(0,17)+'\u2026':r.name;
-  return '<div class="smline"><span class="smname">'+(st.rows.length>1?esc(nm2)+' ':'')+'</span><span class="'+cls+'">'+lab+'</span></div>';
+ /* Mobile band summary ek line, size fixed: sab available to
+    Available, koi low/not ho to wahi haalat laal saaf dikhe.
+    Click par upar list khule, har item stock + anchor link. */
+ function mState(r){
+  if(!r.known)return {cls:'ok',lab:'Available'};
+  if(r.stock===0||r.stock<r.qty)return {cls:'bad',lab:'Not available \u00b7 '+r.stock};
+  if(r.stock<=10)return {cls:'low',lab:'Low stock \u00b7 '+r.stock};
+  return {cls:'ok',lab:'Available \u00b7 '+r.stock};
+ }
+ var mrows=st.rows.map(function(r){
+  var m=mState(r);
+  var nm=r.pid?'<a class="smitemname" href="product.html?id='+encodeURIComponent(String(r.pid).toLowerCase())+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+esc(r.name)+'</a>'
+              :'<span class="smitemname">'+esc(r.name)+'</span>';
+  return '<div class="smrow">'+nm+'<span class="smstock '+m.cls+'">'+m.lab+'</span></div>';
  }).join('');
+ var nBad=0,nLow=0;
+ st.rows.forEach(function(r){var c=mState(r).cls;if(c==='bad')nBad++;else if(c==='low')nLow++;});
+ var sumCls,sumLab;
+ if(st.rows.length===1){var m1=mState(st.rows[0]);sumCls=m1.cls;sumLab=m1.lab;}
+ else if(nBad){sumCls='bad';sumLab='Not available \u00b7 '+nBad+'/'+st.rows.length;}
+ else if(nLow){sumCls='low';sumLab='Low stock \u00b7 '+nLow+'/'+st.rows.length;}
+ else{sumCls='ok';sumLab='Available \u00b7 '+st.rows.length+' items';}
+ var mbox='<div class="stickystockm" role="button" aria-label="Stock" onclick="toggleStockList(event)">'
+  +'<div class="smline"><span class="smsum '+sumCls+'">'+sumLab+'</span><span class="smchev">\u25b2</span></div>'
+  +'<div class="smlist">'+mrows+'</div></div>';
  return '<div class="stickystock stickystock-pc"><h4>'+t('stickyStock')+'</h4>'+lines+verdict+'</div>'
-  +'<div class="stickystockm">'+mlines+'</div>';
+  +mbox;
 }
 /* Ship ho jaye to payment clear (2026-12-17 user order): chahe
    payment tick clear ki ho ya nahi, Shipped/Delivered order ka
@@ -2343,8 +2389,9 @@ function waCustomer(i){
 function orderDetailInner(o,i){
  var items=o.items.map(function(it){
   var ip=productForItem(it);
+  var ipM=(typeof isMobilePanel==='function'&&isMobilePanel())?(productForItemMobile(it)||ip):ip;
   var iimg=it.img||it.image||(ip&&ip.img)||'';
-  var ipid=(ip&&(ip.id||ip.sku))||it.id||it.sku||'';
+  var ipid=(ipM&&(ipM.id||ipM.sku))||it.id||it.sku||'';
   var ithumb='<div class="thumb itemthumb" style="background:'+(it.color||'#3B0B14')+'">'+esc(String(it.name||'?').charAt(0))
    +(iimg?'<img src="'+esc(iimg)+'" alt="'+esc(it.name)+'" loading="lazy" onerror="this.remove()">':'')+'</div>';
   /* sirf picture click se item website par naye tab mein khule,
