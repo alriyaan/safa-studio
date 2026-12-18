@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-stock-expand1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-har-step-email1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-mobile-stock-expand1';
+ var VER='2026-12-18-har-step-email1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -1163,7 +1163,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  customerMessage:'Message for the customer',sendOnWhatsApp:'Send on WhatsApp',
  stripNew:'New order received',stripProcessing:'Order is being processed',stripShipped:'Order shipped',stripInTransit:'Order is in transit',stripDelivered:'Order delivered successfully',
  histCancelMsgReady:'Cancellation reason prepared for the customer: {x}',histCancelWa:'Cancellation message opened on WhatsApp',
- histEmailReady:'Confirmation email ready: {x} \u2014 {email}',histEmailNoAddress:'Confirmation email cannot be sent: {x} \u2014 no email address for this order',emailNoAddressWarn:'No email address \u2014 confirmation email cannot be sent',
+ histEmailReady:'Old email record (sending not confirmed): {x} \u2014 {email}',histEmailSent:'Email sent: {x} \u2014 {email}',histEmailFailed:'Email not sent: {x} \u2014 {why}',histEmailNoAddress:'Email not sent: {x} \u2014 customer email was not given',emailNoAddressWarn:'No email address \u2014 confirmation email cannot be sent',
  checkTitle:'BEFORE PROCESSING — CHECKLIST',
  chkPay:'Payment checked (screenshot and amount match)',
  chkPayCod:'COD confirmed (cash on delivery)',
@@ -1262,7 +1262,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  customerMessage:'Customer ke liye message',sendOnWhatsApp:'WhatsApp par bhejo',
  stripNew:'Naya order aa gaya hai',stripProcessing:'Order tayyar ho raha hai',stripShipped:'Order bhej diya gaya hai',stripInTransit:'Order raste mein hai',stripDelivered:'Order kamyabi se deliver ho gaya hai',
  histCancelMsgReady:'Customer ke liye cancel ki wajah tayyar ki gayi: {x}',histCancelWa:'Cancel wala message WhatsApp par khola gaya',
- histEmailReady:'Confirmation email tayyar hai: {x} \u2014 {email}',histEmailNoAddress:'Confirmation email nahi ja sakegi: {x} \u2014 is order ka email address nahi hai',emailNoAddressWarn:'Email address nahi hai \u2014 confirmation email nahi ja sakegi',
+ histEmailReady:'Purana email record (bhejna confirm nahi): {x} \u2014 {email}',histEmailSent:'Email bhej di gayi: {x} \u2014 {email}',histEmailFailed:'Email nahi gayi: {x} \u2014 {why}',histEmailNoAddress:'Email nahi gayi: {x} \u2014 customer email nahi diya gaya',emailNoAddressWarn:'Email address nahi hai \u2014 confirmation email nahi ja sakegi',
  checkTitle:'PROCESSING SE PEHLE — CHECKLIST',
  chkPay:'Payment check ho gayi (screenshot aur rakam mil gayi)',
  chkPayCod:'COD confirm hai (cash delivery par milega)',
@@ -1507,6 +1507,8 @@ function histText(o,e){
  if(e.kind==='cancelwa')return t('histCancelWa');
  if(e.kind==='emailready')return '<b>'+t('histEmailReady').replace('{x}',esc(stLabel(e.a))).replace('{email}',esc(e.b||''))+'</b>';
  if(e.kind==='emailnoaddress')return '<b>'+t('histEmailNoAddress').replace('{x}',esc(stLabel(e.a)))+'</b>';
+ if(e.kind==='emailsent')return '<b>'+t('histEmailSent').replace('{x}',esc(stLabel(e.a))).replace('{email}',esc(e.b||''))+'</b>';
+ if(e.kind==='emailfailed')return '<b>'+t('histEmailFailed').replace('{x}',esc(stLabel(e.a))).replace('{why}',esc(e.b||''))+'</b>';
  if(e.kind==='moveback'){
   return '<b>'+t('histMovedBack').replace('{from}',esc(stLabel(e.a))).replace('{to}',esc(stLabel(e.b)))+'</b>'
    +(e.c?'<br>'+t('histReason').replace('{x}','<b>'+esc(e.c)+'</b>'):'');
@@ -1523,24 +1525,11 @@ function seedEmailEvent(o,st){
  return {at:null,date:dateLabel(orderDate(o)),kind:(o.email?'emailready':'emailnoaddress'),a:st,b:o.email||''};
 }
 function backfillEmailEvents(o,includeCurrent){
- /* purane orders ke har step ke liye confirmation email tayyar wala
-    record history mein aa jaye, asal email backend connection par jayegi.
-    Status badalne ke waqt current step ka event queueConfirmationEmail
-    khud lagata hai, is liye backfill usay doosri dafa nahi lagata. */
- var flow=['New','Processing','Shipped','In Transit','Delivered'];
- var sts=(o.status==='Cancelled')?['New','Cancelled']:flow.slice(0,flow.indexOf(o.status)+1);
- if(!includeCurrent&&sts.length&&sts[sts.length-1]===o.status)sts.pop();
- sts.forEach(function(st){
-  var has=o.history.some(function(e){return (e.kind==='emailready'||e.kind==='emailnoaddress')&&e.a===st;});
-  if(has)return;
-  var ev=seedEmailEvent(o,st),pos=-1;
-  o.history.forEach(function(e,j){
-   if(st==='New'&&(e.kind==='placed'||e.kind==='paymethod'))pos=j;
-   if(e.kind==='status'&&e.a===st)pos=j;
-   if(st==='Cancelled'&&e.kind==='cancelmsg')pos=j;
-  });
-  if(pos===-1)o.history.push(ev);else o.history.splice(pos+1,0,ev);
- });
+ /* Har step email (2026-12-18 user order): purane steps ke liye
+    email record khud nahi banana. Pehle backfill har step par
+    "Confirmation email ready" laga deta tha, halanke asal email
+    gayi hi nahi thi. Ab history mein sirf wohi likhega jo asal
+    mein hua: backend se gayi to emailsent, na gayi to wajah. */
 }
 function ensureHistory(o,forDisplay){
  if(Array.isArray(o.history)&&o.history.length){backfillHistoryDates(o);backfillEmailEvents(o,forDisplay);return o.history;}
@@ -1574,81 +1563,114 @@ function addHist(o,kind,a,b,c){
  ensureHistory(o);
  o.history.push({at:new Date().toISOString(),kind:kind,a:a||'',b:b||'',c:c||''});
 }
-/* ============ CONFIRMATION EMAILS (panel side tayyar) ============
-   Har step par customer ko confirmation email: New, Processing,
-   Shipped, Delivered, Cancelled. Panel abhi backend se connected
-   nahi hai, is liye asal email abhi customer tak nahi jaati.
-   Yahan har step ka email text tayyar karke order ke emailQueue
-   mein rakha jata hai aur history mein "Confirmation email ready"
-   record hota hai, "sent" ka jhoota claim bilkul nahi.
-   Backend connect honay par EMAIL_BACKEND_ENDPOINT mein backend
-   ka address lagana hai, phir sendConfirmationEmail wohi tayyar
-   email backend ko bhejegi aur backend asal email bhejega. */
-var EMAIL_BACKEND_ENDPOINT='';
-function confirmationEmailFor(o,status){
- var first=String(o.name||'').split(' ')[0];
- var payEn=(o.pay==='Bank')?'Bank transfer':(o.pay==='Advance'?'Advance payment':(o.pay||''));
- var subject='',lines=['Assalam-o-Alaikum '+first+',',''];
- if(status==='New'){
-  subject='Safa Studio: Order #'+o.id+' received';
-  lines.push('Thank you for shopping with Safa Studio. We have received your order #'+o.id+'.');
-  lines.push('Order total: '+fmt(orderTotal(o)));
-  lines.push('Payment method: '+payEn);
-  lines.push('Next step: our team will confirm your order and start preparing it. We will email you again when your order is being processed.');
- }else if(status==='Processing'){
-  subject='Safa Studio: Order #'+o.id+' is being processed';
-  lines.push('Good news, your order #'+o.id+' is now being processed and prepared for dispatch.');
-  lines.push('Estimated delivery time is 3 to 5 working days. We will email you again once your order is shipped.');
- }else if(status==='Shipped'){
-  subject='Safa Studio: Order #'+o.id+' has been shipped';
-  lines.push('Your order #'+o.id+' has been shipped.');
-  lines.push('Courier: '+(o.courier||'To be confirmed'));
-  lines.push('Tracking number: '+(o.track||'To be confirmed'));
-  lines.push('Estimated delivery time is 3 to 5 working days.');
- }else if(status==='Delivered'){
-  subject='Safa Studio: Order #'+o.id+' delivered';
-  lines.push('Your order #'+o.id+' has been delivered. Thank you for shopping with Safa Studio.');
-  lines.push('If there is any problem with your order, please contact us and we will help you.');
- }else if(status==='Cancelled'){
-  subject='Safa Studio: Order #'+o.id+' cancelled';
-  lines.push('We are sorry, your order #'+o.id+' has been cancelled.');
-  if(o.cancelCustomerMsg)lines.push(o.cancelCustomerMsg);
-  lines.push('We apologise for the inconvenience.');
-  if(o.bayana>0||(o.shot&&o.pay!=='COD'))
-   lines.push('Our team will contact you about your payment.');
-  lines.push('Please contact us if you have any questions.');
- }
- lines.push('','Thank you,','Safa Studio');
- return {status:status,to:o.email||'',subject:subject,body:lines.join('\n'),
-  orderId:o.id,customerName:o.name||'',total:orderTotal(o),paymentMethod:payEn,
-  courier:o.courier||'',tracking:o.track||'',
-  cancellationMessage:o.cancelCustomerMsg||'',
-  preparedAt:new Date().toISOString()};
+/* ============ HAR STEP EMAIL (2026-12-18 user order) ============
+   Har step move par customer ko email: New, Processing, Shipped,
+   In Transit, Delivered, Cancelled. Asal email backend bhejta hai
+   (Safa har step email snippet, route /panel/orders/{id}/email-step),
+   panel sirf step aur event_id bhejta hai. Har move ka event_id
+   alag, retry/queue wohi event_id dobara bhejay to backend
+   duplicate rok deta hai. Peeche le ja kar dobara aage karen to
+   naya event_id, email dobara jati hai.
+   History mein sach: backend se gayi tab hi emailsent, customer
+   email blank/nakli guest ho to emailnoaddress, fail ho to
+   emailfailed aur notification bell mein order + asal wajah.
+   Success par screen par kuch nahi aata (purana rule). */
+var EMAIL_BELL_KEY='safa-panel-email-bell-v1';
+function emailBellRead(){
+ try{var q=JSON.parse(localStorage.getItem(EMAIL_BELL_KEY)||'[]');return Array.isArray(q)?q:[];}catch(e){return[];}
 }
-function sendConfirmationEmail(mail){
- /* backend connect honay par yahan se email trigger hoga.
-    Endpoint khaali hai to kuch nahi bheja jata, claim bhi nahi. */
- if(!EMAIL_BACKEND_ENDPOINT||!mail.to)return false;
- try{
-  fetch(EMAIL_BACKEND_ENDPOINT,{method:'POST',
-   headers:{'Content-Type':'application/json'},body:JSON.stringify(mail)});
- }catch(e){}
- return true;
+function emailBellWrite(q){
+ try{localStorage.setItem(EMAIL_BELL_KEY,JSON.stringify(q));}catch(e){}
+ if(typeof renderSyncBar==='function')renderSyncBar();
+}
+function emailBellAdd(o,step,why,eventId){
+ if(!o.wcId)return;
+ var q=emailBellRead().filter(function(x){return x.eventId!==eventId;});
+ q.push({wcId:o.wcId,number:o.id,step:step,why:why,eventId:eventId,at:Date.now()});
+ emailBellWrite(q);
+}
+function emailBellRemove(eventId){
+ emailBellWrite(emailBellRead().filter(function(x){return x.eventId!==eventId;}));
+}
+function isGuestEmail(e){
+ e=String(e||'').trim().toLowerCase();
+ if(!e||e.indexOf('@')<0)return true;
+ return /^guest[-_.]?\d*@safastudio\.pk$/.test(e);
 }
 function queueConfirmationEmail(o,status){
- var mail=confirmationEmailFor(o,status);
- if(!Array.isArray(o.emailQueue))o.emailQueue=[];
- o.emailQueue.push(mail);
- if(mail.to)addHist(o,'emailready',status,mail.to,mail.subject);
- else addHist(o,'emailnoaddress',status);
- sendConfirmationEmail(mail);
- return mail;
+ var ev={id:'ev'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),step:status};
+ o._emailEvent=ev;
+ if(isGuestEmail(o.email)){
+  addHist(o,'emailnoaddress',status);
+  emailBellAdd(o,status,'Customer email nahi diya gaya, email nahi gayi',ev.id);
+  o._emailEvent=null;
+ }
+ return ev;
 }
+function sendStepEmail(o){
+ var ev=o._emailEvent;
+ if(!ev||!o.wcId||typeof panelFetch!=='function')return;
+ var body=JSON.stringify({panel_token:(typeof panelToken!=='undefined'?panelToken:''),
+  step:ev.step,event_id:ev.id,courier:o.courier||'',
+  real_tracking:o.track||'',cancel_reason:o.cancelReason||'',
+  cancel_customer_msg:o.cancelCustomerMsg||''});
+ panelFetch('/orders/'+o.wcId+'/email-step',{method:'POST',body:body})
+ .then(function(data){
+  var em=(data&&data.email)||{};
+  if(o._emailEvent&&o._emailEvent.id===ev.id)o._emailEvent=null;
+  if(em.sent){
+   addHist(o,'emailsent',ev.step,em.to||o.email||'');
+   emailBellRemove(ev.id);
+  }else{
+   var why=em.reason||'Backend se email nahi gayi';
+   addHist(o,'emailfailed',ev.step,why);
+   emailBellAdd(o,ev.step,why,ev.id);
+  }
+  saveEmailHistory(o);
+ },function(err){
+  if(o._emailEvent&&o._emailEvent.id===ev.id)o._emailEvent=null;
+  var why=(err&&err.status===404)
+   ?'Backend email wala hissa abhi nahi laga (Safa har step email snippet)'
+   :((err&&err.message)||'Backend se jawab nahi aaya');
+  addHist(o,'emailfailed',ev.step,why);
+  emailBellAdd(o,ev.step,why,ev.id);
+  saveEmailHistory(o);
+ });
+}
+function saveEmailHistory(o){
+ /* Email wala history record backend par bhi save ho, aur
+    snapshot barabar kar do taake yehi change dobara sync queue
+    mein na jaye aur email dobara na bhejay. */
+ try{
+  if(typeof orderSnapshot!=='undefined'&&typeof orderSyncFields==='function')
+   orderSnapshot[o.wcId]=orderSyncFields(o);
+ }catch(e){}
+ if(!o.wcId||typeof panelFetch!=='function')return;
+ var metaBody=JSON.stringify({panel_token:(typeof panelToken!=='undefined'?panelToken:''),
+  panel_status:o.status,courier:o.courier||'',
+  tracking:(typeof shipMarkerTracking==='function'?shipMarkerTracking(o):''),
+  real_tracking:o.track||'',cancel_reason:o.cancelReason||'',
+  stage_dates:(typeof stageDatesPayload==='function'?stageDatesPayload(o):{}),
+  history:o.history||[]});
+ panelFetch('/orders/'+o.wcId+'/meta',{method:'POST',body:metaBody})
+ .then(function(){},function(){});
+ try{origPersistOrders();}catch(e){}
+}
+function emailBellRetry(number,eventId){
+ var x=emailBellRead().find(function(y){return y.eventId===eventId;});
+ if(!x)return;
+ var o=orders.find(function(y){return String(y.wcId)===String(x.wcId)
+  ||String(y.id)===String(x.number);});
+ if(!o)return;
+ o._emailEvent={id:x.eventId,step:x.step};
+ sendStepEmail(o);
+}
+function emailBellClear(eventId){emailBellRemove(eventId);}
 function historyListHtml(o){
  var list=ensureHistory(o,true).slice().reverse();
  return '<ul class="histlist">'+list.map(function(e){
   var cls=(e.kind==='status'?' st-'+String(e.a).replace(/\s+/g,''):'')+(e.kind==='note'?' note':'')
-   +(e.kind==='check'?' check':'')+(e.kind==='uncheck'?' uncheck':'')+(e.kind==='moveback'?' moveback':'')+((e.kind==='cancelmsg'||e.kind==='cancelwa')?' note':'')+(e.kind==='emailready'?' check':'')+(e.kind==='emailnoaddress'?' moveback':'');
+   +(e.kind==='check'?' check':'')+(e.kind==='uncheck'?' uncheck':'')+(e.kind==='moveback'?' moveback':'')+((e.kind==='cancelmsg'||e.kind==='cancelwa')?' note':'')+(e.kind==='emailready'?' note':'')+(e.kind==='emailsent'?' check':'')+((e.kind==='emailnoaddress'||e.kind==='emailfailed')?' moveback':'');
   return '<li class="histitem'+cls+'"><span class="histdot"></span>'
    +'<div class="histtext">'+histText(o,e)+'</div>'
    +'<div class="histwhen">'+esc(histWhen(o,e))+'</div></li>';
@@ -4077,11 +4099,13 @@ function renderSyncBar(){
  var menu=document.getElementById('bellMenu');
  if(!badge||!menu)return;
  var q=syncQueueRead();
- if(q.length){badge.textContent=q.length>9?'9+':String(q.length);
+ var eq=(typeof emailBellRead==='function')?emailBellRead():[];
+ var totalBell=q.length+eq.length;
+ if(totalBell){badge.textContent=totalBell>9?'9+':String(totalBell);
   badge.classList.remove('hidden');}
  else badge.classList.add('hidden');
  var h='<h4>Notifications</h4>';
- if(!q.length){
+ if(!totalBell){
   h+='<div class="bellempty">Koi error nahi. Saaray order status backend tak pohanchay hue hain.</div>';
  }else{
   h+=q.map(function(x){
@@ -4094,6 +4118,17 @@ function renderSyncBar(){
     +'<div class="bellbtns">'
     +'<button class="bellretry" onclick="bellRetry(\''+bellEsc(x.number)+'\')">Dobara try karo</button>'
     +'<button class="bellclear" onclick="bellClear(\''+bellEsc(x.number)+'\')">Saaf karo</button>'
+    +'</div></div>';
+  }).join('');
+ }
+ if(eq.length){
+  h+=eq.map(function(x){
+   return '<div class="bellrow">⚠ <b>Order #'+bellEsc(x.number)+'</b> ki '
+    +bellEsc(x.step||'')+' email customer ko nahi gayi.<br>Wajah: '
+    +bellEsc(x.why||'Backend se email nahi gayi')
+    +'<div class="bellbtns">'
+    +'<button class="bellretry" onclick="emailBellRetry(\''+bellEsc(x.number)+'\',\''+bellEsc(x.eventId)+'\')">Dobara try karo</button>'
+    +'<button class="bellclear" onclick="emailBellClear(\''+bellEsc(x.eventId)+'\')">Saaf karo</button>'
     +'</div></div>';
   }).join('');
  }
@@ -4120,6 +4155,7 @@ function bellRetry(number){
  }else{
   o.courier=x.courier||o.courier||'';o.track=x.track||'';
   if(x.cancelReason)o.cancelReason=x.cancelReason;
+  if(x.emailEvent)o._emailEvent=x.emailEvent;
  }
  syncOrderToBackend(o,x.fields||orderSyncFields(o),true);
 }
@@ -4208,11 +4244,14 @@ function syncOrderToBackend(o,fields,fromQueue){
   if(ok){
    orderSnapshot[o.wcId]=fields;
    o._backendDelivered=(o.status==='Delivered');
+   if(o._emailEvent&&o._emailEvent.step===o.status
+    &&typeof sendStepEmail==='function')sendStepEmail(o);
   }else{
    q.push({wcId:o.wcId,number:o.id,fields:fields,
     status:o.status,courier:o.courier||'',track:o.track||'',
     cancelReason:o.cancelReason||'',cancelCustomerMsg:o.cancelCustomerMsg||'',
     checks:o.checks||{},history:o.history||[],at:Date.now(),
+    emailEvent:o._emailEvent||null,
     lastError:lastErr?String(lastErr.message||lastErr):'',
     lastCode:(lastErr&&lastErr.code)||'',
     lastStatus:(lastErr&&lastErr.status)||0});
@@ -4345,6 +4384,7 @@ function flushSyncQueue(){
       usay daba na de */
    o.courier=x.courier||o.courier||'';o.track=x.track||'';
    if(x.cancelReason)o.cancelReason=x.cancelReason;
+   if(x.emailEvent)o._emailEvent=x.emailEvent;
   }
   syncOrderToBackend(o,x.fields||orderSyncFields(o),true);
  });
