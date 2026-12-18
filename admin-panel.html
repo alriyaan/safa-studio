@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-har-step-email1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-history-time1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
@@ -703,17 +703,19 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .cancelrow .cancelbig .stdate{display:block;font-size:10px;font-weight:600;opacity:.75;margin-top:2px;white-space:nowrap}
 .cancelrow .cancelbig.reached{background:#dc2626;border-color:#dc2626;color:#fff}
 .cancelrow .cancelbig.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 10px rgba(59,11,20,.28)}
-/* Mobile stage rang naya rule (2026-12-18 user order, SIRF mobile):
-   sirf current stage colorful, baqi saare white. In Transit ka
-   hamesha #9EFCFF wala purana rule mobile par khatam. PC unchanged. */
+/* Mobile stage rang naya rule (2026-12-18 16:22 user order, SIRF
+   mobile): jo steps complete ho jayen wo hamesha colorful rahen,
+   current bhi colorful, sirf aane walay unreached steps white.
+   Delivered ke baad saare steps colorful, koi white nahi.
+   Cancelled alag red hi rahega. PC unchanged. */
 @media(max-width:800px){
  .dactions .stbtn,.cancelrow .cancelbig{background:#fff!important;border-color:#e5d5c8!important;color:#3B0B14!important;box-shadow:none!important}
- .dactions .stbtn.on.stbtn-New{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
- .dactions .stbtn.on.stbtn-Processing{background:#d97706!important;border-color:#d97706!important;color:#fff!important}
- .dactions .stbtn.on.stbtn-Shipped{background:#7c3aed!important;border-color:#7c3aed!important;color:#fff!important}
- .dactions .stbtn.on.stbtn-InTransit{background:#9EFCFF!important;border-color:#06b6d4!important;color:#155e75!important}
- .dactions .stbtn.on.stbtn-Delivered{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
- .cancelrow .cancelbig.on{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}
+ .dactions .stbtn.reached.stbtn-New,.dactions .stbtn.on.stbtn-New{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+ .dactions .stbtn.reached.stbtn-Processing,.dactions .stbtn.on.stbtn-Processing{background:#d97706!important;border-color:#d97706!important;color:#fff!important}
+ .dactions .stbtn.reached.stbtn-Shipped,.dactions .stbtn.on.stbtn-Shipped{background:#7c3aed!important;border-color:#7c3aed!important;color:#fff!important}
+ .dactions .stbtn.reached.stbtn-InTransit,.dactions .stbtn.on.stbtn-InTransit{background:#9EFCFF!important;border-color:#06b6d4!important;color:#155e75!important}
+ .dactions .stbtn.reached.stbtn-Delivered,.dactions .stbtn.on.stbtn-Delivered{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+ .cancelrow .cancelbig.reached,.cancelrow .cancelbig.on{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}
  .dactions .stbtn:disabled{background:#fff!important;color:#a08b7d!important;border-color:#eadfd4!important;box-shadow:none!important}
  .stockbadge.miss{display:none}
  /* Mobile sticky bar wapas (2026-12-18 user shikayat, SIRF mobile):
@@ -785,7 +787,12 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .reasonlight{padding:0}
  .reasonpanel{width:100%;height:100%;max-height:none;border-radius:0}
  .histlight{padding:0}
- .histpanel{width:100%;height:100%;max-height:none;border-radius:0}
+ .histpanel{width:100%;height:100%;height:100dvh;max-height:none;border-radius:0}
+ /* Mobile history top entry Save ke neeche na kate (2026-12-18
+    user screenshot #1282): body flex mein sikud kar pehli entry
+    ko note ke neeche nahi dabayegi, upar saaf jagah rahegi. */
+ .histbody{flex:1 1 auto;min-height:0;padding-top:16px;scroll-padding-top:16px}
+ .histlist{margin-top:2px}
  .histnoterow{flex-direction:column}
  .histnoterow .btn{min-height:48px}
  .mdbody .dactions .histbtn{flex:1 1 100%;margin-left:0}
@@ -1470,13 +1477,62 @@ function histWhen(o,e){
  if(e.when)return e.when.replace(', ',' \u00b7 ');
  var date=e.date||dateLabel(orderDate(o));
  if((e.kind==='placed'||e.kind==='paymethod')&&o.time)return date+' \u00b7 '+o.time;
+ /* Mobile (2026-12-18 user screenshot): asal time record hi na
+    ho to jhoota waqt nahi, sirf date. PC waisa hi rahega. */
+ if(window.matchMedia&&window.matchMedia('(max-width:800px)').matches)return date;
  return date+' \u00b7 '+t('histTimeNotRecorded');
+}
+function stageDateValue(o,st){
+ var sd=o.stage_dates||o.stageDates||null;
+ if(!sd||typeof sd!=='object')return null;
+ var keys={'New':['placed','new'],'Processing':['processing'],
+  'Shipped':['shipped'],'In Transit':['in_transit','inTransit'],
+  'Delivered':['delivered'],'Cancelled':['cancelled']}[st]||[];
+ for(var i=0;i<keys.length;i++){
+  var v=sd[keys[i]];
+  if(v){var d=new Date(typeof v==='number'?v*1000:v);
+   if(!isNaN(d))return d.toISOString();}
+ }
+ return null;
+}
+function emailSentValue(o,st){
+ var em=o.email_sent_at||o.emailSentAt||o.email_sent||null;
+ if(!em||typeof em!=='object')return null;
+ var keys={'New':['new','placed'],'Processing':['processing'],
+  'Shipped':['shipped'],'In Transit':['in_transit','inTransit'],
+  'Delivered':['delivered'],'Cancelled':['cancelled']}[st]||[];
+ for(var i=0;i<keys.length;i++){
+  var v=em[keys[i]];
+  if(v){var sv=String(v).replace(' ','T');
+   /* Backend mysql time Pakistan local hai, zone na ho to +05:00 */
+   if(typeof v!=='number'&&!/([zZ]|[+-]\d\d:?\d\d)$/.test(sv))sv+='+05:00';
+   var d=new Date(typeof v==='number'?v*1000:sv);
+   if(!isNaN(d))return d.toISOString();}
+ }
+ return null;
 }
 function backfillHistoryDates(o){
  if(!Array.isArray(o.history))return;
  var date=dateLabel(orderDate(o));
  o.history.forEach(function(e){
+  if(!e.at&&(e.ts||e.timestamp||e.date_time||e.datetime))
+   e.at=e.ts||e.timestamp||e.date_time||e.datetime;
+  if(!e.at&&e.kind==='status'&&e.a)e.at=stageDateValue(o,e.a);
   if(!e.at&&!e.when&&!e.date)e.date=date;
+ });
+ /* Backend email saboot (sent_at meta) ho aur history mein us
+    step ki Email sent entry na ho to asal waqt ke saath jodo.
+    Saboot na ho to koi entry invent nahi hoti. */
+ ['New','Processing','Shipped','In Transit','Delivered','Cancelled'].forEach(function(st){
+  var at=emailSentValue(o,st);
+  if(!at)return;
+  var has=o.history.some(function(e){return e.kind==='emailsent'&&e.a===st;});
+  if(!has)o.history.push({at:at,kind:'emailsent',a:st,b:o.email||'',c:''});
+ });
+ o.history.sort(function(x,y){
+  var ax=x.at?new Date(x.at).getTime():0,ay=y.at?new Date(y.at).getTime():0;
+  if(ax&&ay)return ax-ay;
+  return 0;
  });
 }
 function payCheckKind(o){return (o.bayana>0)?'advance':((o.pay==='COD')?'cod':'pay');}
@@ -1544,18 +1600,19 @@ function ensureHistory(o,forDisplay){
  });
  if(o.status==='Cancelled'){
   if(o.track)h.push({at:null,date:dateLabel(orderDate(o)),kind:'tracking',a:o.courier||'',b:o.track});
-  h.push({at:null,date:dateLabel(orderDate(o)),kind:'status',a:'Cancelled',b:o.cancelReason||''});
+  h.push({at:stageDateValue(o,'Cancelled'),date:dateLabel(orderDate(o)),kind:'status',a:'Cancelled',b:o.cancelReason||''});
   if(o.cancelCustomerMsg)h.push({at:null,date:dateLabel(orderDate(o)),kind:'cancelmsg',a:o.cancelCustomerMsg});
  }else{
   var idx=['New','Processing','Shipped','In Transit','Delivered'].indexOf(o.status);
   for(var j=1;j<=idx;j++){
    var st=['New','Processing','Shipped','In Transit','Delivered'][j];
-   h.push({at:null,date:dateLabel(orderDate(o)),kind:'status',a:st,b:(st==='Shipped'?o.courier||'':''),c:(st==='Shipped'?o.track||'':'')});
+   h.push({at:stageDateValue(o,st),date:dateLabel(orderDate(o)),kind:'status',a:st,b:(st==='Shipped'?o.courier||'':''),c:(st==='Shipped'?o.track||'':'')});
   }
   if(o.track&&o.status!=='Shipped'&&o.status!=='Delivered')
    h.push({at:null,date:dateLabel(orderDate(o)),kind:'tracking',a:o.courier||'',b:o.track});
  }
  o.history=h;
+ backfillHistoryDates(o);
  backfillEmailEvents(o,forDisplay);
  return o.history;
 }
@@ -1651,7 +1708,7 @@ function saveEmailHistory(o){
   tracking:(typeof shipMarkerTracking==='function'?shipMarkerTracking(o):''),
   real_tracking:o.track||'',cancel_reason:o.cancelReason||'',
   stage_dates:(typeof stageDatesPayload==='function'?stageDatesPayload(o):{}),
-  history:o.history||[]});
+  history:historyForBackend(o)});
  panelFetch('/orders/'+o.wcId+'/meta',{method:'POST',body:metaBody})
  .then(function(){},function(){});
  try{origPersistOrders();}catch(e){}
@@ -1666,6 +1723,12 @@ function emailBellRetry(number,eventId){
  sendStepEmail(o);
 }
 function emailBellClear(eventId){emailBellRemove(eventId);}
+function historyForBackend(o){
+ var h=o.history||[];
+ var isMobile=window.matchMedia&&window.matchMedia('(max-width:800px)').matches;
+ if(isMobile&&h.length&&h.every(function(e){return !e.at;}))return null;
+ return h;
+}
 function historyListHtml(o){
  var list=ensureHistory(o,true).slice().reverse();
  return '<ul class="histlist">'+list.map(function(e){
@@ -1691,6 +1754,10 @@ function openHistory(i){
   +'<div class="histbody" id="histBody">'+historyListHtml(o)+'</div></div>';
  d.onclick=function(e){if(e.target===d)closeHistory();};
  document.body.appendChild(d);
+ if(window.matchMedia&&window.matchMedia('(max-width:800px)').matches){
+  var hb=document.getElementById('histBody');
+  if(hb){hb.scrollTop=0;requestAnimationFrame(function(){hb.scrollTop=0;});}
+ }
  var inp=document.getElementById('histNoteInput');
  if(inp&&window.matchMedia('(min-width:801px)').matches)inp.focus();
 }
@@ -3941,7 +4008,7 @@ var orderSnapshot={};
 function orderSyncFields(o){
  return JSON.stringify({s:o.status,c:o.courier||'',tr:o.track||'',
   cr:o.cancelReason||'',cm:o.cancelCustomerMsg||'',
-  checks:o.checks||{},history:o.history||[]});
+  checks:o.checks||{},history:historyForBackend(o)});
 }
 function snapshotOrders(){
  orderSnapshot={};
@@ -4031,7 +4098,7 @@ function syncPayload(o,statusValue){
   real_tracking:o.track||'',courier_tracking_number:o.track||'',
   cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
   cancelCustomerMsg:o.cancelCustomerMsg||'',
-  checks:o.checks||{},history:o.history||[],stage_dates:stageDatesPayload(o)
+  checks:o.checks||{},history:historyForBackend(o),stage_dates:stageDatesPayload(o)
  });
 }
 /* #1272 wala masla (2026-12-17 raat): sahi route ke baad bhi status
@@ -4273,7 +4340,7 @@ function syncOrderToBackend(o,fields,fromQueue){
   real_tracking:o.track||'',courier_tracking_number:o.track||'',
    cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
    cancelCustomerMsg:o.cancelCustomerMsg||'',
-   checks:o.checks||{},history:o.history||[],stage_dates:stageDatesPayload(o)
+   checks:o.checks||{},history:historyForBackend(o),stage_dates:stageDatesPayload(o)
   });
  };
  var verifyNow=function(){
@@ -4315,7 +4382,7 @@ function syncOrderToBackend(o,fields,fromQueue){
     panel_status:o.status,courier:o.courier||'',
     tracking:shipMarkerTracking(o),real_tracking:o.track||'',
     cancel_reason:o.cancelReason||'',
-    stage_dates:stageDatesPayload(o),history:o.history||[]});
+    stage_dates:stageDatesPayload(o),history:historyForBackend(o)});
    return panelFetch('/orders/'+id+'/meta',
     {method:'POST',body:metaBody}).then(function(m){
     var wantTrk=shipMarkerTracking(o);
