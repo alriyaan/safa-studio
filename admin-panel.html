@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-sticky-stock-address-auto1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-cancel-history-half1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-sticky-stock-address-auto1';
+ var VER='2026-12-18-cancel-history-half1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -652,12 +652,12 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .stickystock{flex-basis:196px}
 }
 .statussticky .dactions.cancelrow{margin-top:10px!important}
-/* Cancel button stages line se bahar, neeche full width Order History
-   button jitna size; 5 stage buttons poori width mein phailte hain
-   (2026-12-18 user order) */
+/* Cancel aur Order History stages ke neeche ek hi line mein half half:
+   left Cancel, right Order History (2026-12-18 user order) */
 .dactions .stbtn{flex:1 1 0;min-width:0}
-.cancelrow{margin-top:10px}
-.cancelrow .cancelbig{width:100%;text-align:center;background:#fff5f5;color:#b91c1c;border:2px solid #f3c2c2}
+.cancelrow{margin-top:10px;flex-wrap:nowrap;align-items:stretch}
+.statussticky .dactions.cancelrow>.cancelbig,.statussticky .dactions.cancelrow>.histbtn{flex:1 1 0;min-width:0;width:auto;margin-left:0;text-align:center;white-space:normal}
+.cancelrow .cancelbig{background:#fff5f5;color:#b91c1c;border:2px solid #f3c2c2}
 .cancelrow .cancelbig .stdate{display:block;font-size:10px;font-weight:600;opacity:.75;margin-top:2px;white-space:nowrap}
 .cancelrow .cancelbig.reached{background:#dc2626;border-color:#dc2626;color:#fff}
 .cancelrow .cancelbig.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 10px rgba(59,11,20,.28)}
@@ -2282,9 +2282,9 @@ function orderDetailInner(o,i){
   +bayanaHtml
   +'</div></div>'
   +statusStripHtml(o,i)
-  +'<div class="statussticky"><div class="statushead"><span class="lbl">'+t('changeStatus')+'</span>'+stickyStockHtml(o)+'</div><div class="dactions">'+statusBtns
+  +'<div class="statussticky"><div class="statushead"><span class="lbl">'+t('changeStatus')+'</span>'+stickyStockHtml(o)+'</div><div class="dactions">'+statusBtns+'</div>'
+  +'<div class="dactions cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+'</button>'
   +'<button class="btn ghost histbtn" onclick="openHistory('+i+')">'+t('orderHistory')+'</button></div>'
-  +'<div class="dactions cancelrow"><button class="btn cancelbig stbtn-Cancelled'+(reached.indexOf('Cancelled')!==-1?' reached':'')+(o.status==='Cancelled'?' on':'')+'" onclick="setStatus('+i+',\'Cancelled\')">'+stLabel('Cancelled')+'</button></div>'
   +'</div></div>';
 }
 
