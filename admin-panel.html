@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-ship-shipped-antar1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-back-arrow-hatao1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-ship-shipped-antar1';
+ var VER='2026-12-18-back-arrow-hatao1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -3346,7 +3346,7 @@ function mobileDetailHeadHtml(){
   title=p.name;
   sub=p.sku+' · '+p.cat+' · '+fmt(p.sale);
  }
- return '<div class="mdhead"><button type="button" class="mdback" onclick="closeMobileDetail(false)">← '+t('back')+'</button>'
+ return '<div class="mdhead"><button type="button" class="mdback" onclick="closeMobileDetail(false)">'+(mobileDetail.type==='order'?'':'← ')+t('back')+'</button>'
   +'<div class="mdtitle"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div>'
   +'<button type="button" class="mdclose" aria-label="'+t('close')+'" title="'+t('close')+'" onclick="closeMobileDetail(false)">✕</button></div>';
 }
