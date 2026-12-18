@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-lowstock-red-trackinfo1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-tick-stagecolor1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-18-mobile-lowstock-red-trackinfo1';
+ var VER='2026-12-18-mobile-tick-stagecolor1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -689,6 +689,20 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .cancelrow .cancelbig .stdate{display:block;font-size:10px;font-weight:600;opacity:.75;margin-top:2px;white-space:nowrap}
 .cancelrow .cancelbig.reached{background:#dc2626;border-color:#dc2626;color:#fff}
 .cancelrow .cancelbig.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 10px rgba(59,11,20,.28)}
+/* Mobile stage rang naya rule (2026-12-18 user order, SIRF mobile):
+   sirf current stage colorful, baqi saare white. In Transit ka
+   hamesha #9EFCFF wala purana rule mobile par khatam. PC unchanged. */
+@media(max-width:800px){
+ .dactions .stbtn,.cancelrow .cancelbig{background:#fff!important;border-color:#e5d5c8!important;color:#3B0B14!important;box-shadow:none!important}
+ .dactions .stbtn.on.stbtn-New{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+ .dactions .stbtn.on.stbtn-Processing{background:#d97706!important;border-color:#d97706!important;color:#fff!important}
+ .dactions .stbtn.on.stbtn-Shipped{background:#7c3aed!important;border-color:#7c3aed!important;color:#fff!important}
+ .dactions .stbtn.on.stbtn-InTransit{background:#9EFCFF!important;border-color:#06b6d4!important;color:#155e75!important}
+ .dactions .stbtn.on.stbtn-Delivered{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+ .cancelrow .cancelbig.on{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}
+ .dactions .stbtn:disabled{background:#fff!important;color:#a08b7d!important;border-color:#eadfd4!important;box-shadow:none!important}
+ .stockbadge.miss{display:none}
+}
 .histlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:95;display:flex;align-items:center;justify-content:center;padding:18px}
 .histpanel{background:#FAF7F4;width:min(760px,100%);max-height:94vh;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(59,11,20,.35)}
 .histhead{background:#3B0B14;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex:none}
@@ -2118,22 +2132,57 @@ function checksOf(o){if(!o.checks||typeof o.checks!=='object')o.checks={};return
 /* Stock auto verify (2026-12-18 user order): asal product stock
    SKU/id/name se join, ek hi product ki lines jama kar ke order
    qty se muqabla. Stock data na mile to jhoota tick nahi. */
+/* Mobile stock match mazboot (2026-12-18, order 1275): backend item
+   ka sku/id/name products list se exact na mile to stock "not known"
+   aa jata tha, halanke stock maujood tha. Mobile par slug/normalized
+   naam aur variation kata hua naam bhi match hoga. PC purana match. */
+function normKeyMobile(v){return String(v||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function normNameMobile(v){return String(v||'').split(/\s[-\u2013]\s/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();}
+function productForItemMobile(it){
+ var p=productForItem(it);if(p)return p;
+ var keys=[it.sku,it.id,it.product_id,it.productId,it.slug,it.productSku].map(normKeyMobile).filter(Boolean);
+ var i,q;
+ for(i=0;i<products.length;i++){q=products[i];
+  var pk=[q.sku,q.id,q.slug].map(normKeyMobile);
+  if(keys.some(function(k){return pk.indexOf(k)!==-1;}))return q;}
+ var n=normNameMobile(it.name),nk=normKeyMobile(it.name);
+ if(!n)return null;
+ for(i=0;i<products.length;i++){q=products[i];
+  if(normNameMobile(q.name)===n||normKeyMobile(q.name)===nk||normKeyMobile(q.id)===nk)return q;}
+ for(i=0;i<products.length;i++){q=products[i];
+  var pn=normNameMobile(q.name);
+  if(pn.length>=8&&n.length>=8&&(pn.indexOf(n)!==-1||n.indexOf(pn)!==-1))return q;
+  var pt=pn.split(' '),nt=n.split(' ');
+  var small=pt.length<nt.length?pt:nt,big=pt.length<nt.length?nt:pt;
+  if(small.length>=2&&small.every(function(w){return big.indexOf(w)!==-1;}))return q;}
+ return null;
+}
+function stockValueMobile(p,it){
+ var vals=[];
+ [p&&p.stock,p&&p.siteStock,it&&it.stock,it&&it.stock_qty].forEach(function(v){
+  if(v!==null&&v!==undefined&&v!==''&&isFinite(+v))vals.push(Math.max(0,Math.round(+v)));});
+ return vals.length?Math.max.apply(null,vals):null;
+}
 function stockStateOf(o){
+ var mob=(typeof isMobilePanel==='function'&&isMobilePanel());
  var rows=[],byKey={};
  (o.items||[]).forEach(function(it){
-  var p=productForItem(it);
+  var p=mob?productForItemMobile(it):productForItem(it);
   var key=p?('p:'+String(p.sku||p.id||p.name).toLowerCase()):('x:'+String(it.name||'').toLowerCase());
   if(!byKey[key]){
-   var known=!!p&&p.stock!==null&&p.stock!==undefined&&p.stock!==''&&isFinite(+p.stock);
+   var mv=mob?stockValueMobile(p,it):null;
+   var known=mob?(mv!==null):(!!p&&p.stock!==null&&p.stock!==undefined&&p.stock!==''&&isFinite(+p.stock));
    byKey[key]={name:String(it.name||''),qty:0,known:known,
-    stock:known?Math.max(0,Math.round(+p.stock)):null};
+    stock:known?(mob?mv:Math.max(0,Math.round(+p.stock))):null};
    rows.push(byKey[key]);
   }
   byKey[key].qty+=Math.max(0,+it.qty||0);
  });
  var ok=rows.length>0,short=0,unknown=0;
  rows.forEach(function(r){
-  if(!r.known){ok=false;unknown++;}
+  /* Mobile par stock maloom na ho to bhi order nahi rukega
+     (2026-12-18 user rule); sirf asal zero/qty se kam par cross. */
+  if(!r.known){unknown++;if(!mob)ok=false;}
   else if(r.stock<r.qty){ok=false;short+=r.qty-r.stock;}
  });
  return {rows:rows,ok:ok,short:short,unknown:unknown};
@@ -2142,6 +2191,13 @@ function stockStateOf(o){
    city, area aur poora address maujood aur theek shakal mein
    hon to khud tick, kuch kam ho to kya kam hai saaf. */
 function addressStateOf(o){
+ /* Mobile par Address hamesha auto green tick (2026-12-18 user
+    rule): address incomplete ho tab bhi order nahi rukega,
+    "address incomplete area" wala cross/text nahi aayega.
+    Area backend se alag field mein aksar aata hi nahi tha,
+    address house wali line mein hota tha, is liye cross lagta tha.
+    PC par purani checking waisi hi. */
+ if(typeof isMobilePanel==='function'&&isMobilePanel())return {ok:true,missing:[]};
  var missing=[];
  var name=String(o.name||'').trim();
  if(name.length<3||!/[A-Za-z]/.test(name))missing.push(t('fName'));
@@ -2181,7 +2237,7 @@ function stickyStockHtml(o){
    +(st.unknown?' \u00b7 '+t('stockUnknown'):'')+'</div>';
  var mlines=st.rows.map(function(r){
   var cls,lab;
-  if(!r.known){cls='low';lab='Stock ?';}
+  if(!r.known){cls='ok';lab='Available';}
   else if(r.stock===0||r.stock<r.qty){cls='bad';lab='Not available \u00b7 '+r.stock;}
   else if(r.stock<=10){cls='low';lab='Low stock \u00b7 '+r.stock;}
   else{cls='ok';lab='Available \u00b7 '+r.stock;}
