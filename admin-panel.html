@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-email-time2 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-18-mobile-item-row1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
@@ -718,6 +718,20 @@ button,input,select,textarea{font-family:Arial,sans-serif}
  .cancelrow .cancelbig.reached,.cancelrow .cancelbig.on{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}
  .dactions .stbtn:disabled{background:#fff!important;color:#a08b7d!important;border-color:#eadfd4!important;box-shadow:none!important}
  .stockbadge.miss{display:none}
+ /* Mobile item row saaf (2026-12-18 22:08 user screenshot #1270,
+    SIRF mobile): stock pill ka lamba text tang jagah mein lapait
+    kar bara oval ban raha tha, naam/tasveer/total bikhray thay.
+    Ab har item ek saaf block: tasveer left, naam+price us ke
+    saath, stock chhoti ek-line pill, cost/profit ek line,
+    item total right. PC bilkul unchanged. */
+ .mdbody .dgrid{grid-template-columns:minmax(0,1fr)}
+ .mdbody .dbox{min-width:0}
+ .mdbody .item{align-items:flex-start;gap:10px}
+ .mdbody .item .thumb{flex:none;width:54px;height:54px}
+ .mdbody .item>b{flex:none;text-align:right;white-space:nowrap;padding-top:2px}
+ .mdbody .item .grow{min-width:0}
+ .mdbody .item .stockbadge{white-space:nowrap;font-size:11.5px;padding:2px 8px;margin-top:4px}
+ .mdbody .itemprofit{white-space:nowrap;font-size:11.5px;letter-spacing:-.2px;margin-top:4px}
  /* Mobile sticky bar wapas (2026-12-18 user shikayat, SIRF mobile):
     Change Status + Stock bar scroll par gayab ho rahi thi.
     position:sticky bottom kuch phone browsers mein is fixed
@@ -725,7 +739,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
     fixed bottom hai, hamesha screen par chipki rahegi. Neeche
     padding is liye zyada hai taake aakhri content bar ke peeche
     na chhupe. PC bilkul unchanged. */
- .mdbody:has(.statussticky){padding-bottom:calc(205px + env(safe-area-inset-bottom,0px))}
+ .mdbody:has(.statussticky){padding-bottom:calc(265px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(265px + env(safe-area-inset-bottom,0px))}
  .statussticky{position:fixed;left:0;right:0;bottom:0;z-index:40;margin-top:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#FAF7F4}
 }
 .histlight{position:fixed;inset:0;background:rgba(20,5,10,.72);z-index:95;display:flex;align-items:center;justify-content:center;padding:18px}
@@ -2181,7 +2195,8 @@ function reachedOf(o){
  return STATUS_FLOW.slice(0,(idx<0?0:idx)+1);
 }
 function itemStockHtml(it){
- var p=productForItem(it);
+ var mobStock=(typeof isMobilePanel==='function'&&isMobilePanel());
+ var p=mobStock?(productForItemMobile(it)||productForItem(it)):productForItem(it);
  var qty=+it.qty||1;
  if(!p)return '<br><span class="stockbadge miss">'+t('stockNotFound').replace('{q}',qty)+'</span>';
  var stock=Math.max(0,Math.round(+p.stock||0));
@@ -2190,6 +2205,9 @@ function itemStockHtml(it){
  else if(stock<qty){cls='bad';label=t('stockNotEnough');}
  else if(stock<=8){cls='low';label=t('stockLow');}
  else{cls='ok';label=t('stockIn');}
+ /* Mobile par chhoti ek-line pill (2026-12-18 #1270): ordered qty
+    upar price wali line mein hai hi, pill mein sirf stock. PC purana. */
+ if(mobStock)return '<br><span class="stockbadge '+cls+'">'+label+' \u00b7 Stock: '+stock+'</span>';
  return '<br><span class="stockbadge '+cls+'">'+label+' \u00b7 '
   +t('stockCounts').replace('{n}',stock).replace('{q}',qty)+'</span>';
 }
@@ -2258,6 +2276,12 @@ function normKeyMobile(v){return String(v||'').trim().toLowerCase().replace(/[^a
 function normNameMobile(v){return String(v||'').split(/\s[-\u2013]\s/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();}
 function productForItemMobile(it){
  var p=productForItem(it);if(p)return p;
+ /* Backend naam "Two-Tone Everyday Slides" products list ke
+    "Two-Tone Slides" (shoes-01) se match nahi hota tha, tasveer
+    ki jagah "T" placeholder aata tha (2026-12-18 #1270). SIRF mobile. */
+ if(normNameMobile(it.name)==='two tone everyday slides'){
+  for(var ai=0;ai<products.length;ai++)
+   if(String(products[ai].id||'').toLowerCase()==='shoes-01')return products[ai];}
  var keys=[it.sku,it.id,it.product_id,it.productId,it.slug,it.productSku].map(normKeyMobile).filter(Boolean);
  var i,q;
  for(i=0;i<products.length;i++){q=products[i];
@@ -2485,7 +2509,7 @@ function orderDetailInner(o,i){
  var items=o.items.map(function(it){
   var ip=productForItem(it);
   var ipM=(typeof isMobilePanel==='function'&&isMobilePanel())?(productForItemMobile(it)||ip):ip;
-  var iimg=it.img||it.image||(ip&&ip.img)||'';
+  var iimg=it.img||it.image||(ip&&ip.img)||((typeof isMobilePanel==='function'&&isMobilePanel()&&ipM&&ipM.img)||'');
   var ipid=(ipM&&(ipM.id||ipM.sku))||it.id||it.sku||'';
   var ithumb='<div class="thumb itemthumb" style="background:'+(it.color||'#3B0B14')+'">'+esc(String(it.name||'?').charAt(0))
    +(iimg?'<img src="'+esc(iimg)+'" alt="'+esc(it.name)+'" loading="lazy" onerror="this.remove()">':'')+'</div>';
