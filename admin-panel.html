@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-20-cats4-1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-20-pcfixwin-1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-20-cats4-1';
+ var VER='2026-12-20-pcfixwin-1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -881,21 +881,28 @@ button,input,select,textarea{font-family:Arial,sans-serif}
    line ke seedha upar. Sirf items wala pane zyada items par
    andar scroll hota hai, baqi panes fixed. Mobile untouched. */
 @media(min-width:801px){
- /* Scroll correction (2026-12-19 00:11 user): items pane ke
-    andar scroll nahi. Normal order poora window mein, scroll
-    zero, button line bottom touch. Items bohat zyada hon to
-    page khud-ba-khud scroll hoga (majboori), button line
-    content ke sab se end par. */
- #mobileDetail.pcorder{display:flex;flex-direction:column;overflow-y:auto;height:100dvh}
+ /* Fix window (2026-12-20 user order, SIRF PC order detail,
+    2026-12-19 wali page-scroll majboori wapas): poori window
+    fix/static, upar-neeche scroll bilkul nahi, hamesha poori
+    nazar aaye. Sirf items wala box andar scroll hota hai jab
+    items zyada/bade hon; items ke total lines box ke neeche
+    fix rehte hain. Customer/Address box bhi fix hain, un ke
+    andar scroll sirf tab aata hai jab maloomat box se lambi
+    ho jaye taake kuch chhupe na. Mobile bilkul untouched. */
+ #mobileDetail.pcorder{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
  #mobileDetail.pcorder .mdhead{flex:none}
- #mobileDetail.pcorder .mdbody{flex:1 0 auto;display:flex;flex-direction:column;padding-bottom:0!important}
+ #mobileDetail.pcorder .mdbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-bottom:0!important}
  #mobileDetail.pcorder .mdbody .chkbox{flex:none}
- #mobileDetail.pcorder .mdbody .dgrid{flex:1 0 auto;align-items:stretch}
- #mobileDetail.pcorder .mdbody .dbox{overflow:visible}
- /* Button line hamesha stuck (2026-12-19 00:12 user): status
-    line + button line ek sticky block, bottom se chipka,
-    page scroll ho tab bhi nahi hilta. */
- #mobileDetail.pcorder .mdbody .pcstickybottom{flex:none;position:sticky;bottom:0;z-index:3;background:#FAF7F4;margin-top:10px;padding:2px 0 10px}
+ #mobileDetail.pcorder .mdbody .dgrid{flex:1 1 auto;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+ #mobileDetail.pcorder .mdbody .dbox{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #mobileDetail.pcorder .mdbody .itemsbox{display:flex;flex-direction:column;overflow:hidden}
+ #mobileDetail.pcorder .mdbody .itemsbox h3{flex:none}
+ #mobileDetail.pcorder .mdbody .itemslist{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+ #mobileDetail.pcorder .mdbody .itemsbox .total-line,
+ #mobileDetail.pcorder .mdbody .itemsbox .kv{flex:none}
+ /* Status line + button line bottom par fix block, status
+    line button line ke seedha upar, buttons barabar size. */
+ #mobileDetail.pcorder .mdbody .pcstickybottom{flex:none;position:static;z-index:3;background:#FAF7F4;margin-top:10px;padding:2px 0 10px}
  #mobileDetail.pcorder .mdbody .pcstickybottom .statusstrip{margin-top:0}
  #mobileDetail.pcorder .mdbody .pcstickybottom .dactions{margin-top:8px}
 }
@@ -2611,7 +2618,7 @@ function orderDetailInner(o,i){
   +'<div class="kv"><span>'+t('landmark')+'</span><b>'+esc(lang==='ur'?o.landmarkUr:o.landmarkEn)+'</b></div>'
   +'<div style="margin-top:14px"><button class="btn wa" onclick="waCustomer('+i+')">'+t('whatsapp')+'</button></div>'
   +'</div>'
-  +'<div class="dbox"><h3>'+t('itemsCalc')+'</h3>'+items
+  +'<div class="dbox itemsbox"><h3>'+t('itemsCalc')+'</h3><div class="itemslist">'+items+'</div>'
   +'<div class="total-line"><span>'+t('subtotal')+'</span><b>'+fmt(orderItemsTotal(o))+'</b></div>'
   +'<div class="total-line"><span>'+t('deliveryFee')+'</span><b>'+(o.delivery?fmt(o.delivery):t('free'))+'</b></div>'
   +(o.discount?'<div class="total-line"><span>'+t('discount')+'</span><b class="green">− '+fmt(o.discount)+'</b></div>':'')
