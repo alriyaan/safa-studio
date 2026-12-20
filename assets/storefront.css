@@ -21,7 +21,7 @@
 .home-section-head h2{font:400 27px/1.2 var(--serif);color:var(--wine);margin:0}
 .home-section-head a{color:#7a4a3b;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .home-section-head a:hover{text-decoration:underline;text-underline-offset:3px}
-.home-category-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.home-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .home-category-card{min-width:0;min-height:132px;padding:9px 8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .home-category-card:hover{transform:translateY(-2px);border-color:#cfa98f;box-shadow:0 4px 12px rgba(61,24,21,.06)}
 .home-category-card img{width:100%;height:86px;object-fit:contain;margin:0 auto 7px}
@@ -720,7 +720,7 @@ body[data-page-category="all"] .hero-product-cta{
 /* Mobile categories: compact horizontal scroll row (must stay after the
    category image-size rules above, or they override the 58px circles). */
 @media(max-width:760px){
-.home-category-grid{display:flex;overflow-x:auto;gap:10px;padding-bottom:4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.home-category-grid{display:flex;justify-content:space-between;overflow-x:auto;gap:10px;padding-bottom:4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .home-category-grid::-webkit-scrollbar{display:none}
 .home-category-card{flex:0 0 64px;min-height:0;padding:0;border:0;background:transparent;scroll-snap-align:start}
 .home-category-card img{width:58px;height:58px;border-radius:50%;object-fit:contain;background:#fff;padding:4px;box-sizing:border-box;margin:0 auto 7px;border:1px solid #d8c3b8}
