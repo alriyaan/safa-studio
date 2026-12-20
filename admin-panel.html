@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-manual-5 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-session-6 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-21-addr-fake-manual-5';
+ var VER='2026-12-21-addr-fake-session-6';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  function verCheck(){
   /* Banda kuch likh raha ho to reload na karo, aglay chakkar
@@ -2515,6 +2515,26 @@ function addressStateOf(o){
    function manual faisla kabhi nahi badalta. Fake address
    auto unchecked rehta hai jab tak banda khud tick na kare.
    Payment/Customer manual, untouched. */
+/* Fake address manual tick SESSION-ONLY (2026-12-21 v6,
+   user screen saboot attempt 4): saved manual flag kisi bhi
+   version ka ho, backend sync se wapas aaye, ya banda ne
+   testing mein click kar diya ho — har panel load / order
+   fresh khulne par fake address UNCHECKED + laal warning se
+   shuru hoga. Banda usi session mein khud tick lagaye to
+   tick lag jayegi, warning hate gi, Processing khule ga;
+   reload par fake phir unchecked. Asal address unchanged:
+   auto tick, manual uncheck persistent. */
+var fakeAddrSessionOk={};
+function fakeAddrApproved(o){return !!fakeAddrSessionOk[o.id];}
+function checksForSync(o){
+ var c=Object.assign({},o.checks||{});
+ try{
+  if(addressStateOf(o).fake){
+   c.address=false;delete c.addressManual;delete c.addressManualV;
+  }
+ }catch(e){}
+ return c;
+}
 function autoChecks(o){
  var st=stockStateOf(o),ad=addressStateOf(o),c=checksOf(o);
  /* Manual flag version (2026-12-21 v5, user screen saboot):
@@ -2527,13 +2547,16 @@ function autoChecks(o){
     mana jayega: tick saaf, warning wapas. Aaj ke baad ki
     manual tick addressManualV:5 ke saath save hogi, woh
     kabhi nahi utregi. */
- if(ad.fake&&c.addressManual===true&&!(+c.addressManualV>=5)){
-  delete c.addressManual;delete c.addressManualV;c.address=false;
+ if(ad.fake){
+  /* Saved tick/manual flag (koi bhi version) fake ko approve
+     nahi karega; sirf isi session ki manual tick chalegi. */
+  delete c.addressManual;delete c.addressManualV;
+  c.address=fakeAddrApproved(o);
  }
  if(o.status==='New'){
   c.stock=(c.stockManual===undefined)?!!st.ok:!!c.stockManual;
-  c.address=(c.addressManual===undefined)?!!ad.ok:!!c.addressManual;
- }else if(ad.fake&&c.addressManual===undefined){
+  if(!ad.fake)c.address=(c.addressManual===undefined)?!!ad.ok:!!c.addressManual;
+ }else if(ad.fake&&!fakeAddrApproved(o)){
   /* Migration (2026-12-21): fake-address rule se PEHLE lagi
      hui purani auto tick (saved checks mein address:true,
      addressManual hai hi nahi — banda ne khud kabhi tick
@@ -2617,9 +2640,16 @@ function toggleCheck(i,k,v){
  if(k==='stock'||k==='address'){
   /* Auto tick dono taraf manual: tick lagana bhi, auto tick
      utaarna bhi. Manual faisla persistent hai, auto-check
-     foran dobara tick nahi lagayega/utaarega. */
+     foran dobara tick nahi lagayega/utaarega. Sirf FAKE
+     address ki manual tick session-only hai (v6): saved
+     nahi hoti, reload par phir unchecked + warning. */
   if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'','');
-  c[k+'Manual']=!!v;c[k+'ManualV']=5;c[k]=!!v;
+  if(k==='address'&&addressStateOf(o).fake){
+   if(v)fakeAddrSessionOk[o.id]=1;else delete fakeAddrSessionOk[o.id];
+   delete c.addressManual;delete c.addressManualV;c.address=!!v;
+  }else{
+   c[k+'Manual']=!!v;c[k+'ManualV']=6;c[k]=!!v;
+  }
   persistOrders();renderOrders();return;
  }
  if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'',k==='pay'?payCheckKind(o):'');
@@ -2633,7 +2663,10 @@ function toggleAllChecks(i,v){
    /* Select all bhi manual faisla hai: chaaron on/off,
       auto wale bhi, aur woh faisla persistent rehta hai. */
    if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'','');
-   c[k+'Manual']=!!v;c[k+'ManualV']=5;c[k]=!!v;
+   if(k==='address'&&addressStateOf(o).fake){
+    if(v)fakeAddrSessionOk[o.id]=1;else delete fakeAddrSessionOk[o.id];
+    delete c.addressManual;delete c.addressManualV;c.address=!!v;
+   }else{c[k+'Manual']=!!v;c[k+'ManualV']=6;c[k]=!!v;}
    return;
   }
   if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'',k==='pay'?payCheckKind(o):'');
@@ -2665,7 +2698,7 @@ function checklistHtml(o,i){
  if(!auto.stock.ok&&!c.stock)warns+='<div class="chkwarn">'+t('stockNotVerified')
   +(auto.stock.short?' \u00b7 '+t('stockShortBy').replace('{n}',auto.stock.short):'')
   +(auto.stock.unknown?' \u00b7 '+t('stockUnknown'):'')+'</div>';
- if(!auto.address.ok&&(auto.address.fake?!(c.addressManual===true&&+c.addressManualV>=5):!c.address))warns+='<div class="chkwarn">'
+ if(!auto.address.ok&&(auto.address.fake?!fakeAddrApproved(o):!c.address))warns+='<div class="chkwarn">'
   +(auto.address.fake?t('addrFake')
     :t('addrMissing').replace('{x}',auto.address.missing.join(', ')))+'</div>';
  return '<div class="chkbox"><h3>'+t('checkTitle')+'</h3>'
@@ -2759,7 +2792,7 @@ function orderDetailInner(o,i){
   +'</div>'
   +'<div class="dbox"><h3>'+t('address')+'</h3>'
   +((function(){var ad=addressStateOf(o);autoChecks(o);
-     return (ad.fake&&!(checksOf(o).addressManual===true&&+checksOf(o).addressManualV>=5))
+     return (ad.fake&&!fakeAddrApproved(o))
       ?'<div class="chkwarn">'+t('addrFake')+'</div>':'';})())
   +'<div class="kv"><span>'+t('house')+'</span><b>'+esc(o.house)+'</b></div>'
   +'<div class="kv"><span>'+t('area')+'</span><b>'+esc(o.area)+'</b></div>'
@@ -4279,7 +4312,7 @@ var orderSnapshot={};
 function orderSyncFields(o){
  return JSON.stringify({s:o.status,c:o.courier||'',tr:o.track||'',
   cr:o.cancelReason||'',cm:o.cancelCustomerMsg||'',
-  checks:o.checks||{},history:historyForBackend(o)});
+  checks:checksForSync(o),history:historyForBackend(o)});
 }
 function snapshotOrders(){
  orderSnapshot={};
@@ -4436,7 +4469,7 @@ function syncPayload(o,statusValue){
   real_tracking:o.track||'',courier_tracking_number:o.track||'',
   cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
   cancelCustomerMsg:o.cancelCustomerMsg||'',cancel_customer_msg:o.cancelCustomerMsg||'',
-  checks:o.checks||{},history:historyForBackend(o),stage_dates:stageDatesPayload(o)
+  checks:checksForSync(o),history:historyForBackend(o),stage_dates:stageDatesPayload(o)
  });
 }
 /* #1272 wala masla (2026-12-17 raat): sahi route ke baad bhi status
@@ -4667,7 +4700,7 @@ function syncOrderToBackend(o,fields,fromQueue){
    q.push({wcId:o.wcId,number:o.id,fields:fields,
     status:o.status,courier:o.courier||'',track:o.track||'',
     cancelReason:o.cancelReason||'',cancelCustomerMsg:o.cancelCustomerMsg||'',cancel_customer_msg:o.cancelCustomerMsg||'',
-    checks:o.checks||{},history:o.history||[],at:Date.now(),
+    checks:checksForSync(o),history:o.history||[],at:Date.now(),
     emailEvent:o._emailEvent||null,
     lastError:lastErr?String(lastErr.message||lastErr):'',
     lastCode:(lastErr&&lastErr.code)||'',
@@ -4690,7 +4723,7 @@ function syncOrderToBackend(o,fields,fromQueue){
   real_tracking:o.track||'',courier_tracking_number:o.track||'',
    cancelReason:o.cancelReason||'',cancel_reason:o.cancelReason||'',
    cancelCustomerMsg:o.cancelCustomerMsg||'',cancel_customer_msg:o.cancelCustomerMsg||'',
-   checks:o.checks||{},history:historyForBackend(o),stage_dates:stageDatesPayload(o)
+   checks:checksForSync(o),history:historyForBackend(o),stage_dates:stageDatesPayload(o)
   });
  };
  var verifyNow=function(){
