@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-red-8 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-tabred-9 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-21-addr-fake-red-8';
+ var VER='2026-12-21-addr-fake-tabred-9';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  function verCheck(){
   /* Banda kuch likh raha ho to reload na karo, aglay chakkar
@@ -657,7 +657,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 .stickystock .sverdict.bad{color:#dc2626}
 .chkitem.auto{opacity:.92}
 .chkitem.auto input{accent-color:#16a34a}
-.chkwarn{margin-top:6px;font-size:13px;font-weight:700;color:#dc2626;line-height:1.45}.addrfakebox{border:2px solid #dc2626!important;background:#fef2f2!important}.kv.addrfakerow{background:#fee2e2;border-radius:8px;padding-left:8px;padding-right:8px}.kv.addrfakerow b,.kv.addrfakerow span{color:#b91c1c}
+.chkwarn{margin-top:6px;font-size:13px;font-weight:700;color:#dc2626;line-height:1.45}.chkitem.addrfake{color:#fff;border-color:#dc2626;background:#dc2626}.chkitem.addrfake input{accent-color:#fff}
 @media(max-width:700px){
  .stickystock{flex-basis:136px;padding:7px 8px}
  .stickystock .sline{font-size:11.5px}
@@ -2548,10 +2548,10 @@ function addressStateOf(o){
    auto tick, manual uncheck persistent. */
 var fakeAddrSessionOk={};
 function fakeAddrApproved(o){return !!fakeAddrSessionOk[o.id];}
-/* Fake address dono jagah RED (2026-12-21 user order):
-   checklist warning + ADDRESS box khud red (border, tint,
-   house text laal), PC + mobile aik hi render. Banda session
-   mein khud tick lagaye to red hat jata hai. */
+/* Fake address: ADDRESS box normal, sirf warning line laal;
+   upar checklist ka Address tab RED (2026-12-21 user order),
+   PC + mobile aik hi render. Banda session mein khud tick
+   lagaye to tab green ticked, warning hat jati hai. */
 function addrFakeRed(o){try{return addressStateOf(o).fake&&!fakeAddrApproved(o);}catch(e){return false;}}
 function checksForSync(o){
  var c=Object.assign({},o.checks||{});
@@ -2717,7 +2717,7 @@ function checklistHtml(o,i){
      banda haath se utaar bhi sakta hai, fake par khud tick
      bhi laga sakta hai. Koi tick locked nahi. */
   var showMark=(k==='address'||k==='stock');
-  return '<label class="chkitem'+(c[k]?' done':'')+'" title="'+esc(labels[k])+'"><input type="checkbox"'+(c[k]?' checked':'')
+  return '<label class="chkitem'+(c[k]?' done':'')+((k==='address'&&!c[k]&&addrFakeRed(o))?' addrfake':'')+'" title="'+esc(labels[k])+'"><input type="checkbox"'+(c[k]?' checked':'')
    +' onchange="toggleCheck('+i+',\''+k+'\',this.checked)"'
    +'><span>'+shorts[k]+(showMark?(c[k]?' \u2713':' \u2717'):'')+'</span></label>';
  }).join('');
@@ -2817,11 +2817,11 @@ function orderDetailInner(o,i){
          :'<div class="kv"><span>'+t('screenshot')+'</span><b>—</b></div>')
   +courierHtml
   +'</div>'
-  +'<div class="dbox'+(addrFakeRed(o)?' addrfakebox':'')+'"><h3>'+t('address')+'</h3>'
+  +'<div class="dbox"><h3>'+t('address')+'</h3>'
   +((function(){var ad=addressStateOf(o);autoChecks(o);
      return (ad.fake&&!fakeAddrApproved(o))
       ?'<div class="chkwarn">'+t('addrFake')+'</div>':'';})())
-  +'<div class="kv'+(addrFakeRed(o)?' addrfakerow':'')+'"><span>'+t('house')+'</span><b>'+esc(o.house)+'</b></div>'
+  +'<div class="kv"><span>'+t('house')+'</span><b>'+esc(o.house)+'</b></div>'
   +'<div class="kv"><span>'+t('area')+'</span><b>'+esc(o.area)+'</b></div>'
   +'<div class="kv"><span>'+t('city')+'</span><b>'+esc(o.city)+'</b></div>'
   +'<div class="kv"><span>'+t('landmark')+'</span><b>'+esc(lang==='ur'?o.landmarkUr:o.landmarkEn)+'</b></div>'
