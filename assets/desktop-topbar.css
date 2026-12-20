@@ -180,3 +180,47 @@
   .masthead .actions,body .mp-actions,.safa-topbar .tb-actions{gap:2px!important}
   .masthead .icon-button,body .mp-icon,.safa-topbar .tb-icon{width:32px!important;min-width:32px!important;height:32px!important}
 }
+
+/* PC header categories (user order 2026-12-20, Option 4 demo):
+   SIRF desktop 761px+ — mobile ke desktop mode mein bhi yehi aata hai
+   kyun ke wahan viewport chaura hota hai. Normal mobile (760px-)
+   bilkul pehle jaisa: categories/account icon chhupe, menu purana.
+   PC nav: Shop All + 4 categories. My Orders / Track / Returns
+   bande wale icon ke menu mein. */
+@media(max-width:760px){
+  .pc-cat,.pc-account-wrap{display:none!important}
+}
+@media(min-width:761px){
+  .masthead .nav a.pc-nav-hide,
+  body .mp-nav a.pc-nav-hide,
+  .safa-topbar .tb-nav a.pc-nav-hide{display:none!important}
+  /* Actions ab 4 icon (account+search+wishlist+bag) = 165px,
+     center point (48-165)/2 = 59px peeche. */
+  .masthead .nav,body .mp-nav,.safa-topbar .tb-nav{left:calc(50% - 59px)!important}
+  body.safa-final-page .mp-nav{left:calc(50% - 50.5px)!important}
+  .pc-account-wrap{position:relative;display:inline-flex}
+  .pc-account-menu{
+    position:absolute;top:calc(100% + 12px);right:0;z-index:80;
+    min-width:196px;padding:8px;background:#fff;
+    border:1px solid #e7d6cd;border-radius:10px;
+    box-shadow:0 14px 34px rgba(61,24,21,.14);
+    opacity:0;visibility:hidden;transform:translateY(-4px);
+    transition:opacity .16s ease,transform .16s ease,visibility .16s;
+  }
+  .pc-account-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+  .pc-account-wrap:hover .pc-account-menu,
+  .pc-account-wrap:focus-within .pc-account-menu{opacity:1;visibility:visible;transform:none}
+  .pc-account-menu a{
+    display:block;padding:10px 12px;border-radius:7px;
+    color:#3B0B14!important;text-decoration:none;
+    font:600 13px Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;
+  }
+  .pc-account-menu a:hover{background:#f6e9e2}
+}
+@media(min-width:761px) and (max-width:900px){
+  /* 4 icon 32px + gap = 134px actions, center (48-134)/2 = 43px peeche.
+     Nav ke 5 lambe naam chhoti window mein bhi icons se na takrayen. */
+  .masthead .nav,body .mp-nav,.safa-topbar .tb-nav{left:calc(50% - 43px)!important;gap:9px!important}
+  body.safa-final-page .mp-nav{left:calc(50% - 34.5px)!important}
+  .masthead .nav a,body .mp-nav a,.safa-topbar .tb-nav a{font-size:10.5px!important;letter-spacing:.03em!important}
+}
