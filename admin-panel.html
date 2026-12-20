@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-manual-4 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-manual-5 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-21-addr-fake-manual-4';
+ var VER='2026-12-21-addr-fake-manual-5';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  function verCheck(){
   /* Banda kuch likh raha ho to reload na karo, aglay chakkar
@@ -2517,6 +2517,19 @@ function addressStateOf(o){
    Payment/Customer manual, untouched. */
 function autoChecks(o){
  var st=stockStateOf(o),ad=addressStateOf(o),c=checksOf(o);
+ /* Manual flag version (2026-12-21 v5, user screen saboot):
+    #1291 par F5 ke baad bhi green tick, laal warning nahi.
+    Gibberish address fake-check fail karta hai, to tick sirf
+    saved addressManual:true se aa sakta tha — woh flag purana
+    hai (select-all/purana click), us par version/tareekh hai
+    hi nahi, is liye woh banda ka aaj ka faisla sabit nahi
+    karta. Fake address par bina-version manual flag purana
+    mana jayega: tick saaf, warning wapas. Aaj ke baad ki
+    manual tick addressManualV:5 ke saath save hogi, woh
+    kabhi nahi utregi. */
+ if(ad.fake&&c.addressManual===true&&!(+c.addressManualV>=5)){
+  delete c.addressManual;delete c.addressManualV;c.address=false;
+ }
  if(o.status==='New'){
   c.stock=(c.stockManual===undefined)?!!st.ok:!!c.stockManual;
   c.address=(c.addressManual===undefined)?!!ad.ok:!!c.addressManual;
@@ -2606,7 +2619,7 @@ function toggleCheck(i,k,v){
      utaarna bhi. Manual faisla persistent hai, auto-check
      foran dobara tick nahi lagayega/utaarega. */
   if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'','');
-  c[k+'Manual']=!!v;c[k]=!!v;
+  c[k+'Manual']=!!v;c[k+'ManualV']=5;c[k]=!!v;
   persistOrders();renderOrders();return;
  }
  if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'',k==='pay'?payCheckKind(o):'');
@@ -2620,7 +2633,7 @@ function toggleAllChecks(i,v){
    /* Select all bhi manual faisla hai: chaaron on/off,
       auto wale bhi, aur woh faisla persistent rehta hai. */
    if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'','');
-   c[k+'Manual']=!!v;c[k]=!!v;
+   c[k+'Manual']=!!v;c[k+'ManualV']=5;c[k]=!!v;
    return;
   }
   if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'',k==='pay'?payCheckKind(o):'');
@@ -2652,7 +2665,7 @@ function checklistHtml(o,i){
  if(!auto.stock.ok&&!c.stock)warns+='<div class="chkwarn">'+t('stockNotVerified')
   +(auto.stock.short?' \u00b7 '+t('stockShortBy').replace('{n}',auto.stock.short):'')
   +(auto.stock.unknown?' \u00b7 '+t('stockUnknown'):'')+'</div>';
- if(!auto.address.ok&&(auto.address.fake?c.addressManual!==true:!c.address))warns+='<div class="chkwarn">'
+ if(!auto.address.ok&&(auto.address.fake?!(c.addressManual===true&&+c.addressManualV>=5):!c.address))warns+='<div class="chkwarn">'
   +(auto.address.fake?t('addrFake')
     :t('addrMissing').replace('{x}',auto.address.missing.join(', ')))+'</div>';
  return '<div class="chkbox"><h3>'+t('checkTitle')+'</h3>'
@@ -2746,7 +2759,7 @@ function orderDetailInner(o,i){
   +'</div>'
   +'<div class="dbox"><h3>'+t('address')+'</h3>'
   +((function(){var ad=addressStateOf(o);autoChecks(o);
-     return (ad.fake&&checksOf(o).addressManual!==true)
+     return (ad.fake&&!(checksOf(o).addressManual===true&&+checksOf(o).addressManualV>=5))
       ?'<div class="chkwarn">'+t('addrFake')+'</div>':'';})())
   +'<div class="kv"><span>'+t('house')+'</span><b>'+esc(o.house)+'</b></div>'
   +'<div class="kv"><span>'+t('area')+'</span><b>'+esc(o.area)+'</b></div>'
