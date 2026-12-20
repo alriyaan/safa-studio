@@ -224,3 +224,17 @@
   body.safa-final-page .mp-nav{left:calc(50% - 34.5px)!important}
   .masthead .nav a,body .mp-nav a,.safa-topbar .tb-nav a{font-size:10.5px!important;letter-spacing:.03em!important}
 }
+
+/* Naam wala logo chaura hai (118px), actions 165px:
+   nav center point (118-165)/2 = 24px peeche. */
+@media(min-width:761px){
+  .masthead .brand,body .header-inner .safa-brand,.safa-topbar .safa-brand{width:84px!important;height:52px!important}
+  .masthead .nav,body .mp-nav,.safa-topbar .tb-nav{left:calc(50% - 41px)!important}
+  body.safa-final-page .mp-nav{left:calc(50% - 32.5px)!important}
+}
+@media(min-width:761px) and (max-width:900px){
+  .masthead .brand,body .header-inner .safa-brand,.safa-topbar .safa-brand{width:72px!important}
+  .masthead .brand img,body .header-inner .safa-brand img,.safa-topbar .safa-brand img{width:72px!important}
+  .masthead .nav,body .mp-nav,.safa-topbar .tb-nav{left:calc(50% - 31px)!important}
+  body.safa-final-page .mp-nav{left:calc(50% - 22.5px)!important}
+}

@@ -1,16 +1,19 @@
-/* Gol burgundy brand logo — sirf desktop width (PC + mobile browser desktop mode).
-   Normal mobile (761px se neeche) purana logo hi rahega. */
+/* Pehla Safa stylish naam wala logo — sirf desktop width
+   (PC + mobile browser desktop mode). Gol burgundy logo client ko
+   pasand nahi aya (user order 2026-12-20), is liye header aur footer
+   dono par naam wala wordmark. Normal mobile pehle jaisa hi hai,
+   wahan yehi wordmark pehle se lagta hai. */
 @media(min-width:761px){
-.brand-wordmark,.safa-brand img{content:url("safa-logo-hd.webp")!important;width:48px!important;height:48px!important;object-fit:contain!important;border-radius:50%!important}
+.brand-wordmark,.safa-brand img{content:url("safa-rose-wordmark.png")!important;width:84px!important;height:52px!important;object-fit:contain!important;border-radius:0!important}
 .brand small,.safa-brand small{display:none!important}
 .brand,.safa-brand{align-items:center!important}
 .footer-brand{display:flex!important;align-items:center!important;gap:12px!important}
-.footer-brand::before{content:"";width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:url("safa-logo-hd.webp") center/contain no-repeat}
+.footer-brand::before{content:"";width:104px;height:42px;flex:0 0 104px;background:url("safa-rose-wordmark.png") center/contain no-repeat}
 .footer>.wrap>span:first-child{display:inline-flex;align-items:center;gap:8px}
-.footer>.wrap>span:first-child::before{content:"";width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:url("safa-logo-hd.webp") center/contain no-repeat}
+.footer>.wrap>span:first-child::before{content:"";width:58px;height:24px;flex:0 0 58px;background:url("safa-rose-wordmark.png") center/contain no-repeat}
 .footer-top>div:first-child{text-align:left!important}
 .footer-brand{justify-content:flex-start!important}
-.footer-top>div:first-child>p{margin-left:68px!important;margin-right:0!important;max-width:186px!important;text-align:justify!important;hyphens:none!important}
+.footer-top>div:first-child>p{margin-left:0!important;margin-right:0!important;max-width:290px!important;text-align:left!important;hyphens:none!important}
 .footer-dash{font-size:0!important}
 .footer-dash::after{content:", ";font-size:13px}
 }
