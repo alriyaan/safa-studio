@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-20-pcaddr-auto-1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-manual-1 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-20-pcaddr-auto-1';
+ var VER='2026-12-21-addr-fake-manual-1';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -1380,7 +1380,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  pCardTotal:'Total products',pCardCats:'Categories',pCardVisible:'Site stock showing',pCardHidden:'Hidden',
  pCardSale:'On sale',pCardLow:'Low stock',pCardOut:'Out of stock',pCardAvg:'Average price',
  outOfStock:'Out of stock',lowStock:'Low stock',inStock:'In stock',showingSite:'Showing',hiddenSite:'Hidden',
- stockIn:'In stock',stockLow:'Low stock',stockOut:'Out of stock',stockNotEnough:'Not enough stock',stockCounts:'Ordered: {q} \u00b7 Stock: {n} available',stockNotFound:'Stock: not found \u00b7 Ordered: {q}',stickyStock:'STOCK',stockAvail:'{n} available',stockOrderQty:'order {q}',stockShortBy:'{n} short',stockUnknown:'Stock not known',stockVerified:'\u2713 Available',stockNotVerified:'\u2717 Not available',addrMissing:'Address incomplete: {x}',fName:'name',fPhone:'phone',fCity:'city',fArea:'area',fHouse:'home address',autoTick:'auto',
+ stockIn:'In stock',stockLow:'Low stock',stockOut:'Out of stock',stockNotEnough:'Not enough stock',stockCounts:'Ordered: {q} \u00b7 Stock: {n} available',stockNotFound:'Stock: not found \u00b7 Ordered: {q}',stickyStock:'STOCK',stockAvail:'{n} available',stockOrderQty:'order {q}',stockShortBy:'{n} short',stockUnknown:'Stock not known',stockVerified:'\u2713 Available',stockNotVerified:'\u2717 Not available',addrMissing:'Address incomplete: {x}',addrFake:'Address looks fake \u2014 please recheck',fName:'name',fPhone:'phone',fCity:'city',fArea:'area',fHouse:'home address',autoTick:'auto',
  countLine:'Showing {n} of {total} products',countCat:' — category: ',
  realPhoto:'Safa Studio',colour:'Colour: ',size:'Size: ',
  detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Regular price',salePrice:'Sale price',
@@ -1479,7 +1479,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  pCardTotal:'Kul products',pCardCats:'Categories',pCardVisible:'Site par show stock',pCardHidden:'Chhupe hue',
  pCardSale:'Sale walay',pCardLow:'Stock kam walay',pCardOut:'Khatam stock',pCardAvg:'Average price',
  outOfStock:'Khatam',lowStock:'Kam',inStock:'In stock',showingSite:'Dikh raha',hiddenSite:'Chhupa hai',
- stockIn:'Stock mein hai',stockLow:'Stock kam hai',stockOut:'Stock khatam hai',stockNotEnough:'Stock poora nahi hai',stockCounts:'Order: {q} \u00b7 Stock: {n} maujood',stockNotFound:'Stock: nahi mila \u00b7 Order: {q}',stickyStock:'STOCK',stockAvail:'{n} maujood',stockOrderQty:'order {q}',stockShortBy:'{n} kam',stockUnknown:'Stock maloom nahi',stockVerified:'\u2713 Available hai',stockNotVerified:'\u2717 Available nahi',addrMissing:'Address adhoora hai: {x}',fName:'naam',fPhone:'phone',fCity:'city',fArea:'area',fHouse:'ghar ka address',autoTick:'auto',
+ stockIn:'Stock mein hai',stockLow:'Stock kam hai',stockOut:'Stock khatam hai',stockNotEnough:'Stock poora nahi hai',stockCounts:'Order: {q} \u00b7 Stock: {n} maujood',stockNotFound:'Stock: nahi mila \u00b7 Order: {q}',stickyStock:'STOCK',stockAvail:'{n} maujood',stockOrderQty:'order {q}',stockShortBy:'{n} kam',stockUnknown:'Stock maloom nahi',stockVerified:'\u2713 Available hai',stockNotVerified:'\u2717 Available nahi',addrMissing:'Address adhoora hai: {x}',addrFake:'Address fake lag raha hai \u2014 recheck karein',fName:'naam',fPhone:'phone',fCity:'city',fArea:'area',fHouse:'ghar ka address',autoTick:'auto',
  countLine:'{total} mein se {n} products dikh rahe hain',countCat:' — category: ',
  realPhoto:'Safa Studio',colour:'Rang: ',size:'Size: ',
  detailH:'DETAIL',skuId:'SKU / ID',category:'Category',badge:'Badge',regularPrice:'Asal price',salePrice:'Sale price',
@@ -2382,28 +2382,51 @@ function stockStateOf(o){
  });
  return {rows:rows,ok:ok,short:short,unknown:unknown};
 }
-/* Address auto verify (2026-12-20 user rule, PC + mobile):
-   main cheez sirf HOME ADDRESS aur CITY hai. Dono bhare hon
-   aur asal data lagta ho to Address khud green tick. Naam,
-   phone, area Address tick nahi rokte — area aage-peeche ho
-   ya alag field mein na bhi ho, koi issue nahi, aur address
-   hamari area list/database mein na ho tab bhi tick lagega.
-   Sirf fake/placeholder type bhara data (ABCD, XYZ waghera)
-   tick nahi karega. Mobile par purana rule waisa hi:
-   Address hamesha auto green tick, order kabhi nahi rukta. */
+/* Address auto verify (2026-12-20 + 2026-12-21 user rules,
+   PC + mobile aik hi logic, layout dono ka apna):
+   main cheez sirf HOME ADDRESS aur CITY hai. Dono asal
+   address lagte hon to Address khud green tick. Naam, phone,
+   area Address tick nahi rokte — area aage-peeche ho ya alag
+   field mein na bhi ho, koi issue nahi, aur address hamari
+   area list/database mein na ho tab bhi tick lagega.
+   Sirf saaf fake/gibberish data (ABCD, XYZ, xvcc cb, keyboard
+   mash) auto tick NAHI karega: order pending rahega, laal
+   warning aayegi, lekin banda KHUD manual tick kar sakta hai
+   aur woh manual tick auto-check dobara nahi utaarega. */
 function addrFakeToken(w){
  if(/^(.)\1+$/.test(w))return true;
+ if(/^(.{2,3})\1+$/.test(w))return true;
  if(['abc','abcd','abcde','xyz','wxyz','asdf','asdfgh','qwerty','zxcv','zxcvbn',
      'test','testing','fake','dummy','sample','lorem','ipsum','xxx','xxxx','na','none',
      'null','undefined','unknown','address','home','city','area','street','road']
     .indexOf(w)!==-1)return true;
- /* lagatar harf wali sequence: abcd, bcde, xyz, stu waghera */
+ /* keyboard ki line par ungli pheri hui: qwert, asdfg, zxcvb */
+ if(w.length>=4){
+  var rows=['qwertyuiop','asdfghjkl','zxcvbnm'];
+  var rev=w.split('').reverse().join('');
+  for(var r=0;r<rows.length;r++)
+   if(rows[r].indexOf(w)!==-1||rows[r].indexOf(rev)!==-1)return true;
+ }
+ /* lagatar harf wali sequence: abcd, bcde, xyz, zyx waghera */
  if(w.length>=3&&/^[a-z]+$/.test(w)){
-  var seq=true;
-  for(var i=1;i<w.length;i++)if(w.charCodeAt(i)!==w.charCodeAt(i-1)+1){seq=false;break;}
-  if(seq)return true;
+  var up=true,down=true;
+  for(var i=1;i<w.length;i++){
+   if(w.charCodeAt(i)!==w.charCodeAt(i-1)+1)up=false;
+   if(w.charCodeAt(i)!==w.charCodeAt(i-1)-1)down=false;
+  }
+  if(up||down)return true;
  }
  return false;
+}
+/* Asal lafz: vowel ho, shuru ke 4 harfon mein vowel aaye,
+   lambi consonant line na ho, fake/keyboard-mash na ho.
+   xvcc, cb, bcdfg asal lafz nahi; Islam, Madina, gali hain. */
+function addrWordReal(w){
+ if(!w||w.length<3||!/^[a-z]+$/.test(w))return false;
+ if(addrFakeToken(w))return false;
+ if(!/[aeiou]/.test(w.slice(0,4)))return false;
+ if(/[^aeiou]{5,}/.test(w))return false;
+ return true;
 }
 function addrFieldReal(v,isCity){
  var txt=String(v||'').trim().toLowerCase();
@@ -2413,28 +2436,44 @@ function addrFieldReal(v,isCity){
  var joined=words.join('');
  if(/^(.)\1+$/.test(joined))return false;
  if(words.every(addrFakeToken))return false;
- /* ABCD/XYZ jaisi saaf placeholder kahin bhi ho aur koi
-    number na ho to fake; ghar number/gali wala asal address
-    kabhi fake nahi samjha jayega. */
+ /* ABCD/XYZ/asdf jaisi saaf placeholder kahin bhi ho to fake,
+    number saath ho tab bhi; banda manual tick kar sakta hai. */
  var strong=['abcd','abcde','xyz','wxyz','asdf','asdfgh','qwerty','zxcv','zxcvbn','fake','dummy'];
- if(!/\d/.test(txt)&&words.some(function(w){return strong.indexOf(w)!==-1;}))return false;
+ if(words.some(function(w){return strong.indexOf(w)!==-1;}))return false;
  if(isCity){
-  /* City sirf harf wali asal jagah: kam az kam 2 harf,
-     placeholder/sequence/repeat na ho. Database mein hona
-     lazmi nahi. */
+  /* City asal jagah ka naam: kam az kam aik asal lafz.
+     Database mein hona lazmi nahi. xvcc jaisi city fake. */
   var letters=txt.replace(/[^a-z]/g,'');
   if(letters.length<2)return false;
-  if(words.every(addrFakeToken))return false;
+  if(!words.some(addrWordReal))return false;
   return true;
  }
- /* Home address: kuch asal bhara ho. Chhota magar asal
-    (maslan "12-A", "House 1") bhi chalega; sirf aik harf
-    ya sirf placeholder nahi chalega. */
- if(joined.length<2)return false;
- return true;
+ /* Home address asal lagna chahiye: house/street/colony type
+    lafz, ya number ke saath asal lafz, ya bina number ke bhi
+    asal lafzon wala pata (Mohalla Islam Nagar, Main Bazaar
+    wali gali). Sirf gibberish (xvcc cb) kabhi pass nahi. */
+ var keyWords=['house','street','st','road','rd','block','blk','colony','mohalla',
+  'town','sector','sec','phase','ph','near','nr','chowk','bazaar','bazar','gali',
+  'plot','flat','chak','village','post','nagar','masjid','school','hospital',
+  'market','pull','bridge','canal','railway','station','thana','tehsil','district',
+  'dist','opp','opposite','main','model','garden','park','avenue','lane','floor',
+  'building','plaza','center','centre','university','college','airport','bus'];
+ var hasKey=words.some(function(w){return keyWords.indexOf(w)!==-1;});
+ var realWords=words.filter(function(w){
+  return addrWordReal(w)&&keyWords.indexOf(w)===-1;});
+ if(/\d/.test(txt)){
+  if(realWords.length||hasKey)return true;
+  /* sirf number / number+block harf: 12, 12-B asal ho sakta hai;
+     number ke saath sirf gibberish (xvcc 12) fake hai. */
+  if(words.every(function(w){return /^\d+$/.test(w)||w.length===1;}))return true;
+  return false;
+ }
+ if(hasKey&&realWords.length)return true;
+ if(realWords.length>=2)return true;
+ if(realWords.length===1&&words.length===1&&realWords[0].length>=5)return true;
+ return false;
 }
 function addressStateOf(o){
- if(typeof isMobilePanel==='function'&&isMobilePanel())return {ok:true,missing:[]};
  var missing=[];
  var house='';
  [o.house,(typeof o.address==='string'?o.address:''),
@@ -2443,15 +2482,23 @@ function addressStateOf(o){
   o.shipping&&(o.shipping.address_1||o.shipping.address),
   o.billing_address_1,o.shipping_address_1].forEach(function(v){
   if(!house&&typeof v==='string'&&v.trim())house=v.trim();});
- if(!addrFieldReal(house,false))missing.push(t('fHouse'));
- if(!addrFieldReal(o.city,true))missing.push(t('fCity'));
- return {ok:missing.length===0,missing:missing};
+ var houseReal=addrFieldReal(house,false);
+ var cityReal=addrFieldReal(o.city,true);
+ if(!houseReal)missing.push(t('fHouse'));
+ if(!cityReal)missing.push(t('fCity'));
+ /* fake = bhara hua hai magar asal address nahi lagta;
+    khaali hona alag baat hai, us par incomplete warning. */
+ var fake=!!((house&&!houseReal)||(String(o.city||'').trim()&&!cityReal));
+ return {ok:missing.length===0,missing:missing,fake:fake};
 }
-/* Sirf Stock aur Address auto hain. Payment aur Customer
-   manual hain, ye function un ko kabhi haath nahi lagata. */
+/* Stock auto hai. Address asal ho to auto tick; fake ho to
+   auto tick OFF, lekin banda manual tick kare to
+   checks.addressManual save rehta hai aur ye function usay
+   kabhi nahi utaarta. Payment/Customer manual, untouched. */
 function autoChecks(o){
  var st=stockStateOf(o),ad=addressStateOf(o);
- if(o.status==='New'){var c=checksOf(o);c.stock=!!st.ok;c.address=!!ad.ok;}
+ if(o.status==='New'){var c=checksOf(o);c.stock=!!st.ok;
+  c.address=!!ad.ok||!!c.addressManual;}
  return {stock:st,address:ad};
 }
 /* Mobile stock box click: list upar khule/band ho, bahar click
@@ -2524,7 +2571,16 @@ function payNeedsCheck(o){return !!o.payCheck&&!payIsClear(o);}
 function checksLeft(o){autoChecks(o);var c=checksOf(o);return CHECK_KEYS.filter(function(k){return !c[k];}).length;}
 function toggleCheck(i,k,v){
  var o=orders[i],c=checksOf(o);
- if(k==='stock'||k==='address'){autoChecks(o);persistOrders();renderOrders();return;}
+ if(k==='stock'){autoChecks(o);persistOrders();renderOrders();return;}
+ if(k==='address'){
+  /* Asal address auto tick hai, haath se band nahi hota.
+     Fake address par banda khud tick lagaye/utaye, manual
+     tick persistent hai, auto-check usay nahi utaarega. */
+  if(addressStateOf(o).ok){autoChecks(o);persistOrders();renderOrders();return;}
+  if(!!c.address!==!!v)addHist(o,v?'check':'uncheck',k,'','');
+  c.addressManual=!!v;c.address=!!v;
+  persistOrders();renderOrders();return;
+ }
  if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'',k==='pay'?payCheckKind(o):'');
  c[k]=!!v;if(k==='pay')o.payCheck=v?false:!!o.shot;
  persistOrders();renderOrders();
@@ -2532,7 +2588,14 @@ function toggleCheck(i,k,v){
 function toggleAllChecks(i,v){
  var o=orders[i],c=checksOf(o);
  CHECK_KEYS.forEach(function(k){
-  if(k==='stock'||k==='address')return;
+  if(k==='stock')return;
+  if(k==='address'){
+   if(!addressStateOf(o).ok){
+    if(!!c.address!==!!v)addHist(o,v?'check':'uncheck',k,'','');
+    c.addressManual=!!v;c.address=!!v;
+   }
+   return;
+  }
   if(!!c[k]!==!!v)addHist(o,v?'check':'uncheck',k,'',k==='pay'?payCheckKind(o):'');
   c[k]=!!v;
  });
@@ -2550,20 +2613,22 @@ function checklistHtml(o,i){
  var shorts={pay:payShort,stock:t('chkShortStock'),address:t('chkShortAddress'),confirm:t('chkShortConfirm')};
  var left=checksLeft(o);
  var items=CHECK_KEYS.map(function(k){
-  /* Address PC + mobile dono par auto (2026-12-20 rule);
-     Stock auto sirf mobile, PC par purana pattern. */
-  var isAuto=(k==='address')
+  /* Address asal ho to PC + mobile dono par auto tick band
+     checkbox; fake ho to checkbox khula hai, banda manual
+     tick kar sakta hai. Stock auto sirf mobile. */
+  var isAuto=(k==='address'&&auto.address.ok)
    ||(k==='stock'&&typeof isMobilePanel==='function'&&isMobilePanel());
   return '<label class="chkitem'+(c[k]?' done':'')+(isAuto?' auto':'')+'" title="'+esc(labels[k])+'"><input type="checkbox"'+(c[k]?' checked':'')
    +(isAuto?' disabled':' onchange="toggleCheck('+i+',\''+k+'\',this.checked)"')
-   +'><span>'+shorts[k]+(isAuto?(c[k]?' \u2713':' \u2717'):'')+'</span></label>';
+   +'><span>'+shorts[k]+((isAuto||k==='address')?(c[k]?' \u2713':' \u2717'):'')+'</span></label>';
  }).join('');
  var warns='';
  if(!auto.stock.ok)warns+='<div class="chkwarn">'+t('stockNotVerified')
   +(auto.stock.short?' \u00b7 '+t('stockShortBy').replace('{n}',auto.stock.short):'')
   +(auto.stock.unknown?' \u00b7 '+t('stockUnknown'):'')+'</div>';
- if(!auto.address.ok)warns+='<div class="chkwarn">'
-  +t('addrMissing').replace('{x}',auto.address.missing.join(', '))+'</div>';
+ if(!auto.address.ok&&!c.address)warns+='<div class="chkwarn">'
+  +(auto.address.fake?t('addrFake')
+    :t('addrMissing').replace('{x}',auto.address.missing.join(', ')))+'</div>';
  return '<div class="chkbox"><h3>'+t('checkTitle')+'</h3>'
   +'<div class="chkline">'
   +'<label class="chkitem selectall'+(left?'':' done')+'"><input type="checkbox"'+(left?'':' checked')
