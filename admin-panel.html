@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-manual-1 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-manual-2 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-21-addr-fake-manual-1';
+ var VER='2026-12-21-addr-fake-manual-2';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  try{
   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
@@ -2469,6 +2469,8 @@ function addrFieldReal(v,isCity){
   return false;
  }
  if(hasKey&&realWords.length)return true;
+ /* Block A / Sector G jaisa chhota asal pata bhi pass */
+ if(hasKey&&words.some(function(w){return w.length===1;}))return true;
  if(realWords.length>=2)return true;
  if(realWords.length===1&&words.length===1&&realWords[0].length>=5)return true;
  return false;
