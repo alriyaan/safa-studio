@@ -1,22 +1,36 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-manual-3 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-manual-4 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-21-addr-fake-manual-3';
+ var VER='2026-12-21-addr-fake-manual-4';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
- try{
-  fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store'})
-  .then(function(r){return r.text();})
-  .then(function(txt){
-   var m=txt.match(/panel-ver:([a-z0-9-]+)/);
-   if(!m||m[1]===VER)return;
-   if(sessionStorage.getItem('safa-panel-fresh')===m[1])return;
-   sessionStorage.setItem('safa-panel-fresh',m[1]);
-   location.replace(location.pathname+'?fresh='+m[1]);
-  }).catch(function(){});
- }catch(e){}
+ function verCheck(){
+  /* Banda kuch likh raha ho to reload na karo, aglay chakkar
+     mein phir check ho jayega; likha hua zaya nahi hoga. */
+  var ae=document.activeElement;
+  if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='checkbox')return;
+  try{
+   fetch(location.pathname+'?vercheck='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-2047'}})
+   .then(function(r){return r.text();})
+   .then(function(txt){
+    var m=txt.match(/panel-ver:([a-z0-9-]+)/);
+    if(!m||m[1]===VER)return;
+    if(sessionStorage.getItem('safa-panel-fresh')===m[1])return;
+    sessionStorage.setItem('safa-panel-fresh',m[1]);
+    location.replace(location.pathname+'?fresh='+m[1]);
+   }).catch(function(){});
+  }catch(e){}
+ }
+ verCheck();
+ /* Khula tab bhi nayi copy khud le le (2026-12-21: fix live
+    honay ke baad bhi khulay tab mein purani copy chalti rahi
+    aur fake address par purana green tick dikhta raha).
+    Har 60 second check, tab par wapas aane par bhi. */
+ setInterval(verCheck,60000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck();});
+ window.addEventListener('focus',verCheck);
 })();
 /* Session maujood ho to login page ki jhalak kabhi na aaye, aur
    pehli paint seed data render honay ke baad ho, khaali nahi. */
@@ -2502,10 +2516,19 @@ function addressStateOf(o){
    auto unchecked rehta hai jab tak banda khud tick na kare.
    Payment/Customer manual, untouched. */
 function autoChecks(o){
- var st=stockStateOf(o),ad=addressStateOf(o);
- if(o.status==='New'){var c=checksOf(o);
+ var st=stockStateOf(o),ad=addressStateOf(o),c=checksOf(o);
+ if(o.status==='New'){
   c.stock=(c.stockManual===undefined)?!!st.ok:!!c.stockManual;
-  c.address=(c.addressManual===undefined)?!!ad.ok:!!c.addressManual;}
+  c.address=(c.addressManual===undefined)?!!ad.ok:!!c.addressManual;
+ }else if(ad.fake&&c.addressManual===undefined){
+  /* Migration (2026-12-21): fake-address rule se PEHLE lagi
+     hui purani auto tick (saved checks mein address:true,
+     addressManual hai hi nahi — banda ne khud kabhi tick
+     nahi ki thi, woh locked auto thi) saaf kar do, status
+     jo bhi ho. Genuine manual tick (addressManual:true)
+     kabhi nahi utregi. Status ko haath nahi lagta. */
+  c.address=false;
+ }
  return {stock:st,address:ad};
 }
 /* Mobile stock box click: list upar khule/band ho, bahar click
@@ -2629,7 +2652,7 @@ function checklistHtml(o,i){
  if(!auto.stock.ok&&!c.stock)warns+='<div class="chkwarn">'+t('stockNotVerified')
   +(auto.stock.short?' \u00b7 '+t('stockShortBy').replace('{n}',auto.stock.short):'')
   +(auto.stock.unknown?' \u00b7 '+t('stockUnknown'):'')+'</div>';
- if(!auto.address.ok&&!c.address)warns+='<div class="chkwarn">'
+ if(!auto.address.ok&&(auto.address.fake?c.addressManual!==true:!c.address))warns+='<div class="chkwarn">'
   +(auto.address.fake?t('addrFake')
     :t('addrMissing').replace('{x}',auto.address.missing.join(', ')))+'</div>';
  return '<div class="chkbox"><h3>'+t('checkTitle')+'</h3>'
@@ -2722,6 +2745,9 @@ function orderDetailInner(o,i){
   +courierHtml
   +'</div>'
   +'<div class="dbox"><h3>'+t('address')+'</h3>'
+  +((function(){var ad=addressStateOf(o);autoChecks(o);
+     return (ad.fake&&checksOf(o).addressManual!==true)
+      ?'<div class="chkwarn">'+t('addrFake')+'</div>':'';})())
   +'<div class="kv"><span>'+t('house')+'</span><b>'+esc(o.house)+'</b></div>'
   +'<div class="kv"><span>'+t('area')+'</span><b>'+esc(o.area)+'</b></div>'
   +'<div class="kv"><span>'+t('city')+'</span><b>'+esc(o.city)+'</b></div>'
