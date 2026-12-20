@@ -1441,11 +1441,9 @@ img,video,svg{max-width:100%}
  .qv-title-price strong{display:block}
 }
 
-/* Shop by category section PC par hata diya (user order 2026-12-20):
-   categories ab header mein hain. Mobile par section waisa hi hai.
-   Hero ka Browse categories link bhi PC par chhupa, warna woh
-   chhupe hue section ki taraf le jata. */
-@media(min-width:761px){
-  .home-categories{display:none!important}
-  .home-secondary-link{display:none!important}
-}
+/* Shop by category section PC aur mobile dono se hata diya
+   (user order 2026-12-20): categories ab header/menu mein hain.
+   Hero ka Browse categories link bhi chhupa, warna woh chhupe
+   hue section ki taraf le jata. */
+.home-categories{display:none!important}
+.home-secondary-link{display:none!important}

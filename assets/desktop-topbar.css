@@ -188,7 +188,12 @@
    PC nav: Shop All + 4 categories. My Orders / Track / Returns
    bande wale icon ke menu mein. */
 @media(max-width:760px){
-  .pc-cat,.pc-account-wrap{display:none!important}
+  /* Mobile menu bhi PC wali category setting (user order 2026-12-20):
+     Shop All, Clothing, Shoes, Handbags, Jewellery, phir My Orders,
+     Track Order, Returns. New Arrivals / Categories link chhupe.
+     Account icon mobile par nahi, woh PC/desktop mode ka hai. */
+  .pc-account-wrap{display:none!important}
+  .masthead .nav a.mob-hide,body .mp-nav a.mob-hide,.safa-topbar .tb-nav a.mob-hide{display:none!important}
 }
 @media(min-width:761px){
   .masthead .nav a.pc-nav-hide,
