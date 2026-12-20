@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-session-6 --><title>Safa Studio Admin Panel</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- panel-ver:2026-12-21-addr-fake-composite-7 --><title>Safa Studio Admin Panel</title><script>
 /* Taaza copy khud laao: browser purani cached copy pakar le to user ko
    Ctrl+F5 na karna pare. Har panel change par upar wali panel-ver badlo.
    Server par nayi ver mile aur ye copy purani ho to ek dafa fresh URL
    par reload, sessionStorage guard loop rokta hai. */
 (function(){
- var VER='2026-12-21-addr-fake-session-6';
+ var VER='2026-12-21-addr-fake-composite-7';
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  function verCheck(){
   /* Banda kuch likh raha ho to reload na karo, aglay chakkar
@@ -1368,7 +1368,7 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  chkPayCod:'COD confirmed (cash on delivery)',
  chkPayAdv:'Advance checked (screenshot and amount match)',
  chkStock:'Stock available (item, colour, size)',
- chkAddress:'Address is full (name, phone, city, area, house)',
+ chkAddress:'Address is full (home address, city)',
  chkConfirm:'Customer confirmed (call / WhatsApp)',
  chkTotal:'Total amount correct (items, discount, delivery)',
  chkLeft:'{n} check(s) left — tick all, then Processing will open',
@@ -1467,7 +1467,7 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  chkPayCod:'COD confirm hai (cash delivery par milega)',
  chkPayAdv:'Bayana check ho gaya (screenshot aur rakam mil gayi)',
  chkStock:'Stock maujood hai (item, rang, size)',
- chkAddress:'Address poora hai (naam, phone, sheher, area, ghar)',
+ chkAddress:'Address poora hai (ghar ka address, sheher)',
  chkConfirm:'Customer ne confirm kar diya (call / WhatsApp)',
  chkTotal:'Total rakam sahi hai (items, discount, delivery)',
  chkLeft:'{n} tick baqi hain — sab tick karo, phir Processing khulega',
@@ -2438,8 +2438,8 @@ function addrFakeToken(w){
 function addrWordReal(w){
  if(!w||w.length<3||!/^[a-z]+$/.test(w))return false;
  if(addrFakeToken(w))return false;
- if(!/[aeiou]/.test(w.slice(0,4)))return false;
- if(/[^aeiou]{5,}/.test(w))return false;
+ if(!/[aeiouy]/.test(w.slice(0,4)))return false;
+ if(/[^aeiouy]{5,}/.test(w))return false;
  return true;
 }
 function addrFieldReal(v,isCity){
@@ -2475,6 +2475,14 @@ function addrFieldReal(v,isCity){
  var hasKey=words.some(function(w){return keyWords.indexOf(w)!==-1;});
  var realWords=words.filter(function(w){
   return addrWordReal(w)&&keyWords.indexOf(w)===-1;});
+ /* Pehla lafz hi gibberish ho to baad ke asal lafz (area/city
+    suffix jo house ke saath jud gaya ho, masalan
+    "xcvxcv Other - Aabsara") usay asal address nahi banate.
+    Asal pata number, keyword (House/Block/Near) ya asal
+    lafz se shuru hota hai. */
+ var firstW=words[0];
+ if(firstW&&/^[a-z]{3,}$/.test(firstW)&&keyWords.indexOf(firstW)===-1
+    &&!addrWordReal(firstW))return false;
  if(/\d/.test(txt)){
   if(realWords.length||hasKey)return true;
   /* sirf number / number+block harf: 12, 12-B asal ho sakta hai;
@@ -2498,7 +2506,18 @@ function addressStateOf(o){
   o.shipping&&(o.shipping.address_1||o.shipping.address),
   o.billing_address_1,o.shipping_address_1].forEach(function(v){
   if(!house&&typeof v==='string'&&v.trim())house=v.trim();});
- var houseReal=addrFieldReal(house,false);
+ /* House ke saath area/city suffix jud kar aata hai
+    ("xcvxcv Other - Aabsara", "... - Faisalabad"): fake-check
+    sirf buyer ka likha raw home address judge kare, suffix
+    ke asal lafz gibberish ko pass na karayen. */
+ var rawHouse=house.replace(/\s+Other\s*-\s*.+$/i,'')
+  .replace(/[\s,\-]+Other\s*$/i,'');
+ [o.area,o.city].forEach(function(sfx){
+  sfx=String(sfx||'').trim();if(!sfx)return;
+  var esc=sfx.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  rawHouse=rawHouse.replace(new RegExp('[\\s,\\-]+'+esc+'\\s*$','i'),'');});
+ rawHouse=rawHouse.trim();
+ var houseReal=addrFieldReal(rawHouse,false);
  var cityReal=addrFieldReal(o.city,true);
  if(!houseReal)missing.push(t('fHouse'));
  if(!cityReal)missing.push(t('fCity'));
