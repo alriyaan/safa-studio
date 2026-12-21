@@ -102,3 +102,25 @@
   body.reference-checkout .bottom-bar .bottom-inner{height:51px!important;min-height:51px!important}
   body.reference-checkout #bottomSubtotal{font-size:18px!important}
 }
+
+/* Payment wallet logos centre + JazzCash logo upar walay box jitna
+   (2026-12-21 user order, sirf PC min-width:761px, mobile nahi chhera):
+   teenon wallet boxes (JazzCash/Easypaisa/U Paisa) left par thay,
+   card centre se 114px left; ab group bilkul centre mein.
+   JazzCash logo apnay box ke andar chota tha; ab logo poora box
+   bharta hai, upar walay Mobile Wallets box (56x44) ke barabar. */
+@media(min-width:761px){
+  body.reference-checkout #paymentCard .wallet-squares{
+    justify-content:center!important;justify-items:center!important;
+    padding-left:12px!important;padding-right:12px!important;
+  }
+  body.reference-checkout #paymentCard .wallet-choice[data-wallet="jazzcash"]>span{
+    padding:0!important;overflow:hidden!important;
+  }
+  body.reference-checkout #paymentCard .wallet-choice[data-wallet="jazzcash"] img{
+    width:100%!important;height:100%!important;
+    max-width:100%!important;max-height:100%!important;
+    object-fit:contain!important;object-position:center!important;
+    transform:scale(1.45)!important;margin:0!important;display:block!important;
+  }
+}
