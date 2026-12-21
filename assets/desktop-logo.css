@@ -26,3 +26,20 @@ body .masthead .brand img,body .header-inner .safa-brand img,body .safa-topbar .
 .footer-brand{justify-content:flex-start!important}
 .footer-brand::before{width:138px;height:93px;flex-basis:138px}
 }
+
+/* Header alignment fix (user 2026-12-22): logo header ki line se
+   neeche nikal raha tha kyunke band 56px aur logo 72px tha.
+   Band 86px PC / 80px mobile, logo poora andar, menu/icons center. */
+@media(min-width:761px){
+html>body header.masthead.masthead,html>body header.safa-topbar.safa-topbar,html>body header:not(.masthead):not(.legacy-topbar){height:86px!important;min-height:86px!important}
+html>body .masthead.masthead .head-inner,html>body .header-inner.header-inner,html>body .safa-topbar.safa-topbar .tb-inner{height:86px!important;align-items:center!important}
+body .masthead .brand,body .header-inner .safa-brand,body .safa-topbar .safa-brand{align-self:center!important;display:flex!important;align-items:center!important;overflow:visible!important}
+body .masthead .nav,body .mp-nav,body .safa-topbar .tb-nav{top:50%!important;transform:translate(-50%,-50%)!important}
+body .masthead .actions,body .mp-actions,body .safa-topbar .tb-actions{align-self:center!important}
+}
+@media(max-width:760px){
+body .masthead .head-inner{height:80px!important;align-items:center!important}
+body .safa-mtop{height:80px!important}
+body .safa-mtop .brand img{width:94px!important;height:64px!important}
+body .brand,.safa-brand{align-self:center!important}
+}
