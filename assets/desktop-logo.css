@@ -6,9 +6,9 @@
 .brand small,.safa-brand small,.story-logo small{display:none!important}
 .brand,.safa-brand{align-items:center!important}
 .footer-brand{display:flex!important;align-items:center!important;font-size:0!important;letter-spacing:0!important}
-.footer-brand::before{content:"";width:158px;height:107px;flex:0 0 158px;border-radius:12px;background:#FAF3EA url("safa-rose-wordmark.png") center/94% auto no-repeat}
+.footer-brand::before{content:"";width:158px;height:107px;flex:0 0 158px;border-radius:12px;background:#FAF3EA url("safa-studio-logo-footer.png?v=446") center/94% auto no-repeat}
 .footer>.wrap>span:first-child{display:inline-flex;align-items:center;gap:8px}
-.footer>.wrap>span:first-child::before{content:"";width:92px;height:62px;flex:0 0 92px;border-radius:9px;background:#FAF3EA url("safa-rose-wordmark.png") center/94% auto no-repeat}
+.footer>.wrap>span:first-child::before{content:"";width:92px;height:62px;flex:0 0 92px;border-radius:9px;background:#FAF3EA url("safa-studio-logo-footer.png?v=446") center/94% auto no-repeat}
 .story-logo img{width:min(340px,80%)!important;height:auto!important;object-fit:contain!important}
 @media(min-width:761px){
 .brand-wordmark,.safa-brand img{content:url("safa-studio-logo-header.png?v=441")!important;width:106px!important;height:72px!important;object-fit:contain!important;border-radius:0!important}
