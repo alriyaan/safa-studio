@@ -17,7 +17,7 @@ body>header,.masthead{display:none!important}
 }`;document.head.appendChild(css);
 let cart=0,wish=0;try{const c=JSON.parse(localStorage.getItem('safa-studio-cart-v3')||'[]');cart=Array.isArray(c)?c.reduce((s,x)=>s+(Number(x.q||x.qty||1)||1),0):Object.values(c||{}).reduce((s,q)=>s+(Number(q)||0),0)}catch{}try{const w=JSON.parse(localStorage.getItem('safa-studio-wishlist-v1')||'[]');wish=Array.isArray(w)?w.length:0}catch{}
 const bar=document.createElement('div');bar.className='safa-mtop';
-bar.innerHTML=`<a class="brand" href="${P}index.html" aria-label="Safa Studio home"><img src="${P}assets/safa-rose-wordmark.png" alt="Safa"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
+bar.innerHTML=`<a class="brand" href="${P}index.html" aria-label="Safa Studio home"><img src="${P}assets/safa-studio-logo-header.png?v=441" alt="Safa"><small>STUDIO · BEAUTY &amp; LIFESTYLE</small></a>
 <a class="ic" href="${P}index.html#shop" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg></a>
 <a class="ic${wish?' wish-on':''}" href="${P}index.html" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
 <a class="ic" href="${P}bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="cnt">${cart}</span></a>
