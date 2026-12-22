@@ -240,10 +240,66 @@
       }).join('');
     }
   }
+  // Filter colour/size ka asal source admin/backend hai, static list nahi:
+  // panel mein jo colour/size save hai sirf wohi filter mein aayega; naya
+  // add ho to khud aa jayega, hata diya jaye to filter se bhi gayab.
+  // WooCommerce product par Colour/Size attribute ho to woh panel par
+  // tarjeeh rakhta hai. Panel data na ho to hi static seed fallback hai.
+  let panelProductsById = {}, panelColourOverrides = {}, backendAttributesById = {};
+  function refreshPanelAttributes() {
+    panelProductsById = {}; panelColourOverrides = {};
+    const stored = load('safa-admin-panel-products-v2', null) || load('safa-admin-panel-products-v1', null);
+    if (Array.isArray(stored)) stored.forEach(item => { if (item && item.id) panelProductsById[String(item.id)] = item; });
+    const overrides = load('safa-product-colours-v1', null);
+    if (overrides && typeof overrides === 'object' && !Array.isArray(overrides)) panelColourOverrides = overrides;
+  }
+  refreshPanelAttributes();
+  function cleanAttributeValues(raw) {
+    if (Array.isArray(raw)) return [...new Set(raw.map(value => String(value).trim()).filter(Boolean))];
+    return typeof raw === 'string' ? [...new Set(raw.split(',').map(value => value.trim()).filter(Boolean))] : [];
+  }
   function attributeValues(product, key) {
-    const raw = product[key] ?? product[`${key}s`];
-    if (Array.isArray(raw)) return raw.map(value => String(value).trim()).filter(Boolean);
-    return typeof raw === 'string' ? raw.split(',').map(value => value.trim()).filter(Boolean) : [];
+    if (key === 'color' || key === 'size') {
+      const backend = backendAttributesById[String(product.id)];
+      if (backend && Array.isArray(backend[key])) return cleanAttributeValues(backend[key]);
+      if (key === 'color' && Array.isArray(panelColourOverrides[product.id])) return cleanAttributeValues(panelColourOverrides[product.id]);
+      const panelProduct = panelProductsById[String(product.id)];
+      const panelRaw = panelProduct ? (key === 'color' ? panelProduct.colors : panelProduct.sizes) : undefined;
+      if (Array.isArray(panelRaw)) return cleanAttributeValues(panelRaw);
+    }
+    return cleanAttributeValues(product[key] ?? product[`${key}s`]);
+  }
+  function syncQuickAttributeOptions() {
+    for (const key of ['Color','Size']) { const source=$(`#${key.toLowerCase()}Options`), target=$(`#quick${key}Options`); if (target && source) target.innerHTML=source.innerHTML || '<p>No options available.</p>'; }
+  }
+  function refreshAttributeFilters() {
+    refreshPanelAttributes();
+    const scope = pageCategory === 'all' ? allProducts : allProducts.filter(product => product.category === pageCategory);
+    for (const key of ['color', 'size']) {
+      const available = new Set(scope.flatMap(product => attributeValues(product, key)));
+      selectedAttributes[key] = new Set([...selectedAttributes[key]].filter(value => available.has(value)));
+    }
+    initFilters(); syncQuickAttributeOptions(); renderProducts();
+  }
+  function loadBackendAttributes() {
+    const api = String(storeConfig.wooStoreApiBase || '').replace(/\/+$/, '');
+    if (!api || typeof fetch !== 'function') return;
+    fetch(api + '/products?per_page=100').then(response => response.ok ? response.json() : []).then(list => {
+      const next = {};
+      (Array.isArray(list) ? list : []).forEach(item => {
+        const sku = String(item?.sku || '').trim().toLowerCase();
+        if (!sku || !Array.isArray(item.attributes) || !item.attributes.length) return;
+        const found = {};
+        item.attributes.forEach(attribute => {
+          const name = String(attribute?.name || attribute?.taxonomy || '').toLowerCase();
+          const terms = (Array.isArray(attribute?.terms) ? attribute.terms : []).map(term => term?.name || term).filter(Boolean);
+          if (/colou?r/.test(name)) found.color = terms;
+          if (/size/.test(name)) found.size = terms;
+        });
+        if (Array.isArray(found.color) || Array.isArray(found.size)) next[sku] = found;
+      });
+      if (Object.keys(next).length) { backendAttributesById = next; refreshAttributeFilters(); }
+    }).catch(() => {});
   }
   function setFilterPanel(open) {
     const panel = $('#filterPanel'), toggle = $('#filterToggle');
@@ -945,7 +1001,11 @@
   mobileLayout.addEventListener('change', () => { columns = mobileLayout.matches ? 2 : 6; perPage = (!mobileLayout.matches && pageCategory === 'all') ? 60 : 24; currentPage = 1; renderProducts(); });
   initHeroCarousel();
   initFilters();
-  for (const key of ['Color','Size']) { const source=$(`#${key.toLowerCase()}Options`), target=$(`#quick${key}Options`); if (target && source) target.innerHTML=source.innerHTML || '<p>No options available.</p>'; }
+  syncQuickAttributeOptions();
+  loadBackendAttributes();
+  addEventListener('storage', event => {
+    if (['safa-admin-panel-products-v2','safa-admin-panel-products-v1','safa-product-colours-v1'].includes(event.key)) refreshAttributeFilters();
+  });
   function initCategoryAutoScroll() {
     const grid = $('.home-category-grid');
     if (!grid) return;
