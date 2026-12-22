@@ -1477,32 +1477,32 @@ img,video,svg{max-width:100%}
 
 /* Home hero Option 2 center grand (user order 2026-12-23):
    headline center bara, neeche center hero tasveer.
-   Option 1 user screen par pehle jaisa laga, is liye Option 2.
+   First view pura fit: ordinary laptop 1366x768 aur 100% width
+   par headline, tasveer, caption aur 4 dots lines sab pehle
+   view mein — bag cut nahi, lines gayab nahi.
    Rollback previous update commit 8056124. */
-.home-hero{background:#FAF7F4;padding:58px 0 46px;min-height:0}
-.home-hero-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
+.home-hero{--hero-img:clamp(270px,38vh,430px);background:#FAF7F4;padding:22px 0 18px;min-height:0}
+.home-hero-inner{display:flex;flex-direction:column;align-items:center;gap:2px}
 .home-hero-copy{height:auto;min-height:0;align-items:center;text-align:center;justify-content:flex-start}
-.home-hero-copy h1{font-size:clamp(64px,6vw,86px)!important;line-height:1.05!important;max-width:900px;margin:0 0 18px;text-align:center}
-.home-hero-copy p{font-size:17px!important;line-height:1.65!important;max-width:760px;margin:0 auto 26px;text-align:center}
+.home-hero-copy h1{font-size:clamp(48px,min(5vw,9vh),76px)!important;line-height:1.02!important;max-width:900px;margin:0 0 10px;text-align:center}
+.home-hero-copy p{font-size:15px!important;line-height:1.5!important;max-width:760px;margin:0 auto 16px;text-align:center}
 .home-hero-actions{justify-content:center}
-.home-hero-actions .primary-button{min-height:54px;padding:0 32px;border-radius:2px;font-size:12px}
+.home-hero-actions .primary-button{min-height:48px;padding:0 30px;border-radius:2px;font-size:12px}
 .home-secondary-link{display:none}
-.home-hero-feature{width:min(760px,100%)}
-.home-hero-image{height:560px}
-.home-hero-image #heroProductImage{height:470px;padding:0}
-.hero-product-caption{top:470px;min-height:64px;padding:10px 16px;justify-content:center;text-align:center}
+.home-hero-feature{width:min(700px,100%)}
+.home-hero-image{height:calc(var(--hero-img) + 52px)}
+.home-hero-image #heroProductImage{height:var(--hero-img);padding:0}
+.hero-product-caption{top:var(--hero-img);height:52px;min-height:0;padding:6px 16px;justify-content:center;text-align:center}
 .hero-product-category,.hero-product-price,.hero-product-cta{display:none!important}
-.hero-product-caption strong{font-size:17px}
-.hero-carousel-controls{padding-top:10px}
+.hero-product-caption strong{font-size:16px}
+.hero-carousel-controls{min-height:30px;padding-top:6px}
+.hero-dot{height:20px}
 @media(max-width:760px){
- .home-hero{padding:38px 0 34px}
+ .home-hero{--hero-img:clamp(230px,36vh,320px);padding:20px 0 16px}
  .home-hero-copy{align-items:center;text-align:center}
- .home-hero-copy h1{font-size:46px!important;line-height:1.08!important;margin:0 0 14px}
- .home-hero-copy p{font-size:15px!important;margin-bottom:22px}
+ .home-hero-copy h1{font-size:42px!important;line-height:1.05!important;margin:0 0 10px}
+ .home-hero-copy p{font-size:14px!important;margin-bottom:14px}
  .home-hero-actions{justify-content:center}
- .home-hero-actions .primary-button{min-height:50px;padding:0 24px}
+ .home-hero-actions .primary-button{min-height:46px;padding:0 24px}
  .home-hero-feature{width:100%}
- .home-hero-image{height:470px}
- .home-hero-image #heroProductImage{height:395px;padding:0}
- .hero-product-caption{top:395px;min-height:60px}
 }
