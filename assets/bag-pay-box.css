@@ -11,9 +11,19 @@
   background:none;border:0;cursor:pointer;
   padding:16px 20px;font:inherit;text-align:left;color:#3B0B14;
 }
-.pay-box-head .pay-box-title{font-size:15px;font-weight:700}
-.pay-box-head .pay-box-total{margin-left:auto;font-size:15px;font-weight:700}
-.pay-box-head .pay-box-hide{font-size:13px;font-weight:600;color:#8d4c38}
+.pay-box-head .pay-box-title{font-size:15px;font-weight:700;flex:1}
+.pay-box-head .pay-box-hide{margin-left:auto;font-size:14px;font-weight:500;color:#806c65;white-space:nowrap}
+/* Bottom bar ke upar discount progress line — Markaz screenshot jaisi,
+   Safa burgundy/rose-gold theme mein (user order 2026-12-22).
+   5,000 par PKR 500 OFF, 10,000 par PKR 1,200 OFF. */
+.bag-checkout-bar{display:block!important;flex-direction:column!important;gap:0!important;justify-content:flex-start!important}
+.bag-checkout-bar>*{flex:none!important;width:100%}
+.bag-checkout-bar .checkout-offer{
+  font-size:15px;font-weight:600;color:#3B0B14;align-items:baseline;width:100%;
+}
+.bag-checkout-bar .checkout-offer #offerFooterGoal{color:#8c4651;white-space:nowrap}
+.bag-checkout-bar .checkout-offer-track{width:100%;height:6px!important;min-height:6px;margin:8px 0 14px;background:#eee7e3;border-radius:10px;overflow:hidden}
+.bag-checkout-bar .checkout-offer-track span{background:linear-gradient(90deg,#3B0B14,#D89C7E)}
 .pay-box-head svg{width:18px;height:18px;stroke:#8d4c38;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .pay-box.is-closed .pay-box-head svg{transform:rotate(180deg)}
 .pay-box-body{padding:2px 20px 18px}
@@ -30,11 +40,17 @@
   font-size:15px;font-weight:700;color:#3B0B14;
 }
 .pay-box-note{font-size:12.5px;line-height:1.55;color:#806c65;margin:10px 0 0}
+@media(min-width:761px){
+  body{padding-bottom:150px!important}
+}
 @media(max-width:760px){
+  .safa-bag{padding-bottom:140px}
   /* Mobile gift/bag page par neeche footer nahi (user order 2026-12-17).
      Ye file sirf bag.html par load hoti hai, doosre pages ka footer waisa hi. */
   footer.footer{display:none!important}
   .pay-box{margin:14px 0 22px;border-radius:14px}
   .pay-box-head{padding:14px 16px}
   .pay-box-body{padding:2px 16px 16px}
+  .bag-checkout-bar .checkout-offer{font-size:13.5px}
+  .bag-checkout-bar .checkout-offer-track{margin:7px 0 10px}
 }

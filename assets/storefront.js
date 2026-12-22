@@ -504,9 +504,9 @@
       const footer = $('#offerFooter'); if (footer) footer.textContent = `Add ${money(promo.remaining)} more`;
       const footerGoal = $('#offerFooterGoal'); if (footerGoal) footerGoal.textContent = `${money(promo.nextDiscount)} OFF`;
       [$('#offerProgress'), $('#offerFooterProgress')].forEach(el => { if (el) el.style.width = `${promo.progress}%`; });
-      const unlocked = $('#unlockedDiscount'); if (unlocked) unlocked.hidden = !promo.discount;
-      const pending = $('#offerPending'); if (pending) pending.hidden = !!promo.discount;
-      const track = $('#offerFooterTrack'); if (track) track.hidden = !!promo.discount;
+      const unlocked = $('#unlockedDiscount'); if (unlocked) unlocked.hidden = !promo.achievedMax;
+      const pending = $('#offerPending'); if (pending) pending.hidden = !!promo.achievedMax;
+      const track = $('#offerFooterTrack'); if (track) track.hidden = !!promo.achievedMax;
       const discountAmount = $('#discountAmount'); if (discountAmount) discountAmount.textContent = `− ${money(promo.discount)}`;
       const original = $('#originalSubtotal'); if (original) { original.hidden = !promo.discount; original.textContent = money(selectedSubtotal); }
       const amount = $('#fullBagSubtotal'); if (amount) amount.textContent = money(promo.total);
@@ -716,7 +716,7 @@
     const box = $('#payBox'); if (!box) return;
     const closed = box.classList.toggle('is-closed');
     $('#payBoxToggle').setAttribute('aria-expanded', String(!closed));
-    const hide = $('#payBoxHide'); if (hide) hide.textContent = closed ? 'Show' : 'Hide';
+    const hide = $('#payBoxHide'); if (hide) hide.textContent = closed ? 'View breakdown' : 'Hide breakdown';
   });
   $('#fullBagCheckout')?.addEventListener('click', () => {
     const selected = Object.fromEntries(Object.entries(cart).filter(([key,q]) => selectedBagKeys.has(key) && Number(q) > 0));
