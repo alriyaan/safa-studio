@@ -147,7 +147,8 @@
     function scheduleRotation() {
       clearInterval(timer);
       if (reducedMotion) return;
-      timer = setInterval(() => { if (canAutoRotate()) advanceHero(); }, 5000);
+      // User order 2026-12-23: hero image har 3 second baad change ho.
+      timer = setInterval(() => { if (canAutoRotate()) advanceHero(); }, 3000);
     }
     $('#heroPrev')?.addEventListener('click', () => { showProduct(activeProductIndex - 1); scheduleRotation(); });
     $('#heroNext')?.addEventListener('click', () => { showProduct(activeProductIndex + 1); scheduleRotation(); });
