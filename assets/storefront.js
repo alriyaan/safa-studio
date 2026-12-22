@@ -413,14 +413,14 @@
   const selectedCardColours = {};
   const colourHex = {Black:'#1c1c1c',White:'#ffffff',Red:'#c1272d',Brown:'#7a4a2b',Beige:'#d9c3a5',Gold:'#c9a227',Pink:'#e8a2b8',Blue:'#2f5aa6',Silver:'#c0c4cc','Rose Gold':'#d89c7e',Green:'#2e7d4f',Rose:'#d67a8c',Purple:'#7a4a9e',Ivory:'#f3ecd9',Grey:'#8a8a8a',Gray:'#8a8a8a',Maroon:'#6b1828',Navy:'#1f2a5a',Cream:'#f1e6d2',Tan:'#c19a6b'};
   // Card colour tasveer pehli card tasveer ke barabar size/frame mein
-  // rakhi hai (assets/card-images/variants-v2/): har colour tasveer pehli card
+  // rakhi hai (assets/card-images/variants-v3/): har colour tasveer pehli card
   // tasveer ke exact size aur item ki exact jagah (alpha bbox) par
   // banayi gayi hai, taake colour select par sirf rang badle, item
   // ek pixel bhi chota/bara ya idhar udhar na ho (2026-12-22). Product page aur
   // Quick View asal bari variant tasveer hi istemal karte hain.
   function cardColourImage(p, c) {
     const full = p.colorImages && p.colorImages[c];
-    return full ? assetBase + 'assets/card-images/variants-v2/' + full.split('/').pop() + '?v=508' : cardImagePath(p);
+    return full ? assetBase + 'assets/card-images/variants-v3/' + full.split('/').pop() + '?v=511' : cardImagePath(p);
   }
   function cardColours(p) {
     const colours = Array.isArray(p.color) ? p.color.filter(Boolean) : [];
