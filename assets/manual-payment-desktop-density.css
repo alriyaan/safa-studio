@@ -521,3 +521,26 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
   html body .final-bottom-total small{display:block!important;font-size:11px!important;line-height:14px!important;color:#80645e!important;letter-spacing:.08em!important}
   html body .final-bottom-total strong{display:block!important;font-size:18px!important;line-height:19px!important;color:#3B0B14!important}
 }
+
+/* PC final page NO page scroll (user order 2026-12-22): poora page
+   ek window mein, scroll sirf right Order Summary box ke andar jab
+   items zyada hon. Baqi boxes apni jagah. Sirf PC (pointer:fine),
+   mobile aur phone desktop-view bilkul nahi chhera. */
+@media(min-width:761px) and (pointer:fine){
+  html,body{height:100%!important;overflow:hidden!important}
+  body{display:flex!important;flex-direction:column!important;padding-bottom:0!important}
+  body header{flex:0 0 auto!important}
+  body .wrap{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;width:min(1220px,calc(100% - 48px))!important;padding-bottom:85px!important}
+  body .heading{flex:0 0 auto!important}
+  body .layout{flex:1 1 auto!important;min-height:0!important;height:auto!important;align-items:stretch!important}
+  body .column{min-height:0!important;height:100%!important}
+  body .account-card,body .proof-card{min-height:0!important;overflow:hidden!important}
+  body .summary-card{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin!important}
+  body .summary-card .summary-heading{position:sticky!important;top:-10px!important;background:#fff!important;z-index:2!important;padding:4px 0!important}
+}
+@media(min-width:761px) and (pointer:fine) and (max-height:820px){
+  html body .instruction{margin-top:10px!important}
+  html body .upload{height:84px!important;min-height:84px!important;max-height:84px!important}
+  html body .proof-card .steps-title{margin-top:6px!important}
+  html body .account-row{padding:4px 0!important}
+}
