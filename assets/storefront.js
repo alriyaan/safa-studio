@@ -136,10 +136,18 @@
       scheduleRotation();
     }
     function canAutoRotate() { return !reducedMotion && !document.hidden; }
+    // User order 2026-12-22: ek category ki paanch images dikhne ke
+    // baad hero khud agli category par shift ho jaye (doosri, teesri,
+    // chauthi, phir wapas pehli) — ek hi category par ruka na rahe.
+    function advanceHero() {
+      const group = groups[activeCategoryIndex];
+      if (activeProductIndex < group.products.length - 1) showProduct(activeProductIndex + 1);
+      else chooseCategory(activeCategoryIndex + 1);
+    }
     function scheduleRotation() {
       clearInterval(timer);
       if (reducedMotion) return;
-      timer = setInterval(() => { if (canAutoRotate()) showProduct(activeProductIndex + 1); }, 5000);
+      timer = setInterval(() => { if (canAutoRotate()) advanceHero(); }, 5000);
     }
     $('#heroPrev')?.addEventListener('click', () => { showProduct(activeProductIndex - 1); scheduleRotation(); });
     $('#heroNext')?.addEventListener('click', () => { showProduct(activeProductIndex + 1); scheduleRotation(); });
