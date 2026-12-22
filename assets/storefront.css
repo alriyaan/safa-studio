@@ -1545,15 +1545,11 @@ img,video,svg{max-width:100%}
  .card-colour-dot:hover{transform:none}
 }
 
-/* Mobile bag Remove (2026-12-23): Remove apni right wali jagah par hi
-   rahega, bas neeche alag line lene ke bajaye upar quantity (1 2)
-   wali line ke barabar ayega. PC same. */
+/* Mobile bag pichli update wapas (2026-12-23 user order): sirf bag
+   page. Quantity-barabar wala Remove change khatam. Remove left
+   neeche, selection left, PKR amount upar wali line par left.
+   PC same, baqi pages nahi chhere. */
 @media(max-width:700px){
- .safa-bag .cart-row-bottom{flex-wrap:nowrap;padding-right:53px;gap:6px}
- .safa-bag .cart-row-bottom strong{font-size:14px;white-space:nowrap}
- .safa-bag .cart-line .qty{height:38px}
- .safa-bag .cart-line .qty button{width:30px;height:36px}
- .safa-bag .cart-line .qty span{min-width:20px}
- .safa-bag .full-bag-remove{position:absolute;right:0;bottom:7px;margin:0;padding:5px 0;width:45px;text-align:right}
+ .safa-bag .full-bag-remove{position:static;display:block;margin:8px auto 0 0;padding:5px 4px 5px 0;text-align:left}
 }
 
