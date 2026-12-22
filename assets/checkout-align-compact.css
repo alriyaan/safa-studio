@@ -124,3 +124,47 @@
     transform:scale(1.45)!important;margin:0!important;display:block!important;
   }
 }
+
+/* Coupon box size apply ke baad bhi wahi (2026-12-22 user order):
+   pehle coupon card PC 165px / mobile 210px tha, apply par applied
+   block form (48/52px) se lamba hokar card ka size badal deta tha.
+   Ab card ki min-height pehle walay size par lock hai aur applied
+   block bilkul form jitni unchai (PC 48 / mobile 52) mein compact
+   2-row hai, is liye apply se pehle aur baad box ek hi size rehta
+   hai. Duplicate "You saved..." detail line chhupi hai, bachat ki
+   raqam upar right par waisay hi dikhti hai. Ghalat code message ya
+   Change voucher par card natural tor par barh sakta hai, kuch
+   cut nahi hota. */
+body.reference-checkout .coupon-card{box-sizing:border-box!important}
+body.reference-checkout .applied-voucher:not([hidden]){
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:1fr 1fr;column-gap:12px;align-items:center;
+  box-sizing:border-box!important;padding:5px 12px!important;
+}
+body.reference-checkout .applied-voucher-top{
+  grid-column:1/-1;display:flex!important;justify-content:space-between;
+  align-items:center;gap:12px;min-width:0;
+}
+body.reference-checkout .applied-voucher-title{font-size:13px!important;white-space:nowrap}
+body.reference-checkout .applied-voucher-check{width:18px!important;height:18px!important;font-size:11px!important}
+body.reference-checkout .applied-voucher-top strong{font-size:14px!important;white-space:nowrap}
+body.reference-checkout .applied-voucher-code{
+  grid-column:1;margin:0!important;font-size:12px!important;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+body.reference-checkout .applied-voucher-detail{display:none!important}
+body.reference-checkout .applied-voucher-actions{
+  grid-column:2;margin:0!important;gap:12px!important;white-space:nowrap;
+}
+body.reference-checkout .applied-voucher-actions button{padding:2px 0!important;font-size:12px!important}
+@media(min-width:761px){
+  body.reference-checkout .coupon-card{min-height:165px!important}
+  body.reference-checkout .applied-voucher:not([hidden]){height:48px!important;min-height:48px!important;max-height:48px!important}
+}
+@media(max-width:760px){
+  body.reference-checkout .applied-voucher-code{font-size:11px!important}
+  body.reference-checkout .applied-voucher-actions{gap:9px!important}
+  body.reference-checkout .applied-voucher-actions button{font-size:11px!important}
+  body.reference-checkout .coupon-card{min-height:210px!important}
+  body.reference-checkout .applied-voucher:not([hidden]){height:52px!important;min-height:52px!important;max-height:52px!important}
+}
