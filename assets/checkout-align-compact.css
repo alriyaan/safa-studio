@@ -177,3 +177,13 @@ body.reference-checkout .applied-voucher-actions button{padding:2px 0!important;
 @media(max-width:760px){
   body.reference-checkout .steps{top:64px!important}
 }
+
+/* JazzCash internal logo final page jitna (2026-12-23 user order, sirf
+   mobile): final manual-payment page par peela/laal internal icon
+   46x46 hai, pichlay checkout page par 42x42 tha. Ab checkout par bhi
+   icon 46x46, box 54x54 waisa hi (padding 5 se 3 taake icon box ke
+   andar poora fit ho, bahar na nikle). PC bilkul nahi chhera. */
+@media(max-width:760px){
+  main.checkout-container #paymentCard .wallet-main-icon{padding:3px!important}
+  main.checkout-container #paymentCard .wallet-main-icon img{width:46px!important;height:46px!important;max-width:46px!important;max-height:46px!important}
+}
