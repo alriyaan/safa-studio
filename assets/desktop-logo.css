@@ -114,3 +114,13 @@ html>body header .brand img,html>body header .safa-brand img,html>body .safa-mto
 @media(min-width:1000px){
 .footer-top,.safa-home-footer .footer-top{grid-template-columns:370px max-content max-content 240px!important;justify-content:space-between!important;column-gap:0!important}
 }
+
+/* PC footer dono number ek hi x se (2026-12-23 user order).
+   WhatsApp lafz lamba, Call chhota, is liye Call wala number
+   peeche se shuru hota tha. Sirf PC par dono label ek jitni
+   chaudi jagah lete hain, number bilkul oopar-neeche ek line
+   mein aate hain. Mobile par label oopar, number neeche
+   waisa hi, nahi chheda. */
+@media(min-width:761px){
+.footer .footer-contact-label{display:inline-block;width:67px}
+}
