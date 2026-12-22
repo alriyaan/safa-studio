@@ -21,7 +21,7 @@ if(type!=='reload'&&location.hash&&location.hash.length>1)return;
 apply(0);
 }catch(e){}})();
 </script>
-<meta name="safa-page-version" content="20261219-myorders-pc-click-1285"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="safa-page-version" content="20261222-myorders-device-only"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Orders — Safa Studio</title>
 <link rel="icon" href="assets/safa-favicon.png?v=432">
 <style>
@@ -359,83 +359,14 @@ function moFetchOrder(o,ph){
  return tryNext(0).then(function(j){if(timer)clearTimeout(timer);return (j&&j.__404)?null:j;},
  function(e){if(timer)clearTimeout(timer);throw e;});
 }
-/* Backend se naye orders (2026-12-18 user report, PC 1247 par
-   atka, Delivered zero): My Orders sirf isi device ke saved
-   orders dikhata tha. Naya order phone se laga ho to PC ko woh
-   order maloom hi nahi hota tha, refresh/auto-refresh sirf saved
-   orders ka status mangta tha, naya order list mein kabhi aata
-   hi nahi tha. Ab device par maloom phone (saved orders +
-   address book) se backend ke saare orders aa kar merge hote
-   hain. Sirf usi phone ke orders, doosre customer ka data nahi.
-   Backend endpoint na ho (404) to chup chaap purana behaviour,
-   agle interval par dobara try, taake snippet lagte hi khula
-   page khud theek ho jaye. */
-var moSyncing=false,moLastSync=0;
-function moKnownPhones(){
- var out=[],seen={};
- function add(p){var d=moDigits(p);if(d.length===10&&!seen[d]){seen[d]=1;out.push(String(p));}}
- /* Address book pehle (2026-12-19 #1285 PC par show nahi):
-    pehle saved orders ke phone pehle aate thay aur slice(0,6)
-    address book wala asal billing phone kaat deta tha, to
-    backend merge us phone par chalta hi nahi tha aur naya
-    COD order list mein aata hi nahi tha. Ab apna saved
-    address/checkout phone sab se pehle, phir orders, kul 12. */
- var book=[];try{book=JSON.parse(localStorage.getItem('safa-local-address-book-v1')||'[]')}catch(e){}
- if(Array.isArray(book))book.forEach(function(a){if(a){add(a.phone);add(a.alternate);}});
- try{var st=JSON.parse(sessionStorage.getItem('safa-checkout-preview-state-v1')||'null');
-  if(st&&st.address){add(st.address.phone);add(st.address.alternate);}}catch(e){}
- orders.slice().sort(function(a,b){return (Number(b.number)||0)-(Number(a.number)||0);}).forEach(function(o){add(o.phone);if(o.customer){add(o.customer.phone);add(o.customer.alternate);}});
- return out.slice(0,12);
-}
-function moFillItemImages(items){
- if(!Array.isArray(items))return items;
- return items.map(function(it){
-  if(it&&!it.image&&window.SAFA_PRODUCTS){
-   var f=window.SAFA_PRODUCTS.find(function(x){return x.name===it.name||String(x.id)===String(it.id);});
-   if(f){it.image=f.image||'';if(!it.id)it.id=f.id;}
-  }
-  return it;
- });
-}
-function moMergeBackend(list){
- if(!Array.isArray(list)||!list.length)return false;
- var changed=false;
- list.forEach(function(b){
-  if(!b||!b.number)return;
-  var num=String(b.number);
-  var ex=orders.find(function(o){return String(o.number)===num;});
-  var cust=b.customer&&typeof b.customer==='object'?b.customer:null;
-  if(!ex){
-   orders.push({number:num,total:Number(b.total)||0,method:b.method||'',phone:b.phone||(cust&&cust.phone)||'',
-    customer:cust,items:moFillItemImages(Array.isArray(b.items)?b.items:[]),date:b.date||'',
-    status:b.status||'',tracking:b.tracking||'',courier:b.courier||'',tracking_url:b.tracking_url||'',
-    panelStatus:b.panel_status||b.display_status||'',
-    stage_dates:b.stage_dates||b.stageDates,history:b.history});
-   changed=true;return;
-  }
-  var before=[ex.status,ex.total,ex.method,ex.date,ex.tracking,ex.courier,ex.panelStatus,
-    JSON.stringify(ex.items||[]),JSON.stringify(ex.customer||{}),
-    JSON.stringify(ex.stage_dates||{}),JSON.stringify(ex.history||[])].join('|');
-  if(b.method)ex.method=b.method;
-  if(b.date)ex.date=b.date;
-  moApplyIncoming(ex,{status:b.status||'',total:Number(b.total)||0,
-   courier:b.courier||'',tracking:b.tracking||'',
-   tracking_url:b.tracking_url||'',
-   panelStatus:b.panel_status||b.display_status||'',
-   stage_dates:b.stage_dates||b.stageDates,history:b.history});
-  if(Array.isArray(b.items)&&b.items.length)ex.items=moFillItemImages(b.items);
-  if(cust&&(cust.name||cust.phone||cust.address))ex.customer=moCustomer({customer:cust,phone:b.phone||ex.phone});
-  if([ex.status,ex.total,ex.method,ex.date,ex.tracking,ex.courier,ex.panelStatus,
-    JSON.stringify(ex.items||[]),JSON.stringify(ex.customer||{}),
-    JSON.stringify(ex.stage_dates||{}),JSON.stringify(ex.history||[])].join('|')!==before)changed=true;
- });
- if(changed){
-  orders.sort(function(a,b){return (Number(b.number)||0)-(Number(a.number)||0);});
-  orders=orders.slice(0,50);
-  try{localStorage.setItem('safa-my-orders-v1',JSON.stringify(orders))}catch(e){}
- }
- return changed;
-}
+/* Device-only orders (2026-12-22 user order): My Orders sirf
+   usi device ke order dikhaye jis device se order place hua.
+   Pehle device par maloom phone se backend ke saare orders
+   merge ho jate thay, to doosre device par lage order bhi
+   yahan aa jate thay. Ab backend se naye order kabhi add
+   nahi hote; sirf isi device ke saved order IDs ka status
+   track endpoint se update hota hai. Doosre phone/device ka
+   order dekhna ho to Track Order page hai (number + phone). */
 /* Refresh error asal wajah + fix (2026-12-19 user report, har
    refresh par centre mein "Couldn't update just now"): pehle do
    system ek saath bhagte thay, har saved order ka alag track
@@ -449,34 +380,13 @@ function moMergeBackend(list){
 var moCycleRunning=false,moCycleQueued=false,moLastCycle=0;
 function moDelay(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function moWithRetry(fn){return fn().catch(function(){return moDelay(800).then(fn);});}
-function moSyncOnePhone(ph){
- return moWithRetry(function(){
-  var ctl=window.AbortController?new AbortController():null;
-  var timer=ctl?setTimeout(function(){ctl.abort();},10000):null;
-  return fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/my-orders?phone='+encodeURIComponent(ph)+'&_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
-  .then(function(r){if(timer)clearTimeout(timer);return r.ok?r.json():null;},
-        function(e){if(timer)clearTimeout(timer);throw e;});
- });
-}
 function moUpdateCycle(force){
  var now=Date.now();
  if(moCycleRunning){if(force)moCycleQueued=true;return;}
  if(!force&&now-moLastCycle<20000)return;
  moCycleRunning=true;moLastCycle=now;
  var attempts=0,answered=0,changed=false,covered={};
- var phones=moKnownPhones();
  var chain=Promise.resolve();
- phones.forEach(function(ph){
-  chain=chain.then(function(){
-   attempts++;
-   return moSyncOnePhone(ph).then(function(j){
-    answered++;
-    var list=Array.isArray(j)?j:(j&&Array.isArray(j.orders)?j.orders:null);
-    if(list){list.forEach(function(b){if(b&&b.number)covered[String(b.number)]=1;});
-     if(moMergeBackend(list))changed=true;}
-   }).catch(function(){});
-  });
- });
  chain.then(function(){
   var todo=orders.filter(function(o){
    var ph=o.phone||(o.customer&&o.customer.phone)||'';
@@ -526,7 +436,7 @@ window.addEventListener('pageshow',function(){moRefreshStatuses();moSyncFromBack
    status code purana chala raha tha, fix live honay ke baad bhi
    purana status dikhta raha. Har minute page ka version check,
    naya mile to ek dafa khud reload, tab/search/scroll wapas. */
-(function(){var VER='20261219-myorders-pc-click-1285';
+(function(){var VER='20261222-myorders-device-only';
  try{var rs=JSON.parse(sessionStorage.getItem('safa-mo-restore')||'null');
   if(rs){sessionStorage.removeItem('safa-mo-restore');
    if(rs.tab){var b=document.querySelector('.mo-tab[data-tab="'+rs.tab+'"]');if(b)b.click();}
