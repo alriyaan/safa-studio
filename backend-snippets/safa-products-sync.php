@@ -166,6 +166,7 @@ add_action('rest_api_init', function () {
           'price' => isset($p['price']) ? (float) $p['price'] : null,
           'sale' => isset($p['sale']) ? (float) $p['sale'] : null,
           'colors' => $clean_list($p['colors'] ?? []),
+          'colorHex' => (isset($p['colorHex']) && is_array($p['colorHex'])) ? $p['colorHex'] : new stdClass(),
           'sizes' => $clean_list($p['sizes'] ?? []),
           'stock' => isset($p['siteStock']) ? (int) $p['siteStock'] : (isset($p['stock']) ? (int) $p['stock'] : null),
           'visible' => !isset($p['visible']) || (bool) $p['visible'],

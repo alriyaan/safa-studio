@@ -3698,8 +3698,23 @@ function renderSelectionBar(list){
 var PRODUCT_CATS=['Shoes','Handbags','Jewellery','Clothing'];
 var PRODUCT_COLOURS=['Black','White','Red','Maroon','Pink','Brown','Beige','Gold','Silver','Blue'];
 var COLOUR_OVERRIDE_KEY='safa-product-colours-v1';
-var COLOUR_HEX={Black:'#1a1a1a',White:'#ffffff',Red:'#c62828',Orange:'#ef6c00',Pink:'#f48fb1',Maroon:'#6d1a2d',Burgundy:'#3B0B14',Brown:'#6d4c41',Beige:'#e3d3b8',Gold:'#c9a227','Rose Gold':'#d89c7e',Silver:'#bdbdbd',Blue:'#1565c0',Green:'#2e7d32',Purple:'#6a1b9a',Grey:'#757575',Rose:'#d4838f',Ivory:'#f5efe0',Teal:'#00838f',Olive:'#6b7c3f'};
-function colourDot(c){return '<span class="cdot" style="background:'+(COLOUR_HEX[c]||'#d9ccc4')+'"></span>';}
+var COLOUR_HEX={Black:'#1a1a1a',White:'#ffffff',Red:'#c62828',Orange:'#ef6c00',Pink:'#f48fb1',Maroon:'#6d1a2d',Burgundy:'#3B0B14',Brown:'#6d4c41',Beige:'#e3d3b8',Gold:'#c9a227','Rose Gold':'#d89c7e',Silver:'#bdbdbd',Blue:'#1565c0',Green:'#2e7d32',Purple:'#6a1b9a',Grey:'#757575',Rose:'#d4838f',Ivory:'#f5efe0',Teal:'#00838f',Olive:'#6b7c3f',Navy:'#1f2a5a',Cream:'#f1e6d2',Tan:'#c19a6b',Coral:'#ff7f50',Turquoise:'#40e0d0',Lavender:'#b57edc',Mustard:'#d4a017',Peach:'#ffdab9',Mint:'#98ffcc',Charcoal:'#36454f',Khaki:'#c3b091',Magenta:'#c2188b',Cyan:'#00acc1',Yellow:'#f9a825'};
+function customColourHex(){try{return JSON.parse(localStorage.getItem('safa-colour-hex-v1')||'{}')||{};}catch(e){return {};}}
+function colourHexOf(c){var m=customColourHex();if(m[c])return m[c];if(COLOUR_HEX[c])return COLOUR_HEX[c];var css=String(c).toLowerCase().replace(/[^a-z]/g,'');try{if(window.CSS&&CSS.supports&&CSS.supports('color',css))return css;}catch(e){}return '#d9ccc4';}
+function colourDot(c){return '<span class="cdot" style="background:'+colourHexOf(c)+'"></span>';}
+function addCustomColour(idPrefix){
+ var nameEl=document.getElementById(idPrefix+'New'),hexEl=document.getElementById(idPrefix+'Hex'),box=document.getElementById(idPrefix);
+ if(!nameEl||!box)return;
+ var raw=nameEl.value.trim().replace(/\s+/g,' ');if(!raw){nameEl.focus();return;}
+ var name=raw.split(' ').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();}).join(' ');
+ var hex=hexEl?hexEl.value:'';
+ var known=COLOUR_HEX[name];
+ try{var m=customColourHex();if(hex&&(!known||hex.toLowerCase()!==known.toLowerCase()))m[name]=hex;else delete m[name];localStorage.setItem('safa-colour-hex-v1',JSON.stringify(m));}catch(e){}
+ var existing=null;Array.prototype.forEach.call(box.querySelectorAll('input[type=checkbox]'),function(x){if(x.value.toLowerCase()===name.toLowerCase())existing=x;});
+ if(existing){existing.checked=true;existing.parentNode.classList.add('on');var d=existing.parentNode.querySelector('.cdot');if(d)d.style.background=colourHexOf(existing.value);}
+ else{var lab=document.createElement('label');lab.className='on';lab.innerHTML='<input type="checkbox" value="'+esc(name)+'" checked onchange="this.parentNode.classList.toggle(\'on\',this.checked)">'+colourDot(name)+esc(name);box.appendChild(lab);}
+ nameEl.value='';
+}
 function colourChipsHtml(cols){
  if(!cols||!cols.length)return '<span class="colchips"><span class="colchip">—</span></span>';
  return '<span class="colchips">'+cols.map(function(c){return '<span class="colchip">'+colourDot(c)+esc(c)+'</span>';}).join('')+'</span>';
@@ -3711,7 +3726,7 @@ function colourPickHtml(idPrefix,selected){
  return '<div class="colcard"><p class="colhint">'+t('colHint')+'</p><div class="colpick" id="'+idPrefix+'">'+all.map(function(c){
   var on=sel.indexOf(c)>-1;
   return '<label class="'+(on?'on':'')+'"><input type="checkbox" value="'+esc(c)+'"'+(on?' checked':'')+' onchange="this.parentNode.classList.toggle(\'on\',this.checked)">'+colourDot(c)+esc(c)+'</label>';
- }).join('')+'</div></div>';
+ }).join('')+'</div><div class="coladd" style="display:flex;gap:8px;margin-top:10px;align-items:center"><input id="'+idPrefix+'New" type="text" placeholder="New colour name" style="flex:1;min-width:0;padding:10px;border:1px solid #e5d5c8;border-radius:10px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addCustomColour(\''+idPrefix+'\');}"><input id="'+idPrefix+'Hex" type="color" value="#00838f" title="Colour" style="width:44px;height:42px;padding:2px;border:1px solid #e5d5c8;border-radius:10px;background:#fff"><button type="button" class="btn ghost" onclick="addCustomColour(\''+idPrefix+'\')">Add</button></div></div>';
 }
 function writeColourOverride(id,cols){
  try{
@@ -3895,9 +3910,9 @@ function productDetailInner(p,i){
   +'<label class="full">'+t('eDesc')+'<textarea id="eDesc" rows="3">'+esc(p.desc)+'</textarea></label>'
   +'</div>'
   +'<div class="kv" style="margin-top:10px"><span>'+t('showOnSite')+'</span><label class="switch"><input type="checkbox" '+(p.visible?'checked':'')+' onchange="toggleVisible('+i+',this.checked)"><span class="slider"></span></label></div>'
-  +'<div class="dactions"><button class="btn dark" style="flex:1 1 100%;width:100%;min-height:52px;font-size:16px" onclick="saveProduct('+i+')">'+t('saveProduct')+'</button></div>'
-  +'<div class="dactions" style="margin-top:10px"><button class="btn ghost" onclick="quickDiscount('+i+',10)">'+t('off10')+'</button>'
+  +'<div class="dactions"><button class="btn ghost" onclick="quickDiscount('+i+',10)">'+t('off10')+'</button>'
   +'<button class="btn ghost" onclick="quickDiscount('+i+',0)">'+t('removeDiscount')+'</button></div>'
+  +'<div class="dactions" style="margin-top:10px"><button class="btn dark" style="flex:1 1 100%;width:100%;min-height:52px;font-size:16px" onclick="saveProduct('+i+')">'+t('saveProduct')+'</button></div>'
   +'<small style="color:#a08b7d">'+t('saveNote')+'</small>'
   +'</div></div>';
 }
@@ -3972,6 +3987,7 @@ function saveProduct(i){
  p.badge=document.getElementById('eBadge').value;
  p.sku=document.getElementById('eSku').value.trim()||p.sku;
  p.colors=pickedColours('eColors');
+ p.colorHex={};var _ch=customColourHex();p.colors.forEach(function(c){if(_ch[c])p.colorHex[c]=_ch[c];});if(!Object.keys(p.colorHex).length)delete p.colorHex;
  writeColourOverride(p.id,p.colors);
  p.sizes=document.getElementById('eSizes').value.split(',').map(function(x){return x.trim();}).filter(Boolean);
  p.desc=document.getElementById('eDesc').value;

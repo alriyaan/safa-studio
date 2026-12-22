@@ -316,6 +316,7 @@
           const product = allProducts.find(x => String(x.id) === String(item?.id || ''));
           if (!product) return;
           if (Array.isArray(item.colors)) { product.color = cleanAttributeValues(item.colors); changed = true; }
+          if (item.colorHex && typeof item.colorHex === 'object') { product.colorHex = item.colorHex; changed = true; }
           if (Array.isArray(item.sizes)) { product.size = cleanAttributeValues(item.sizes); changed = true; }
           const sale = Number(item.sale ?? item.price);
           if (Number.isFinite(sale) && sale > 0) { product.price = sale; changed = true; }
@@ -494,13 +495,14 @@
     return base;
   }
   const selectedCardColours = {};
-  const colourHex = {Black:'#1c1c1c',White:'#ffffff',Red:'#c1272d',Brown:'#7a4a2b',Beige:'#d9c3a5',Gold:'#c9a227',Pink:'#e8a2b8',Blue:'#2f5aa6',Silver:'#c0c4cc','Rose Gold':'#d89c7e',Green:'#2e7d4f',Rose:'#d67a8c',Purple:'#7a4a9e',Ivory:'#f3ecd9',Grey:'#8a8a8a',Gray:'#8a8a8a',Maroon:'#6b1828',Navy:'#1f2a5a',Cream:'#f1e6d2',Tan:'#c19a6b'};
+  const colourHex = {Black:'#1c1c1c',White:'#ffffff',Red:'#c1272d',Brown:'#7a4a2b',Beige:'#d9c3a5',Gold:'#c9a227',Pink:'#e8a2b8',Blue:'#2f5aa6',Silver:'#c0c4cc','Rose Gold':'#d89c7e',Green:'#2e7d4f',Rose:'#d67a8c',Purple:'#7a4a9e',Ivory:'#f3ecd9',Grey:'#8a8a8a',Gray:'#8a8a8a',Maroon:'#6b1828',Navy:'#1f2a5a',Cream:'#f1e6d2',Tan:'#c19a6b',Teal:'#00838f',Olive:'#6b7c3f',Orange:'#ef6c00',Burgundy:'#3B0B14',Coral:'#ff7f50',Turquoise:'#40e0d0',Lavender:'#b57edc',Mustard:'#d4a017',Peach:'#ffdab9',Mint:'#98ffcc',Charcoal:'#36454f',Khaki:'#c3b091',Magenta:'#c2188b',Cyan:'#00acc1',Yellow:'#f9a825'};
   // Card colour tasveer pehli card tasveer ke barabar size/frame mein
   // rakhi hai (assets/card-images/variants-v3/): har colour tasveer pehli card
   // tasveer ke exact size aur item ki exact jagah (alpha bbox) par
   // banayi gayi hai, taake colour select par sirf rang badle, item
   // ek pixel bhi chota/bara ya idhar udhar na ho (2026-12-22). Product page aur
   // Quick View asal bari variant tasveer hi istemal karte hain.
+  function dotHex(p,c){ if(p&&p.colorHex&&p.colorHex[c])return p.colorHex[c]; try{const m=JSON.parse(localStorage.getItem('safa-colour-hex-v1')||'{}');if(m&&m[c])return m[c];}catch{} if(colourHex[c])return colourHex[c]; const css=String(c).toLowerCase().replace(/[^a-z]/g,''); try{if(window.CSS&&CSS.supports&&CSS.supports('color',css))return css;}catch{} return '#cccccc'; }
   function cardColourImage(p, c) {
     const full = p.colorImages && p.colorImages[c];
     return full ? assetBase + 'assets/card-images/variants-v3/' + full.split('/').pop() + '?v=511' : cardImagePath(p);
@@ -509,7 +511,7 @@
     const colours = attributeValues(p, 'color').slice(0, 5); // Card par zyada se zyada 5 colour, baqi sirf product page par
     if (!colours.length) return '';
     const picked = selectedCardColours[p.id];
-    const dots = colours.map(c => `<button type="button" class="card-colour-dot${c === picked ? ' is-selected' : ''}" data-card-colour="${esc(c)}" data-card-product="${esc(p.id)}" data-card-image="${esc(cardColourImage(p, c))}" style="background:${colourHex[c] || '#cccccc'}" title="${esc(c)}" aria-label="${esc(p.name)} colour ${esc(c)}" aria-pressed="${c === picked}"></button>`).join('');
+    const dots = colours.map(c => `<button type="button" class="card-colour-dot${c === picked ? ' is-selected' : ''}" data-card-colour="${esc(c)}" data-card-product="${esc(p.id)}" data-card-image="${esc(cardColourImage(p, c))}" style="background:${dotHex(p,c)}" title="${esc(c)}" aria-label="${esc(p.name)} colour ${esc(c)}" aria-pressed="${c === picked}"></button>`).join('');
     return `<div class="card-colours" aria-label="Available colours">${dots}<span class="card-colour-name" aria-live="polite">${picked ? esc(picked) : ''}</span></div>`;
   }
   function renderProducts() {

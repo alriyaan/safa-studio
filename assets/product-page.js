@@ -27,8 +27,9 @@
  let colors=colourOverride!==null?colourOverride:(Array.isArray(product.color)?product.color:[]), sizes=Array.isArray(product.size)?product.size:[];let selectedColor=colors.length===1?colors[0]:'',selectedSize=sizes.length===1?sizes[0]:'';
  $('#pdpColorOption').hidden=!colors.length&&colourOverride===null;$('#pdpSizeOption').hidden=!sizes.length;
  if(!colors.length){const lbl=$('#pdpColorOption .pdp-option-label');if(lbl)lbl.style.display='none';$('#pdpColorSwatches').style.display='none';}
- const COLOR_HEX={Black:'#1a1a1a',White:'#ffffff',Red:'#c62828',Orange:'#ef6c00',Pink:'#f48fb1',Maroon:'#6d1a2d',Burgundy:'#3B0B14',Brown:'#6d4c41',Beige:'#e3d3b8',Gold:'#c9a227','Rose Gold':'#d89c7e',Silver:'#bdbdbd',Blue:'#1565c0',Green:'#2e7d32',Purple:'#6a1b9a',Grey:'#757575',Rose:'#d4838f',Ivory:'#f5efe0',Teal:'#00838f',Olive:'#6b7c3f'};
- $('#pdpColorSwatches').innerHTML=colors.map(c=>`<button type="button" class="pdp-choice pdp-color-choice" data-color="${esc(c)}" aria-pressed="${colors.length===1}"><span class="pdp-color-dot" style="background:${COLOR_HEX[c]||'#d9ccc4'}"></span>${esc(c)}</button>`).join('');
+ const COLOR_HEX={Black:'#1a1a1a',White:'#ffffff',Red:'#c62828',Orange:'#ef6c00',Pink:'#f48fb1',Maroon:'#6d1a2d',Burgundy:'#3B0B14',Brown:'#6d4c41',Beige:'#e3d3b8',Gold:'#c9a227','Rose Gold':'#d89c7e',Silver:'#bdbdbd',Blue:'#1565c0',Green:'#2e7d32',Purple:'#6a1b9a',Grey:'#757575',Rose:'#d4838f',Ivory:'#f5efe0',Teal:'#00838f',Olive:'#6b7c3f',Navy:'#1f2a5a',Cream:'#f1e6d2',Tan:'#c19a6b',Coral:'#ff7f50',Turquoise:'#40e0d0',Lavender:'#b57edc',Mustard:'#d4a017',Peach:'#ffdab9',Mint:'#98ffcc',Charcoal:'#36454f',Khaki:'#c3b091',Magenta:'#c2188b',Cyan:'#00acc1',Yellow:'#f9a825'};
+ function dotHex(c){try{const m=JSON.parse(localStorage.getItem('safa-colour-hex-v1')||'{}');if(m&&m[c])return m[c];}catch{} if(window.__safaColorHex&&window.__safaColorHex[c])return window.__safaColorHex[c]; if(COLOR_HEX[c])return COLOR_HEX[c]; const css=String(c).toLowerCase().replace(/[^a-z]/g,''); try{if(window.CSS&&CSS.supports&&CSS.supports('color',css))return css;}catch{} return '#d9ccc4';}
+ $('#pdpColorSwatches').innerHTML=colors.map(c=>`<button type="button" class="pdp-choice pdp-color-choice" data-color="${esc(c)}" aria-pressed="${colors.length===1}"><span class="pdp-color-dot" style="background:${dotHex(c)}"></span>${esc(c)}</button>`).join('');
  const askBtn=$('#pdpAskColours');if(askBtn){const msg=`Assalam-o-Alaikum, mujhe "${product.name}" mein aur colour chahiye. Jo colour stock mein hain woh bata dein.`;askBtn.href='https://wa.me/923324873084?text='+encodeURIComponent(msg);}
  $('#pdpSizePills').innerHTML=sizes.map(s=>`<button type="button" class="pdp-choice" data-size="${esc(s)}" aria-pressed="${sizes.length===1}">${esc(s)}</button>`).join('');
  $('#pdpColorSwatches').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(!b)return;selectedColor=b.dataset.color;$('#pdpColorCurrent').textContent=`· ${selectedColor}`;$('#pdpColorSwatches').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#pdpVariantHint').hidden=true;const vi=variantColours.indexOf(selectedColor);if(vi>=0){showImage(vi);$('#pdpStickyImage').src=images[vi];}});
@@ -115,12 +116,13 @@
    const item=list.find(x=>String(x?.id||'')===String(product.id));
    if(!item)return;
    if(Array.isArray(item.colors))colors=item.colors.filter(c=>typeof c==='string'&&c);
+   if(item.colorHex&&typeof item.colorHex==='object')window.__safaColorHex=item.colorHex;
    if(Array.isArray(item.sizes))sizes=item.sizes.filter(c=>typeof c==='string'&&c);
    selectedColor=colors.length===1?colors[0]:'';selectedSize=sizes.length===1?sizes[0]:'';
    $('#pdpColorOption').hidden=false;$('#pdpSizeOption').hidden=!sizes.length;
    const lbl=$('#pdpColorOption .pdp-option-label');if(lbl)lbl.style.display=colors.length?'':'none';
    $('#pdpColorSwatches').style.display=colors.length?'':'none';
-   $('#pdpColorSwatches').innerHTML=colors.map(c=>`<button type="button" class="pdp-choice pdp-color-choice" data-color="${esc(c)}" aria-pressed="${colors.length===1}"><span class="pdp-color-dot" style="background:${COLOR_HEX[c]||'#d9ccc4'}"></span>${esc(c)}</button>`).join('');
+   $('#pdpColorSwatches').innerHTML=colors.map(c=>`<button type="button" class="pdp-choice pdp-color-choice" data-color="${esc(c)}" aria-pressed="${colors.length===1}"><span class="pdp-color-dot" style="background:${dotHex(c)}"></span>${esc(c)}</button>`).join('');
    $('#pdpSizePills').innerHTML=sizes.map(x=>`<button type="button" class="pdp-choice" data-size="${esc(x)}" aria-pressed="${sizes.length===1}">${esc(x)}</button>`).join('');
    $('#pdpColorCurrent').textContent=selectedColor?`· ${selectedColor}`:'';
    $('#pdpSizeCurrent').textContent=selectedSize?`· ${selectedSize}`:'';
