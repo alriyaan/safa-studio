@@ -82,3 +82,13 @@ html>body header .brand img,html>body header .safa-brand img,html>body .safa-mto
 .footer-top>div:first-child>p.footer-about{margin:-3px 0 0!important;max-width:none!important;line-height:1.65;text-align:left!important;text-align-last:left!important;word-spacing:normal!important;letter-spacing:normal!important}
 .footer-top>div:first-child::after{content:"";display:block;clear:both}
 @media(max-width:760px){.footer-top>div:first-child>.footer-brand{margin-right:14px}}
+
+/* Footer contact number same line (user order 2026-12-23):
+   mobile par "WhatsApp: 0332" upar aur baqi number neeche toot
+   raha tha. WhatsApp + Call dono number hamesha aik hi line mein,
+   mobile par font screen ke hisaab se thora chota taake column
+   mein poora number aa jaye, PC waisa hi. */
+.footer a[href^="https://wa.me/"],.footer a[href^="tel:"]{white-space:nowrap!important}
+@media(max-width:760px){
+.footer a[href^="https://wa.me/"],.footer a[href^="tel:"]{font-size:min(13px,3.4vw)!important}
+}
