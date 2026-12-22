@@ -1500,14 +1500,17 @@ img,video,svg{max-width:100%}
 .hero-carousel-controls{min-height:30px;padding-top:6px}
 .hero-dot{height:20px}
 @media(max-width:760px){
+ /* Option 4 mobile-only polish (2026-12-23): PC same. Center copy,
+    arch narrow+center, product bara, khali jagah kam. */
  .home-hero{--hero-h:auto;background:#F6EEE8}
- .home-hero-inner{grid-template-columns:1fr;height:auto;gap:18px;padding:22px 0 10px}
- .home-hero-copy{padding:2px 0 2px 20px;align-items:flex-start;text-align:left}
- .home-hero-copy h1{font-size:42px!important;line-height:1.04!important;margin:0 0 10px}
- .home-hero-copy p{font-size:14px!important;margin-bottom:16px}
- .home-hero-actions .primary-button{min-height:48px;padding:0 28px}
- .home-hero-feature{padding:0}
- .home-hero-image{height:330px}
- .home-hero-image #heroProductImage{height:278px;padding:20px 24px 0}
- .hero-product-caption{top:278px}
+ .home-hero-inner{grid-template-columns:1fr;height:auto;gap:14px;padding:18px 0 8px}
+ .home-hero-copy{padding:0 10px;border-left:none;align-items:center;text-align:center}
+ .home-hero-copy h1{font-size:38px!important;line-height:1.05!important;margin:0 0 9px;text-align:center}
+ .home-hero-copy p{font-size:13.5px!important;line-height:1.55!important;max-width:320px;margin:0 auto 15px;text-align:center}
+ .home-hero-actions{justify-content:center}
+ .home-hero-actions .primary-button{min-height:46px;padding:0 30px}
+ .home-hero-feature{width:min(320px,88vw);margin:0 auto;padding:0}
+ .home-hero-image{height:302px;border-radius:999px 999px 16px 16px}
+ .home-hero-image #heroProductImage{height:250px;padding:16px 14px 0}
+ .hero-product-caption{top:250px}
 }
