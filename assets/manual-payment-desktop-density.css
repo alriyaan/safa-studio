@@ -564,3 +564,14 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
   html body .card.submit-card .final-trust{gap:10px!important;font-size:10px!important}
   html body .card.submit-card .final-trust svg{width:12px!important;height:12px!important}
 }
+
+/* Final page boxes aur bottom sticky bar ke darmiyan gap
+   (user order 2026-12-22): teeno boxes bar se chipke thay
+   (boxes bottom 681.5, bar top 680, overlap). Account aur
+   upload boxes ke darmiyan jitna gap (10px) hai kam az kam
+   utna gap ab boxes aur bar ke darmiyan hai (12px), alag
+   feel hota hai. Page scroll nahi aata, summary box andar
+   scroll waisa hi. Sirf PC pointer:fine, mobile nahi chhera. */
+@media(min-width:761px) and (pointer:fine){
+  html body .column{height:calc(100% - 14px)!important}
+}
