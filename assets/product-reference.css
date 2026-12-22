@@ -44,3 +44,27 @@
 /* Similar products image size (item 22, 2026-12-22): har image
    ek hi set box (3/4) ke andar automatically fit, bahar nahi. */
 .pdp-related-card img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center}
+
+/* Price title ke foran neeche, PC + mobile dono (2026-12-23 user order).
+   Pehle In stock price se upar tha, ab order: title, price, stock. */
+.pdp-info{display:flex;flex-direction:column}
+.pdp-info>*{order:5;align-self:stretch}
+.pdp-info>.pdp-topline{order:1}
+.pdp-info>.pdp-price{order:2;margin:12px 0 14px}
+.pdp-info>.pdp-social-proof{order:3;margin:0 0 10px}
+.pdp-info>.pdp-stock{order:4;align-self:flex-start;margin:0 0 22px}
+.pdp-info>.pdp-share{align-self:flex-start}
+@media(max-width:760px){
+ /* Save button title ke barabar: title ki aik line jitni height,
+    top bhi title ke top ke barabar. Sirf mobile. */
+ .pdp-topline{align-items:flex-start}
+ .pdp-wishlist{height:28px;min-width:64px;padding:0 10px;font-size:12px;line-height:1}
+ .pdp-info>.pdp-price{margin:10px 0 12px}
+ /* Ask for more colours sirf mobile: 5th colour ke baad usi line mein.
+    PC par pehle jaisa neeche alag line rahega. */
+ #pdpColorOption{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ #pdpColorOption .pdp-option-label{flex:0 0 100%;margin:0 0 2px}
+ #pdpColorOption .pdp-swatches{display:contents}
+ #pdpColorOption .pdp-choice{min-height:42px;padding:0 11px}
+ #pdpColorOption .pdp-ask-colours{flex:1 1 auto;justify-content:center;margin-top:0;min-height:42px;padding:0 8px;font-size:12px;white-space:nowrap}
+}

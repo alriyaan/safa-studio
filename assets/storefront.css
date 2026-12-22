@@ -1561,3 +1561,15 @@ img,video,svg{max-width:100%}
  .safa-bag .cart-line .qty svg{width:12px;height:12px}
 }
 
+
+/* Home/category card (2026-12-23 user order): title ki 2 line
+   jagah hamesha reserve rahe, price uske baad aaye, PC + mobile. */
+.shop-section .product-info h3{min-height:2.8em}
+.shop-section .product-info .price{margin-top:4px}
+
+/* Home hero mobile (2026-12-23 user order): Fashion, beauty wali
+   line ka start/end upar heading "Everyday elegance," ke barabar.
+   Sirf mobile, PC hero same. */
+@media(max-width:760px){
+ .home-hero-copy p{max-width:298px;text-align:justify;text-align-last:center}
+}
