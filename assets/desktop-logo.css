@@ -43,3 +43,31 @@ body .safa-mtop{height:64px!important}
 body .safa-mtop .brand img{width:74px!important;height:50px!important}
 body .brand,.safa-brand{align-self:center!important}
 }
+
+/* Logo size + jagah har page par ek jaisi (user order 2026-12-22):
+   home header wala size 74x50 fixed hai. Final payment page par logo
+   48x48 chota ho raha tha (desktop-topbar ki purani 48px rule jeet
+   rahi thi) aur bag/checkout par header container chota honay se logo
+   ki jagah badal jati thi. Ab PC par har page: container 1220px,
+   logo 74x50, left kinara ek hi jagah. Mobile par logo 74x50 har
+   page, left kinara 16px (final/my-orders/track/returns par 12px tha). */
+@media(min-width:761px){
+html>body header.masthead .head-inner.head-inner,
+html>body header .header-inner.header-inner,
+html>body .safa-topbar .tb-inner.tb-inner{width:min(1220px,calc(100% - 48px))!important;max-width:1220px!important;margin-inline:auto!important;padding-left:0!important;padding-right:0!important}
+html>body header.masthead .brand.brand,
+html>body header .header-inner .safa-brand.safa-brand,
+html>body .safa-topbar .safa-brand.safa-brand{width:74px!important;height:50px!important;margin:0!important;justify-self:start!important}
+html>body header.masthead .brand img.brand-wordmark,
+html>body header .header-inner .safa-brand img,
+html>body .safa-topbar .safa-brand img{width:74px!important;height:50px!important;object-fit:contain!important;margin:0!important}
+html>body .masthead .nav.nav,html>body .mp-nav.mp-nav,html>body .safa-topbar .tb-nav.tb-nav{left:calc(50% - 46px)!important}
+}
+@media(min-width:761px) and (max-width:900px){
+html>body .masthead .nav.nav,html>body .mp-nav.mp-nav,html>body .safa-topbar .tb-nav.tb-nav{left:calc(50% - 30px)!important}
+}
+@media(max-width:760px){
+html>body .safa-mtop.safa-mtop{padding-left:16px!important}
+html>body header .brand img,html>body header .safa-brand img,html>body .safa-mtop .brand img{width:74px!important;height:50px!important;object-fit:contain!important;margin:0!important}
+}
+@media(min-width:761px){html{scrollbar-gutter:stable}}
