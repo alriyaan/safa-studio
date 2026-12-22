@@ -382,11 +382,12 @@
     if (sortMode === 'new') base.sort((a,b) => Number(b.badge === 'New') - Number(a.badge === 'New'));
     return base;
   }
+  const selectedCardColours = {};
   const colourHex = {Black:'#1c1c1c',White:'#ffffff',Red:'#c1272d',Brown:'#7a4a2b',Beige:'#d9c3a5',Gold:'#c9a227',Pink:'#e8a2b8',Blue:'#2f5aa6',Silver:'#c0c4cc','Rose Gold':'#d89c7e',Green:'#2e7d4f',Rose:'#d67a8c',Purple:'#7a4a9e',Ivory:'#f3ecd9',Grey:'#8a8a8a',Gray:'#8a8a8a',Maroon:'#6b1828',Navy:'#1f2a5a',Cream:'#f1e6d2',Tan:'#c19a6b'};
   function cardColours(p) {
     const colours = Array.isArray(p.color) ? p.color.filter(Boolean) : [];
     if (!colours.length) return '';
-    const dots = colours.map(c => `<button type="button" class="card-colour-dot" data-card-colour="${esc(c)}" style="background:${colourHex[c] || '#cccccc'}" title="${esc(c)}" aria-label="${esc(p.name)} colour ${esc(c)}" aria-pressed="false"></button>`).join('');
+    const dots = colours.map(c => `<button type="button" class="card-colour-dot" data-card-colour="${esc(c)}" data-card-product="${esc(p.id)}" data-card-image="${esc(assetBase + ((p.colorImages && p.colorImages[c]) || p.image))}" style="background:${colourHex[c] || '#cccccc'}" title="${esc(c)}" aria-label="${esc(p.name)} colour ${esc(c)}" aria-pressed="false"></button>`).join('');
     return `<div class="card-colours" aria-label="Available colours">${dots}<span class="card-colour-name" aria-live="polite"></span></div>`;
   }
   function renderProducts() {
@@ -589,7 +590,7 @@
     }
     quickViewTrigger = document.activeElement;
     const href = `${assetBase}product.html?id=${encodeURIComponent(p.id)}`;
-    const img = esc(cardImagePath(p));
+    const pickedColour = selectedCardColours[p.id]; const img = esc(pickedColour && p.colorImages && p.colorImages[pickedColour] ? assetBase + p.colorImages[pickedColour] : cardImagePath(p));
     drawer.innerHTML = `<div class="quick-view-head"><span id="quickViewTitle">Quick view</span><button type="button" data-close class="quick-view-close" aria-label="Close quick view">×</button></div>
       <div class="quick-view-scroll"><div class="quick-view-image"><img src="${img}" alt="${esc(p.name)}"></div>
       <div class="quick-view-thumbnails"><button type="button" aria-label="Show image 1" aria-pressed="true"><img src="${img}" alt=""></button></div>
@@ -794,7 +795,7 @@
     contactDetails.innerHTML = details.length ? details.join(' · ') : '';
   }
   document.addEventListener('click', e => {
-    const colourDot=e.target.closest('[data-card-colour]'); if(colourDot){const row=colourDot.closest('.card-colours');row.querySelectorAll('.card-colour-dot').forEach(d=>{d.classList.toggle('is-selected',d===colourDot);d.setAttribute('aria-pressed',String(d===colourDot));});const label=row.querySelector('.card-colour-name');if(label)label.textContent=colourDot.dataset.cardColour;return;}
+    const colourDot=e.target.closest('[data-card-colour]'); if(colourDot){const row=colourDot.closest('.card-colours');row.querySelectorAll('.card-colour-dot').forEach(d=>{d.classList.toggle('is-selected',d===colourDot);d.setAttribute('aria-pressed',String(d===colourDot));});const label=row.querySelector('.card-colour-name');if(label)label.textContent=colourDot.dataset.cardColour;const card=colourDot.closest('.product-card');const img=card?.querySelector('.product-image-link img');if(img&&colourDot.dataset.cardImage){img.src=colourDot.dataset.cardImage;img.alt=`${img.alt.split(' — ')[0]} — ${colourDot.dataset.cardColour}`;}if(colourDot.dataset.cardProduct)selectedCardColours[colourDot.dataset.cardProduct]=colourDot.dataset.cardColour;return;}
     const quickToggle=e.target.closest('[data-quick-toggle]');
     if (quickToggle) { const menu=$(`[data-quick-menu="${quickToggle.dataset.quickToggle}"]`), wasOpen=!menu.hidden; closeQuickMenus(); setFilterPanel(false); setSortMenu(false); menu.hidden=wasOpen; quickToggle.setAttribute('aria-expanded', String(!wasOpen)); if (!wasOpen && ['rating','price','color','size'].includes(quickToggle.dataset.quickToggle)) positionQuickMenu(); return; }
     if(e.target.closest('.quick-price-apply')) { const min=$('#quickPriceMin').value.trim(), max=$('#quickPriceMax').value.trim(); const lo=min===''?priceFloor:Number(min), hi=max===''?priceCeiling:Number(max); const error=$('.quick-price-error'); if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo<priceFloor||hi>priceCeiling||lo>hi){error.hidden=false;return;} error.hidden=true; priceMin=lo>priceFloor?lo:null;priceMax=hi<priceCeiling?hi:null;$('#minPriceRange').value=String(lo);$('#maxPriceRange').value=String(hi);updatePriceRangeDisplay(lo,hi);currentPage=1;renderProducts();closeQuickMenus();return; }
