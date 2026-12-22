@@ -805,6 +805,15 @@
     contactDetails.innerHTML = details.length ? details.join(' · ') : '';
   }
   document.addEventListener('click', e => {
+    const shopLink=e.target.closest('a[href$="#shop"]');
+    if(shopLink && pageCategory==='all'){
+      e.preventDefault();
+      showNew=(shopLink.getAttribute('href')||'').includes('new=1');
+      currentPage=1; renderProducts();
+      history.replaceState(null,'',location.pathname+'#shop');
+      $('#shop')?.scrollIntoView({behavior:'instant'});
+      return;
+    }
     const colourDot=e.target.closest('[data-card-colour]'); if(colourDot){e.preventDefault();e.stopPropagation();const row=colourDot.closest('.card-colours');row.querySelectorAll('.card-colour-dot').forEach(d=>{d.classList.toggle('is-selected',d===colourDot);d.setAttribute('aria-pressed',String(d===colourDot));});const label=row.querySelector('.card-colour-name');if(label)label.textContent=colourDot.dataset.cardColour;const card=colourDot.closest('.product-card');const img=card?.querySelector('.product-image-link img');if(img&&colourDot.dataset.cardImage){img.removeAttribute('srcset');img.src=colourDot.dataset.cardImage;img.alt=`${img.alt.split(' — ')[0]} — ${colourDot.dataset.cardColour}`;}if(colourDot.dataset.cardProduct)selectedCardColours[colourDot.dataset.cardProduct]=colourDot.dataset.cardColour;return;}
     const quickToggle=e.target.closest('[data-quick-toggle]');
     if (quickToggle) { const menu=$(`[data-quick-menu="${quickToggle.dataset.quickToggle}"]`), wasOpen=!menu.hidden; closeQuickMenus(); setFilterPanel(false); setSortMenu(false); menu.hidden=wasOpen; quickToggle.setAttribute('aria-expanded', String(!wasOpen)); if (!wasOpen && ['rating','price','color','size'].includes(quickToggle.dataset.quickToggle)) positionQuickMenu(); return; }
@@ -915,5 +924,5 @@
   }
   initCategoryAutoScroll();
   renderProducts(); updateCart(); updateWishlistIcon();
-  if(showNew) setTimeout(()=>$('#shop')?.scrollIntoView({behavior:'smooth'}),50);
+  if(showNew) $('#shop')?.scrollIntoView({behavior:'instant'});
 })();
