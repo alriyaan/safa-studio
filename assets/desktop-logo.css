@@ -72,9 +72,12 @@ html>body header .brand img,html>body header .safa-brand img,html>body .safa-mto
 }
 @media(min-width:761px){html{scrollbar-gutter:stable}}
 
-/* Footer text fill (user order 2026-12-22): Safa Studio logo ke right
-   side khaali jagah thi. Ab lamba Safa text logo ke right se shuru ho
-   kar neeche Open 7 days wali line tak box bhar deta hai. */
-.footer-top>div:first-child{display:flex!important;gap:18px;align-items:flex-start}
-.footer-top>div:first-child>.footer-brand{flex:0 0 auto}
+/* Footer text fill (user order 2026-12-22, corrected same night):
+   text pehle logo ke right side seedhi lines mein chalta hai, phir
+   jahan logo khatam hota hai wahan se lines logo ke left kinare se
+   shuru ho kar poori width mein neeche tak jaati hain, taake logo
+   ke neeche left wala gap bhi bhar jaye. Float isi liye hai. */
+.footer-top>div:first-child{display:block!important}
+.footer-top>div:first-child>.footer-brand{float:left;margin:0 18px 8px 0}
 .footer-top>div:first-child>p.footer-about{margin:2px 0 0!important;max-width:none!important;line-height:1.65;text-align:left!important}
+.footer-top>div:first-child::after{content:"";display:block;clear:both}
