@@ -782,7 +782,6 @@
     }
     if (storeConfig.businessPhone) details.push(`<a href="tel:${esc(storeConfig.businessPhone)}">${esc(storeConfig.businessPhone)}</a>`);
     if (storeConfig.businessEmail) details.push(`<a href="mailto:${esc(storeConfig.businessEmail)}">${esc(storeConfig.businessEmail)}</a>`);
-    if (storeConfig.businessAddress) details.push(esc(storeConfig.businessAddress));
     contactDetails.innerHTML = details.length ? details.join(' · ') : '';
   }
   document.addEventListener('click', e => {
