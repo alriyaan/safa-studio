@@ -274,7 +274,9 @@
   function resetFilters() {
     selectedCategories.clear(); selectedCampaigns.clear();
     Object.values(selectedAttributes).forEach(values => values.clear());
-    priceMin = null; priceMax = null; showNew = false; searchTerm = '';
+    priceMin = null; priceMax = null; showNew = false; searchTerm = ''; sortMode = 'featured';
+    const sortLabel = $('#sortLabel'); if (sortLabel) sortLabel.textContent = 'Recommended';
+    $$('.sort-option').forEach(button => button.classList.toggle('is-selected', button.dataset.sort === 'featured'));
     if ($('#searchInput')) $('#searchInput').value = '';
     if ($('#minPriceRange')) $('#minPriceRange').value = String(priceFloor);
     if ($('#maxPriceRange')) $('#maxPriceRange').value = String(priceCeiling);
@@ -282,6 +284,24 @@
     syncPriceControls();
     $$('[data-category-filter],[data-campaign-filter],[data-attribute-filter]').forEach(input => { input.checked = false; });
     currentPage = 1; updateFilterCount(); renderProducts(); setFilterPanel(false); setSortMenu(false);
+  }
+  // Shop All / category par jate hi purana filter khatam: same page par
+  // browser reload nahi karta (maslan New arrivals ke baad Shop all),
+  // is liye wahan click par khud reset karna parta hai. New arrivals
+  // (?new=1) is se bahar hai, woh khud ek filter hai.
+  function shopDestination(url) {
+    if (url.origin !== location.origin || url.searchParams.get('new') === '1') return false;
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+    if (/\/categories\/[^/]+\.html$/.test(path)) return true;
+    const isHome = path === '/' || path.endsWith('/index.html');
+    return isHome && ['', '#shop', '#categories'].includes(url.hash);
+  }
+  function sameShopPage(url) {
+    const normalize = path => {
+      const clean = path.replace(/\/+$/, '') || '/';
+      return clean === '/' ? '/index.html' : clean;
+    };
+    return normalize(url.pathname) === normalize(location.pathname);
   }
   function updatePriceRangeDisplay(low, high) {
     const minOutput = $('#minPriceOutput'), maxOutput = $('#maxPriceOutput');
@@ -805,14 +825,35 @@
     contactDetails.innerHTML = details.length ? details.join(' · ') : '';
   }
   document.addEventListener('click', e => {
-    const shopLink=e.target.closest('a[href$="#shop"]');
-    if(shopLink && pageCategory==='all'){
-      e.preventDefault();
-      showNew=(shopLink.getAttribute('href')||'').includes('new=1');
-      currentPage=1; renderProducts();
-      history.replaceState(null,'',location.pathname+'#shop');
-      $('#shop')?.scrollIntoView({behavior:'instant'});
-      return;
+    const navLink = e.target.closest('a[href]');
+    if (navLink && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
+        && (!navLink.target || navLink.target === '_self')) {
+      let url = null;
+      try { url = new URL(navLink.href, location.href); } catch {}
+      const isNewArrivals = url && url.origin === location.origin
+        && url.searchParams.get('new') === '1' && pageCategory === 'all';
+      if (url && (shopDestination(url) || isNewArrivals)) {
+        resetFilters();
+        closeQuickMenus();
+        $('#mainNav')?.classList.remove('open');
+        $('#menuToggle')?.setAttribute('aria-expanded', 'false');
+        const mobileNav = $('#safaMNav'); if (mobileNav) mobileNav.hidden = true;
+        if (sameShopPage(url)) {
+          e.preventDefault();
+          if (isNewArrivals) {
+            showNew = true; currentPage = 1; renderProducts();
+            history.replaceState(null, '', location.pathname + '#shop');
+            $('#shop')?.scrollIntoView({behavior: 'instant', block: 'start'});
+            return;
+          }
+          const next = url.pathname + url.hash;
+          if (next !== location.pathname + location.hash) history.pushState(null, '', next);
+          const target = url.hash ? document.querySelector(url.hash) : null;
+          if (target) target.scrollIntoView({behavior: 'instant', block: 'start'});
+          else window.scrollTo({top: 0, behavior: 'instant'});
+          return;
+        }
+      }
     }
     const colourDot=e.target.closest('[data-card-colour]'); if(colourDot){e.preventDefault();e.stopPropagation();const row=colourDot.closest('.card-colours');row.querySelectorAll('.card-colour-dot').forEach(d=>{d.classList.toggle('is-selected',d===colourDot);d.setAttribute('aria-pressed',String(d===colourDot));});const label=row.querySelector('.card-colour-name');if(label)label.textContent=colourDot.dataset.cardColour;const card=colourDot.closest('.product-card');const img=card?.querySelector('.product-image-link img');if(img&&colourDot.dataset.cardImage){img.removeAttribute('srcset');img.src=colourDot.dataset.cardImage;img.alt=`${img.alt.split(' — ')[0]} — ${colourDot.dataset.cardColour}`;}if(colourDot.dataset.cardProduct)selectedCardColours[colourDot.dataset.cardProduct]=colourDot.dataset.cardColour;return;}
     const quickToggle=e.target.closest('[data-quick-toggle]');
