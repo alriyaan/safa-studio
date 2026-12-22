@@ -409,7 +409,7 @@
           <button type="button" class="card-wish" data-wish="${esc(p.id)}" aria-label="${saved ? 'Remove' : 'Add'} ${esc(p.name)} ${saved ? 'from' : 'to'} wishlist" aria-pressed="${saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></button>
           <button type="button" class="card-quick-view" data-view="${esc(p.id)}" aria-label="Quick view ${esc(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
-        <div class="product-info"><h3><a href="${href}">${esc(p.name)}</a></h3><span class="price">${money(p.price)}<span class="price-stars" data-stars="${esc(p.id)}" aria-label="No ratings yet">☆☆☆☆☆</span></span></div>
+        <div class="product-info"><h3><a href="${href}">${esc(p.name)}</a></h3><span class="price">${money(p.price)}<span class="price-stars" data-stars="${esc(p.id)}" hidden></span></span></div>
       </article>`;
     }).join('') : `<div class="empty-state"><strong>No pieces found just yet</strong>Try another search or clear the filters.<br><button class="text-link" data-clear>Show all products</button></div>`;
     $$('.view-columns-button').forEach(b => {
@@ -433,9 +433,10 @@
     if (!ratingsMap) return;
     $$('[data-stars]').forEach(el => {
       const r = ratingsMap[el.dataset.stars];
-      if (!r || !r.count) { el.textContent = '☆☆☆☆☆'; el.classList.remove('has-rating'); el.setAttribute('aria-label', 'No ratings yet'); return; }
+      if (!r || !r.count) { el.textContent = ''; el.hidden = true; el.classList.remove('has-rating'); el.removeAttribute('aria-label'); return; }
       const filled = Math.max(0, Math.min(5, Math.round(r.average)));
       el.textContent = '★'.repeat(filled) + '☆'.repeat(5 - filled);
+      el.hidden = false;
       el.classList.add('has-rating');
       el.setAttribute('aria-label', `Rated ${r.average} out of 5 from ${r.count} ${r.count === 1 ? 'rating' : 'ratings'}`);
     });
