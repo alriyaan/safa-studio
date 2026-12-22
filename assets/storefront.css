@@ -1515,18 +1515,24 @@ img,video,svg{max-width:100%}
  .hero-product-caption{top:250px}
 }
 @media(max-width:760px){
- /* Mobile first view: four lines bas pehle view ke neeche show hon,
-    lines ke upar wala gap (arch se line tak 14px) hi lines ke neeche
-    bhi rahe, baqi page us ke neeche. PC same. */
- .home-hero-inner{gap:10px;padding:12px 0 4px}
- .home-hero-copy h1{font-size:34px!important;margin-bottom:7px}
- .home-hero-copy p{margin-bottom:11px}
- .home-hero-actions .primary-button{min-height:44px}
- .home-hero-feature{width:min(340px,90vw)}
- .home-hero-image{height:clamp(210px,calc(100svh - 326px),520px)}
- .home-hero-image #heroProductImage{height:calc(100% - 52px);padding-top:12px}
- .hero-product-caption{top:auto;bottom:0}
- .hero-carousel-controls{min-height:28px;padding-top:4px}
+ /* Mobile home (user correction 2026-12-23): arch bara nahi hoga —
+    Option 4 wala asal size 320x302 hi rahega. Four lines pehle
+    display ke end par show hongi, bottom ko touch nahi karengi:
+    arch se line tak gap 14px, line se display bottom tak bhi 14px.
+    Extra height arch stretch karne ke bajaye copy ke upar/neeche
+    barabar space mein jayegi, Beautiful things pehle display mein
+    nahi ayega. PC same. */
+ .home-hero-inner{min-height:calc(100svh - 97px);grid-template-rows:1fr auto;gap:10px;padding:12px 0 0}
+ .home-hero-copy{align-self:center}
+ .home-hero-copy h1{font-size:38px!important;margin-bottom:9px}
+ .home-hero-copy p{margin-bottom:15px}
+ .home-hero-actions .primary-button{min-height:46px}
+ .home-hero-feature{width:min(320px,88vw);align-self:end}
+ .home-hero-image{height:302px}
+ .home-hero-image #heroProductImage{height:250px;padding-top:16px}
+ .hero-product-caption{top:250px;bottom:auto}
+ .hero-carousel-controls{min-height:32px;height:32px;padding:0}
+ .hero-dot{height:32px}
 }
 
 /* Mobile colour bullets (2026-12-23): selected round border picture
