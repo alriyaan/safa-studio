@@ -420,7 +420,7 @@
   // Quick View asal bari variant tasveer hi istemal karte hain.
   function cardColourImage(p, c) {
     const full = p.colorImages && p.colorImages[c];
-    return full ? assetBase + 'assets/card-images/variants-v2/' + full.split('/').pop() : cardImagePath(p);
+    return full ? assetBase + 'assets/card-images/variants-v2/' + full.split('/').pop() + '?v=508' : cardImagePath(p);
   }
   function cardColours(p) {
     const colours = Array.isArray(p.color) ? p.color.filter(Boolean) : [];
