@@ -36,3 +36,7 @@
 .pdp-whatsapp-order{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:12px;background:#25d366;color:#fff;border-radius:10px;font:700 15px var(--sans);text-decoration:none;box-sizing:border-box}
 .pdp-whatsapp-order:hover{background:#1eb856}
 .pdp-whatsapp-order svg{width:24px;height:24px;fill:#fff;flex:0 0 24px}
+
+/* Related card price alignment (item 16, 2026-12-22): naam ke liye
+   do line ki jagah reserve, price sab cards mein ek line par. */
+.pdp-related-card strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.7em}
