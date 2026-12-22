@@ -101,3 +101,16 @@ html>body header .brand img,html>body header .safa-brand img,html>body .safa-mto
 @media(max-width:760px){
 .footer .footer-hours,.safa-home-footer .footer-hours{font-size:min(13px,3.3vw)!important}
 }
+
+/* PC footer WhatsApp number ek line + columns equal space
+   (2026-12-23 user order). Sirf PC: "WhatsApp: 0332 4873084"
+   ek hi line mein (Call pehle se ek line tha). Mobile par label
+   oopar, number neeche waisa hi. Footer ke chaaron columns ke
+   darmiyan bachi hui jagah barabar bantti hai, end tak, taake
+   Explore Safa text se chipka na lage. Mobile nahi chheda. */
+@media(min-width:761px){
+.footer a[href^="https://wa.me/"] br{display:none}
+}
+@media(min-width:1000px){
+.footer-top,.safa-home-footer .footer-top{grid-template-columns:370px max-content max-content 240px!important;justify-content:space-between!important;column-gap:0!important}
+}
