@@ -24,6 +24,7 @@
 }
 .pay-box-row .pay-box-free{color:#1e7d46;font-weight:700}
 .pay-box-row.pay-box-discount{color:#1e7d46}
+.pay-box-row[hidden]{display:none!important}
 .pay-box-row.pay-box-grand{
   border-top:1px solid #eadfd9;margin-top:8px;padding-top:14px;
   font-size:15px;font-weight:700;color:#3B0B14;
