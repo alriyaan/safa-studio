@@ -68,3 +68,36 @@
  #pdpColorOption .pdp-choice{min-height:42px;padding:0 11px}
  #pdpColorOption .pdp-ask-colours{flex:1 1 auto;justify-content:center;margin-top:0;min-height:42px;padding:0 8px;font-size:12px;white-space:nowrap}
 }
+
+/* PC product first view sirf Order on WhatsApp button tak (2026-12-23 user order).
+   Sirf desktop (1101px+): layout ki height screen ke barabar is tarah ke
+   WhatsApp button ka bottom screen ke bottom se 12px upar aaye, uske neeche
+   wali demo line aur Share button pehli screen mein na dikhein, scroll par
+   sab waisa hi mile. Extra jagah info column ke gaps mein barabar bantti hai.
+   Mobile bilkul nahi chheda. */
+@media(min-width:1101px){
+ .pdp-layout{min-height:calc(100vh - 32px)}
+ .pdp-info{align-self:stretch}
+ .pdp-info>.pdp-option,.pdp-info>.pdp-quantity-group,.pdp-info>.pdp-buy-row,.pdp-info>.pdp-whatsapp-order{margin-top:auto}
+ .pdp-info>.pdp-buy-row{margin-bottom:12px}
+}
+/* Choti height wali laptop screen (720p): spacing thodi kam taake
+   WhatsApp button pehli screen ke andar hi rahe. */
+@media(min-width:1101px) and (max-height:760px){
+ .pdp-breadcrumb{padding:12px 0}
+ .pdp-layout{min-height:calc(100vh - 16px)}
+ .pdp-info>.pdp-price{margin:8px 0 10px}
+ .pdp-info>.pdp-stock{margin-bottom:10px}
+ .pdp-info>.pdp-option{margin-bottom:14px}
+ .pdp-info>.pdp-quantity-group{margin-bottom:14px}
+}
+/* Bari height wali screen: gallery aur service column bhi poori
+   first-view height lein taake khaali jagah na lage. */
+@media(min-width:1101px) and (min-height:900px){
+ .pdp-layout{align-items:stretch}
+ .pdp-gallery{align-items:stretch}
+ .pdp-thumbnails{max-height:none}
+ .pdp-main-image{height:100%;aspect-ratio:auto}
+ .pdp-service{display:flex;flex-direction:column}
+ .pdp-service-card{flex:1;display:flex;flex-direction:column;justify-content:center}
+}
