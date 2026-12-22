@@ -1454,3 +1454,9 @@ img,video,svg{max-width:100%}
    do line ki jagah hamesha reserve, teesri line clamp. */
 .shop-section .product-info h3{min-height:2.8em}
 .shop-section .product-info h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+/* Quick view payment cards (2026-12-22): bank box removed, so COD and
+   JazzCash share the full row half-half; no empty third slot. Fast Ship
+   and Returns below keep their half-half row. */
+.quick-view-details .qv-cod,
+.quick-view-details .qv-jazz{grid-column:span 3}
