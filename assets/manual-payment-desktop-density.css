@@ -344,10 +344,10 @@ body #proofFilename{min-height:15px!important;line-height:15px!important}
   body .steps-description{margin-top:8px!important}
   body .product{margin-top:8px!important;padding:8px!important}
   body .summary-lines div{padding:3px 0!important}
-  /* JazzCash logo thoda bara (user order 2026-12-23, sirf mobile):
-     box 48 se 58, logo 39 se 48. PC bilkul same. */
-  body .jazz-mark{width:58px!important;height:58px!important;border-radius:15px!important;flex:0 0 auto!important}
-  body .jazz-mark img{width:48px!important;height:48px!important}
+  /* JazzCash (user correction 2026-12-23, sirf mobile): box pehle
+     wala 48 hi rahe, sirf andar ka icon 39 se bara 46. PC same. */
+  body .jazz-mark{width:48px!important;height:48px!important;border-radius:13px!important;flex:0 0 auto!important}
+  body .jazz-mark img{width:46px!important;height:46px!important}
 }
 @media(min-width:761px){
   /* User order 2026-12-17: verify line 5px neeche, right Order summary
