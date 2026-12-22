@@ -21,3 +21,4 @@
 @media(min-width:761px) and (max-height:820px){
   body.safa-track-page footer.safa-home-footer{margin-top:169px!important}
 }
+.safa-home-footer .footer-address{margin:8px 0;line-height:1.6}
