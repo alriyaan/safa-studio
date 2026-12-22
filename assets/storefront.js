@@ -382,6 +382,13 @@
     if (sortMode === 'new') base.sort((a,b) => Number(b.badge === 'New') - Number(a.badge === 'New'));
     return base;
   }
+  const colourHex = {Black:'#1c1c1c',White:'#ffffff',Red:'#c1272d',Brown:'#7a4a2b',Beige:'#d9c3a5',Gold:'#c9a227',Pink:'#e8a2b8',Blue:'#2f5aa6',Silver:'#c0c4cc','Rose Gold':'#d89c7e',Green:'#2e7d4f',Rose:'#d67a8c',Purple:'#7a4a9e',Ivory:'#f3ecd9',Grey:'#8a8a8a',Gray:'#8a8a8a',Maroon:'#6b1828',Navy:'#1f2a5a',Cream:'#f1e6d2',Tan:'#c19a6b'};
+  function cardColours(p) {
+    const colours = Array.isArray(p.color) ? p.color.filter(Boolean) : [];
+    if (!colours.length) return '';
+    const dots = colours.map(c => `<button type="button" class="card-colour-dot" data-card-colour="${esc(c)}" style="background:${colourHex[c] || '#cccccc'}" title="${esc(c)}" aria-label="${esc(p.name)} colour ${esc(c)}" aria-pressed="false"></button>`).join('');
+    return `<div class="card-colours" aria-label="Available colours">${dots}<span class="card-colour-name" aria-live="polite"></span></div>`;
+  }
   function renderProducts() {
     const filtered = candidates();
     const count = filtered.length;
@@ -409,7 +416,7 @@
           <button type="button" class="card-wish" data-wish="${esc(p.id)}" aria-label="${saved ? 'Remove' : 'Add'} ${esc(p.name)} ${saved ? 'from' : 'to'} wishlist" aria-pressed="${saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></button>
           <button type="button" class="card-quick-view" data-view="${esc(p.id)}" aria-label="Quick view ${esc(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
-        <div class="product-info"><h3><a href="${href}">${esc(p.name)}</a></h3><span class="price">${money(p.price)}<span class="price-stars" data-stars="${esc(p.id)}" hidden></span></span></div>
+        <div class="product-info"><h3><a href="${href}">${esc(p.name)}</a></h3><span class="price">${money(p.price)}<span class="price-stars" data-stars="${esc(p.id)}" hidden></span></span>${cardColours(p)}</div>
       </article>`;
     }).join('') : `<div class="empty-state"><strong>No pieces found just yet</strong>Try another search or clear the filters.<br><button class="text-link" data-clear>Show all products</button></div>`;
     $$('.view-columns-button').forEach(b => {
@@ -786,6 +793,7 @@
     contactDetails.innerHTML = details.length ? details.join(' · ') : '';
   }
   document.addEventListener('click', e => {
+    const colourDot=e.target.closest('[data-card-colour]'); if(colourDot){const row=colourDot.closest('.card-colours');row.querySelectorAll('.card-colour-dot').forEach(d=>{d.classList.toggle('is-selected',d===colourDot);d.setAttribute('aria-pressed',String(d===colourDot));});const label=row.querySelector('.card-colour-name');if(label)label.textContent=colourDot.dataset.cardColour;return;}
     const quickToggle=e.target.closest('[data-quick-toggle]');
     if (quickToggle) { const menu=$(`[data-quick-menu="${quickToggle.dataset.quickToggle}"]`), wasOpen=!menu.hidden; closeQuickMenus(); setFilterPanel(false); setSortMenu(false); menu.hidden=wasOpen; quickToggle.setAttribute('aria-expanded', String(!wasOpen)); if (!wasOpen && ['rating','price','color','size'].includes(quickToggle.dataset.quickToggle)) positionQuickMenu(); return; }
     if(e.target.closest('.quick-price-apply')) { const min=$('#quickPriceMin').value.trim(), max=$('#quickPriceMax').value.trim(); const lo=min===''?priceFloor:Number(min), hi=max===''?priceCeiling:Number(max); const error=$('.quick-price-error'); if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo<priceFloor||hi>priceCeiling||lo>hi){error.hidden=false;return;} error.hidden=true; priceMin=lo>priceFloor?lo:null;priceMax=hi<priceCeiling?hi:null;$('#minPriceRange').value=String(lo);$('#maxPriceRange').value=String(hi);updatePriceRangeDisplay(lo,hi);currentPage=1;renderProducts();closeQuickMenus();return; }
