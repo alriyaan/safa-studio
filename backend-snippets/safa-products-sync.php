@@ -37,22 +37,67 @@ add_filter('rest_pre_serve_request', function ($served, $result, $request) {
 
 add_action('rest_api_init', function () {
 
-  // Panel token check: wahi tareeqa jo Safa panel snippet (ID 18)
-  // login par token banate waqt istemal karta hai.
+  // Panel token check: live snippet 18 HMAC-signed token deta hai
+  // (payload sub/iat/exp/v, secret option 'safa_panel_secret',
+  // signature hash_hmac sha256, expiry + 'safa_panel_token_version'
+  // + sub ka 'safa_panel_id' se match, role hard-coded 'owner').
+  // Koi 'safa_panel_tokens' array nahi hai. Panel token
+  // Authorization: Bearer header mein bhejta hai (admin-panel.html
+  // panelFetch). Pehle snippet 18 ka global verify function
+  // istemal karo; wo na mile ya staff token ho to maujooda
+  // /panel/me route se role confirm karo.
   $auth = function ($req) {
     $token = (string) $req->get_header('x-safa-token');
     if ($token === '') {
       $h = (string) $req->get_header('authorization');
       if (stripos($h, 'Bearer ') === 0) $token = trim(substr($h, 7));
+      elseif ($h !== '') $token = trim($h);
     }
     if ($token === '') return null;
-    $tokens = get_option('safa_panel_tokens', []);
-    if (!is_array($tokens)) return null;
-    $key = hash('sha256', $token);
-    if (!isset($tokens[$key])) return null;
-    $row = $tokens[$key];
-    if (empty($row['exp']) || (int) $row['exp'] < time()) return null;
-    return ['uid' => (string) ($row['uid'] ?? ''), 'role' => (string) ($row['role'] ?? '')];
+    // 1) Snippet 18 ka apna verify: success par payload array
+    //    (sub/iat/exp/v), fail par false. Payload milna hi Owner
+    //    hai, role token mein hota hi nahi.
+    if (function_exists('safa_panel_verify_token')) {
+      $payload = safa_panel_verify_token($token);
+      if (is_array($payload)) {
+        return ['uid' => strtolower(trim((string) ($payload['sub'] ?? ''))),
+                'role' => 'owner'];
+      }
+    }
+    // 2) Staff (products role) ke liye maujooda panel auth route.
+    //    Jawab nested hai: {"user":{"id":...,"role":...}}.
+    if (function_exists('rest_do_request') && class_exists('WP_REST_Request')) {
+      $me_req = new WP_REST_Request('GET', '/safa/v1/panel/me');
+      $me_req->set_header('Authorization', 'Bearer ' . $token);
+      $me_req->set_header('x-safa-token', $token);
+      $me_res = rest_do_request($me_req);
+      $me_status = 0;
+      $me_data = null;
+      if (is_wp_error($me_res)) {
+        $err_data = $me_res->get_error_data();
+        $me_status = (is_array($err_data) && isset($err_data['status']))
+          ? (int) $err_data['status'] : 401;
+      } elseif (is_object($me_res)
+          && method_exists($me_res, 'get_status')
+          && method_exists($me_res, 'get_data')) {
+        $me_status = (int) $me_res->get_status();
+        $me_data = $me_res->get_data();
+      }
+      if ($me_status >= 200 && $me_status < 300 && is_array($me_data)) {
+        $me_user = (isset($me_data['user']) && is_array($me_data['user']))
+          ? $me_data['user'] : [];
+        $me_role = strtolower(trim((string) ($me_data['role']
+          ?? $me_user['role'] ?? '')));
+        $me_uid = strtolower(trim((string) ($me_data['name']
+          ?? $me_data['uid'] ?? $me_data['id'] ?? $me_data['sub']
+          ?? $me_user['id'] ?? $me_user['name'] ?? $me_user['uid']
+          ?? $me_user['sub'] ?? '')));
+        if ($me_role !== '') {
+          return ['uid' => $me_uid, 'role' => $me_role];
+        }
+      }
+    }
+    return null;
   };
 
   $need = function ($req) use ($auth) {
