@@ -14,5 +14,15 @@ const b=document.createElement('button');b.type='button';b.className='safa-back-
 b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
 b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 document.body.appendChild(b);
-const onScroll=()=>b.classList.toggle('show',window.scrollY>400);
-window.addEventListener('scroll',onScroll,{passive:true});onScroll();})();
+/* User order 2026-12-22: page scroll 50% se pehle button bilkul na dikhe.
+   50% par halka fade-in shuru, 60/70/80/90% par barhta bright,
+   100% (page ke end) par poora bright. Upar scroll par waisa hi fade-out. */
+const onScroll=()=>{
+const max=document.documentElement.scrollHeight-window.innerHeight;
+const pct=max>0?(window.scrollY/max)*100:0;
+if(pct<50){b.classList.remove('show');b.style.opacity='0';return;}
+b.classList.add('show');
+b.style.opacity=String(Math.min(1,0.15+0.85*((pct-50)/50)));
+};
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);onScroll();})();
