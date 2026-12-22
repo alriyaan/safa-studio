@@ -1475,29 +1475,34 @@ img,video,svg{max-width:100%}
 .shop-section .product-card:hover .product-photo img{transform:none}
 .shop-section .product-photo img{transition:none}
 
-/* Home hero Option 1 bara saaf hero (user order 2026-12-23):
-   bara headline left, bari hero tasveer right, cream background.
-   Rollback previous commit 8056124. */
-.home-hero{background:linear-gradient(105deg,#FAF3EC 0%,#F6EEE8 55%,#F0E1D4 100%);padding:64px 0 54px}
-.home-hero-inner{grid-template-columns:1.08fr .92fr;align-items:center;gap:54px}
-.home-hero-copy{height:auto;min-height:590px;justify-content:center}
-.home-hero-copy h1{font-size:clamp(62px,5.6vw,80px)!important;line-height:1.03!important;max-width:650px;margin:0 0 22px}
-.home-hero-copy p{font-size:17px!important;line-height:1.7!important;max-width:520px;margin:0 0 30px}
-.home-hero-actions .primary-button{min-height:54px;padding:0 30px;border-radius:2px;font-size:12px}
-.home-hero-image{height:590px}
-.home-hero-image #heroProductImage{height:512px}
-.hero-product-caption{top:512px;min-height:64px;padding:10px 16px}
+/* Home hero Option 2 center grand (user order 2026-12-23):
+   headline center bara, neeche center hero tasveer.
+   Option 1 user screen par pehle jaisa laga, is liye Option 2.
+   Rollback previous update commit 8056124. */
+.home-hero{background:#FAF7F4;padding:58px 0 46px;min-height:0}
+.home-hero-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
+.home-hero-copy{height:auto;min-height:0;align-items:center;text-align:center;justify-content:flex-start}
+.home-hero-copy h1{font-size:clamp(64px,6vw,86px)!important;line-height:1.05!important;max-width:900px;margin:0 0 18px;text-align:center}
+.home-hero-copy p{font-size:17px!important;line-height:1.65!important;max-width:760px;margin:0 auto 26px;text-align:center}
+.home-hero-actions{justify-content:center}
+.home-hero-actions .primary-button{min-height:54px;padding:0 32px;border-radius:2px;font-size:12px}
+.home-secondary-link{display:none}
+.home-hero-feature{width:min(760px,100%)}
+.home-hero-image{height:560px}
+.home-hero-image #heroProductImage{height:470px;padding:0}
+.hero-product-caption{top:470px;min-height:64px;padding:10px 16px;justify-content:center;text-align:center}
 .hero-product-category,.hero-product-price,.hero-product-cta{display:none!important}
 .hero-product-caption strong{font-size:17px}
 .hero-carousel-controls{padding-top:10px}
 @media(max-width:760px){
  .home-hero{padding:38px 0 34px}
- .home-hero-inner{grid-template-columns:1fr;gap:26px}
- .home-hero-copy{min-height:0;align-items:flex-start;text-align:left}
- .home-hero-copy h1{font-size:46px!important;line-height:1.05!important;margin:0 0 16px}
+ .home-hero-copy{align-items:center;text-align:center}
+ .home-hero-copy h1{font-size:46px!important;line-height:1.08!important;margin:0 0 14px}
  .home-hero-copy p{font-size:15px!important;margin-bottom:22px}
+ .home-hero-actions{justify-content:center}
  .home-hero-actions .primary-button{min-height:50px;padding:0 24px}
- .home-hero-image{height:498px}
- .home-hero-image #heroProductImage{height:420px;padding:0}
- .hero-product-caption{top:420px;min-height:60px}
+ .home-hero-feature{width:100%}
+ .home-hero-image{height:470px}
+ .home-hero-image #heroProductImage{height:395px;padding:0}
+ .hero-product-caption{top:395px;min-height:60px}
 }
