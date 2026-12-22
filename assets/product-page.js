@@ -24,7 +24,7 @@
  $('#pdpZoom').addEventListener('click',()=>{$('#pdpDialogImage').src=images[active];$('#pdpDialogImage').alt=product.name;$('#pdpImageDialog').showModal()});$('#pdpDialogClose').addEventListener('click',()=>$('#pdpImageDialog').close());
  let colourOverride=null;
  try{const savedColours=JSON.parse(localStorage.getItem('safa-product-colours-v1')||'null');if(savedColours&&Object.prototype.hasOwnProperty.call(savedColours,product.id)&&Array.isArray(savedColours[product.id]))colourOverride=savedColours[product.id].filter(c=>typeof c==='string'&&c);}catch{}
- const colors=colourOverride!==null?colourOverride:(Array.isArray(product.color)?product.color:[]), sizes=Array.isArray(product.size)?product.size:[];let selectedColor=colors.length===1?colors[0]:'',selectedSize=sizes.length===1?sizes[0]:'';
+ let colors=colourOverride!==null?colourOverride:(Array.isArray(product.color)?product.color:[]), sizes=Array.isArray(product.size)?product.size:[];let selectedColor=colors.length===1?colors[0]:'',selectedSize=sizes.length===1?sizes[0]:'';
  $('#pdpColorOption').hidden=!colors.length&&colourOverride===null;$('#pdpSizeOption').hidden=!sizes.length;
  if(!colors.length){const lbl=$('#pdpColorOption .pdp-option-label');if(lbl)lbl.style.display='none';$('#pdpColorSwatches').style.display='none';}
  const COLOR_HEX={Black:'#1a1a1a',White:'#ffffff',Red:'#c62828',Orange:'#ef6c00',Pink:'#f48fb1',Maroon:'#6d1a2d',Burgundy:'#3B0B14',Brown:'#6d4c41',Beige:'#e3d3b8',Gold:'#c9a227','Rose Gold':'#d89c7e',Silver:'#bdbdbd',Blue:'#1565c0',Green:'#2e7d32',Purple:'#6a1b9a',Grey:'#757575',Rose:'#d4838f',Ivory:'#f5efe0',Teal:'#00838f',Olive:'#6b7c3f'};
@@ -106,6 +106,30 @@
      }catch(err){status.textContent='Rating could not be submitted. Please try again.'}
    });
  }
+ // Backend (panel) colours/sizes: panel se colour hata/add ho to
+ // product page har browser mein wohi dikhaye, saare colours yahan.
+ fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/products')
+  .then(r=>r.ok?r.json():null)
+  .then(data=>{
+   const list=Array.isArray(data?.products)?data.products:(Array.isArray(data)?data:[]);
+   const item=list.find(x=>String(x?.id||'')===String(product.id));
+   if(!item)return;
+   if(Array.isArray(item.colors))colors=item.colors.filter(c=>typeof c==='string'&&c);
+   if(Array.isArray(item.sizes))sizes=item.sizes.filter(c=>typeof c==='string'&&c);
+   selectedColor=colors.length===1?colors[0]:'';selectedSize=sizes.length===1?sizes[0]:'';
+   $('#pdpColorOption').hidden=false;$('#pdpSizeOption').hidden=!sizes.length;
+   const lbl=$('#pdpColorOption .pdp-option-label');if(lbl)lbl.style.display=colors.length?'':'none';
+   $('#pdpColorSwatches').style.display=colors.length?'':'none';
+   $('#pdpColorSwatches').innerHTML=colors.map(c=>`<button type="button" class="pdp-choice pdp-color-choice" data-color="${esc(c)}" aria-pressed="${colors.length===1}"><span class="pdp-color-dot" style="background:${COLOR_HEX[c]||'#d9ccc4'}"></span>${esc(c)}</button>`).join('');
+   $('#pdpSizePills').innerHTML=sizes.map(x=>`<button type="button" class="pdp-choice" data-size="${esc(x)}" aria-pressed="${sizes.length===1}">${esc(x)}</button>`).join('');
+   $('#pdpColorCurrent').textContent=selectedColor?`· ${selectedColor}`:'';
+   $('#pdpSizeCurrent').textContent=selectedSize?`· ${selectedSize}`:'';
+   const sale=Number(item.sale??item.price);
+   if(Number.isFinite(sale)&&sale>0){product.price=sale;$('#pdpPrice').textContent=money(sale);$('#pdpStickyPrice').textContent=money(sale);}
+   const specRows=[['Category',categoryName],...(colors.length?[['Colour options',colors.join(', ')]]:[]),...(sizes.length?[['Size options',sizes.join(', ')]]:[]),...Object.entries(product.productDetails||{}).filter(([,v])=>v!==null&&v!=='')];
+   $('#pdpSpecs').innerHTML=specRows.map(([k,v])=>`<div class="pdp-spec"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('');
+   waOrder();
+  }).catch(()=>{});
  buildReviewForm();
  loadReviews();
 })();

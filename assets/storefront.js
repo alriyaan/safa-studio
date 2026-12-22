@@ -301,6 +301,32 @@
       if (Object.keys(next).length) { backendAttributesById = next; refreshAttributeFilters(); }
     }).catch(() => {});
   }
+  // Backend (panel) products: panel mein colour/size/price badle to
+  // website har browser mein wohi dikhaye. Route na mile to static
+  // seed waisa hi rehta hai, site kabhi khaali nahi hoti.
+  function loadBackendProducts() {
+    if (typeof fetch !== 'function') return;
+    fetch('https://sage-mediumslateblue-lapwing-66.hostingersite.com/wp-json/safa/v1/products')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        const list = Array.isArray(data?.products) ? data.products : (Array.isArray(data) ? data : []);
+        if (!list.length) return;
+        let changed = false;
+        list.forEach(item => {
+          const product = allProducts.find(x => String(x.id) === String(item?.id || ''));
+          if (!product) return;
+          if (Array.isArray(item.colors)) { product.color = cleanAttributeValues(item.colors); changed = true; }
+          if (Array.isArray(item.sizes)) { product.size = cleanAttributeValues(item.sizes); changed = true; }
+          const sale = Number(item.sale ?? item.price);
+          if (Number.isFinite(sale) && sale > 0) { product.price = sale; changed = true; }
+          backendAttributesById[String(product.id)] = {
+            color: Array.isArray(item.colors) ? cleanAttributeValues(item.colors) : undefined,
+            size: Array.isArray(item.sizes) ? cleanAttributeValues(item.sizes) : undefined
+          };
+        });
+        if (changed) refreshAttributeFilters();
+      }).catch(() => {});
+  }
   function setFilterPanel(open) {
     const panel = $('#filterPanel'), toggle = $('#filterToggle');
     if (!panel || !toggle) return;
@@ -480,7 +506,7 @@
     return full ? assetBase + 'assets/card-images/variants-v3/' + full.split('/').pop() + '?v=511' : cardImagePath(p);
   }
   function cardColours(p) {
-    const colours = Array.isArray(p.color) ? p.color.filter(Boolean) : [];
+    const colours = attributeValues(p, 'color').slice(0, 5); // Card par zyada se zyada 5 colour, baqi sirf product page par
     if (!colours.length) return '';
     const picked = selectedCardColours[p.id];
     const dots = colours.map(c => `<button type="button" class="card-colour-dot${c === picked ? ' is-selected' : ''}" data-card-colour="${esc(c)}" data-card-product="${esc(p.id)}" data-card-image="${esc(cardColourImage(p, c))}" style="background:${colourHex[c] || '#cccccc'}" title="${esc(c)}" aria-label="${esc(p.name)} colour ${esc(c)}" aria-pressed="${c === picked}"></button>`).join('');
@@ -1003,6 +1029,7 @@
   initFilters();
   syncQuickAttributeOptions();
   loadBackendAttributes();
+  loadBackendProducts();
   addEventListener('storage', event => {
     if (['safa-admin-panel-products-v2','safa-admin-panel-products-v1','safa-product-colours-v1'].includes(event.key)) refreshAttributeFilters();
   });

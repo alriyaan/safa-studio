@@ -3609,8 +3609,8 @@ function loadProducts(fresh){
        });
        if(isFinite(+keep.stock)&&+keep.stock>=0)copy.stock=+keep.stock;
        if(typeof keep.visible==='boolean')copy.visible=keep.visible;
-       if(keep.colors&&keep.colors.length)copy.colors=keep.colors;
-       if(keep.sizes&&keep.sizes.length)copy.sizes=keep.sizes;
+       if(Array.isArray(keep.colors))copy.colors=keep.colors;
+       if(Array.isArray(keep.sizes))copy.sizes=keep.sizes;
        if(keep.badge)copy.badge=keep.badge;
        if(keep.desc)copy.desc=keep.desc;
        if(keep.img)copy.img=keep.img;
@@ -4900,21 +4900,58 @@ persistOrders=function(){
 /* --- products backend sync --- */
 var productsHash='',productsTimer=null;
 var origPersistProducts=persistProducts;
-/* Backend mein /products route hai hi nahi, WordPress 404
-   "No route was found" deta tha aur user ko error dikhta tha.
-   Products save backend par bhejna band hai, sirf isi browser mein
-   save hota hai, seed data hamesha dikhta hai. Backend route banana
-   ho to snippet mein alag se add karna hoga. */
+/* Products backend sync (2026-12-23 user order): panel mein colour/
+   size/price/stock badle to backend mein save ho aur website har
+   browser mein wohi dikhaye. Route abhi live na ho to khamoshi se
+   sirf isi browser mein save rehta hai, user ko error nahi dikhta;
+   route lagte hi sync khud shuru ho jayega. */
+function productsForBackend(){
+ return products.map(function(p){
+  var copy={};Object.keys(p).forEach(function(k){copy[k]=p[k];});
+  if(copy.img&&String(copy.img).indexOf('data:')===0)copy.img='';
+  return copy;
+ });
+}
+function syncProductsToBackend(){
+ if(!panelToken)return;
+ var payload=JSON.stringify({products:productsForBackend()});
+ if(payload===productsHash)return;
+ productsHash=payload;
+ panelFetch('/products',{method:'POST',body:payload}).catch(function(){
+  /* route na mile ya network ruke to agli tabdeeli par dobara try */
+  productsHash='';
+ });
+}
 persistProducts=function(){
  products=dedupeProducts(products);
  try{localStorage.setItem(STORE_KEY,JSON.stringify(products));}catch(e){}
+ if(productsTimer)clearTimeout(productsTimer);
+ productsTimer=setTimeout(syncProductsToBackend,800);
 };
 function loadBackendProducts(){
- /* /products endpoint maujood nahi, fetch hi nahi karte.
-    40 seed products local se waisay ke waisay dikhte hain. */
  products=dedupeProducts(products);
  renderProducts();
- return Promise.resolve();
+ if(!panelToken)return Promise.resolve();
+ return panelFetch('/products').then(function(data){
+  var list=data&&Array.isArray(data.products)?data.products:null;
+  if(!list||!list.length){syncProductsToBackend();return;}
+  var byId={};list.forEach(function(p){if(p&&p.id)byId[String(p.id)]=p;});
+  products.forEach(function(p){
+   var b=byId[String(p.id)];if(!b)return;
+   if(Array.isArray(b.colors))p.colors=b.colors.slice();
+   if(Array.isArray(b.sizes))p.sizes=b.sizes.slice();
+   ['price','sale','cost','stock','siteStock'].forEach(function(f){
+    if(b[f]!==null&&b[f]!==undefined&&isFinite(+b[f]))p[f]=+b[f];
+   });
+   if(typeof b.visible==='boolean')p.visible=b.visible;
+   if(b.name)p.name=b.name;
+   if(b.badge!==undefined)p.badge=b.badge;
+   if(b.desc)p.desc=b.desc;
+   writeColourOverride(p.id,p.colors||[]);
+  });
+  productsHash=JSON.stringify({products:productsForBackend()});
+  renderProducts();
+ }).catch(function(){/* route na ho to local data waisa hi */});
 }
 var backendOrdersLoading=null;
 var backendLoadedOnce=false,backendLoadFailed=false;
