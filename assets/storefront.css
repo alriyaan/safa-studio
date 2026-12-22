@@ -1525,3 +1525,11 @@ img,video,svg{max-width:100%}
  .hero-product-caption{top:auto;bottom:0}
  .hero-carousel-controls{min-height:28px;padding-top:4px}
 }
+
+/* Mobile colour bullets (2026-12-23): selected round border picture
+   box ke bottom ko touch / neeche na jaye, PC jaisa andar rahe.
+   PC same, sirf mobile palette 4px upar aur tap-hover scale band. */
+@media(max-width:760px){
+ .card-colours{bottom:4px}
+ .card-colour-dot:hover{transform:none}
+}
