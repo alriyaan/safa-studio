@@ -384,11 +384,21 @@
   }
   const selectedCardColours = {};
   const colourHex = {Black:'#1c1c1c',White:'#ffffff',Red:'#c1272d',Brown:'#7a4a2b',Beige:'#d9c3a5',Gold:'#c9a227',Pink:'#e8a2b8',Blue:'#2f5aa6',Silver:'#c0c4cc','Rose Gold':'#d89c7e',Green:'#2e7d4f',Rose:'#d67a8c',Purple:'#7a4a9e',Ivory:'#f3ecd9',Grey:'#8a8a8a',Gray:'#8a8a8a',Maroon:'#6b1828',Navy:'#1f2a5a',Cream:'#f1e6d2',Tan:'#c19a6b'};
+  // Card colour tasveer pehli card tasveer ke barabar size/frame mein
+  // rakhi hai (assets/card-images/variants/): asal variant tasveer
+  // square aur khaali jagah wali thi, is liye colour select karne par
+  // item chota ho jata tha (user report 2026-12-22). Product page aur
+  // Quick View asal bari variant tasveer hi istemal karte hain.
+  function cardColourImage(p, c) {
+    const full = p.colorImages && p.colorImages[c];
+    return full ? assetBase + 'assets/card-images/variants/' + full.split('/').pop() : cardImagePath(p);
+  }
   function cardColours(p) {
     const colours = Array.isArray(p.color) ? p.color.filter(Boolean) : [];
     if (!colours.length) return '';
-    const dots = colours.map(c => `<button type="button" class="card-colour-dot" data-card-colour="${esc(c)}" data-card-product="${esc(p.id)}" data-card-image="${esc(assetBase + ((p.colorImages && p.colorImages[c]) || p.image))}" style="background:${colourHex[c] || '#cccccc'}" title="${esc(c)}" aria-label="${esc(p.name)} colour ${esc(c)}" aria-pressed="false"></button>`).join('');
-    return `<div class="card-colours" aria-label="Available colours">${dots}<span class="card-colour-name" aria-live="polite"></span></div>`;
+    const picked = selectedCardColours[p.id];
+    const dots = colours.map(c => `<button type="button" class="card-colour-dot${c === picked ? ' is-selected' : ''}" data-card-colour="${esc(c)}" data-card-product="${esc(p.id)}" data-card-image="${esc(cardColourImage(p, c))}" style="background:${colourHex[c] || '#cccccc'}" title="${esc(c)}" aria-label="${esc(p.name)} colour ${esc(c)}" aria-pressed="${c === picked}"></button>`).join('');
+    return `<div class="card-colours" aria-label="Available colours">${dots}<span class="card-colour-name" aria-live="polite">${picked ? esc(picked) : ''}</span></div>`;
   }
   function renderProducts() {
     const filtered = candidates();
@@ -413,7 +423,7 @@
       return `
       <article class="product-card">
         <div class="product-photo ${p.fit === 'contain' ? 'contain' : ''}">
-          <a class="product-image-link" href="${href}" aria-label="View ${esc(p.name)} details"><img src="${esc(cardImagePath(p))}" alt="${esc(p.name)}" loading="lazy"></a>
+          <a class="product-image-link" href="${href}" aria-label="View ${esc(p.name)} details"><img src="${esc(selectedCardColours[p.id] ? cardColourImage(p, selectedCardColours[p.id]) : cardImagePath(p))}" alt="${esc(p.name)}${selectedCardColours[p.id] ? ' — ' + esc(selectedCardColours[p.id]) : ''}" loading="lazy"></a>
           <button type="button" class="card-wish" data-wish="${esc(p.id)}" aria-label="${saved ? 'Remove' : 'Add'} ${esc(p.name)} ${saved ? 'from' : 'to'} wishlist" aria-pressed="${saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></button>
           <button type="button" class="card-quick-view" data-view="${esc(p.id)}" aria-label="Quick view ${esc(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
           ${cardColours(p)}
