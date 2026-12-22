@@ -79,6 +79,6 @@ html>body header .brand img,html>body header .safa-brand img,html>body .safa-mto
    ke neeche left wala gap bhi bhar jaye. Float isi liye hai. */
 .footer-top>div:first-child{display:block!important}
 .footer-top>div:first-child>.footer-brand{float:left;margin:0 22px 8px 0}
-.footer-top>div:first-child>p.footer-about{margin:-3px 0 0!important;max-width:none!important;line-height:1.65;text-align:justify!important;text-align-last:justify!important}
+.footer-top>div:first-child>p.footer-about{margin:-3px 0 0!important;max-width:none!important;line-height:1.65;text-align:left!important;text-align-last:left!important;word-spacing:normal!important;letter-spacing:normal!important}
 .footer-top>div:first-child::after{content:"";display:block;clear:both}
 @media(max-width:760px){.footer-top>div:first-child>.footer-brand{margin-right:14px}}
