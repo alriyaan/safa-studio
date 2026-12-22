@@ -1546,12 +1546,18 @@ img,video,svg{max-width:100%}
 }
 
 /* Mobile bag (2026-12-23 user correction): sirf mobile bag page.
-   Remove button gayab. Plus-minus quantity PKR amount ke samne
-   right side, aik hi line. PC same, baqi pages nahi chhere. */
+   Remove button gayab. Selection box item ke bilkul top par.
+   Plus-minus quantity PKR amount ke samne right side, amount
+   text ki height jitni bareek aur choti. PC same. */
 @media(max-width:700px){
  .safa-bag .full-bag-remove{display:none}
+ .safa-bag .bag-item-check{align-self:start;align-items:flex-start}
+ .safa-bag .bag-item-check input{margin:0}
  .safa-bag .cart-row-bottom{flex-wrap:nowrap}
  .safa-bag .cart-row-bottom strong{white-space:nowrap}
- .safa-bag .cart-line .qty{margin-left:auto;flex:none}
+ .safa-bag .cart-line .qty{margin-left:auto;flex:none;height:22px;border-radius:999px}
+ .safa-bag .cart-line .qty button{width:24px;height:20px;font-size:15px;line-height:1;padding:0}
+ .safa-bag .cart-line .qty span{min-width:16px;font-size:13px;line-height:1}
+ .safa-bag .cart-line .qty svg{width:12px;height:12px}
 }
 
