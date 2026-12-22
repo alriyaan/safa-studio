@@ -206,7 +206,10 @@
   .pc-account-wrap{position:relative;display:inline-flex}
   .pc-account-menu{
     position:absolute;top:calc(100% + 12px);right:0;z-index:80;
-    min-width:196px;padding:8px;background:#fff;
+    /* User order 2026-12-22: dropdown search icon se shuru, My Account
+       par khatam — width = 4 icons ki actions width (165px), is se
+       bahar nahi jayega. */
+    width:165px;min-width:0;box-sizing:border-box;padding:8px;background:#fff;
     border:1px solid #e7d6cd;border-radius:10px;
     box-shadow:0 14px 34px rgba(61,24,21,.14);
     opacity:0;visibility:hidden;transform:translateY(-4px);
@@ -216,9 +219,9 @@
   .pc-account-wrap:hover .pc-account-menu,
   .pc-account-wrap:focus-within .pc-account-menu{opacity:1;visibility:visible;transform:none}
   .pc-account-menu a{
-    display:block;padding:10px 12px;border-radius:7px;
+    display:block;padding:10px 8px;border-radius:7px;
     color:#3B0B14!important;text-decoration:none;
-    font:600 13px Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;
+    font:600 12px Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;
   }
   .pc-account-menu a:hover{background:#f6e9e2}
 }
@@ -228,6 +231,9 @@
   .masthead .nav,body .mp-nav,.safa-topbar .tb-nav{left:calc(50% - 43px)!important;gap:9px!important}
   body.safa-final-page .mp-nav{left:calc(50% - 34.5px)!important}
   .masthead .nav a,body .mp-nav a,.safa-topbar .tb-nav a{font-size:10.5px!important;letter-spacing:.03em!important}
+  /* Chhoti PC window: actions 134px, dropdown bhi utna hi. */
+  .pc-account-menu{width:134px;padding:6px}
+  .pc-account-menu a{padding:8px 6px;font-size:11px}
 }
 
 /* Naam wala logo chaura hai (118px), actions 165px:
