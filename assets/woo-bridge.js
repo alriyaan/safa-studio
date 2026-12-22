@@ -42,7 +42,7 @@
     }, function (e) {
       clearTimeout(timer);
       if (e && e.name === 'AbortError') {
-        throw new Error('Server ne jawab nahi diya. Dobara try karo, order dobara lagane se pehle My Orders bhi check kar lo.');
+        throw new Error('The server did not respond. Please try again, and check My Orders before placing the order again.');
       }
       throw e;
     });
@@ -233,7 +233,7 @@
   // Place a real COD order in WooCommerce.
   // lines: [{id (static product id), name, qty}]
   // billing: {name, phone, email, address, area, city, note}
-  var VOUCHER_USED_MSG = 'Voucher pehle use ho chuka tha, is liye hata diya gaya hai. Order voucher ke baghair lag gaya hai.';
+  var VOUCHER_USED_MSG = 'This voucher was already used, so it was removed. Your order was placed without the voucher.';
 
   function placeCodOrder(lines, billing, couponCode) {
     billing = safeBilling(billing, false);
@@ -255,7 +255,7 @@
         if (id) items.push({ id: id, quantity: Math.max(1, Math.floor(l.qty) || 1) });
       });
       if (!items.length) {
-        throw new Error('Koi product WooCommerce catalogue se match nahi hua.');
+        throw new Error('No product matched the WooCommerce catalogue.');
       }
     }).then(function () {
       return emptyCart();
@@ -271,7 +271,7 @@
           return api('/cart/apply-coupon', { method: 'POST', body: { code: couponCode } });
         }).catch(function () {
           // Voucher failed: keep the order going, but say so plainly.
-          couponNote = 'Note: voucher ' + couponCode + ' apply nahi ho saka.';
+          couponNote = 'Note: voucher ' + couponCode + ' could not be applied.';
           return null;
         });
       }
