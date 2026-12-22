@@ -168,3 +168,12 @@ body.reference-checkout .applied-voucher-actions button{padding:2px 0!important;
   body.reference-checkout .coupon-card{min-height:210px!important}
   body.reference-checkout .applied-voucher:not([hidden]){height:52px!important;min-height:52px!important;max-height:52px!important}
 }
+
+/* Sticky Address/Payment/Confirm bar header ke saath touch (2026-12-23
+   user order, sirf mobile): pehle steps top:72px tha, header bottom 65px,
+   darmiyan 7px gap se peeche ka text move hota nazar aata tha. Ab stuck
+   position top:64px — header ke neeche 1px overlap, gap bilkul nahi,
+   text peeche se nahi dikhega. PC bilkul nahi chhera. */
+@media(max-width:760px){
+  body.reference-checkout .steps{top:64px!important}
+}
