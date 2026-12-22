@@ -350,8 +350,7 @@ button,input,select,textarea{font-family:Arial,sans-serif}
 }
 /* product row: category, stock status, Showing and View detail centred on one straight line */
 @media(min-width:801px){
- .prodtable td.catcell,.prodtable td.stocktd,.prodtable td.webcell{vertical-align:middle}
- .prodtable .detailbtns{transform:translateY(25px)}
+ .prodtable td.catcell,.prodtable td.stocktd,.prodtable td.webcell,.prodtable td.detailcell{vertical-align:middle}
 }
 .stockstatusline{display:block;text-align:center}
 .stocknum{display:block;text-align:center;color:#3B0B14;font-size:22px;font-weight:800;line-height:1.15}
@@ -1402,8 +1401,8 @@ roleOwner:'Owner',roleOrders:'Orders only',roleProducts:'Products only',
  editH:'EDIT EASILY',eName:'Name',ePrice:'Regular price',eSale:'Sale price',eStock:'Total stock',eSiteStock:'Site par show',
  eCategory:'Category',eBadge:'Badge',noBadge:'No badge',eSku:'SKU',eColours:'Colours (tick the ones in stock)',colHint:'Tick the colours in stock — only ticked colours show on the website.',editColour:'Change colours',selectColour:'Select colour',
  eSizes:'Sizes (separated by commas)',eDesc:'Description',showOnSite:'Show on website',
- save:'Save',off10:'10% off',removeDiscount:'Remove discount',
- saveNote:'Press Save to update the product.',
+ save:'Save',saveProduct:'Save product',off10:'10% off',removeDiscount:'Remove discount',
+ saveNote:'Press Save product to update the whole product.',
  badgeNew:'New',badgePopular:'Popular',
  toastVisible:'The product will show on the website',toastHidden:'The product is now hidden',
  toastSaved:'Saved — the list has updated',toastOff:'% off applied',toastOffRemoved:'Discount removed',
@@ -1501,8 +1500,8 @@ roleOwner:'Owner',roleOrders:'Orders wala',roleProducts:'Products wala',
  editH:'ASAANI SE BADLO',eName:'Naam',ePrice:'Asal price',eSale:'Sale price',eStock:'Total stock',eSiteStock:'Site par show',
  eCategory:'Category',eBadge:'Badge',noBadge:'Koi badge nahi',eSku:'SKU',eColours:'Rang (jo stock mein hain tick karo)',colHint:'Jo rang stock mein hain tick karo — sirf tick wale rang website par dikhenge.',editColour:'Rang badlo',selectColour:'Rang chuno',
  eSizes:'Size (comma se alag)',eDesc:'Description',showOnSite:'Website par dikhao',
- save:'Save karo',off10:'10% off',removeDiscount:'Discount hatao',
- saveNote:'Save dabao, product update ho jayega.',
+ save:'Save karo',saveProduct:'Product save karo',off10:'10% off',removeDiscount:'Discount hatao',
+ saveNote:'Save product dabao, poora product update ho jayega.',
  badgeNew:'Naya',badgePopular:'Mashhoor',
  toastVisible:'Product website par dikhega',toastHidden:'Product chhupa diya',
  toastSaved:'Save ho gaya — list mein foran badal gaya',toastOff:'% off lag gaya',toastOffRemoved:'Discount hat gaya',
@@ -3896,8 +3895,8 @@ function productDetailInner(p,i){
   +'<label class="full">'+t('eDesc')+'<textarea id="eDesc" rows="3">'+esc(p.desc)+'</textarea></label>'
   +'</div>'
   +'<div class="kv" style="margin-top:10px"><span>'+t('showOnSite')+'</span><label class="switch"><input type="checkbox" '+(p.visible?'checked':'')+' onchange="toggleVisible('+i+',this.checked)"><span class="slider"></span></label></div>'
-  +'<div class="dactions"><button class="btn dark" onclick="saveProduct('+i+')">'+t('save')+'</button>'
-  +'<button class="btn ghost" onclick="quickDiscount('+i+',10)">'+t('off10')+'</button>'
+  +'<div class="dactions"><button class="btn dark" style="flex:1 1 100%;width:100%;min-height:52px;font-size:16px" onclick="saveProduct('+i+')">'+t('saveProduct')+'</button></div>'
+  +'<div class="dactions" style="margin-top:10px"><button class="btn ghost" onclick="quickDiscount('+i+',10)">'+t('off10')+'</button>'
   +'<button class="btn ghost" onclick="quickDiscount('+i+',0)">'+t('removeDiscount')+'</button></div>'
   +'<small style="color:#a08b7d">'+t('saveNote')+'</small>'
   +'</div></div>';
@@ -3940,7 +3939,7 @@ function renderProducts(){
    +'<td class="catcell">'+categorySelectHtml(p,i)+'</td>'
    +'<td class="stocktd"><button type="button" class="inlinebtn stockcell" title="'+t('editStock')+'" aria-label="'+t('editStock')+'" onclick="event.stopPropagation();startInlineStock('+i+',this)"><span class="stocknum">'+p.stock+'</span><span class="stockstatusline stockplain">'+stockStatusPlain(p)+'</span></button></td>'
    +'<td class="webcell"><span class="stocknum">'+siteStock(p)+'</span><span class="stockstatusline stockplain">'+(p.visible?t('showingSite'):t('hiddenSite'))+'</span></td>'
-   +'<td><div class="detailbtns"><button class="btn small">'+(openProduct===i?t('close'):t('detail'))+'</button></div></td></tr>';
+   +'<td class="detailcell"><div class="detailbtns"><button class="btn small">'+(openProduct===i?t('close'):t('detail'))+'</button></div></td></tr>';
   if(openProduct===i&&!isMobilePanel())h+=productDetailHtml(p,i);
  });
  document.getElementById('productsBody').innerHTML=h;
