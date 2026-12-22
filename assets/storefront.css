@@ -1522,7 +1522,8 @@ img,video,svg{max-width:100%}
  .home-hero-copy h1{font-size:34px!important;margin-bottom:7px}
  .home-hero-copy p{margin-bottom:11px}
  .home-hero-actions .primary-button{min-height:44px}
- .home-hero-image{height:clamp(210px,calc(100svh - 326px),380px)}
+ .home-hero-feature{width:min(340px,90vw)}
+ .home-hero-image{height:clamp(210px,calc(100svh - 326px),520px)}
  .home-hero-image #heroProductImage{height:calc(100% - 52px);padding-top:12px}
  .hero-product-caption{top:auto;bottom:0}
  .hero-carousel-controls{min-height:28px;padding-top:4px}
