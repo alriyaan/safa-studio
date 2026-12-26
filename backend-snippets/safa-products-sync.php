@@ -22,8 +22,6 @@ add_filter('rest_pre_serve_request', function ($served, $result, $request) {
     $origin = get_http_origin();
     $allowed = [
       'https://woolly-violet-ram-59.hostingersite.com',
-      'https://safastudiopk.com',
-      'https://www.safastudiopk.com',
       'https://safastudio.pk',
       'https://www.safastudio.pk',
     ];

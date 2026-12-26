@@ -8,4 +8,4 @@ Disallow: /manual-payment.html
 Disallow: /payment-preview.html
 Disallow: /image-credits.html
 
-Sitemap: https://safastudiopk.com/sitemap.xml
+Sitemap: https://safastudio.pk/sitemap.xml
