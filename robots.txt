@@ -8,4 +8,4 @@ Disallow: /manual-payment.html
 Disallow: /payment-preview.html
 Disallow: /image-credits.html
 
-Sitemap: https://woolly-violet-ram-59.hostingersite.com/sitemap.xml
+Sitemap: https://safastudiopk.com/sitemap.xml
